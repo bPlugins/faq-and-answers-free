@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Layout skins for the free Awesome FAQ block.
+
+   The block's Styles object paints colours, type and padding, but it has no
+   say over the shape of an item — no item border, radius or divider. These
+   opt-in classes add only that, so the free templates can be cards, ruled
+   lines or accent bars without a premium theme. They are applied through the
+   block's own Additional CSS class field (e.g. "afaq-skin-cards"), so an author
+   can add or remove one on any FAQ, and nothing changes for a block without one.
+
+   Colours stay with the Styles object; lines use translucent black/white so a
+   skin works on any palette. --afaq-accent can be overridden per section.
+   ========================================================================== */
+
+.wp-block-faa-faq-and-answers {
+	&[class*="afaq-skin-"] .faq-main-wrapper .faq-item {
+		transition: box-shadow 0.25s ease, border-color 0.25s ease;
+	}
+
+	/* Rounded cards: question and answer read as one card. */
+	&.afaq-skin-cards .faq-main-wrapper .faq-item {
+		margin-bottom: 12px;
+		border: 1px solid rgba(15, 23, 42, 0.09);
+		border-radius: 14px;
+		overflow: hidden;
+
+		&:has(.faq-question.active),
+		&.active {
+			box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+		}
+	}
+
+	/* Ruled lines: transparent rows separated by a hairline. */
+	&.afaq-skin-lines .faq-main-wrapper .faq-item {
+		margin-bottom: 0;
+		border-left: 0 !important; // theme media queries box each item on phones
+		border-right: 0 !important;
+		border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+		border-radius: 0;
+		// Some themes ring each item with a 1px box-shadow instead of a border.
+		box-shadow: none;
+
+		&:first-child {
+			border-top: 1px solid rgba(15, 23, 42, 0.12);
+		}
+	}
+
+	&.afaq-skin-cards.afaq-skin-dark .faq-main-wrapper .faq-item,
+	&.afaq-skin-lines.afaq-skin-dark .faq-main-wrapper .faq-item {
+		border-color: rgba(255, 255, 255, 0.16);
+	}
+
+	&.afaq-skin-lines.afaq-skin-no-top .faq-main-wrapper .faq-item:first-child {
+		border-top: 0;
+	}
+
+	/* Accent bar on the left of every item. */
+	&.afaq-skin-accent .faq-main-wrapper .faq-item {
+		margin-bottom: 12px;
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: inset 4px 0 0 var(--afaq-accent, #5b4fe9);
+	}
+
+	/* Numbered rows (01, 02 …) from a CSS counter, so the numbers never end up
+	   in the question text or the FAQ schema. */
+	&.afaq-skin-numbered {
+		.faq-container-style {
+			counter-reset: afaq-item;
+		}
+
+		.faq-item {
+			counter-increment: afaq-item;
+		}
+
+		.faq-question-title::before {
+			content: counter(afaq-item, decimal-leading-zero);
+			display: inline-block;
+			min-width: 2.4em;
+			margin-right: 0.6em;
+			font-size: 0.78em;
+			font-variant-numeric: tabular-nums;
+			opacity: 0.45;
+		}
+	}
+
+	/* Pill items for playful, colourful sections. */
+	&.afaq-skin-pill .faq-main-wrapper .faq-item {
+		margin-bottom: 12px;
+		border-radius: 22px;
+		overflow: hidden;
+	}
+
+	/* Glass: frosted cards for gradient or photo backgrounds. */
+	&.afaq-skin-glass .faq-main-wrapper .faq-item {
+		border-color: rgba(255, 255, 255, 0.28);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: 0 8px 30px rgba(15, 10, 60, 0.18);
+	}
+
+	/* Neo-brutalist: thick outline and a hard offset shadow that lifts on hover. */
+	&.afaq-skin-brutal .faq-main-wrapper .faq-item {
+		margin-bottom: 16px;
+		border: 2px solid #111111;
+		border-radius: 14px;
+		overflow: hidden;
+		box-shadow: 5px 5px 0 #111111;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+		&:hover {
+			transform: translate(-2px, -2px);
+			box-shadow: 7px 7px 0 #111111;
+		}
+	}
+
+	&.afaq-skin-brutal .faq-icon svg {
+		border: 2px solid #111111;
+	}
+
+	/* Glow: a gradient hairline border on dark backgrounds. */
+	&.afaq-skin-glow .faq-main-wrapper .faq-item {
+		margin-bottom: 14px;
+		border: 1px solid transparent;
+		border-radius: 16px;
+		overflow: hidden;
+		background:
+			linear-gradient(#0d1224, #0d1224) padding-box,
+			linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(34, 211, 238, 0.9)) border-box;
+		box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+		transition: box-shadow 0.3s ease;
+
+		&:hover,
+		&:has(.faq-question.active) {
+			box-shadow: 0 0 28px rgba(124, 58, 237, 0.35);
+		}
+	}
+
+	/* Grid (Multi-Column theme): soft lift on hover. */
+	&.afaq-skin-grid .faq-main-wrapper .faq-card {
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+		&:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&[class*="afaq-skin-"] .faq-main-wrapper .faq-item,
+		&[class*="afaq-skin-"] .faq-card {
+			transition: none;
+			transform: none !important;
+		}
+	}
+
+	/* Keep the question text and icon apart on narrow screens. */
+	&[class*="afaq-skin-"] .faq-question {
+		gap: 14px;
+	}
+}

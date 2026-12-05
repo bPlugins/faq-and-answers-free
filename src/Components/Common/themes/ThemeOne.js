@@ -1,0 +1,85 @@
+import { useEffect, useRef, useState } from 'react';
+import { slideDown, slideUp } from '../animation/animation';
+
+export default function ThemeOne({ attributes, setAttributes }) {
+  const { faqData = [], faqIcon = {} } = attributes || {};
+
+  const { open, close } = faqIcon;
+
+  const [active, setActive] = useState(null);
+  const [closedIndexes, setClosedIndexes] = useState([]);
+  const refs = useRef([]);
+
+  const toggleAccordion = (index) => {
+    if (attributes?.openByDefault) {
+      setClosedIndexes(prev =>
+        prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
+      );
+    } else {
+      setActive(active === index ? null : index);
+    }
+    setAttributes({ activeItem: index });
+  };
+
+  useEffect(() => {
+    refs.current.forEach((el, i) => {
+      if (!el) return;
+
+      const isOpen = attributes?.openByDefault
+        ? !closedIndexes.includes(i)
+        : active === i;
+
+      if (isOpen) {
+        slideDown(el, 700);
+      } else {
+        slideUp(el, 700);
+      }
+    });
+  }, [active, closedIndexes, attributes?.openByDefault]);
+
+  return (
+    <div className="themeTenWrapper faq-container-style">
+      {faqData.map((item, index) => {
+        const isOpen = attributes?.openByDefault
+          ? !closedIndexes.includes(index)
+          : active === index;
+
+        return (
+          <div key={index} className="faq-item">
+            
+            {/* Question */}
+            <div
+              className={`faq-question ${isOpen ? "active" : ""}`}
+              onClick={() => toggleAccordion(index)}
+            >
+              <div className="faq-question-title">{item?.question}</div>
+
+              <div className="faq-icon">
+                {isOpen ? (
+                  <span
+                    className="icon"
+                    dangerouslySetInnerHTML={{ __html: open }}
+                  />
+                ) : (
+                  <span
+                    className="icon"
+                    dangerouslySetInnerHTML={{ __html: close }}
+                  />
+                )}
+              </div>
+            </div>
+
+            <div
+              className="faq-answer"
+              ref={(el) => (refs.current[index] = el)}
+              style={{ overflow: "hidden", height: (attributes?.openByDefault ? 'auto' : 0) }}
+            >
+              <div className="faq-answer-para" dangerouslySetInnerHTML={{ __html: item?.answer }} />
+            </div>
+
+          </div>
+        );
+      })}
+    </div>
+  );
+}

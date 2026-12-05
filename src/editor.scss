@@ -1,0 +1,148 @@
+.bBlocksInspectorInfo {
+	padding: 6px;
+
+	a {
+		text-decoration: none;
+		font-weight: 700;
+	}
+
+	.mt-10 {
+		margin-top: 10px;
+	}
+}
+
+.wp-block-faa-faq-and-answers {
+
+	.clipBtnWrapper {
+		text-align: center;
+		margin-bottom: 30px;
+		box-shadow: 0px !important;
+
+		p {
+			font-size: 16px;
+			font-weight: 500;
+		}
+
+		button {
+			border: none;
+			background: rgb(69, 39, 164);
+			color: rgb(255, 255, 255);
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			font-size: 15px;
+			padding: 10px;
+			border-radius: 5px;
+			cursor: pointer;
+			transition: 0.3s;
+
+			&:hover {
+				background: rgb(69, 39, 164);
+				color: rgb(255, 255, 255);
+			}
+		}
+	}
+}
+
+.mt-20 {
+	margin-top: 20px;
+}
+
+/* Global Inspector Setting Option Top Title & BtnGroup Layouts */
+.bPlPanelBody {
+	.bPlLabel {
+		font-size: 12px;
+		font-weight: 500;
+		color: #1e293b;
+		margin-bottom: 6px;
+	}
+
+	.bPlBtnGroup {
+		width: 100%;
+		display: flex;
+
+		.components-button {
+			flex: 1;
+			justify-content: center;
+			text-align: center;
+
+			span {
+				justify-content: center;
+			}
+		}
+	}
+}
+/* Pro features upsell card (General tab, under FAQ Icon) — dashboard brand colours */
+.faa-pro-features-card {
+	position: relative;
+	margin: 16px;
+	padding: 18px 16px 16px;
+	border: 1px solid rgba(11, 129, 238, 0.25);
+	border-radius: 10px;
+	background: linear-gradient(135deg, rgba(11, 129, 238, 0.08) 0%, rgba(140, 116, 253, 0.12) 100%);
+
+	&__badge {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		padding: 2px 8px;
+		border-radius: 20px;
+		background: linear-gradient(135deg, #0B81EE 0%, #8C74FD 100%);
+		color: #fff;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.5px;
+	}
+
+	&__title {
+		margin: 0 0 12px;
+		padding-right: 44px;
+		color: #070127;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	&__list {
+		margin: 0 0 14px;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: flex-start;
+			gap: 6px;
+			margin-bottom: 8px;
+			color: #1b2e4b;
+			font-size: 12.5px;
+			line-height: 1.45;
+
+			.dashicons {
+				flex-shrink: 0;
+				width: 16px;
+				height: 16px;
+				font-size: 16px;
+				color: #0B81EE;
+			}
+		}
+	}
+
+	&__btn {
+		display: block;
+		padding: 9px 12px;
+		border-radius: 6px;
+		background: linear-gradient(135deg, #0B81EE 0%, #8C74FD 100%);
+		color: #fff !important;
+		font-size: 13px;
+		font-weight: 600;
+		text-align: center;
+		text-decoration: none;
+		transition: opacity 0.2s ease, transform 0.2s ease;
+
+		&:hover,
+		&:focus {
+			opacity: 0.92;
+			transform: translateY(-1px);
+			color: #fff;
+		}
+	}
+}

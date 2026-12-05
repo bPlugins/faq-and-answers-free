@@ -1,0 +1,41 @@
+:root {
+	--bpl-dashboard-primary-color: #0B81EE;
+	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
+	--bpl-dashboard-secondary-color: #8C74FD;
+	--bpl-dashboard-secondary-color-rgb: 140, 116, 253;
+	--bpl-dashboard-title-color: #070127;
+	--bpl-dashboard-title-color-rgb: 7, 1, 39;
+	--bpl-dashboard-content-color: #1b2e4b;
+	--bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+@import '../../../bpl-tools/Admin/style.scss';
+
+.bPlDashboardChangelog,
+.bPlDashboardWelcomeProAds {
+	.bPlButton {
+		width: 100%;
+		justify-content: center;
+		box-sizing: border-box;
+	}
+}
+
+.bPlDashboardWelcomeOverview {
+	.banner {
+		aspect-ratio: 9 / 12; 
+		max-height: 400px;
+		background: #f8fafc;
+		border-radius: 6px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+		&::before {
+			background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.3));
+		}
+
+		img {
+			object-fit: contain;
+			width: 100%;
+			height: 159% !important;
+		}
+	}
+}
