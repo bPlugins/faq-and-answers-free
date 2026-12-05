@@ -22,12 +22,12 @@ Review code: `LIC` = License/Trialware, `TRK` = Tracking/Phoning home, `SRC` = S
 | 6 | `afaq_nf_max_depth()` premium হলে 3, free হলে 1 | 5 – Trialware | ✅ Done (removed) |
 | 7 | Free build এ locked preview page (Analytics, Product FAQs, Ask AI, Form Submissions) | 5 – Trialware / 11 | ✅ Done (removed) |
 | 8 | `scdIsPipeChecker` / `isPremium` / `AFAQ_HAS_PRO` gating free code জুড়ে | 5 – Trialware | ✅ Done (removed) |
-| 9 | Template Library opt-in ছাড়া bPlugins server এ call (search term পাঠায়) | 7 – Phoning home | 🔴 Critical |
-| 10 | Compiled JS/CSS এর source নেই (bpl-tools plugin এর বাইরে) | 4 – Human readable | 🔴 Critical |
-| 11 | Remote file load (Unsplash image, MDN video, YouTube/Vimeo) | Remote files | 🟠 High |
-| 12 | External service readme তে documented না (Templates, Freemius, api.bplugins.com, demo iframe, AI/Gemini) | 6/7 – Undocumented service | 🔴 Critical |
-| 13 | `include ABSPATH . 'wp-admin/includes/image.php'` | Core file include | 🟡 Medium |
-| 14 | Main plugin header এ `Requires PHP` নেই (typed property PHP 7.4) | Activation | 🔴 Critical |
+| 9 | Template Library opt-in ছাড়া bPlugins server এ call (search term পাঠায়) | 7 – Phoning home | ✅ Done |
+| 10 | Compiled JS/CSS এর source নেই (bpl-tools plugin এর বাইরে) | 4 – Human readable | ✅ Done |
+| 11 | Remote file load (Unsplash image, MDN video, YouTube/Vimeo) | Remote files | ✅ Done |
+| 12 | External service readme তে documented না (Templates, Freemius, api.bplugins.com, demo iframe, AI/Gemini) | 6/7 – Undocumented service | ✅ Done (readme) |
+| 13 | `include ABSPATH . 'wp-admin/includes/image.php'` | Core file include | ✅ Done |
+| 14 | Main plugin header এ `Requires PHP` নেই (typed property PHP 7.4) | Activation | ✅ Done |
 | 15 | Build/packaging: premium JS (`faq-wc-editor.js`) free zip এ ঢুকে গেছে | 5 / general | ✅ Done (removed) |
 | 16 | অন্যান্য (version bump, Plugin Check, WP_DEBUG test) | — | 🟡 Medium |
 
@@ -300,6 +300,57 @@ Build সফল — `build/` এ `afaqDeal`, "Black Friday", "Cyber Monday", `bf
 
 ---
 
+## ✅ Issue 10 (package.json), 13, 14 + Duplicate nonce warning
+
+| Issue | যা করা হয়েছে | File |
+|---|---|---|
+| 10 | `package.json` — description ঠিক, author `bPlugins`, license `GPL-3.0-or-later` (header এর সাথে মিল), version `2.5.6`, `repository` → https://github.com/bPlugins/faq-and-answers-free; `package-lock.json` এর version/license ও sync | `package.json`, `package-lock.json` |
+| 13 | `include ABSPATH . 'wp-admin/includes/image.php'` → `require_once` (`function_exists` check আগেই ছিল)। পুরো plugin এ আর কোনো plain core include নেই | `includes/Templates/Image.php` |
+| 14 | Header এ `Requires at least: 6.5` আর `Requires PHP: 7.4` (readme এর সাথে একই) | `faq-and-answers.php` |
+| 14 | `$_SERVER['HTTP_HOST']` এখন `sanitize_text_field(wp_unslash())` দিয়ে পড়া হয় | `faq-and-answers.php` |
+| PHPCS | `WordPress.Security.NonceVerification.Recommended` (line 125, 129): Duplicate করার পর redirect URL এ `afaq_notice` nonce যোগ; notice দেখানোর আগে `wp_verify_nonce()` — তারপর `afaq_duplicated` পড়া হয় | `includes/class-afaq-duplicate.php` |
+
+**পুরনো user:** কোনো প্রভাব নেই — readme তে আগে থেকেই PHP 7.4 / WP 6.5 ছিল, তাই update এর requirement বদলায়নি; শুধু Duplicate এর পরের "FAQ duplicated" notice টা এখন nonce দিয়ে দেখায় (Duplicate কাজ আগের মতোই)। package.json শুধু build এর জন্য, plugin চলায় প্রভাব নেই।
+**Check:** সব PHP `php -l` OK। WPCS এই machine এ install নেই — Plugin Check / PHPCS আবার চালিয়ে warning গেছে কিনা দেখে নিন।
+
+---
+
+## ✅ Issue 9 + 11 — Template Library opt-in আর remote image/logo
+
+### Issue 9 — Online template শুধু admin চালু করলে
+| কাজ | File |
+|---|---|
+| নতুন option `afaq_remote_templates` (default **OFF**, autoload no) + `Templates::remote_enabled()` | `includes/Templates/Templates.php` |
+| `remote()` এর শুরুতে check — OFF থাকলে কোনো request যায় না, `null` ফেরত দেয়; ৪টা handler (`templates_main`, `templates`, `template_counts`, `remote_category_slugs`) নিজেই শুধু built-in ৩০টা template দেখায় | `Templates.php` |
+| নতুন AJAX `afaq_template_remote` — nonce + `manage_options` check, option on/off করে | `Templates.php` |
+| Editor এ Template Library button এর পাশে ☁ button (শুধু admin দেখে) — চালু করার আগে confirm dialog এ বলা হয় কোন server এ কী যাবে; চালু/বন্ধ হলে library আবার load হয় | `src/template-library/TemplateLibrary.js` |
+| readme External services এ লেখা: default off, ☁ button দিয়ে চালু/বন্ধ | `readme.txt` |
+
+### Issue 11 — Remote image আর logo local
+| কাজ | File |
+|---|---|
+| block.json এর ৪টা Unsplash ছবি (১.৪ MB full size) → একই ছবি 1000px webp (20–220 KB) `faq-sample-1..4.webp` | `assets/images/samples/` |
+| block.json default `image` এখন শুধু file নাম (`faq-sample-1.webp`) | `src/block.json` |
+| Frontend: `render.php` এ `FAQBlock::resolveSampleImages()` — file নাম → plugin URL; **পুরনো save করা Unsplash URL → একই ছবির local copy** | `faq-and-answers-block.php`, `src/render.php` |
+| Editor: `window.afaqBlock.samplesUrl` (editor script এ inline) + `sampleImage()` helper — ThemeEight আর Item panel preview | `src/utils/sampleImage.js`, `ThemeEight.js`, `FaqItemPanel.js` |
+| ThemeEight এর `<img>` এ `loading="lazy"` + `decoding="async"`, খালি image হলে `<img>` আর render হয় না | `ThemeEight.js` |
+| Dashboard logo `ps.w.org` → `assets/images/promo-icon.svg` (PHP থেকে URL), Pricing page এর logo ও একই। Banner আগের মতো খালি | `class_faaAdmin.php`, `src/Admin/utils/data.js`, `App.js` |
+| readme থেকে Unsplash external service সরানো; `== Credits ==` এ Unsplash License উল্লেখ | `readme.txt` |
+
+### পুরনো user — কোনো সমস্যা নেই
+- **Template আগে import করেছে:** content আর ছবি তার site এই save আছে — কিছু বদলায় না। শুধু library তে online template দেখতে admin কে ☁ চালু করতে হবে (নতুন install এর মতো একই নিয়ম, guideline অনুযায়ী default off রাখতেই হবে)।
+- **Theme Four, content কখনো edit করেনি:** নতুন default এ একই ছবি — page দেখতে একই।
+- **Content edit করেছে কিন্তু Unsplash ছবি রেখেছে:** save করা ৪টা পুরনো URL local copy তে map হয় — একই ছবি।
+- **নিজের ছবি দিয়েছে:** অপরিবর্তিত (map শুধু ওই ৪টা photo ID চেনে)।
+- **Invalid block নেই:** dynamic block (`render.php`), save markup নেই।
+- **Performance:** ছবি ১.৪ MB → ২২০ KB এর নিচে, lazy load; remote off থাকলে editor এ server এর জন্য অপেক্ষা নেই।
+
+**Test:** PHP resolver ৭টা case এ test (default, পুরনো URL, অন্য Unsplash, query সহ URL, Media Library, খালি, ভুল নাম) — সব ঠিক। Build সফল; build এ `images.unsplash.com`, `ps.w.org` নেই। PHP lint OK।
+
+⚠️ **License নোট:** Unsplash License কে wp.org GPL-compatible মনে নাও করতে পারে। Reviewer আপত্তি করলে শুধু `faq-sample-1..4.webp` file গুলো নিজেদের/CC0 ছবি দিয়ে একই নামে বদলে দিন — code বদলাতে হবে না।
+
+---
+
 ## 6. Nested FAQ depth limit 🟠 - done (Full Pro Strip দেখুন)
 
 **সমস্যা:** [includes/function.php:96-99](../includes/function.php#L96-L99)
@@ -349,7 +400,7 @@ return (function_exists('faa_is_premium') && faa_is_premium()) ? 3 : 1;
 
 ---
 
-## 9. Template Library — opt-in ছাড়া bPlugins server এ call 🔴
+## 9. Template Library — opt-in ছাড়া bPlugins server এ call 🔴 - done
 
 **সমস্যা:** [includes/Templates/Templates.php:29,162-186,273-300](../includes/Templates/Templates.php#L162-L186):
 `REMOTE_ROOT = 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1'` — Template Library খুললেই `wp_remote_get` হয়, user এর search term (`keywords`) server এ যায়। কোনো consent নেই।
@@ -387,8 +438,13 @@ return (function_exists('faa_is_premium') && faa_is_premium()) ? 3 : 1;
 - `package.json` এর name/description/license (GPLv3) ঠিক করুন।
 
 ---
+### ✅ যা করা হয়েছে — readme তে `== Source Code ==` (Issue 10)
+- Public repo: https://github.com/bPlugins/faq-and-answers-free (200 OK, `src`, `package.json`, `webpack.config.js` আছে) আর https://github.com/bPlugins/bpl-tools (200 OK, public)।
+- Build instruction: দুইটা repo একই folder এ পাশাপাশি clone → `npm install` → `npm run build`।
+- **বাকি:** `package.json` এর description ("Example block scaffolded…") আর license (`GPL-2.0-or-later` → header এর মতো `GPL-3.0-or-later`) ঠিক করা।
 
-## 11. Remote file load (images/video) 🟠
+
+## 11. Remote file load (images/video) 🟠 - done
 
 **সমস্যা:**
 - [includes/Templates/PatternSet.php:60](../includes/Templates/PatternSet.php#L60): `https://images.unsplash.com/...`
@@ -446,8 +502,24 @@ return (function_exists('faa_is_premium') && faa_is_premium()) ? 3 : 1;
 - **সব link খুলে check করুন** যে page আছে এবং সঠিক content — reviewer check করবে।
 
 ---
+### ✅ যা করা হয়েছে — readme তে `== External services ==` (Issue 12)
+Code দেখে যা আসলে call হয় শুধু সেগুলো লেখা হয়েছে, প্রতিটার জন্য কী, কখন, কী data + Terms/Privacy link (সব link খুলে 200 OK check করা):
 
-## 13. Core file plain `include` 🟡
+| Service | কখন |
+|---|---|
+| templates.bplugins.com | Template Library খুললে/search/import (+ import এ image download) |
+| api.bplugins.com | Pricing / Feature Comparison page খুললে |
+| Freemius (wp.freemius.com via api.bplugins.com, checkout.freemius.com) | শুধু opt-in করলে tracking; Buy click করলে checkout |
+| Google Fonts | Typography তে Google font বাছলে, frontend এ |
+| Unsplash | image layout এর sample item এর ছবি (Issue 11 ঠিক হলে এটা সরাতে হবে) |
+| demo.bplugins.com | Dashboard এ demo খুললে |
+
+- AI provider বাদ (AI code নেই)। YouTube বাদ (dashboard এ কোনো video set নেই)।
+- bPlugins Terms link: `https://bplugins.com/terms-of-service/` (`terms-and-conditions` 404 দেয়)।
+- **Issue 9 (opt-in) করলে** Template Library এর লেখা "শুধু opt-in করার পর" এ বদলাতে হবে। **Issue 11 করলে** Unsplash section সরাতে হবে।
+
+
+## 13. Core file plain `include` 🟡 - done
 
 **সমস্যা:** [includes/Templates/Image.php:165-167](../includes/Templates/Image.php#L165-L167)
 ```php
@@ -465,7 +537,7 @@ if (!function_exists('wp_generate_attachment_metadata')) {
 
 ---
 
-## 14. Main plugin header এ `Requires PHP` নেই 🔴
+## 14. Main plugin header এ `Requires PHP` নেই 🔴 - done
 
 **সমস্যা:** [faq-and-answers.php:2-13](../faq-and-answers.php#L2-L13) header এ `Requires PHP` / `Requires at least` নেই (শুধু readme.txt এ আছে)। [includes/class-faa-promo-link.php:39](../includes/class-faa-promo-link.php#L39) `private string $plugin_basename` (typed property, PHP 7.4+) আর `: bool`, `: string`, `: array` return type। PHP < 7.4 এ parse error → activation fail।
 

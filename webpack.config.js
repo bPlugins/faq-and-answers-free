@@ -5,6 +5,7 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const MaxLineLengthPlugin = require('./build-tools/max-line-length-plugin');
+const StripRemoteFontImportsPlugin = require('./build-tools/strip-remote-font-imports-plugin');
 
 /**
  * Minified output, but wrapped instead of one endless line.
@@ -79,7 +80,9 @@ module.exports = {
 		 * still look fine; the release would just be rejected again a few days
 		 * later. This turns that into a failed build instead.
 		 */
-		new MaxLineLengthPlugin({ limit: 100000 })
+		new MaxLineLengthPlugin({ limit: 100000 }),
+		// No Google Fonts request from the admin dashboard; see the plugin file.
+		new StripRemoteFontImportsPlugin()
 	],
 	module: {
 		...defaultConfig.module,

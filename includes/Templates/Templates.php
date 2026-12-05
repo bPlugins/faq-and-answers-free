@@ -42,8 +42,25 @@ class Templates {
 	/** How long a remote answer is reused before it is asked for again. */
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
+	/**
+	 * Option that turns on the online templates. Off unless an administrator
+	 * switches it on, so nothing is sent to the template server without
+	 * consent; the library then shows only the templates bundled here.
+	 */
+	const REMOTE_OPTION = 'afaq_remote_templates';
+
+	/**
+	 * Whether the online templates may be loaded from the template server.
+	 *
+	 * @return bool
+	 */
+	public static function remote_enabled() {
+		return (bool) get_option(self::REMOTE_OPTION, false);
+	}
+
 	public function __construct() {
 		add_action('enqueue_block_editor_assets', [$this, 'enqueue']);
+		add_action('wp_ajax_afaq_template_remote', [$this, 'template_remote']);
 		add_action('wp_ajax_afaq_templates_main', [$this, 'templates_main']);
 		add_action('wp_ajax_afaq_templates', [$this, 'templates']);
 		add_action('wp_ajax_afaq_template_import', [$this, 'template_import']);
@@ -101,7 +118,9 @@ class Templates {
 			'faa-template-library',
 			'window.afaqTemplateLibrary = ' . wp_json_encode(
 				[
-					'nonce' => wp_create_nonce(self::NONCE),
+					'nonce'         => wp_create_nonce(self::NONCE),
+					'remoteEnabled' => self::remote_enabled(),
+					'canManage'     => current_user_can('manage_options'),
 				]
 			) . ';',
 			'before'
@@ -151,6 +170,12 @@ class Templates {
 	 * @return object|array|null Decoded body, or null when the server could not be reached.
 	 */
 	private function remote($path, array $query = []) {
+		// No consent, no request: callers treat null as "server unavailable"
+		// and answer with the bundled templates alone.
+		if (!self::remote_enabled()) {
+			return null;
+		}
+
 		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
 		$key = 'afaq_tpl_' . md5($url);
 
@@ -209,6 +234,28 @@ class Templates {
 	}
 
 	/* --------------------------------------------------------- endpoints */
+
+	/**
+	 * Switch the online templates on or off.
+	 *
+	 * Administrators only: it decides whether this site talks to the template
+	 * server at all.
+	 *
+	 * @return void
+	 */
+	public function template_remote() {
+		$this->guard();
+
+		if (!current_user_can('manage_options')) {
+			wp_send_json_error('Insufficient Permissions');
+		}
+
+		$enabled = rest_sanitize_boolean(wp_unslash($_POST['enabled'] ?? false)); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() checks the nonce; rest_sanitize_boolean() sanitizes.
+
+		update_option(self::REMOTE_OPTION, $enabled ? 1 : 0, false);
+
+		wp_send_json_success(['enabled' => $enabled]);
+	}
 
 	/**
 	 * The category list for the sidebar.

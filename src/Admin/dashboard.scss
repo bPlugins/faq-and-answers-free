@@ -11,6 +11,21 @@
 
 @import '../../../bpl-tools/Admin/style.scss';
 
+/*
+ * The shared style above asks Google Fonts for Roboto and Lato. That request is
+ * removed at build time (build-tools/strip-remote-font-imports-plugin.js), so
+ * the dashboard does not contact Google; it uses the font stack WordPress uses
+ * across wp-admin instead. Same selectors as the shared style, later in the
+ * file, so these win without !important.
+ */
+$afaq-admin-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+.bPlDashboard,
+.bPlDashboard *,
+.bPlDashboardHeader .pluginInfo h1 {
+	font-family: $afaq-admin-font;
+}
+
 .bPlDashboardChangelog,
 .bPlDashboardWelcomeProAds {
 	.bPlButton {

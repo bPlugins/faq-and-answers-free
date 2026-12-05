@@ -84,49 +84,49 @@
           "categories": "General",
           "question": "What services do you offer?",
           "answer": "We offer a comprehensive range of services including web development, cloud solutions, digital marketing, and technical support. Our team of experts is dedicated to providing high-quality solutions tailored to your specific needs.",
-          "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+          "image": "faq-sample-1.webp"
         },
         {
           "categories": "General",
           "question": "How can I contact customer support?",
           "answer": "You can reach our customer support team through multiple channels: email at support@example.com, phone at +1 (555) 123-4567, or through our live chat feature available 24/7 on our website.",
-          "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+          "image": "faq-sample-2.webp"
         },
         {
           "categories": "Account",
           "question": "How do I create an account?",
           "answer": "Creating an account is simple! Click the Sign Up button in the top right corner, fill in your details, verify your email address, and you're ready to go. The entire process takes less than 2 minutes..",
-          "image": "https://images.unsplash.com/photo-1500534623283-312aade485b7"
+          "image": "faq-sample-3.webp"
         },
         {
           "categories": "Account",
           "question": "How can I reset my password?",
           "answer": "To reset your password, click on the Forgot Password link on the login page. Enter your email address, and we'll send you a password reset link. Follow the instructions in the email to create a new password.",
-          "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+          "image": "faq-sample-1.webp"
         },
         {
           "categories": "Billing",
           "question": "What payment methods do you accept?",
           "answer": "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers. For enterprise customers, we also offer custom payment terms and invoicing options.",
-          "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+          "image": "faq-sample-4.webp"
         },
         {
           "categories": "Billing",
           "question": "How do I update my billing information?",
           "answer": "You can update your billing information by logging into your account, navigating to the Billing section, and clicking on Update Payment Method. Here you can add, remove, or modify your payment details..",
-          "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+          "image": "faq-sample-1.webp"
         },
         {
           "categories": "Technical",
           "question": "What are your system requirements?",
           "answer": "Our platform is designed to work on all modern browsers (Chrome, Firefox, Safari, Edge) and devices. We recommend using the latest version of your preferred browser for the best experience.",
-          "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+          "image": "faq-sample-4.webp"
         },
         {
           "categories": "Technical",
           "question": "How do I integrate your API?",
           "answer": "We provide comprehensive API documentation and SDKs for various programming languages. You can find detailed integration guides, code examples, and API references in our Developer Portal.",
-          "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+          "image": "faq-sample-4.webp"
         }
       ]
     },

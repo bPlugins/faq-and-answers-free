@@ -2,10 +2,15 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
-$id = wp_unique_id('bBlocksTestPurpose-');
+$afaq_id = wp_unique_id('bBlocksTestPurpose-');
+
+// Bundled sample photos are stored by file name; give the browser a URL.
+// $attributes is passed in by WordPress and left untouched; the resolved copy
+// gets a prefixed name of its own.
+$afaq_attributes = class_exists('FAQBlock') ? FAQBlock::resolveSampleImages($attributes) : $attributes;
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr($id); ?>'
-	data-attributes='<?php echo esc_attr(wp_json_encode($attributes)); ?>'
-	data-faq-title='<?php echo esc_attr(!empty($attributes['faqTitle']) ? $attributes['faqTitle'] : get_the_title()); ?>'
-	data-faq-id='<?php echo esc_attr(!empty($attributes['faqId']) ? $attributes['faqId'] : 0); ?>'>
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr($afaq_id); ?>'
+	data-attributes='<?php echo esc_attr(wp_json_encode($afaq_attributes)); ?>'
+	data-faq-title='<?php echo esc_attr(!empty($afaq_attributes['faqTitle']) ? $afaq_attributes['faqTitle'] : get_the_title()); ?>'
+	data-faq-id='<?php echo esc_attr(!empty($afaq_attributes['faqId']) ? $afaq_attributes['faqId'] : 0); ?>'>
 </div>

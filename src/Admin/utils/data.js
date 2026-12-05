@@ -208,6 +208,7 @@ export const dashboardInfo = (info) => {
 	const {
 		version,
 		adminUrl = '',
+		logo = '',
 		deleteDataOnUninstall = false,
 		uninstallNonce = ''
 	} = info;
@@ -224,8 +225,9 @@ export const dashboardInfo = (info) => {
 		version,
 		displayOurPlugins: true,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png?rev=3401547`,
+			// Shipped with the plugin (assets/images/promo-icon.svg); the URL comes from PHP.
+			logo,
+			banner: '',
 			thumbnail: dashboardThumbnail,
 		},
 		pages: {
@@ -790,7 +792,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
 	pluginId: 21319,
 	planId: 35584,
 	licenses: [

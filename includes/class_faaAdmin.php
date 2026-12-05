@@ -2,16 +2,14 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('FaaAdmin')) {
-    class FaaAdmin {
+if (!class_exists('AFAQ_Admin')) {
+    class AFAQ_Admin {
         public function __construct() {
             add_action('init', [$this, 'afaq_create_post_type']);
             add_action('admin_menu', [$this, 'faa_sub_Menu']);
             // Late, so it lands under every other item this plugin registers.
             add_action('admin_menu', [$this, 'faa_upgrade_menu'], 999);
             add_action('admin_menu', [$this, 'faa_add_new_menu_icon'], 999);
-            add_action('admin_head', [$this, 'faa_upgrade_menu_style']);
-            add_action('admin_head', [$this, 'faa_menu_icon_style']);
 
             if (defined('AFAQ_FILE')) {
                 add_filter('plugin_action_links_' . plugin_basename(AFAQ_FILE), [$this, 'faa_plugin_action_links']);
@@ -132,46 +130,21 @@ if (!class_exists('FaaAdmin')) {
                 return;
             }
 
-            $submenu[$parent][] = [
-                '<span class="afaq-upgrade-btn">&#10148; ' . esc_html__('Upgrade to Pro', 'faq-and-answers') . '</span>',
+            // A link to the dashboard's #/pricing route; add_submenu_page() cannot
+            // register a URL with a hash, so the item is appended directly.
+            $submenu[$parent][] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Appends one item to this plugin's own menu.
+                /*
+                 * Styled inline, like "Demo & Help" above, so no stylesheet has to
+                 * be printed on every admin page just for this one menu item. The
+                 * negative side margin cancels the link's own 12px padding, which
+                 * leaves the button 10px in from the menu's edges.
+                 */
+                '<span class="afaq-upgrade-btn" style="display:block;margin:2px -2px;padding:7px 10px;border-radius:3px;background:#0f5fdb;color:#fff;font-weight:600;line-height:1.4;text-align:center">&#10148; ' . esc_html__('Upgrade to Pro', 'faq-and-answers') . '</span>',
                 'manage_options',
                 admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard#/pricing'),
             ];
         }
 
-        /**
-         * Styles for the Upgrade button in the submenu.
-         * The selector outranks WordPress's own without !important.
-         */
-        public function faa_upgrade_menu_style() {
-            ?>
-            <style>
-                #adminmenu .wp-submenu a[href*="#/pricing"] {
-                    padding: 0;
-                }
-
-                #adminmenu .wp-submenu a[href*="#/pricing"] .afaq-upgrade-btn {
-                    display: block;
-                    /* Even on every side — the button is its own block, so the
-                       spacing above and below it has to match. */
-                    margin: 7px 10px;
-                    padding: 7px 10px;
-                    border-radius: 3px;
-                    background: #0f5fdb;
-                    color: #fff;
-                    font-weight: 600;
-                    line-height: 1.4;
-                    text-align: center;
-                }
-
-                #adminmenu .wp-submenu a[href*="#/pricing"]:hover .afaq-upgrade-btn,
-                #adminmenu .wp-submenu a[href*="#/pricing"]:focus .afaq-upgrade-btn {
-                    background: #0c4cae;
-                    color: #fff;
-                }
-            </style>
-            <?php
-        }
         /**
          * A small icon in front of the "Add New FAQ" item in the submenu.
          *
@@ -205,28 +178,10 @@ if (!class_exists('FaaAdmin')) {
 
                 // Decorative, so hidden from screen readers — the item already
                 // reads as "Add New FAQ" without it.
-                $submenu[$parent][$index][0] = '<span class="afaq-menu-icon" aria-hidden="true">&#8627;</span>' . $item[0];
+                $submenu[$parent][$index][0] = '<span class="afaq-menu-icon" aria-hidden="true" style="display:inline-block;margin-right:6px;opacity:.85">&#8627;</span>' . $item[0]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Decorates this plugin's own menu item.
 
                 break;
             }
-        }
-
-        /**
-         * Spacing for the arrow above.
-         *
-         * A plain character rather than a dashicon, so it inherits the menu's
-         * own size and colour and needs nothing but a gap after it.
-         */
-        public function faa_menu_icon_style() {
-            ?>
-            <style>
-                #adminmenu .wp-submenu .afaq-menu-icon {
-                    display: inline-block;
-                    margin-right: 6px;
-                    opacity: .85;
-                }
-            </style>
-            <?php
         }
 
         /**
@@ -268,6 +223,7 @@ if (!class_exists('FaaAdmin')) {
                 'adminUrl' => admin_url(),
                 'nonce' => wp_create_nonce('afaq_admin_nonce'),
                 'action' => 'afaq_get_blocks',
+                'logo' => AFAQ_DIR_URL . 'assets/images/promo-icon.svg',
             ])); ?>'></div>
             <?php
         }
@@ -286,5 +242,5 @@ if (!class_exists('FaaAdmin')) {
             }
         }
     }
-    new FaaAdmin();
+    new AFAQ_Admin();
 }

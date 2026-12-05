@@ -1,9 +1,14 @@
 {
 	"name": "faq-and-answers",
-	"version": "0.1.0",
-	"description": "Example block scaffolded with Create Block tool.",
-	"author": "The WordPress Contributors",
-	"license": "GPL-2.0-or-later",
+	"version": "2.5.7",
+	"description": "Awesome FAQ: a Gutenberg block for responsive FAQ sections with accordion themes, FAQ schema and shortcode support.",
+	"author": "bPlugins",
+	"license": "GPL-3.0-or-later",
+	"homepage": "https://wordpress.org/plugins/faq-and-answers/",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/bPlugins/faq-and-answers-free.git"
+	},
 	"main": "build/index.js",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",

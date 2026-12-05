@@ -114,7 +114,13 @@ if (!class_exists('AFAQ_Duplicate')) {
 				}
 			}
 
-			wp_safe_redirect(add_query_arg(['post_type' => self::POST_TYPE, 'afaq_duplicated' => $new_id], admin_url('edit.php')));
+			// The notice nonce ties the "duplicated" message to this redirect, so
+			// a crafted link cannot make the list screen announce a copy.
+			wp_safe_redirect(add_query_arg([
+				'post_type'       => self::POST_TYPE,
+				'afaq_duplicated' => $new_id,
+				'afaq_notice'     => wp_create_nonce('afaq_duplicated'),
+			], admin_url('edit.php')));
 			exit;
 		}
 
@@ -122,11 +128,15 @@ if (!class_exists('AFAQ_Duplicate')) {
 		{
 			$screen = function_exists('get_current_screen') ? get_current_screen() : null;
 
-			if (!$screen || 'edit-' . self::POST_TYPE !== $screen->id || empty($_GET['afaq_duplicated'])) {
+			if (!$screen || 'edit-' . self::POST_TYPE !== $screen->id) {
 				return;
 			}
 
-			$new_id = absint($_GET['afaq_duplicated']);
+			if (!isset($_GET['afaq_notice']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['afaq_notice'])), 'afaq_duplicated')) {
+				return;
+			}
+
+			$new_id = isset($_GET['afaq_duplicated']) ? absint(wp_unslash($_GET['afaq_duplicated'])) : 0;
 
 			if (!$new_id || !current_user_can('edit_post', $new_id)) {
 				return;

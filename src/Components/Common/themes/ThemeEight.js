@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { slideDown, slideUp } from '../animation/animation';
+import { sampleImage } from '../../../utils/sampleImage';
 import '../../../style.scss';
 
 const ThemeEight = ({ attributes, setAttributes }) => {
@@ -60,7 +61,7 @@ const ThemeEight = ({ attributes, setAttributes }) => {
                         >
 
                             <div className="faq-content">
-                                <img src={item.image} alt="FAQ visual" />
+                                {item?.image && <img src={sampleImage(item.image)} alt="FAQ visual" loading="lazy" decoding="async" />}
                                 <div>
                                     <div className="faq-answer-para" dangerouslySetInnerHTML={{ __html: item?.answer }} />
                                 </div>

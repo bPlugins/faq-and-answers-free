@@ -3,11 +3,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!class_exists('FaaAjax')) {
+if (!class_exists('AFAQ_Ajax')) {
     /**
      * Ajax endpoints for the plugin dashboard.
      */
-    class FaaAjax
+    class AFAQ_Ajax
     {
         public function __construct()
         {

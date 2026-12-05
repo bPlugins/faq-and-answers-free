@@ -1,8 +1,8 @@
 === Awesome FAQ – answer questions before customers ask ===
-Contributors: bplugins, abuhayat, prosanta10, freemius
+Contributors: bplugins, abuhayat, prosanta10
 Tags: faq block, accordion, faq schema, responsive faq, block
 Tested up to: 7.1
-Stable tag: 2.5.6
+Stable tag: 2.5.7
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Build responsive FAQ sections with accordion themes, FAQ schema for SEO rich results, Gutenberg block and shortcode support – no coding needed.
  
-== Description ==
+== Description ==  
 
 **Answer your visitors' questions before they hit the contact form – beautiful, SEO-ready FAQ sections in minutes, no code required.**
 
@@ -280,6 +280,55 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 
 
+== Source Code ==
+
+The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code is included in the /src folder and is publicly available here:
+
+* Plugin source: https://github.com/bPlugins/faq-and-answers-free
+* Shared component library used by the source (bpl-tools): https://github.com/bPlugins/bpl-tools
+* Opt-in SDK in /vendor/freemius-lite (its compiled /build files come from the /src folder of this repository): https://github.com/bPlugins/freemius-lite
+
+To build the plugin yourself:
+
+1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side.
+2. In the `faq-and-answers-free` folder, run `npm install`.
+3. Run `npm run build`. The compiled files are written to /build.
+
+== External services ==
+
+This plugin connects to the third-party services listed below. No data is sent on plugin activation, and nothing is sent from the front end of your site unless noted.
+
+= bPlugins Template Library (templates.bplugins.com) =
+Used to list and import additional FAQ templates in the block editor's "FAQ Template Library". This is off by default: until an administrator switches on "Online templates" (the cloud button next to the Template Library button in the editor), the library shows only the templates bundled with the plugin and never contacts this service. Once switched on, a request is sent when someone opens the Template Library, browses a category, searches, or imports a template. It sends the template type, category, search text and page number, and the request reveals your server's IP address. When an online template is imported, the images it uses are downloaded from the template's image URLs into your Media Library. Online templates can be switched off again at any time with the same button.
+Terms of Service: https://bplugins.com/terms-of-service/
+Privacy Policy: https://bplugins.com/privacy-policy/
+
+= bPlugins product API (api.bplugins.com) =
+Used to show current prices and plan features on the plugin's own "Pricing" and "Feature Comparison" dashboard pages. A request is sent only when an administrator opens one of these pages. It sends the plugin's product ID; the request reveals the visitor's IP address.
+Terms of Service: https://bplugins.com/terms-of-service/
+Privacy Policy: https://bplugins.com/privacy-policy/
+
+= Freemius (usage tracking opt-in and checkout) =
+Freemius handles the optional usage-tracking opt-in and the checkout for the Pro version.
+* Usage tracking is off by default. Only if an administrator chooses to opt in, the plugin sends site URL, admin URL, site title, language, WordPress, PHP and plugin version, the administrator's name and email address and an anonymous site ID to Freemius (wp.freemius.com) through bPlugins (api.bplugins.com), and later reports activation, deactivation and uninstall of the plugin. The opt-in can be withdrawn at any time from the Plugins page.
+* Checkout (checkout.freemius.com) opens only when an administrator clicks a "Buy" button on the Pricing page. The purchase data you enter there is handled by Freemius.
+Terms of Service: https://freemius.com/terms/
+Privacy Policy: https://freemius.com/privacy/
+
+= Google Fonts (fonts.googleapis.com) =
+Used only when you choose a Google font in a Typography setting of the FAQ block. The font is then loaded from Google Fonts on the pages that show that block, which sends the visitor's IP address and browser information to Google.
+Terms of Service: https://developers.google.com/fonts/terms
+Privacy Policy: https://policies.google.com/privacy
+
+= bPlugins demo site (demo.bplugins.com) =
+The plugin dashboard's Blocks and Demos pages link to live demos. A demo is loaded only when an administrator opens it, which sends the administrator's IP address and browser information to bPlugins.
+Terms of Service: https://bplugins.com/terms-of-service/
+Privacy Policy: https://bplugins.com/privacy-policy/
+
+== Credits ==
+
+The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.webp) are from Unsplash and are used under the Unsplash License: https://unsplash.com/license
+
 == Screenshots ==
 
 1. FAQ Admin Dashboard
@@ -294,7 +343,17 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 10. Gutenberg Block Support
 11. Gutenberg Block Settings
 
-== Changelog == 
+== Changelog ==
+
+= 2.5.7 - 2026-12-05 =
+* Fix: Every feature included in this plugin now works without a license. Locked themes, controls, templates, preview pages and the Black Friday deal page have been removed; Pro features live only in the separate Awesome FAQ Pro plugin.
+* Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
+* Fix: FAQ schema now includes every question instead of the first four.
+* Fix: Online templates from templates.bplugins.com load only after an administrator switches them on.
+* Fix: Sample images are bundled with the plugin instead of loaded from a remote site.
+* Improve: Documented external services and the public source code in this readme; added the minimum PHP version to the plugin header.
+* Improve: The plugin dashboard no longer loads fonts from Google Fonts; it uses the WordPress admin font.
+* Improve: No stylesheet is printed on other admin pages for the plugin's menu items.
 
 = 2.5.6 - 2026-12-02 =
 * New: Black Friday deal page (free version) - a "Black Friday" item under the Awesome FAQ menu with live sale prices, a countdown and one-click checkout with the coupon applied.
@@ -391,6 +450,9 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 
 == Upgrade Notice ==
+
+= 2.5.7 =
+All features in this plugin now work without a license, and the FAQ post type accepts any core block. Online templates are now opt-in.
 
 = 2.0.4 - 2026-01-18 =
 * Add FAQ Schema (JSON-LD).

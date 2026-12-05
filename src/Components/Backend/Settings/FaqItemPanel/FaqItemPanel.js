@@ -4,6 +4,7 @@ import { updateData } from '../../../../../../bpl-tools/utils/functions';
 // Direct paths, not the bpl-tools/Components barrel — see the note in Style.js.
 import { InlineMediaUpload } from '../../../../../../bpl-tools/Components/MediaControl/MediaControl';
 import Notice from '../../../../../../bpl-tools/Components/Notice';
+import { sampleImage } from '../../../../utils/sampleImage';
 
 
 const FaqItemPanel = ({ attributes, setAttributes, index }) => {
@@ -36,7 +37,7 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
                         <InlineMediaUpload
                             label="Image"
                             className="m20"
-                            value={image}
+                            value={sampleImage(image)}
 
                             onChange={(v) => {
                                 setAttributes({

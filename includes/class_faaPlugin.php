@@ -2,8 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('FaaPlugin')) {
-    class FaaPlugin
+if (!class_exists('AFAQ_Plugin')) {
+    class AFAQ_Plugin
     {
         public function __construct()
         {
@@ -17,7 +17,7 @@ if (!class_exists('FaaPlugin')) {
             require_once AFAQ_DIR_PATH . 'faq-and-answers-block.php';
             require_once AFAQ_DIR_PATH . 'includes/class_faaAdmin.php';
             require_once AFAQ_DIR_PATH . 'includes/class_faaAjax.php';
-            new FaaAjax();
+            new AFAQ_Ajax();
 
             // The editor's Template Library: ready-made sections that ship with
             // the plugin, plus anything published for it on the template

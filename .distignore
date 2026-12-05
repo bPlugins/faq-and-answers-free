@@ -1,0 +1,17 @@
+# Files and folders left out of the WordPress.org (SVN) release.
+.distignore
+.git
+.gitignore
+.eslintrc.js
+.phpcs.xml
+node_modules
+closure-issu
+docs
+markting
+video-f
+todo.txt
+readme.md
+package-lock.json
+plugin-slug.zip
+*.map
+.DS_Store

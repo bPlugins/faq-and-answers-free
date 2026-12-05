@@ -48,7 +48,7 @@ const App = (props) => {
           <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+              <Pricing pricingInfo={{ ...pricingInfo, logo: props.media?.logo }} options={{}} {...props} />
             }
           />
 
