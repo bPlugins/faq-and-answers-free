@@ -80,6 +80,50 @@ if (!class_exists('FAQBlock')) {
             return $attributes;
         }
 
+        /**
+         * Keep the block's design values from breaking out of its stylesheet.
+         *
+         * Styles and column (gaps) are written into a <style> element on the
+         * front end. A value such as "red;} body{display:none}" would close
+         * the block's own rule and style the rest of the page, so the few
+         * characters that can end a CSS rule or open a tag are removed.
+         *
+         * Real design values never contain them: colours, sizes, rgba(),
+         * linear-gradient(), url('…') and font names come through unchanged.
+         * Only the copy sent to the browser is cleaned; the saved block is not
+         * modified, so existing blocks open in the editor exactly as before.
+         *
+         * @param array $attributes Block attributes.
+         * @return array
+         */
+        public static function sanitizeDesignValues($attributes)
+        {
+            if (!is_array($attributes)) {
+                return $attributes;
+            }
+
+            foreach (['Styles', 'column'] as $key) {
+                if (isset($attributes[$key]) && is_array($attributes[$key])) {
+                    array_walk_recursive($attributes[$key], [self::class, 'cleanCssValue']);
+                }
+            }
+
+            return $attributes;
+        }
+
+        /**
+         * Remove the characters that can end a CSS rule or open a tag.
+         *
+         * @param mixed $value Passed by reference from array_walk_recursive().
+         * @return void
+         */
+        public static function cleanCssValue(&$value)
+        {
+            if (is_string($value)) {
+                $value = preg_replace('/[<>{};\\\\]|\/\*|\*\//', '', $value);
+            }
+        }
+
         public function __construct()
         {
             add_action('init', [$this, 'onInit']);

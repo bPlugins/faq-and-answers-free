@@ -40,13 +40,13 @@ const Style = ({ attributes, setAttributes, device }) => {
   return (
     <>
       {
-        ['default', 'themeOne','themeThirteen','themeNine', 'themeThree', 'themeFour'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__('Layout Design', 'faa')} initialOpen={false}>
+        ['default', 'themeOne','themeThirteen','themeNine', 'themeThree', 'themeFour'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__('Layout Design', 'faq-and-answers')} initialOpen={false}>
           <Notice status='premium' isIcon={true} className='mb10'>
             {__('Column setting is available in the Premium version.', 'faq-and-answers')}
           </Notice>
 
           <UnitControl
-            label={__("Row Gap")}
+            label={__("Row Gap", "faq-and-answers")}
             value={column?.gapX}
             onChange={(v) => setAttributes({
               column: updateData(column, v, 'gapX')
@@ -54,7 +54,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           />
 
           <UnitControl
-            label={__("Column Gap")}
+            label={__("Column Gap", "faq-and-answers")}
             value={column?.gapY}
             onChange={(v) => setAttributes({
               column: updateData(column, v, 'gapY')
@@ -64,7 +64,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         </PanelBody>)
       }
       {
-        ['default', 'themeOne','themeThirteen','themeThree','themeNine', 'themeFour'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faa')} initialOpen={false}>
+        ['default', 'themeOne','themeThirteen','themeThree','themeNine', 'themeFour'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faq-and-answers')} initialOpen={false}>
           <Background
             label={__('Background', 'faq-and-answers')}
             value={container?.background}
@@ -90,7 +90,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       }
 
       {
-        displayHeader === true ? ['default','themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faa')} initialOpen={false}>
+        displayHeader === true ? ['default','themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faq-and-answers')} initialOpen={false}>
           {
             ['themeTwo'].includes(theme) ? null : (
               <Background
@@ -205,7 +205,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       }
 
       {
-        displayCategory === true ? ['default','themeThirteen','themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__('Category Style', 'faa')} initialOpen={false}>
+        displayCategory === true ? ['default','themeThirteen','themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__('Category Style', 'faq-and-answers')} initialOpen={false}>
           <>
             {
               (<>

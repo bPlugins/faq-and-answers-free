@@ -5817,7 +5817,7 @@ const Gradient = _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experiment
 const Background = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', "faq-and-answers"),
     value = {},
     onChange,
     defaults = {},
@@ -5884,7 +5884,7 @@ const Background = props => {
     }),
     renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
       value: getValue('type'),
       onChange: val => setValue('type', val),
       options: _options__WEBPACK_IMPORTED_MODULE_8__.bgTypes.filter(bgType => {
@@ -5901,7 +5901,7 @@ const Background = props => {
       })
     })), 'solid' === getValue('type') && isSolid && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_6__.ColorControl, {
       className: "mt20",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
       value: getValue('color'),
       onChange: val => setValue('color', val),
       defaultColor: getDefault('color')
@@ -5918,36 +5918,36 @@ const Background = props => {
       gradients: gradients
     }), 'image' === getValue('type') && isImage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: "mb5"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_7__.InlineDetailMediaUpload, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_7__.InlineDetailMediaUpload, {
       types: ['image'],
       value: getValue('image'),
       onChange: val => setValue('image', val)
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Position')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalAlignmentMatrixControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Position', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalAlignmentMatrixControl, {
       value: getValue('position'),
       onChange: val => setValue('position', val)
     }), resetValue('position')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Attachment:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Attachment:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('attachment'),
       onChange: val => setValue('attachment', val),
       options: _options__WEBPACK_IMPORTED_MODULE_8__.attachments
     }), resetValue('attachments')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Repeat:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Repeat:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('repeat'),
       onChange: val => setValue('repeat', val),
       options: _options__WEBPACK_IMPORTED_MODULE_8__.repeats
     }), resetValue('repeat')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('size'),
       onChange: val => setValue('size', val),
       options: _options__WEBPACK_IMPORTED_MODULE_8__.sizes
     }), resetValue('size')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_6__.ColorControl, {
       className: "mt20",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Overlay Color:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Overlay Color:', "faq-and-answers"),
       value: getValue('overlayColor'),
       onChange: val => setValue('overlayColor', val),
       defaultColor: getDefault('overlayColor')
@@ -6359,7 +6359,7 @@ const ThemeColors = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(
 const ColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)((props, ref) => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Color:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Color:', "faq-and-answers"),
     value = '',
     onChange,
     defaultColor,
@@ -6393,7 +6393,7 @@ const ColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)((props, r
       })), defaultColor && defaultColor != value && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
         className: "bPlResetVal",
         icon: "image-rotate",
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset'),
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset', "faq-and-answers"),
         onClick: () => onChange(defaultColor)
       }));
     },
@@ -6414,7 +6414,7 @@ const ColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)((props, r
 const HexColorControl = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Color:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Color:', "faq-and-answers"),
     value,
     onChange,
     defaultColor,
@@ -6446,7 +6446,7 @@ const HexColorControl = props => {
     })), defaultColor && defaultColor != value && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
       className: "bPlResetVal",
       icon: "image-rotate",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset', "faq-and-answers"),
       onClick: () => onChange(defaultColor)
     })),
     renderContent: ({
@@ -6579,7 +6579,7 @@ __webpack_require__.r(__webpack_exports__);
 const BorderControl = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Border:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Border:', "faq-and-answers"),
     value,
     onChange,
     defaults = {}
@@ -6638,19 +6638,19 @@ const BorderControl = props => {
   const radiusCorners = [{
     key: 'topLeft',
     index: 0,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top-left')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top-left', "faq-and-answers")
   }, {
     key: 'topRight',
     index: 1,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top-right')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top-right', "faq-and-answers")
   }, {
     key: 'bottomRight',
     index: 2,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom-right')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom-right', "faq-and-answers")
   }, {
     key: 'bottomLeft',
     index: 3,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom-left')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom-left', "faq-and-answers")
   }];
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: `bPlDropdown ${className}`
@@ -6671,25 +6671,25 @@ const BorderControl = props => {
       "aria-expanded": isOpen
     }),
     renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Width:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('width'),
       onChange: val => setValue('width', val),
       units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)()]
     }), value?.width && value?.width !== getDefault('width') && resetValue('width')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Style:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Style:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('style'),
       onChange: val => setValue('style', val),
       options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.borderStyles
     }), value?.style && value?.style !== getDefault('style') && resetValue('style')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
       value: getValue('color'),
       onChange: val => setValue('color', val),
       defaultColor: getDefault('color')
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sides:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sides:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('side'),
       onChange: val => setValue('side', val),
       options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.sides
@@ -6697,7 +6697,7 @@ const BorderControl = props => {
       className: "bPlBoxControl mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radius:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Radius:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "sides"
     }, radiusCorners.map(corner => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "bplUnitControlWrapper",
@@ -6775,7 +6775,7 @@ __webpack_require__.r(__webpack_exports__);
 const ImageHolderControl = props => {
   const {
     className,
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image:', "faq-and-answers"),
     value = {},
     onChange
   } = props;
@@ -6810,16 +6810,16 @@ const ImageHolderControl = props => {
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
       icon: "upload",
       onClick: open
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload'))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload', "faq-and-answers"))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "btnControl"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
       icon: "controls-repeat",
       onClick: open
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
       icon: "exit",
       onClick: () => onChange({}),
       className: "btnRed"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove')))
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', "faq-and-answers")))
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
     src: value?.url,
     alt: value?.alt || value?.title
@@ -6849,12 +6849,12 @@ const ChangeImageData = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSele
     className: className
   }, value?.url && !(0,_wordpress_blob__WEBPACK_IMPORTED_MODULE_5__.isBlobURL)(value?.url) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
     className: "mb5"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Alt Text (Alternative Text):')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Alt Text (Alternative Text):', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextControl, {
     value: value?.alt,
     onChange: val => setValue('alt', val)
   })), value?.id && 0 !== (0,_utils_functions__WEBPACK_IMPORTED_MODULE_8__.getImageSizes)(image, imageSizes)?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Size:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.SelectControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.SelectControl, {
     value: value?.url,
     onChange: val => setValue('url', val),
     options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_8__.getImageSizes)(image, imageSizes)
@@ -6862,7 +6862,7 @@ const ChangeImageData = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSele
 });
 const ImageEditControl = props => {
   const {
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit Image:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit Image:', "faq-and-answers"),
     value = {},
     onChange
   } = props;
@@ -6895,7 +6895,7 @@ const ImageEditControl = props => {
 };
 const ImagePlaceholder = (0,_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.withNotices)(props => {
   const {
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(' Image:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(' Image:', "faq-and-answers"),
     icon = 'format-image',
     value = {},
     onChange,
@@ -6973,7 +6973,7 @@ __webpack_require__.r(__webpack_exports__);
 const ShadowControl = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow', "faq-and-answers"),
     value,
     onChange,
     defaults = {},
@@ -7021,37 +7021,37 @@ const ShadowControl = props => {
       "aria-expanded": isOpen
     }),
     renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Horizontal Offset:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Horizontal Offset:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('hOffset'),
       onChange: val => setValue('hOffset', val),
       units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
     }), value?.hOffset && value?.hOffset !== getDefault('hOffset') && resetValue('hOffset')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical Offset:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical Offset:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('vOffset'),
       onChange: val => setValue('vOffset', val),
       units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
     }), value?.vOffset && value?.vOffset !== getDefault('vOffset') && resetValue('vOffset')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('blur'),
       onChange: val => setValue('blur', val),
       units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-    }), value?.blur && value?.blur !== getDefault('blur') && resetValue('blur')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur cannot be negative value!')), 'box' === type && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Spreed:'),
+    }), value?.blur && value?.blur !== getDefault('blur') && resetValue('blur')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur cannot be negative value!', "faq-and-answers")), 'box' === type && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Spreed:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('spreed'),
       onChange: val => setValue('spreed', val),
       units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
     }), value?.spreed && value?.spreed !== getDefault('spreed') && resetValue('spreed')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
       value: getValue('color'),
       onChange: val => setValue('color', val),
       defaultColor: getDefault('color')
     }), 'box' === type && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
       className: "mt20",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow Inset?'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow Inset?', "faq-and-answers"),
       checked: getValue('isInset'),
       onChange: val => setValue('isInset', val),
       __nextHasNoMarginBottom: true
@@ -7100,7 +7100,7 @@ __webpack_require__.r(__webpack_exports__);
 const SpaceControl = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Space:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Space:', "faq-and-answers"),
     value,
     onChange,
     defaults = {}
@@ -7164,7 +7164,7 @@ const SpaceControl = props => {
   }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ButtonGroup, {
     className: `bPlBtnGroup`
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
-    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical, Horizontal'),
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical, Horizontal', "faq-and-answers"),
     placement: "top",
     position: "top"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
@@ -7183,7 +7183,7 @@ const SpaceControl = props => {
   }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.scrollIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
     className: "sideScrollIcon"
   }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.scrollIcon))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
-    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top, Right, Bottom, Left'),
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top, Right, Bottom, Left', "faq-and-answers"),
     placement: "top",
     position: "top"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
@@ -7227,13 +7227,13 @@ const SpaceControl = props => {
   })), 2 === getValue('side') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "twoColumn"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top Bottom:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top Bottom:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('vertical'),
     onChange: val => setValue('vertical', val),
     units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left Right:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left Right:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('horizontal'),
     onChange: val => setValue('horizontal', val),
@@ -7241,25 +7241,25 @@ const SpaceControl = props => {
   })), 4 === getValue('side') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "fourColumn"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('top'),
     onChange: val => setValue('top', val),
     units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Right:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Right:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('right'),
     onChange: val => setValue('right', val),
     units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('bottom'),
     onChange: val => setValue('bottom', val),
     units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left:'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left:', "faq-and-answers"),
     labelPosition: "top",
     value: getValue('left'),
     onChange: val => setValue('left', val),
@@ -7530,7 +7530,7 @@ const ItemsPanel = properties => {
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, 'single' === design && undefined !== activeIndex && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
     className: "bplItemTitle"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${activeIndex + 1}:`)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${activeIndex + 1}:`, "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
     ...itemProps,
     index: activeIndex
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemAction, {
@@ -7542,7 +7542,7 @@ const ItemsPanel = properties => {
     return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
       key: index,
       className: "bPlPanelBody itemPanelBody",
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${index + 1}:`),
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${index + 1}:`, "faq-and-answers"),
       initialOpen: activeIndex ? activeIndex === index ? true : false : 0 !== index ? false : true
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
       ...itemProps,
@@ -7560,11 +7560,11 @@ const ItemsPanel = properties => {
     className: "addItem mt15"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
     variant: "primary",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New') + ' ' + itemLabel,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New', "faq-and-answers") + ' ' + itemLabel,
     onClick: addNewItem
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dashicon, {
     icon: "plus"
-  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New') + ' ' + itemLabel)));
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New', "faq-and-answers") + ' ' + itemLabel)));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemsPanel);
 const ItemAction = ({
@@ -7576,15 +7576,15 @@ const ItemAction = ({
   className: "itemAction mt20 mb15"
 }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
   className: "duplicateItem",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate', "faq-and-answers"),
   onClick: e => duplicateItem(e, index)
-}, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.copyIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate')), 1 < items?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+}, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.copyIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate', "faq-and-answers")), 1 < items?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
   className: "removeItem",
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove', "faq-and-answers"),
   onClick: e => removeItem(e, index)
 }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dashicon, {
   icon: "no"
-}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove')));
+}), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove', "faq-and-answers")));
 
 /***/ }),
 
@@ -7904,7 +7904,7 @@ const InlineMediaUpload = props => {
     value,
     types = ['image'],
     onChange,
-    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Enter URL')
+    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Enter URL', "faq-and-answers")
   } = props;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: className
@@ -7960,7 +7960,7 @@ const InlineDetailMediaUpload = props => {
     value = {},
     types = ['image'],
     onChange,
-    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Enter URL')
+    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Enter URL', "faq-and-answers")
   } = props;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: className
@@ -8175,13 +8175,13 @@ const MediaPlaceholder = props => {
     icon = 'format-image',
     type = 'image',
     typeName = '',
-    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Paste or type a image URL')
+    placeholder = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Paste or type a image URL', "faq-and-answers")
   } = props;
   const [mediaSource, setMediaSource] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)();
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Placeholder, {
     className: `bPlMediaPlaceholder ${className}`,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload ${typeName || type}`),
-    instructions: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload a ${typeName || type} or paste/write ${typeName || type} url to get started.`),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload ${typeName || type}`, "faq-and-answers"),
+    instructions: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload a ${typeName || type} or paste/write ${typeName || type} url to get started.`, "faq-and-answers"),
     icon: icon
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.MediaUpload, {
     allowedTypes: [type],
@@ -8201,17 +8201,17 @@ const MediaPlaceholder = props => {
     }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
       isPrimary: true,
       onClick: open
-    }, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Upload'), " ")
+    }, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Upload', "faq-and-answers"), " ")
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: "bPlUrlInput"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Or'), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Or', "faq-and-answers"), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
     type: "url",
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('URL'),
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('URL', "faq-and-answers"),
     placeholder: placeholder,
     onChange: src => setMediaSource(src.target.value),
     value: mediaSource
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Apply'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Apply', "faq-and-answers"),
     type: "submit",
     onClick: e => {
       e.preventDefault();
@@ -8224,7 +8224,7 @@ const MediaPlaceholder = props => {
       setMediaSource('');
     },
     isPrimary: true
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Apply'))));
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Apply', "faq-and-answers"))));
 };
 
 /**
@@ -8238,7 +8238,7 @@ const MediaPlaceholder = props => {
 	*/
 const MediaEditControl = props => {
   const {
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Edit Image:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Edit Image:', "faq-and-answers"),
     icon = 'format-image',
     types = ['image'],
     value = {},
@@ -8465,7 +8465,7 @@ __webpack_require__.r(__webpack_exports__);
 const Typography = props => {
   const {
     className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Typography:'),
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Typography:', "faq-and-answers"),
     value,
     onChange,
     defaults = {},
@@ -8553,9 +8553,9 @@ const Typography = props => {
       className: "bPlTypoFontTitle"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Family:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Family:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:', "faq-and-answers"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "bPlTypoFont"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "bPlTypoFontSelect"
@@ -8595,13 +8595,13 @@ const Typography = props => {
       options: fontWeights()
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
       className: "mt10",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load Google Font'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load Google Font', "faq-and-answers"),
       checked: getValue('isUploadFont'),
       onChange: val => setValue('isUploadFont', val),
       __nextHasNoMarginBottom: true
     })) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('fontWeight') || '',
       onChange: val => setValue('fontWeight', val),
       options: fontWeights()
@@ -8609,7 +8609,7 @@ const Typography = props => {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Size:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_6__["default"], {
       device: device,
       onChange: val => setDevice(val)
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
@@ -8623,7 +8623,7 @@ const Typography = props => {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Style:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Style:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('fontStyle') || '',
       onChange: val => setValue('fontStyle', val),
       options: _options__WEBPACK_IMPORTED_MODULE_9__.fontStyles
@@ -8631,7 +8631,7 @@ const Typography = props => {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: "mt5"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Transform:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Transform:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
       value: getValue('textTransform'),
       onChange: val => setValue('textTransform', val),
       options: _options__WEBPACK_IMPORTED_MODULE_9__.textTransforms,
@@ -8640,14 +8640,14 @@ const Typography = props => {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Decoration:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Decoration:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('textDecoration') || '',
       onChange: val => setValue('textDecoration', val),
       options: _options__WEBPACK_IMPORTED_MODULE_9__.textDecorations
     }), resetValue('textDecoration')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Line Height:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Line Height:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('lineHeight'),
       onChange: val => setValue('lineHeight', val),
@@ -8656,7 +8656,7 @@ const Typography = props => {
     }), resetValue('lineHeight')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Letter Spacing:'),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Letter Spacing:', "faq-and-answers"),
       labelPosition: "left",
       value: getValue('letterSpace'),
       onChange: val => setValue('letterSpace', val),
@@ -12910,46 +12910,46 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 
 const fontStyles = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Normal'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Normal', "faq-and-answers"),
   value: 'normal'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Italic'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Italic', "faq-and-answers"),
   value: 'italic'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Oblique'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Oblique', "faq-and-answers"),
   value: 'oblique'
 }];
 const textTransforms = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None', "faq-and-answers"),
   value: 'none',
   icon: 'NO'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Capitalize'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Capitalize', "faq-and-answers"),
   value: 'capitalize',
   icon: 'Aa'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Uppercase'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Uppercase', "faq-and-answers"),
   value: 'uppercase',
   icon: 'AA'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Lowercase'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Lowercase', "faq-and-answers"),
   value: 'lowercase',
   icon: 'aa'
 }];
 const textDecorations = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default', "faq-and-answers"),
   value: 'auto'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Underline'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Underline', "faq-and-answers"),
   value: 'underline'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Overline'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Overline', "faq-and-answers"),
   value: 'overline'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Line Through'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Line Through', "faq-and-answers"),
   value: 'line-through'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None', "faq-and-answers"),
   value: 'none'
 }];
 
@@ -14371,10 +14371,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
 
 const normalHoverTabs = [{
-  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Normal'),
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Normal', "faq-and-answers"),
   name: 'normal'
 }, {
-  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Hover'),
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Hover', "faq-and-answers"),
   name: 'hover'
 }];
 const borderStyles = [{
@@ -14511,89 +14511,89 @@ const bgTypes = [{
   value: 'gradient'
 }];
 const overflows = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default', "faq-and-answers"),
   value: ''
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Auto'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Auto', "faq-and-answers"),
   value: 'auto'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Hidden'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Hidden', "faq-and-answers"),
   value: 'hidden'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Visible'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Visible', "faq-and-answers"),
   value: 'visible'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Scroll'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Scroll', "faq-and-answers"),
   value: 'scroll'
 }];
 const animationTypes = [{
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('None', "faq-and-answers"),
   value: ''
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up', "faq-and-answers"),
   value: 'fade-up'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down', "faq-and-answers"),
   value: 'fade-down'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Left', "faq-and-answers"),
   value: 'fade-left'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Right', "faq-and-answers"),
   value: 'fade-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up Left', "faq-and-answers"),
   value: 'fade-up-left'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Up Right', "faq-and-answers"),
   value: 'fade-up-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down Left', "faq-and-answers"),
   value: 'fade-down-left'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade Down Right', "faq-and-answers"),
   value: 'fade-down-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Left', "faq-and-answers"),
   value: 'flip-left'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Right', "faq-and-answers"),
   value: 'flip-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Up'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Up', "faq-and-answers"),
   value: 'flip-up'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Down'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Flip Down', "faq-and-answers"),
   value: 'flip-down'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In', "faq-and-answers"),
   value: 'zoom-in'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Up'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Up', "faq-and-answers"),
   value: 'zoom-in-up'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Down'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Down', "faq-and-answers"),
   value: 'zoom-in-down'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Left', "faq-and-answers"),
   value: 'zoom-in-left'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom In Right', "faq-and-answers"),
   value: 'zoom-in-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out', "faq-and-answers"),
   value: 'zoom-out'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Up'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Up', "faq-and-answers"),
   value: 'zoom-out-up'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Down'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Down', "faq-and-answers"),
   value: 'zoom-out-down'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Right'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Right', "faq-and-answers"),
   value: 'zoom-out-right'
 }, {
-  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Left'),
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Zoom Out Left', "faq-and-answers"),
   value: 'zoom-out-left'
 }];
 
@@ -15206,27 +15206,27 @@ const Style = ({
   } = faqOptions || {};
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, ['default', 'themeOne', 'themeThirteen', 'themeNine', 'themeThree', 'themeFour'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout Design', 'faa'),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout Design', 'faq-and-answers'),
     initialOpen: false
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_13__["default"], {
     status: "premium",
     isIcon: true,
     className: "mb10"
   }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column setting is available in the Premium version.', 'faq-and-answers')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Row Gap"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Row Gap", "faq-and-answers"),
     value: column?.gapX,
     onChange: v => setAttributes({
       column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(column, v, 'gapX')
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Column Gap"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Column Gap", "faq-and-answers"),
     value: column?.gapY,
     onChange: v => setAttributes({
       column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(column, v, 'gapY')
     })
   })), ['default', 'themeOne', 'themeThirteen', 'themeThree', 'themeNine', 'themeFour'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faa'),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faq-and-answers'),
     initialOpen: false
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
@@ -15248,7 +15248,7 @@ const Style = ({
     })
   })), displayHeader === true ? ['default', 'themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faa'),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faq-and-answers'),
     initialOpen: false
   }, ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
@@ -15332,7 +15332,7 @@ const Style = ({
     fontWeight: 500
   })))) : null, displayCategory === true ? ['default', 'themeThirteen', 'themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Category Style', 'faa'),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Category Style', 'faq-and-answers'),
     initialOpen: false
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_10__["default"], {
     label: "button Typography",
@@ -18341,10 +18341,10 @@ __webpack_require__.r(__webpack_exports__);
 
 const generalStyleTabs = [{
   name: 'general',
-  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('General', 'faa')
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('General', 'faq-and-answers')
 }, {
   name: 'style',
-  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Style', 'faa')
+  title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Style', 'faq-and-answers')
 }];
 const themeOptions = [{
   label: "Default",
@@ -18409,7 +18409,7 @@ const ThemeSwitcher = ({
   isTooltip = false,
   visibleCount = 5,
   value = "default",
-  buttonLabel = "More Themes",
+  buttonLabel = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("More Themes", "faq-and-answers"),
   onChange = () => {}
 }) => {
   const [open, setOpen] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useState)(false);
@@ -18448,7 +18448,7 @@ const ThemeSwitcher = ({
     style: {
       marginLeft: "1em"
     }
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(buttonLabel, "counters-block")), open && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Popover, {
+  }, buttonLabel), open && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Popover, {
     position: "bottom left",
     className: "bpl_theme_picker_popover",
     onClose: () => setOpen(false),

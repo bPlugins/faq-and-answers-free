@@ -15,26 +15,67 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (function_exists('faa_fs')) {
-    faa_fs()->set_basename(true, __FILE__);
-} else {
+
+if (!function_exists('afaq_pro_is_active')) {
+    /**
+     * Whether the separate Awesome FAQ Pro plugin is active on this site.
+     *
+     * Pro contains everything this plugin does, under the same class names,
+     * constants and block name. When both are active only Pro may load, or
+     * the two would define the same things twice.
+     *
+     * Pro normally loads first (its folder name sorts before this one) and
+     * then defines faa_fs(). The active plugin list is checked as well, so
+     * the result does not depend on load order.
+     *
+     * @return bool
+     */
+    function afaq_pro_is_active()
+    {
+        if (function_exists('faa_fs')) {
+            return true;
+        }
+
+        $active = (array) get_option('active_plugins', []);
+
+        if (is_multisite()) {
+            $active = array_merge($active, array_keys((array) get_site_option('active_sitewide_plugins', [])));
+        }
+
+        foreach ($active as $plugin) {
+            if (is_string($plugin) && 0 === strpos($plugin, 'faq-and-answers-pro/')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+/*
+ * When Awesome FAQ Pro is active this plugin stays out of the way: it loads
+ * nothing and deactivates nothing. The FAQs, blocks and settings are the same
+ * in both, so nothing is lost while Pro runs them.
+ */
+if (!afaq_pro_is_active()) {
     /*
      * Read from the plugin header rather than repeated as a literal here.
      */
     $afaq_header = get_file_data(__FILE__, ['Version' => 'Version'], 'plugin');
 
-    // On a local install the timestamp busts the cache on every reload, which
-    // is what makes editing a stylesheet bearable.
-    $afaq_host = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
-
+    /*
+     * The plugin version, so browsers fetch new files after an update. While
+     * editing stylesheets a developer can put define('AFAQ_DEV', true); in
+     * wp-config.php to get a new version on every page load instead.
+     */
     define(
         'AFAQ_VERSION',
-        'localhost' === $afaq_host
+        (defined('AFAQ_DEV') && AFAQ_DEV)
             ? time()
             : (!empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.7')
     );
 
-    unset($afaq_header, $afaq_host);
+    unset($afaq_header);
     define('AFAQ_DIR_URL', plugin_dir_url(__FILE__));
     define('AFAQ_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -43,43 +84,61 @@ if (function_exists('faa_fs')) {
     define('AFAQ_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
     /*
-     * faa_fs, $faa_fs and faa_fs_loaded are the Freemius SDK names shared with
-     * the separate Awesome FAQ Pro plugin, which defines the same function.
-     * The check at the top of this file relies on that shared name to step
-     * aside when Pro is active, so it cannot be renamed without loading both
-     * plugins at once (and redeclaring their classes) on existing sites.
+     * Hand-off to Awesome FAQ Pro.
+     *
+     * Pro's main file checks for a function named faa_fs() to tell whether
+     * this plugin is already loaded. If it is, Pro calls set_basename() on it
+     * and loads nothing of its own. That happens when Pro is activated while
+     * this plugin is active, and without it Pro would define the same
+     * constants and classes a second time and fail to activate.
+     *
+     * This is not an SDK and sends nothing anywhere. set_basename() deactivates
+     * only this plugin, so Pro takes over on the next page load.
      */
-    if (!function_exists('faa_fs')) {
-        function faa_fs() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Freemius name shared with the Pro plugin, see above.
+    if (!class_exists('AFAQ_Pro_Handoff')) {
+        class AFAQ_Pro_Handoff
         {
-            global $faa_fs; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Freemius global shared with the Pro plugin.
+            /** @var AFAQ_Pro_Handoff|null */
+            private static $instance = null;
 
-            if (!isset($faa_fs)) {
-                require_once AFAQ_DIR_PATH . 'vendor/freemius-lite/start.php';
+            public static function instance()
+            {
+                if (null === self::$instance) {
+                    self::$instance = new self();
+                }
 
-                $config = array(
-                    'id' => '21319',
-                    'slug' => 'faq-and-answers',
-                    'type' => 'plugin',
-                    'public_key' => 'pk_2d82b77e5ff183b2a656c04d19840',
-                    'has_addons' => false,
-                    'has_paid_plans' => true,
-                    'menu' => array(
-                        'slug' => 'edit.php?post_type=faq_cpt',
-                        'first-path' => 'edit.php?post_type=faq_cpt&page=faq_Dashboard',
-                        'support' => false
-                    ),
-                );
-
-                $faa_fs = fs_lite_dynamic_init($config); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Freemius global shared with the Pro plugin.
+                return self::$instance;
             }
 
-            return $faa_fs;
-        }
+            /**
+             * Called by Awesome FAQ Pro when it loads while this plugin is active.
+             *
+             * @param bool   $is_premium Unused; passed by Pro.
+             * @param string $file       Pro's main plugin file.
+             * @return void
+             */
+            public function set_basename($is_premium, $file)
+            {
+                if (!is_string($file) || 0 !== strpos(plugin_basename($file), 'faq-and-answers-pro/')) {
+                    return;
+                }
 
-        faa_fs();
-        do_action('faa_fs_loaded'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Freemius hook shared with the Pro plugin.
+                if (!function_exists('deactivate_plugins')) {
+                    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+                }
+
+                deactivate_plugins(AFAQ_PLUGIN_BASENAME, true);
+            }
+        }
     }
+
+    if (!function_exists('faa_fs')) {
+        function faa_fs() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Name Awesome FAQ Pro checks for, see above.
+        {
+            return AFAQ_Pro_Handoff::instance();
+        }
+    }
+
     require_once AFAQ_DIR_PATH . 'includes/class_faaPlugin.php';
     new AFAQ_Plugin();
 }

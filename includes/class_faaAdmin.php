@@ -7,8 +7,6 @@ if (!class_exists('AFAQ_Admin')) {
         public function __construct() {
             add_action('init', [$this, 'afaq_create_post_type']);
             add_action('admin_menu', [$this, 'faa_sub_Menu']);
-            // Late, so it lands under every other item this plugin registers.
-            add_action('admin_menu', [$this, 'faa_upgrade_menu'], 999);
             add_action('admin_menu', [$this, 'faa_add_new_menu_icon'], 999);
 
             if (defined('AFAQ_FILE')) {
@@ -78,8 +76,8 @@ if (!class_exists('AFAQ_Admin')) {
 
         public function afaq_create_post_type(){
             register_post_type('faq_cpt', [
-                'label' => 'Awesome FAQ',
-                'description' => 'this is FAQ and seo friendly card',
+                'label' => __('Awesome FAQ', 'faq-and-answers'),
+                'description' => __('FAQ sections for the Awesome FAQ block and shortcode.', 'faq-and-answers'),
                 'labels' => [
                     'name' => __('Awesome FAQ', 'faq-and-answers'),
                     'singular_name' => __('FAQ', 'faq-and-answers'),
@@ -96,7 +94,6 @@ if (!class_exists('AFAQ_Admin')) {
                 'show_ui' => true,
                 'show_in_menu' => true,
                 'show_in_rest' => true,
-                'menu_position' => 20,
                 'menu_icon' => 'dashicons-feedback',
                 'supports' => array('title', 'editor', 'revisions'),
                 // A new FAQ starts with the FAQ block already in place. Not
@@ -119,30 +116,6 @@ if (!class_exists('AFAQ_Admin')) {
                 'faq_Dashboard',
                 [$this, 'faq_Dashboard_page']
             );
-        }
-
-        public function faa_upgrade_menu() {
-            global $submenu;
-
-            $parent = 'edit.php?post_type=faq_cpt';
-
-            if (!isset($submenu[$parent])) {
-                return;
-            }
-
-            // A link to the dashboard's #/pricing route; add_submenu_page() cannot
-            // register a URL with a hash, so the item is appended directly.
-            $submenu[$parent][] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Appends one item to this plugin's own menu.
-                /*
-                 * Styled inline, like "Demo & Help" above, so no stylesheet has to
-                 * be printed on every admin page just for this one menu item. The
-                 * negative side margin cancels the link's own 12px padding, which
-                 * leaves the button 10px in from the menu's edges.
-                 */
-                '<span class="afaq-upgrade-btn" style="display:block;margin:2px -2px;padding:7px 10px;border-radius:3px;background:#0f5fdb;color:#fff;font-weight:600;line-height:1.4;text-align:center">&#10148; ' . esc_html__('Upgrade to Pro', 'faq-and-answers') . '</span>',
-                'manage_options',
-                admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard#/pricing'),
-            ];
         }
 
         /**
@@ -229,15 +202,15 @@ if (!class_exists('AFAQ_Admin')) {
         }
         public function sc_setCustomColumn_edit($column) {
             unset($column['date']);
-            $column['shortcode'] = 'ShortCode';
-            $column['date'] = 'Date';
+            $column['shortcode'] = __('ShortCode', 'faq-and-answers');
+            $column['date'] = __('Date', 'faq-and-answers');
             return $column;
         }
         public function sc_manageCustomColumn($column_name, $post_id) {
             if ($column_name == 'shortcode') {
                 echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_id) . '">
 						<input value="[faq id=' . esc_attr($post_id) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_id) . '\')" readonly>
-						<span class="tooltip">Copy To Clipboard</span>
+						<span class="tooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
 					  </div>';
             }
         }

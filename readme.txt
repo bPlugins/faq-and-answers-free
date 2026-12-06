@@ -27,7 +27,7 @@ https://www.youtube.com/watch?v=d7ZqxArtfGg
 
 **Awesome FAQ** is a lightweight, user-friendly WordPress plugin that lets you create beautiful and responsive FAQ sections using **Gutenberg Blocks** or **shortcodes**. It's perfect for bloggers, business owners, online shops, portfolios, and anyone who needs a simple and elegant way to display frequently asked questions.
 
-FAQ Schema (JSON-LD) is built right in. With one click, your FAQs are marked up with Google-recommended structured data – increasing the chances of rich results and "People Also Ask" snippets in search engines. No extra SEO plugin needed. An analytics dashboard also shows which questions get the most views, clicks, and engagement, so you can continuously improve your content.
+FAQ Schema (JSON-LD) is built right in. With one click, your FAQs are marked up with Google-recommended structured data – increasing the chances of rich results and "People Also Ask" snippets in search engines. No extra SEO plugin needed. With Awesome FAQ Pro, an analytics dashboard also shows which questions get the most views, clicks, and engagement, so you can continuously improve your content.
 
 The Pro version goes further with an AI-powered FAQ generator: draft product FAQs for WooCommerce using OpenAI (GPT-4o), Anthropic (Claude Sonnet), or the native WordPress 7.0 Connectors API, and generate Q&A content with custom layout prompts right inside the Block Editor.
 
@@ -40,7 +40,6 @@ Get started with the essential tools for creating WordPress FAQ sections.
 - **Gutenberg Block Support:** Add and customize FAQs visually in the block editor.
 - **Shortcode Support:** Place FAQ sections in any page, post, or widget.
 - **FAQ Schema SEO:** Google-recommended JSON-LD markup for rich results.
-- **AI-Powered Answer Generation:** Generate answers for your FAQs.
 - **Smooth Animations:** Polished open/close transitions.
 - **Fast and Lightweight:** Optimized code with minimal footprint.
 - **Easy to Use:** No coding needed, and 100% ad-free.
@@ -264,7 +263,7 @@ Yes. FAQ Schema (JSON-LD) is built in and fully compatible with Google Rich Resu
 Yes, with the Pro version you can show FAQ sections on product pages, either in a dedicated product tab or below the product summary, and even auto-generate the FAQs with AI.
 
 = Can I track how visitors use my FAQs? =
-Yes. The analytics dashboard shows which questions get the most views, clicks, and engagement so you can improve your content.
+Yes, with Awesome FAQ Pro. Its analytics dashboard shows which questions get the most views, clicks, and engagement so you can improve your content. The free plugin does not collect any visitor data.
 
 = Does Awesome FAQ support AI-generated questions and answers? =
 The Pro version includes AI-assisted FAQ generation using supported integrations. Available providers and setup requirements depend on the selected feature.
@@ -286,7 +285,6 @@ The JavaScript and CSS files in the /build folder are compiled. Their human-read
 
 * Plugin source: https://github.com/bPlugins/faq-and-answers-free
 * Shared component library used by the source (bpl-tools): https://github.com/bPlugins/bpl-tools
-* Opt-in SDK in /vendor/freemius-lite (its compiled /build files come from the /src folder of this repository): https://github.com/bPlugins/freemius-lite
 
 To build the plugin yourself:
 
@@ -308,10 +306,8 @@ Used to show current prices and plan features on the plugin's own "Pricing" and 
 Terms of Service: https://bplugins.com/terms-of-service/
 Privacy Policy: https://bplugins.com/privacy-policy/
 
-= Freemius (usage tracking opt-in and checkout) =
-Freemius handles the optional usage-tracking opt-in and the checkout for the Pro version.
-* Usage tracking is off by default. Only if an administrator chooses to opt in, the plugin sends site URL, admin URL, site title, language, WordPress, PHP and plugin version, the administrator's name and email address and an anonymous site ID to Freemius (wp.freemius.com) through bPlugins (api.bplugins.com), and later reports activation, deactivation and uninstall of the plugin. The opt-in can be withdrawn at any time from the Plugins page.
-* Checkout (checkout.freemius.com) opens only when an administrator clicks a "Buy" button on the Pricing page. The purchase data you enter there is handled by Freemius.
+= Freemius (checkout) =
+Freemius handles the checkout for the Pro version. The checkout (checkout.freemius.com) opens only when an administrator clicks a "Buy" button on the plugin's Pricing page; nothing is sent to Freemius before that. The purchase data you enter there is handled by Freemius.
 Terms of Service: https://freemius.com/terms/
 Privacy Policy: https://freemius.com/privacy/
 
@@ -343,7 +339,7 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 10. Gutenberg Block Support
 11. Gutenberg Block Settings
 
-== Changelog ==
+== Changelog == 
 
 = 2.5.7 - 2026-12-05 =
 * Fix: Every feature included in this plugin now works without a license. Locked themes, controls, templates, preview pages and the Black Friday deal page have been removed; Pro features live only in the separate Awesome FAQ Pro plugin.
@@ -354,6 +350,10 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 * Improve: Documented external services and the public source code in this readme; added the minimum PHP version to the plugin header.
 * Improve: The plugin dashboard no longer loads fonts from Google Fonts; it uses the WordPress admin font.
 * Improve: No stylesheet is printed on other admin pages for the plugin's menu items.
+* Improve: Removed the bundled usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.
+* Fix: All text uses the plugin's own text domain (faq-and-answers), so every string can be translated.
+* Fix: The plugin no longer deactivates Awesome FAQ Pro or any other plugin; while Pro is active, this plugin simply stays idle.
+* Improve: The readme now marks the analytics dashboard and AI answer generation as Awesome FAQ Pro features; neither is part of this plugin.
 
 = 2.5.6 - 2026-12-02 =
 * New: Black Friday deal page (free version) - a "Black Friday" item under the Awesome FAQ menu with live sale prices, a countdown and one-click checkout with the coupon applied.

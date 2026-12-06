@@ -149,7 +149,7 @@ const Modal = props => {
     onClick: () => setShow(false),
     className: "modalHeaderClose",
     role: "button",
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close'),
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close', "faq-and-answers"),
     tabIndex: 0
   }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon)), show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "modalBody"
@@ -157,7 +157,7 @@ const Modal = props => {
     className: "sidebarToggle",
     onClick: () => setSidebarOpen(prev => !prev),
     "aria-expanded": sidebarOpen
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.filterIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filters & Categories')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sidebar__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.filterIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filters & Categories', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sidebar__WEBPACK_IMPORTED_MODULE_3__["default"], {
     ...props,
     sidebarOpen,
     closeSidebar
@@ -176,7 +176,7 @@ const Modal = props => {
   }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
     className: "templatesLoadMore",
     onClick: () => setPageNumber(prev => prev + 1)
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load More'))) : null))));
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load More', "faq-and-answers"))) : null))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Modal);
 
@@ -325,18 +325,18 @@ const Sidebar = ({
     return 'all' === access ? (cats || []).find(c => c.name === name)?.count : undefined;
   };
   const categories = [{
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All'),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All', "faq-and-answers"),
     name: 'all'
   }, ...contentCats];
   const accessFilters = [{
     name: 'all',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All', "faq-and-answers")
   }, {
     name: 'free',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Free')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Free', "faq-and-answers")
   }, {
     name: 'pro',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pro')
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pro', "faq-and-answers")
   }];
   const pickCategory = name => {
     if (name === category) return; // already active — avoid clearing without a refetch
@@ -363,7 +363,7 @@ const Sidebar = ({
     className: "searchIconWrapper"
   }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.searchIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
     type: "text",
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search templates…'),
+    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search templates…', "faq-and-answers"),
     onChange: handleInputChange
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "sidebarAccess"
@@ -380,7 +380,7 @@ const Sidebar = ({
     "aria-hidden": "true"
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, label)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "sidebarHeading"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Categories')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Categories', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "sidebarCategories"
   }, mainLoading ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "bPlPlaceCenter"
@@ -543,7 +543,7 @@ const Templates = ({
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
       className: `templateFavoriteBtn ${isFav ? 'isFav' : ''}`,
       "aria-pressed": isFav,
-      "aria-label": isFav ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove from favorites') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add to favorites'),
+      "aria-label": isFav ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove from favorites', "faq-and-answers") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add to favorites', "faq-and-answers"),
       onClick: () => toggleFavorite(itemType, ID)
     }, isFav ? _utils_icons__WEBPACK_IMPORTED_MODULE_5__.heartFillIcon : _utils_icons__WEBPACK_IMPORTED_MODULE_5__.heartIcon)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateMedia"
@@ -563,7 +563,7 @@ const Templates = ({
       href: preview_url,
       target: "_blank",
       rel: "noreferrer"
-    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Preview')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Preview', "faq-and-answers")))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateFooter"
     }, title && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, preview_url ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: "templateTitle",
@@ -577,15 +577,15 @@ const Templates = ({
       href: preview_url,
       target: "_blank",
       rel: "noreferrer"
-    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: `templateImportBtn ${hasAccess ? '' : 'isPro'} ${isLoading === ID ? 'disabled' : ''}`,
       ...linkProps
     }, isLoading === ID ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Spinner, {
       className: "bPlSpinner"
-    }) : hasAccess ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.plusIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Import')) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro')))));
+    }) : hasAccess ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.plusIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Import', "faq-and-answers")) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro', "faq-and-answers")))));
   })), children) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "bPlPlaceCenter templatesNotFound"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Templates Found!!')));
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Templates Found!!', "faq-and-answers")));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Templates);
 

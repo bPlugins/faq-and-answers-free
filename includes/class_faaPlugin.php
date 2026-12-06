@@ -115,6 +115,15 @@ if (!class_exists('AFAQ_Plugin')) {
                     $post = null;
                 }
 
+                /*
+                 * A password-protected FAQ stays hidden until the visitor has
+                 * entered its password, the same as WordPress does for the post
+                 * itself. FAQs without a password are not affected.
+                 */
+                if ($post && post_password_required($post)) {
+                    $post = null;
+                }
+
                 if ($post) {
                     $post_meta = get_post_meta($faq_id, "ba_re_", true);
                     $font_color = get_post_meta($faq_id, 'ba_quest_font_color', true);

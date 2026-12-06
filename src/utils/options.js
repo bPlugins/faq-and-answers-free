@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 
 export const generalStyleTabs = [
-	{ name: 'general', title: __('General', 'faa') },
-	{ name: 'style', title: __('Style', 'faa') }
+	{ name: 'general', title: __('General', 'faq-and-answers') },
+	{ name: 'style', title: __('Style', 'faq-and-answers') }
 ];
 export const themeOptions = [
 	{ label: "Default", value: "default" },

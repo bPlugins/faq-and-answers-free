@@ -8,7 +8,7 @@ import { dashboardInfo } from './utils/data';
 const mount = (id, render) => {
 	const el = document.getElementById(id);
 
-	// Freemius opt-in/licence screens render on these pages in place of the container
+	// Nothing to mount on this screen
 	if (!el) {
 		return;
 	}

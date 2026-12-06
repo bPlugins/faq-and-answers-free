@@ -244,7 +244,7 @@ __webpack_require__.r(__webpack_exports__);
 const prefix = 'bPlIconLibrary';
 const IconLibrary = ({
   className = '',
-  label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Icon Library'),
+  label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Icon Library', "faq-and-answers"),
   value,
   onChange = () => {}
 }) => {
