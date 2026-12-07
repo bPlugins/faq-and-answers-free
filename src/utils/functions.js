@@ -1,3 +1,4 @@
+import { sanitizeSVG } from "../../../bpl-tools/utils/common";
 import { produce } from "immer";
 
 export const updateData = (attr, value, ...props) => {
@@ -1752,3 +1753,29 @@ export const themeSwitch = (theme, attributes) => {
 
   })
 }
+/**
+ * An SVG string, cleaned before it is injected with dangerouslySetInnerHTML.
+ *
+ * The open/close icons are saved block attributes, so anyone who can edit a
+ * post could otherwise put a script into the page. Every theme re-renders on
+ * each change, so each cleaned icon is cached by its markup.
+ */
+const safeSVGCache = new Map();
+
+export const safeSVG = (svg) => {
+  if ('string' !== typeof svg || '' === svg) {
+    return '';
+  }
+
+  if (!safeSVGCache.has(svg)) {
+    // The block's default icons were saved with a JSX-style attribute
+    // (strokeWidth={0}). Browsers' HTML parser let that through, but the SVG
+    // sanitizer parses strictly as XML and would reject the whole icon, so
+    // such values are quoted first.
+    const xml = svg.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=\{([^{}"'<>]*)\}/g, '$1="$2"');
+
+    safeSVGCache.set(svg, sanitizeSVG(xml));
+  }
+
+  return safeSVGCache.get(svg);
+};

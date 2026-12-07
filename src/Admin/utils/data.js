@@ -209,8 +209,9 @@ export const dashboardInfo = (info) => {
 		version,
 		adminUrl = '',
 		logo = '',
+		googleFonts = false,
 		deleteDataOnUninstall = false,
-		uninstallNonce = ''
+		settingsNonce = ''
 	} = info;
 
 	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '/wp-admin/';
@@ -235,13 +236,17 @@ export const dashboardInfo = (info) => {
 			landing: `https://bplugins.com/products/${slug}/`,
 			pricing: `https://bplugins.com/products/${slug}/pricing/`,
 		},
+		// Buy buttons link to the Freemius hosted checkout; no key or script needed.
 		freemius: {
 			product_id: 21319,
 			plan_id: 35584,
-			public_key: 'pk_2d82b77e5ff183b2a656c04d19840',
 		},
+		// Settings page (see includes/class-afaq-options.php).
+		googleFonts,
 		deleteDataOnUninstall,
-		uninstallNonce,
+		// Admin/Settings posts this as `nonce` with its uninstall toggle.
+		uninstallNonce: settingsNonce,
+		settingsNonce,
 		startButton: {
 			label: "Start Now",
 			url: `${baseAdminUrl}post-new.php?post_type=faq_cpt`,
@@ -805,4 +810,16 @@ export const pricingInfo = {
 	featured: {
 		selected: 3, // choose from licenses item
 	}
+};
+/**
+ * The Settings page (bpl-tools Admin/Settings). Its Danger Zone toggle saves
+ * through this action; see AFAQ_Options::saveUninstallOption().
+ */
+export const settingsInfo = {
+	ajaxAction: 'afaq_save_uninstall_option',
+	cleanupItems: [
+		__('All FAQs (the Awesome FAQ post type) and their revisions', 'faq-and-answers'),
+		__('Plugin settings: Google Fonts, Template Library connection and disabled blocks', 'faq-and-answers'),
+		__('Favorite templates and cached template lists', 'faq-and-answers'),
+	]
 };

@@ -55,33 +55,6 @@ const minifyJs = new TerserPlugin({
 const sharedTemplateLibrary = path.resolve(__dirname, '../bpl-tools/TemplateLibrary');
 const hasSharedTemplateLibrary = ['', '.js', '/index.js'].some(suffix => fs.existsSync(sharedTemplateLibrary + suffix));
 
-/**
- * One text domain in every bundle.
- *
- * The shared bpl-tools components are compiled into these bundles, and many of
- * their __() calls have no text domain or another plugin's. The babel plugin
- * sets "faq-and-answers" on all of them at build time, so bpl-tools itself is
- * not changed. See build-tools/babel-plugin-text-domain.js.
- */
-const TEXT_DOMAIN = 'faq-and-answers';
-const textDomainBabelPlugin = [path.resolve(__dirname, 'build-tools/babel-plugin-text-domain.js'), { domain: TEXT_DOMAIN }];
-
-const withTextDomain = rule => {
-	const uses = Array.isArray(rule.use) ? rule.use : [];
-	const babel = uses.find(u => u && typeof u === 'object' && String(u.loader).includes('babel-loader'));
-
-	if (!babel) {
-		return rule;
-	}
-
-	return {
-		...rule,
-		use: uses.map(u => u === babel
-			? { ...u, options: { ...u.options, plugins: [...(u.options?.plugins || []), textDomainBabelPlugin] } }
-			: u),
-	};
-};
-
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
 		return false;
@@ -130,7 +103,7 @@ module.exports = {
 				type: 'javascript/auto',
 				use: [path.resolve(__dirname, 'build-tools/json-chunks-loader.js')],
 			},
-      ...defaultConfig.module.rules.map(withTextDomain),
+      ...defaultConfig.module.rules, // text domain: see babel.config.js
       {
         // bpl-tools doesn't declare "sideEffects" in its package.json, so
         // webpack conservatively assumes every file there has side effects

@@ -1,10 +1,13 @@
+import { safeSVG } from '../../../utils/functions';
 import { useState } from 'react';
 
 
 const ThemeNine = ({ attributes, setAttributes }) => {
 
     const { faqData = [], faqIcon = {} } = attributes || {};
-    const { open, close } = faqIcon;
+    // Saved attributes: cleaned before they are injected.
+    const open = safeSVG(faqIcon?.open);
+    const close = safeSVG(faqIcon?.close);
     const [activeIndex, setActiveIndex] = useState(0);
 
     const handleClick = (i) => {

@@ -20,10 +20,6 @@ if (!function_exists('afaq_pro_is_active')) {
     /**
      * Whether the separate Awesome FAQ Pro plugin is active on this site.
      *
-     * Pro contains everything this plugin does, under the same class names,
-     * constants and block name. When both are active only Pro may load, or
-     * the two would define the same things twice.
-     *
      * Pro normally loads first (its folder name sorts before this one) and
      * then defines faa_fs(). The active plugin list is checked as well, so
      * the result does not depend on load order.
@@ -85,13 +81,6 @@ if (!afaq_pro_is_active()) {
 
     /*
      * Hand-off to Awesome FAQ Pro.
-     *
-     * Pro's main file checks for a function named faa_fs() to tell whether
-     * this plugin is already loaded. If it is, Pro calls set_basename() on it
-     * and loads nothing of its own. That happens when Pro is activated while
-     * this plugin is active, and without it Pro would define the same
-     * constants and classes a second time and fail to activate.
-     *
      * This is not an SDK and sends nothing anywhere. set_basename() deactivates
      * only this plugin, so Pro takes over on the next page load.
      */

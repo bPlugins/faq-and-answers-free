@@ -1,10 +1,13 @@
+import { safeSVG } from '../../../utils/functions';
 import { useEffect, useRef, useState } from "react";
 import { slideDown, slideUp } from '../animation/animation';
 
 const Content = ({ faqs = [], activeCategory = "all", setAttributes, attributes }) => {
 
     const { faqIcon = {} } = attributes;
-    const { open, close } = faqIcon;
+    // Saved attributes: cleaned before they are injected.
+    const open = safeSVG(faqIcon?.open);
+    const close = safeSVG(faqIcon?.close);
 
     const [openIndex, setOpenIndex] = useState(null);
 

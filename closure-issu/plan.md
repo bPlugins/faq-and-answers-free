@@ -643,3 +643,24 @@ Tested on a clean WordPress install with WP_DEBUG enabled and checked with Plugi
 Best regards,
 bPlugins
 ```
+
+---
+
+## ✅ bpl-tools 2.0 update (7 Dec 2026)
+
+bpl-tools v2.0.0 (tag, clean) এর নিয়ম অনুযায়ী plugin update। **bpl-tools এ কোনো পরিবর্তন করা হয়নি।**
+
+| Area | যা করা হয়েছে | File |
+|---|---|---|
+| Options | নতুন একটা options array `afaq_options` (`google_fonts`, `template_consent`, `delete_data` — সব default false)। পুরনো `afaq_remote_templates` চালু থাকলে একবার `template_consent = true` তে migrate হয়ে মুছে যায় | `includes/class-afaq-options.php` |
+| Template Library | ☁ button বাদ; bpl-tools এর `consent` prop (Connect screen)। `afaq_template_consent` AJAX (admin only), `_templates_main/_templates/_template_counts` consent ছাড়া প্রথমেই error দেয়, request এ নিজস্ব `user-agent` (site URL যায় না) | `Templates.php`, `src/template-library/TemplateLibrary.js` |
+| Google Fonts | Dashboard এ নতুন **Settings** page (bpl-tools `Admin/Settings`) + "Load Google Fonts" card (default off)। Editor এ `afaqgooglefonts` + `afaqgooglefontsurl`, view এ শুধু flag; `setGoogleFonts()` Edit.js আর view.js এ | `faq-and-answers-block.php`, `Edit.js`, `view.js`, `GoogleFontsSetting.js`, `App.js`, `Layout.js`, `.eslintrc.js` |
+| Uninstall | Settings এর Danger Zone চালু থাকলে delete এ FAQ post, options, favourites, template cache মুছে | `uninstall.php`, `class-afaq-options.php` |
+| Pricing | Pricing এ `logo` আর `public_key` সরানো; buy button এখন hosted checkout link | `App.js`, `src/Admin/utils/data.js` |
+| SVG | Icon string `safeSVG()` (bpl-tools `sanitizeSVG` + cache) দিয়ে; পুরনো default icon এর `strokeWidth={0}` normalize হয়, block.json default ঠিক করা | `src/utils/functions.js`, ৬টা theme file, `src/block.json` |
+| i18n | `babel.config.js` (bpl-tools text-domain + makepot), `clean:cache` / `i18n-pot` script, `build-tools/translator-comments.js` (make-pot warning 27 → 0), `languages/faq-and-answers*` নামে file (পুরনো `b-blocks*` মুছে), view + dashboard script এ `wp_set_script_translations` | `package.json`, `webpack.config.js`, `languages/` |
+| Readme | External services নতুন model এ (Connect, Load Google Fonts setting, product API, Freemius checkout, demo), Source Code এ bpl-tools 2.0.0 line, changelog | `readme.txt` |
+| Release | `.bpl-tools-ref` (d50071e / v2.0.0) | `.bpl-tools-ref`, `.distignore` |
+
+**Verify:** cold build OK, eslint OK, make-pot 0 warning, POT এ "Google Fonts are off." আছে; build এ `FS.Checkout`, `pk_…`, license/Pro চিহ্ন নেই। `/faq/` page headless Chrome এ: block render হয়, JS error নেই, Google Fonts request নেই, icon ৬টা দেখায়।
+**Backup:** `C:\Users\PROSAN~1\AppData\Local\Temp\claude\s\308310765527\scratchpad\faq-before-bpl2`

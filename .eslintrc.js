@@ -17,8 +17,9 @@ module.exports = {
 	globals: {
 		wp: 'readonly',
 		jQuery: 'readonly',
-		// Printed next to its script by PHP (see faq-and-answers-block.php).
-		"scdIsPipeChecker": 'readonly'
+		// Printed before the editor and view scripts by PHP (see faq-and-answers-block.php).
+		afaqgooglefonts: 'readonly',
+		afaqgooglefontsurl: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {

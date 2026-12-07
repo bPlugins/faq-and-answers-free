@@ -2,6 +2,354 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
+/***/ "../bpl-tools/Components/SafeHTML/SafeHTML.js":
+/*!****************************************************!*\
+  !*** ../bpl-tools/Components/SafeHTML/SafeHTML.js ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   SAFE_HTML_TAGS: () => (/* binding */ SAFE_HTML_TAGS),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   htmlToReact: () => (/* binding */ htmlToReact)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/common */ "../bpl-tools/utils/common.js");
+/**
+	* SafeHTML Component
+	*
+	* Renders an HTML string from another server (api.bplugins.com, api.wordpress.org, the template
+	* server…) as React elements, without dangerouslySetInnerHTML or innerHTML.
+	*
+	* The string is parsed in an inert DOMParser document (nothing in it runs or loads), and only the
+	* allowed elements are turned into React elements; text is rendered as text, so React escapes it.
+	*  - Elements not in `tags` are unwrapped: their text stays, the element goes.
+	*  - script, style, iframe, svg, form fields and the like are dropped together with their content.
+	*  - Attributes: only class, href (http, https, mailto, tel or relative) and target="_blank", which
+	*    gets rel="noopener noreferrer". Everything else (on*, style, src, id…) is dropped.
+	*
+	* @props html (required): The HTML string (String)
+	* @props as (optional): 'span' - the wrapping element (String)
+	* @props tags (optional): b, strong, i, em, span, a, br - the elements kept (Array)
+	* @props …rest (optional): Passed to the wrapping element (className etc.)
+	*
+	* @example <SafeHTML html={feature.title} />
+	* @example <SafeHTML as='p' className='desc' html={plugin.short_description} />
+	*/
+
+
+
+const SAFE_HTML_TAGS = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
+
+// Dropped with everything inside them, so their content doesn't show up as page text either
+const DROP_TAGS = ['script', 'style', 'template', 'noscript', 'iframe', 'frame', 'frameset', 'object', 'embed', 'svg', 'math', 'title', 'head', 'textarea', 'select', 'option', 'button', 'input', 'form'];
+const VOID_TAGS = ['br', 'hr', 'wbr'];
+const toProps = (node, key) => {
+  const props = {
+    key
+  };
+  const className = node.getAttribute('class');
+  if (className) {
+    props.className = className;
+  }
+  if ('a' === node.tagName.toLowerCase()) {
+    const href = (0,_utils_common__WEBPACK_IMPORTED_MODULE_1__.sanitizeURL)(node.getAttribute('href'));
+    if (href) {
+      props.href = href;
+    }
+
+    // A new tab must not get a handle on this page (window.opener)
+    if ('_blank' === node.getAttribute('target')) {
+      props.target = '_blank';
+      props.rel = 'noopener noreferrer';
+    }
+  }
+  return props;
+};
+const toReact = (node, tags, key) => {
+  if (Node.TEXT_NODE === node.nodeType) {
+    return node.nodeValue;
+  }
+  if (Node.ELEMENT_NODE !== node.nodeType) {
+    return null; // Comments, processing instructions
+  }
+  const tag = node.tagName.toLowerCase();
+  if (DROP_TAGS.includes(tag)) {
+    return null;
+  }
+  const children = [...node.childNodes].map((child, i) => toReact(child, tags, i));
+  if (!tags.includes(tag)) {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+      key
+    }, ...children);
+  }
+  return VOID_TAGS.includes(tag) ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(tag, {
+    key
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(tag, toProps(node, key), ...children);
+};
+
+/**
+ * The React elements for an HTML string, as SafeHTML renders them.
+ */
+const htmlToReact = (html, tags = SAFE_HTML_TAGS) => {
+  const input = String(html !== null && html !== void 0 ? html : '');
+  if (!input || 'undefined' === typeof DOMParser) {
+    return input;
+  }
+  const doc = new DOMParser().parseFromString(input, 'text/html');
+  return [...doc.body.childNodes].map((child, i) => toReact(child, tags, i));
+};
+const SafeHTML = ({
+  html,
+  as: Tag = 'span',
+  tags = SAFE_HTML_TAGS,
+  ...props
+}) => {
+  const content = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => htmlToReact(html, tags), [html, tags]);
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Tag, {
+    ...props
+  }, content);
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SafeHTML);
+
+/***/ }),
+
+/***/ "../bpl-tools/TemplateLibrary/Components/Consent.js":
+/*!**********************************************************!*\
+  !*** ../bpl-tools/TemplateLibrary/Components/Consent.js ***!
+  \**********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+
+/**
+	* Consent Component — shown in place of the library until the site is connected to the template server.
+	*
+	* Nothing is requested from the server while this is on screen: every fetch in the library waits
+	* for the connection (see `consent` in ../index.js). The icons are inline SVG for the same reason.
+	*
+	* @props consent (required): { host, canGrant, termsUrl, privacyUrl } (Object)
+	* @props onConsent (required): Connects (true) or disconnects (false) (Function)
+	* @props consentBusy (optional): Whether the choice is being saved (Boolean)
+	* @props consentError (optional): Message when saving failed (String)
+	*/
+
+
+
+const svgProps = {
+  xmlns: 'http://www.w3.org/2000/svg',
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+  focusable: 'false'
+};
+const libraryIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "3",
+  y: "3",
+  width: "7",
+  height: "9",
+  rx: "1.5"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "14",
+  y: "3",
+  width: "7",
+  height: "5",
+  rx: "1.5"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "14",
+  y: "12",
+  width: "7",
+  height: "9",
+  rx: "1.5"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "3",
+  y: "16",
+  width: "7",
+  height: "5",
+  rx: "1.5"
+}));
+const linkIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+}));
+const plugIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"
+}));
+const layersIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m12 3 9 4.5-9 4.5-9-4.5L12 3z"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m3 12 9 4.5 9-4.5"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m3 16.5 9 4.5 9-4.5"
+}));
+const searchIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+  cx: "11",
+  cy: "11",
+  r: "7"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m20 20-3.5-3.5"
+}));
+const heartIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"
+}));
+const imageIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "3",
+  y: "3",
+  width: "18",
+  height: "18",
+  rx: "2"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
+  cx: "9",
+  cy: "9",
+  r: "2"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"
+}));
+const shieldIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "m9 12 2 2 4-4"
+}));
+const lockIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+  ...svgProps
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("rect", {
+  x: "4",
+  y: "11",
+  width: "16",
+  height: "10",
+  rx: "2"
+}), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+  d: "M8 11V7a4 4 0 0 1 8 0v4"
+}));
+const Consent = ({
+  consent,
+  onConsent,
+  consentBusy,
+  consentError
+}) => {
+  const {
+    host = 'templates.bplugins.com',
+    canGrant,
+    termsUrl,
+    privacyUrl
+  } = consent;
+  const sent = [{
+    icon: plugIcon,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Plugin name and version', "faq-and-answers")
+  }, {
+    icon: layersIcon,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Template type, category and results page', "faq-and-answers")
+  }, {
+    icon: searchIcon,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Your search keywords', "faq-and-answers")
+  }, {
+    icon: heartIcon,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Templates you import or favorite', "faq-and-answers"),
+    tag: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Only with usage tracking', "faq-and-answers")
+  }, {
+    icon: imageIcon,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Thumbnails, loaded in your browser', "faq-and-answers"),
+    note: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('The server sees your IP address, as any website does.', "faq-and-answers")
+  }];
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "modalBodyCanvas"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "templatesConsent"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "templatesConsentHead"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentBadge"
+  }, libraryIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Connect to the Template Library', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: The template server's host name. */
+  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ready-made templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect.', "faq-and-answers"), host))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "templatesConsentBody"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "templatesConsentList"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shared while you browse', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ul", null, sent.map(({
+    icon,
+    label,
+    tag,
+    note
+  }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
+    key: label
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentItemIcon"
+  }, icon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentItemText"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentItemLabel"
+  }, label, tag && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentTag"
+  }, tag)), note && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "templatesConsentItemNote"
+  }, note)))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "templatesConsentNever"
+  }, shieldIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Never shared:', "faq-and-answers")), " ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('your site address or any of your content.', "faq-and-answers")))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "templatesConsentActions"
+  }, canGrant ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    className: "templatesConsentBtn",
+    disabled: consentBusy,
+    "aria-busy": consentBusy || undefined,
+    onClick: () => onConsent(true)
+  }, consentBusy ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Spinner, {
+    className: "bPlSpinner"
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, linkIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Connect', "faq-and-answers"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "templatesConsentNote"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('You can disconnect at any time from the bottom of the library\'s sidebar.', "faq-and-answers"))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "templatesConsentNote isLocked"
+  }, lockIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Only an administrator can connect the Template Library.', "faq-and-answers")), consentError && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "templatesConsentError",
+    role: "alert"
+  }, consentError)), (termsUrl || privacyUrl) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "templatesConsentLinks"
+  }, termsUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: termsUrl,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Terms of service', "faq-and-answers")), termsUrl && privacyUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    "aria-hidden": "true"
+  }, "\xB7"), privacyUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: privacyUrl,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Privacy policy', "faq-and-answers")))));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Consent);
+
+/***/ }),
+
 /***/ "../bpl-tools/TemplateLibrary/Components/Modal.js":
 /*!********************************************************!*\
   !*** ../bpl-tools/TemplateLibrary/Components/Modal.js ***!
@@ -18,14 +366,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _Sidebar__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Sidebar */ "../bpl-tools/TemplateLibrary/Components/Sidebar.js");
-/* harmony import */ var _Templates__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Templates */ "../bpl-tools/TemplateLibrary/Components/Templates.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _Consent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Consent */ "../bpl-tools/TemplateLibrary/Components/Consent.js");
+/* harmony import */ var _Sidebar__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Sidebar */ "../bpl-tools/TemplateLibrary/Components/Sidebar.js");
+/* harmony import */ var _Templates__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Templates */ "../bpl-tools/TemplateLibrary/Components/Templates.js");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
 
 /**
 	* Modal Component
 	*
-	* @props isPremium (optional): Whether pro access is active (Boolean)
+	* @props consent (optional): Consent settings; the library waits for the connection when set (Object)
+	* @props granted (optional): Whether the library is connected (Boolean)
+	* @props onConsent (optional): Connects (true) or disconnects (false) (Function)
 	* @props show (required): Controls modal visibility (Boolean)
 	* @props setShow (required): Modal visibility setter (Function)
 	* @props setTemplates (required): Templates list setter (Function)
@@ -45,9 +396,11 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const Modal = props => {
   const {
-    isPremium,
+    consent,
+    granted = true,
     logo,
     show,
     setShow,
@@ -62,7 +415,7 @@ const Modal = props => {
     access,
     pageNumber,
     setPageNumber,
-    modalTitle = 'Templates Library',
+    modalTitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Templates Library', "faq-and-answers"),
     perPage = 9,
     accessCounts
   } = props;
@@ -83,13 +436,19 @@ const Modal = props => {
     return 'pro' === access ? accessCounts.pro : 'free' === access ? accessCounts.free : accessCounts.all;
   };
 
+  // Known tab names get a translated title; any other type falls back to its capitalized name
+  const typeTitles = {
+    patterns: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Patterns', "faq-and-answers"),
+    pages: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pages', "faq-and-answers")
+  };
+
   // Favorites tab always renders alongside the configured type tabs
   const tabs = [...types.map(tabName => ({
     name: tabName,
-    title: (tabName || '').charAt(0).toUpperCase() + (tabName || '').slice(1)
+    title: typeTitles[tabName] || (tabName || '').charAt(0).toUpperCase() + (tabName || '').slice(1)
   })), {
     name: 'favorites',
-    title: 'Favorites'
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Favorites', "faq-and-answers")
   }];
   const initialTabName = types[0] || 'patterns';
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -131,7 +490,7 @@ const Modal = props => {
     className: "modalHeader"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "modalHeaderBrand"
-  }, logo, " ", modalTitle), tabs.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, logo, " ", modalTitle), granted && tabs.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "modalHeaderTypes"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.TabPanel, {
     className: "tabPanel autoTab",
@@ -151,23 +510,26 @@ const Modal = props => {
     role: "button",
     "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close', "faq-and-answers"),
     tabIndex: 0
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon)), show && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.closeIcon)), show && !granted && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "modalBody"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Consent__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    ...props
+  })), show && granted && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "modalBody"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
     className: "sidebarToggle",
     onClick: () => setSidebarOpen(prev => !prev),
     "aria-expanded": sidebarOpen
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.filterIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filters & Categories', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sidebar__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  }, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.filterIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Filters & Categories', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sidebar__WEBPACK_IMPORTED_MODULE_5__["default"], {
     ...props,
     sidebarOpen,
     closeSidebar
   }), sidebarOpen && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "sidebarBackdrop",
     onClick: closeSidebar
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Templates__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Templates__WEBPACK_IMPORTED_MODULE_6__["default"], {
     ...props,
     setShow,
-    isPremium,
     perPage
   }, 'favorites' !== type && (templatesLoading || perPage * pageNumber < getFilteredTotal()) ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "modalBodyBottom"
@@ -254,6 +616,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _Components_SafeHTML_SafeHTML__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Components/SafeHTML/SafeHTML */ "../bpl-tools/Components/SafeHTML/SafeHTML.js");
 /* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/functions */ "../bpl-tools/utils/functions.js");
 /* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
 
@@ -271,7 +634,10 @@ __webpack_require__.r(__webpack_exports__);
 	* @props accessCounts (optional): Precomputed counts by access and category (Object)
 	* @props setPageNumber (required): Page number setter (Function)
 	* @props setSearch (required): Search query setter (Function)
+	* @props consent (optional): Consent settings; adds the service line and Disconnect (Object)
+	* @props onConsent (optional): Connects (true) or disconnects (false) (Function)
 	*/
+
 
 
 
@@ -290,7 +656,10 @@ const Sidebar = ({
   accessCounts,
   setPageNumber,
   setSearch,
-  sidebarOpen
+  sidebarOpen,
+  consent,
+  onConsent,
+  consentBusy
 }) => {
   var _find$count;
   const handleSearch = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_functions__WEBPACK_IMPORTED_MODULE_3__.debounce)(sq => {
@@ -348,8 +717,10 @@ const Sidebar = ({
   const toggleAccess = name => {
     const next = access === name ? 'all' : name;
     setAccess(next);
-    setPageNumber(1);
-    setTemplates([]);
+    if ('all' === category && 'pro' === access !== ('pro' === next)) {
+      setPageNumber(1);
+      setTemplates([]);
+    }
   };
   const renderCount = count => Number.isFinite(count) && count > 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
     className: "catCount"
@@ -395,13 +766,17 @@ const Sidebar = ({
       key: i,
       className: name === category ? 'active' : '',
       onClick: () => pickCategory(name)
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_SafeHTML_SafeHTML__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: "catLabel",
-      dangerouslySetInnerHTML: {
-        __html: label
-      }
+      html: label
     }), count);
-  })));
+  })), consent && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "sidebarService"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: The template server's host name. */
+  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Templates load from %s.', "faq-and-answers"), consent.host || 'templates.bplugins.com'), consent.canGrant && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    disabled: consentBusy,
+    onClick: () => onConsent(false)
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Disconnect', "faq-and-answers"))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Sidebar);
 
@@ -427,12 +802,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_3__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _utils_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/common */ "../bpl-tools/utils/common.js");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
 
 /**
 	* Templates Component
 	*
-	* @props isPremium (optional): Whether pro access is active (Boolean)
+	* @props canImport (optional): (template) => boolean. Default: its content was sent (Function)
 	* @props type (optional): Active template type ('patterns' or 'pages') (String)
 	* @props setShow (required): Modal visibility setter (Function)
 	* @props mainLoading (optional): Whether category data is loading (Boolean)
@@ -443,7 +819,6 @@ __webpack_require__.r(__webpack_exports__);
 	* @props nonce (required): Nonce for the import AJAX request (String)
 	* @props ajaxActionImport (optional): 'prefix_template_import' (String)
 	* @props pricingUrl (optional): 'https://bplugins.com/pricing/' (String)
-	* @props previewUrl (optional): Fallback demo URL for templates without their own preview_url (String)
 	*/
 
 
@@ -452,9 +827,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const isProItem = item => Array.isArray(item.category) && item.category.includes('pro');
+
+// A template can be imported when the plugin's PHP sent its content. One without content is
+// listed only: its button links to where the template is available.
+const hasContent = item => !!item.original_content;
 const Templates = ({
-  isPremium,
+  canImport = hasContent,
   type,
   setShow,
   mainLoading,
@@ -465,7 +845,6 @@ const Templates = ({
   nonce,
   ajaxActionImport,
   pricingUrl = 'https://bplugins.com/pricing/',
-  previewUrl = '',
   favorites,
   toggleFavorite
 }) => {
@@ -491,24 +870,28 @@ const Templates = ({
   }, visible.map(item => {
     const {
       ID,
-      category,
       original_content,
-      thumbnail,
       title
     } = item;
-    const preview_url = item.preview_url || previewUrl;
-    const isPro = category?.includes('pro');
+
+    // URLs come from the template server: only http(s) or relative, never javascript: or data:
+    const preview_url = (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.sanitizeURL)(item.preview_url, ['http:', 'https:']);
+    const thumbnail = (0,_utils_common__WEBPACK_IMPORTED_MODULE_5__.sanitizeURL)(item.thumbnail, ['http:', 'https:']);
 
     // On the Favorites tab items carry their own type via __type
     const itemType = item.__type || type;
     const isFav = (favorites?.[itemType] || []).includes(ID);
-    const hasAccess = isPremium || !isPro;
+    const hasAccess = !!canImport(item);
     const linkProps = hasAccess ? {
       onClick: () => {
         setIsLoading(ID);
-        wp.ajax.post(ajaxActionImport, {
+        wp.ajax
+        // id and type let the plugin report the import to the pattern library
+        .post(ajaxActionImport, {
           _wpnonce: nonce,
-          original_content
+          original_content,
+          id: ID,
+          type: itemType
         }).done(res => {
           setIsLoading(false);
           if (res) {
@@ -540,49 +923,46 @@ const Templates = ({
       className: "templatePreview"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateActions"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    }, preview_url && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+      className: "templatePreviewBtn",
+      href: preview_url,
+      target: "_blank",
+      rel: "noreferrer"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 640 640"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
+      d: "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z"
+    }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
       className: `templateFavoriteBtn ${isFav ? 'isFav' : ''}`,
       "aria-pressed": isFav,
       "aria-label": isFav ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove from favorites', "faq-and-answers") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Add to favorites', "faq-and-answers"),
       onClick: () => toggleFavorite(itemType, ID)
-    }, isFav ? _utils_icons__WEBPACK_IMPORTED_MODULE_5__.heartFillIcon : _utils_icons__WEBPACK_IMPORTED_MODULE_5__.heartIcon)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }, isFav ? _utils_icons__WEBPACK_IMPORTED_MODULE_6__.heartFillIcon : _utils_icons__WEBPACK_IMPORTED_MODULE_6__.heartIcon)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateMedia"
     }, thumbnail ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
       src: thumbnail,
       alt: title,
       className: "templateThumbnail",
-      loading: "lazy",
-      decoding: "async"
-    }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.BlockPreview, {
+      referrerPolicy: "no-referrer"
+    }) : original_content ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.BlockPreview, {
       blocks: (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_3__.parse)(original_content),
       viewportWidth: 1600
-    })), preview_url && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "templatePreviewOverlay"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-      className: "templatePreviewBtn",
-      href: preview_url,
-      target: "_blank",
-      rel: "noreferrer"
-    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Preview', "faq-and-answers")))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }) : null)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateFooter"
     }, title && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, preview_url ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: "templateTitle",
       href: preview_url,
       target: "_blank",
       rel: "noreferrer"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, title), _utils_icons__WEBPACK_IMPORTED_MODULE_5__.externalIcon) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, title), _utils_icons__WEBPACK_IMPORTED_MODULE_6__.externalIcon) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "templateTitle"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, title))), preview_url && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-      className: "templateViewBtn",
-      href: preview_url,
-      target: "_blank",
-      rel: "noreferrer"
-    }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.eyeIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, title))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: `templateImportBtn ${hasAccess ? '' : 'isPro'} ${isLoading === ID ? 'disabled' : ''}`,
       ...linkProps
     }, isLoading === ID ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Spinner, {
       className: "bPlSpinner"
-    }) : hasAccess ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.plusIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Import', "faq-and-answers")) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro', "faq-and-answers")))));
+    }) : hasAccess ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.plusIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Import', "faq-and-answers")) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro', "faq-and-answers")))));
   })), children) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "bPlPlaceCenter templatesNotFound"
   }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No Templates Found!!', "faq-and-answers")));
@@ -794,29 +1174,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _hooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../hooks */ "../bpl-tools/hooks/index.js");
+/* harmony import */ var _hooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../hooks */ "../bpl-tools/hooks/useWPAjax.js");
 
 
-const useTemplates = (nonce, type = 'patterns', category = 'all', pageNumber = 1, search = '', ajaxAction, perPage = 9) => {
+
+/**
+ * Templates for the current tab, category, page and search.
+ *
+ * Nothing is fetched until `enabled` is true (the modal is open): every fetch
+ * is a catalog request on the pattern library, and the library counts those
+ * as someone browsing templates.
+ */
+const useTemplates = (nonce, type = 'patterns', category = 'all', pageNumber = 1, search = '', ajaxAction, perPage = 9, enabled = true) => {
   const src = search.split(' ').join(',');
   const {
     data = null,
     saveData,
     isLoading
-  } = (0,_hooks__WEBPACK_IMPORTED_MODULE_1__.useWPAjax)(ajaxAction, {
+  } = (0,_hooks__WEBPACK_IMPORTED_MODULE_1__["default"])(ajaxAction, {
     _wpnonce: nonce,
     type,
     category,
     pageNumber,
     search: src,
     perPage
-  }, true);
+  }, false);
   const [templates, setTemplates] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const [totalCount, setTotalCount] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
 
-  // Fetch templates when dependencies change ('favorites' is a client-side tab)
+  // Fetch when the modal opens and whenever a filter changes while it is
+  // open ('favorites' is a client-side tab).
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (nonce && type && 'favorites' !== type && category !== undefined && pageNumber) {
+    if (enabled && nonce && type && 'favorites' !== type && category !== undefined && pageNumber) {
       saveData({
         type,
         category,
@@ -825,7 +1214,7 @@ const useTemplates = (nonce, type = 'patterns', category = 'all', pageNumber = 1
         perPage
       });
     }
-  }, [type, category, pageNumber, search, nonce, perPage]);
+  }, [enabled, type, category, pageNumber, search, nonce, perPage]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (data) {
       setTemplates(data?.patterns || []);
@@ -855,28 +1244,31 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _hooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../hooks */ "../bpl-tools/hooks/index.js");
+/* harmony import */ var _hooks__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../hooks */ "../bpl-tools/hooks/useWPAjax.js");
 
 
-const useTemplatesMain = (nonce, type, ajaxAction) => {
+
+/**
+ * The library's categories for the current tab.
+ *
+ * Nothing is fetched until `enabled` is true (the modal is open and, where the plugin asks for
+ * consent, the library is connected): every fetch is a request to the pattern library.
+ */
+const useTemplatesMain = (nonce, type, ajaxAction, enabled = true) => {
   const {
     data = null,
     saveData,
-    refetch,
     isLoading
-  } = (0,_hooks__WEBPACK_IMPORTED_MODULE_1__.useWPAjax)(ajaxAction, {
+  } = (0,_hooks__WEBPACK_IMPORTED_MODULE_1__["default"])(ajaxAction, {
     _wpnonce: nonce
   }, false);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    refetch();
-  }, [nonce]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if ('favorites' !== type) {
+    if (enabled && nonce && 'favorites' !== type) {
       saveData({
         type
       });
     }
-  }, [type]);
+  }, [enabled, nonce, type]);
   const [main, setMain] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (data) {
@@ -904,14 +1296,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/TemplateLibrary/style.scss");
-/* harmony import */ var _Components_Modal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Components/Modal */ "../bpl-tools/TemplateLibrary/Components/Modal.js");
-/* harmony import */ var _Components_Portal__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Components/Portal */ "../bpl-tools/TemplateLibrary/Components/Portal.js");
-/* harmony import */ var _hooks_useTemplatesMain__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./hooks/useTemplatesMain */ "../bpl-tools/TemplateLibrary/hooks/useTemplatesMain.js");
-/* harmony import */ var _hooks_useTemplates__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./hooks/useTemplates */ "../bpl-tools/TemplateLibrary/hooks/useTemplates.js");
-/* harmony import */ var _hooks_useAccessCounts__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./hooks/useAccessCounts */ "../bpl-tools/TemplateLibrary/hooks/useAccessCounts.js");
-/* harmony import */ var _hooks_useFavorites__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./hooks/useFavorites */ "../bpl-tools/TemplateLibrary/hooks/useFavorites.js");
-/* harmony import */ var _hooks_useFavoriteTemplates__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./hooks/useFavoriteTemplates */ "../bpl-tools/TemplateLibrary/hooks/useFavoriteTemplates.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/TemplateLibrary/style.scss");
+/* harmony import */ var _Components_Modal__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Components/Modal */ "../bpl-tools/TemplateLibrary/Components/Modal.js");
+/* harmony import */ var _Components_Portal__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Components/Portal */ "../bpl-tools/TemplateLibrary/Components/Portal.js");
+/* harmony import */ var _hooks_useTemplatesMain__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./hooks/useTemplatesMain */ "../bpl-tools/TemplateLibrary/hooks/useTemplatesMain.js");
+/* harmony import */ var _hooks_useTemplates__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./hooks/useTemplates */ "../bpl-tools/TemplateLibrary/hooks/useTemplates.js");
+/* harmony import */ var _hooks_useAccessCounts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./hooks/useAccessCounts */ "../bpl-tools/TemplateLibrary/hooks/useAccessCounts.js");
+/* harmony import */ var _hooks_useFavorites__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./hooks/useFavorites */ "../bpl-tools/TemplateLibrary/hooks/useFavorites.js");
+/* harmony import */ var _hooks_useFavoriteTemplates__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./hooks/useFavoriteTemplates */ "../bpl-tools/TemplateLibrary/hooks/useFavoriteTemplates.js");
+
 
 
 
@@ -935,14 +1330,14 @@ __webpack_require__.r(__webpack_exports__);
  * @param {string}		props.buttonLabel			- Button text label
  * @param {string}		props.modalTitle			- Modal header title (e.g. "Templates Library")
  * @param {string}		props.nonce					- WordPress nonce for AJAX
- * @param {boolean}		props.isPremium				- Whether user has pro access
+ * @param {Function}		props.canImport				- (template) => boolean: whether the template can be imported. Default: the plugin's PHP sent its content (original_content). Otherwise its button links to pricingUrl
+ * @param {object}		props.consent				- Makes the library wait for consent before it contacts the template server: { granted, canGrant, ajaxAction, host, termsUrl, privacyUrl }. `ajaxAction` receives { _wpnonce, allow: '1'|'0' } and answers { granted }. Omit to load without asking
  * @param {object}		props.textDomain			- i18n text domain
  * @param {string}		props.ajaxActionMain		- AJAX action for categories (default: 'prefix_templates_main')
  * @param {string}		props.ajaxActionTemplates	- AJAX action for templates (default: 'prefix_templates')
  * @param {string}		props.ajaxActionImport		- AJAX action for import (default: 'prefix_template_import')
  * @param {string}		props.ajaxActionCounts		- AJAX action for counts (default: 'prefix_template_counts')
  * @param {string}		props.pricingUrl			- URL for "Get Pro" button
- * @param {string}		props.previewUrl			- Fallback demo URL for the "View" button when a template has no preview_url
  * @param {string}		props.importButtonLabel		- Button text for import (default: 'Import')
  * @param {array}		props.types			- Array of tab names to display (default: ['patterns', 'pages'])
  */
@@ -950,15 +1345,15 @@ const TemplateLibrary = ({
   prefix = 'prefix',
   logo,
   buttonLabel,
-  modalTitle = 'Templates Library',
+  modalTitle = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Templates Library', "faq-and-answers"),
   nonce,
-  isPremium = false,
+  canImport,
+  consent = null,
   ajaxActionMain = 'prefix_templates_main',
   ajaxActionTemplates = 'prefix_templates',
   ajaxActionImport = 'prefix_template_import',
   ajaxActionCounts = 'prefix_template_counts',
   pricingUrl = 'https://bplugins.com/pricing/',
-  previewUrl = '',
   types = ['patterns', 'pages'],
   perPage = 9
 }) => {
@@ -969,27 +1364,55 @@ const TemplateLibrary = ({
   const [pageNumber, setPageNumber] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1);
   const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const [templates, setTemplates] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+
+  // Without `consent` the library loads as soon as it opens. With it, nothing is fetched until
+  // the site is connected to the template server.
+  const [granted, setGranted] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(!consent || !!consent.granted);
+  const [consentBusy, setConsentBusy] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const [consentError, setConsentError] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const active = show && granted;
   const isFavorites = 'favorites' === type;
-  const effectiveCategory = 'all' !== category ? category : access;
+  const effectiveCategory = 'all' !== category ? category : 'pro' === access ? 'pro' : 'all';
   const {
     main,
     isLoading: mainLoading
-  } = (0,_hooks_useTemplatesMain__WEBPACK_IMPORTED_MODULE_4__["default"])(nonce, type, ajaxActionMain);
+  } = (0,_hooks_useTemplatesMain__WEBPACK_IMPORTED_MODULE_3__["default"])(nonce, type, ajaxActionMain, active);
   const {
     templates: fTemplates,
     totalCount,
     refetchTemplates,
     isLoading: templatesLoading
-  } = (0,_hooks_useTemplates__WEBPACK_IMPORTED_MODULE_5__["default"])(nonce, type, effectiveCategory, pageNumber, search, ajaxActionTemplates, perPage);
-  const accessCounts = (0,_hooks_useAccessCounts__WEBPACK_IMPORTED_MODULE_6__["default"])(nonce, type, show && !isFavorites, ajaxActionCounts);
+  } = (0,_hooks_useTemplates__WEBPACK_IMPORTED_MODULE_4__["default"])(nonce, type, effectiveCategory, pageNumber, search, ajaxActionTemplates, perPage, active && !isFavorites);
+  const accessCounts = (0,_hooks_useAccessCounts__WEBPACK_IMPORTED_MODULE_5__["default"])(nonce, type, active && !isFavorites, ajaxActionCounts);
   const {
     favorites,
     toggleFavorite
-  } = (0,_hooks_useFavorites__WEBPACK_IMPORTED_MODULE_7__["default"])(nonce, prefix, show);
+  } = (0,_hooks_useFavorites__WEBPACK_IMPORTED_MODULE_6__["default"])(nonce, prefix, active);
   const {
     favTemplates,
     isLoading: favLoading
-  } = (0,_hooks_useFavoriteTemplates__WEBPACK_IMPORTED_MODULE_8__["default"])(nonce, ajaxActionTemplates, favorites, show && isFavorites);
+  } = (0,_hooks_useFavoriteTemplates__WEBPACK_IMPORTED_MODULE_7__["default"])(nonce, ajaxActionTemplates, favorites, active && isFavorites);
+
+  // Connects or disconnects the library. The plugin's PHP stores the choice and answers { granted }.
+  const onConsent = allow => {
+    if (!consent?.ajaxAction || consentBusy) return;
+    setConsentBusy(true);
+    setConsentError('');
+    wp.ajax.post(consent.ajaxAction, {
+      _wpnonce: nonce,
+      allow: allow ? '1' : '0'
+    }).done(res => {
+      setConsentBusy(false);
+      setGranted(!!res?.granted);
+      if (!res?.granted) {
+        setTemplates([]);
+        setPageNumber(1);
+      }
+    }).fail(err => {
+      setConsentBusy(false);
+      setConsentError('string' === typeof err && err ? err : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Could not save your choice. Please try again.', "faq-and-answers"));
+    });
+  };
 
   // Favorites tab is filtered client-side (category & search); the access
   // filter is applied in the Templates component like everywhere else.
@@ -1048,15 +1471,10 @@ const TemplateLibrary = ({
       }))
     };
   }, [favCounts, main]);
+
+  // useTemplates fetches on open by itself; closing resets the filters.
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (show && nonce && !isFavorites) {
-      refetchTemplates({
-        type,
-        category: effectiveCategory,
-        pageNumber: 1,
-        search: ''
-      });
-    } else if (!show) {
+    if (!show) {
       // Reset all filter state when the modal closes so the next open is clean
       setTemplates([]);
       setPageNumber(1);
@@ -1076,10 +1494,15 @@ const TemplateLibrary = ({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
     className: "bPlTemplatesButton",
     onClick: () => setShow(true)
-  }, logo, buttonLabel), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Portal__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  }, logo, buttonLabel), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Portal__WEBPACK_IMPORTED_MODULE_8__["default"], {
     show: show
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Modal__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    isPremium,
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Modal__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    canImport,
+    consent,
+    granted,
+    onConsent,
+    consentBusy,
+    consentError,
     logo,
     show,
     setShow,
@@ -1106,151 +1529,12 @@ const TemplateLibrary = ({
     modalTitle,
     ajaxActionImport,
     pricingUrl,
-    previewUrl,
     perPage,
     favorites,
     toggleFavorite
   })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TemplateLibrary);
-
-/***/ }),
-
-/***/ "../bpl-tools/hooks/index.js":
-/*!***********************************!*\
-  !*** ../bpl-tools/hooks/index.js ***!
-  \***********************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   useDeviceWidth: () => (/* reexport safe */ _useDeviceWidth__WEBPACK_IMPORTED_MODULE_0__["default"]),
-/* harmony export */   usePremium: () => (/* reexport safe */ _usePremium__WEBPACK_IMPORTED_MODULE_1__["default"]),
-/* harmony export */   usePremiumInEditor: () => (/* reexport safe */ _usePremiumInEditor__WEBPACK_IMPORTED_MODULE_2__["default"]),
-/* harmony export */   useWPAjax: () => (/* reexport safe */ _useWPAjax__WEBPACK_IMPORTED_MODULE_3__["default"]),
-/* harmony export */   useWPOptionQuery: () => (/* reexport safe */ _useWPOptionQuery__WEBPACK_IMPORTED_MODULE_4__["default"])
-/* harmony export */ });
-/* harmony import */ var _useDeviceWidth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useDeviceWidth */ "../bpl-tools/hooks/useDeviceWidth.js");
-/* harmony import */ var _usePremium__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./usePremium */ "../bpl-tools/hooks/usePremium.js");
-/* harmony import */ var _usePremiumInEditor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./usePremiumInEditor */ "../bpl-tools/hooks/usePremiumInEditor.js");
-/* harmony import */ var _useWPAjax__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./useWPAjax */ "../bpl-tools/hooks/useWPAjax.js");
-/* harmony import */ var _useWPOptionQuery__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./useWPOptionQuery */ "../bpl-tools/hooks/useWPOptionQuery.js");
-
-
-
-
-
-
-
-/***/ }),
-
-/***/ "../bpl-tools/hooks/useDeviceWidth.js":
-/*!********************************************!*\
-  !*** ../bpl-tools/hooks/useDeviceWidth.js ***!
-  \********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-
-const useDeviceWidth = () => {
-  const [device, setDevice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('desktop');
-  const handleWindowSizeChange = () => {
-    const width = window.innerWidth;
-    if (width > 1024) {
-      setDevice('desktop');
-    } else if (width > 640) {
-      setDevice('tablet');
-    } else {
-      setDevice('mobile');
-    }
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    handleWindowSizeChange();
-    window.addEventListener('resize', handleWindowSizeChange);
-    return () => {
-      window.removeEventListener('resize', handleWindowSizeChange);
-    };
-  }, []);
-  return {
-    device
-  };
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useDeviceWidth);
-
-/***/ }),
-
-/***/ "../bpl-tools/hooks/usePremium.js":
-/*!****************************************!*\
-  !*** ../bpl-tools/hooks/usePremium.js ***!
-  \****************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var _useWPAjax__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useWPAjax */ "../bpl-tools/hooks/useWPAjax.js");
-
-const usePremium = (pipeAction, nonce) => {
-  const {
-    data = null,
-    isLoading
-  } = (0,_useWPAjax__WEBPACK_IMPORTED_MODULE_0__["default"])(pipeAction, {
-    _wpnonce: nonce
-  });
-  const isPremium = !isLoading && data?.isPipe || false;
-  return {
-    isPremium,
-    isLoading
-  };
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (usePremium);
-
-/***/ }),
-
-/***/ "../bpl-tools/hooks/usePremiumInEditor.js":
-/*!************************************************!*\
-  !*** ../bpl-tools/hooks/usePremiumInEditor.js ***!
-  \************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _useWPAjax__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./useWPAjax */ "../bpl-tools/hooks/useWPAjax.js");
-/* harmony import */ var _useWPOptionQuery__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useWPOptionQuery */ "../bpl-tools/hooks/useWPOptionQuery.js");
-
-
-
-const usePremiumInEditor = (utilsAction, pipeAction) => {
-  const {
-    data: utils
-  } = (0,_useWPOptionQuery__WEBPACK_IMPORTED_MODULE_2__["default"])(utilsAction);
-  const {
-    data = null,
-    refetch,
-    isLoading = true
-  } = (0,_useWPAjax__WEBPACK_IMPORTED_MODULE_1__["default"])(pipeAction, {
-    _wpnonce: utils?.nonce
-  }, true);
-  const isPremium = !isLoading && data?.isPipe || false;
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    refetch();
-  }, [utils]);
-  return {
-    isPremium,
-    isLoading
-  };
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (usePremiumInEditor);
 
 /***/ }),
 
@@ -1314,53 +1598,322 @@ const useWPAjax = (action, params = {}, set = true) => {
 
 /***/ }),
 
-/***/ "../bpl-tools/hooks/useWPOptionQuery.js":
-/*!**********************************************!*\
-  !*** ../bpl-tools/hooks/useWPOptionQuery.js ***!
-  \**********************************************/
+/***/ "../bpl-tools/utils/common.js":
+/*!************************************!*\
+  !*** ../bpl-tools/utils/common.js ***!
+  \************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */   SVGSanitizer: () => (/* binding */ SVGSanitizer),
+/* harmony export */   escapeHTML: () => (/* binding */ escapeHTML),
+/* harmony export */   isExist: () => (/* binding */ isExist),
+/* harmony export */   sanitizeCSSValue: () => (/* binding */ sanitizeCSSValue),
+/* harmony export */   sanitizeHTML: () => (/* binding */ sanitizeHTML),
+/* harmony export */   sanitizeInput: () => (/* binding */ sanitizeInput),
+/* harmony export */   sanitizeSVG: () => (/* binding */ sanitizeSVG),
+/* harmony export */   sanitizeURL: () => (/* binding */ sanitizeURL),
+/* harmony export */   svgSanitizer: () => (/* binding */ svgSanitizer)
 /* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-
-const useWPOptionQuery = key => {
-  const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
-  const [isError, setIsError] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [error, setError] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
-  const [data, setData] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    setIsError(false);
-    setError(null);
-    wp.api.loadPromise.then(() => {
-      const settings = new wp.api.models.Settings();
-      settings.fetch().then(response => {
-        setData(prepareData(response[key]));
-        setIsLoading(false);
-      });
-    });
-  }, []);
-  const prepareData = data => {
-    let newData = data;
-    try {
-      newData = JSON.parse(data);
-    } catch (error) {
-      setIsError(true);
-      setError(error.message);
-    }
-    return newData;
-  };
-  return {
-    data,
-    isLoading,
-    isError,
-    error
-  };
+const isExist = value => {
+  if (value === undefined || value === null || value === '') {
+    return false;
+  }
+  if (Array.isArray(value) && value.length === 0) {
+    return false;
+  }
+  if (typeof value === 'object' && Object.keys(value).length === 0) {
+    return false;
+  }
+  if (typeof value === 'string' && value.trim() === '') {
+    return false;
+  }
+  if (typeof value === 'number' && value === 0) {
+    return false;
+  }
+  return true;
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useWPOptionQuery);
+const escapeHTML = (input = '') => {
+  if (!input) {
+    return '';
+  }
+
+  // Regular expression to match all HTML tags and their attributes
+  return input?.replace(/<([a-z][a-z0-9]*)\b([^>]*)>/gi, (match, tagName, attrs) => {
+    // List of allowed tags and their attributes
+    const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
+    const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
+
+    // If the tag is allowed, keep it, but sanitize its attributes
+    if (allowedTags.includes(tagName.toLowerCase())) {
+      // Process the tag's attributes
+      const sanitizedAttrs = attrs.replace(/([a-z0-9-]+)=["'][^"']*["']/gi, (attrMatch, attrName) => {
+        // Only keep allowed attributes
+        if (allowedAttrs.includes(attrName.toLowerCase())) {
+          return attrMatch; // Keep allowed attributes as they are
+        }
+        return ''; // Remove any other attributes
+      });
+      return `<${tagName}${sanitizedAttrs}>`;
+    }
+    return match?.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  });
+};
+
+/**
+ * Returns a URL that is safe for href, src or CSS url(), or null.
+ * Absolute URLs must use an allowed protocol; relative URLs (#section, ?query, /path, page.html) are kept as written.
+ */
+const sanitizeURL = (inputUrl, allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:']) => {
+  if (typeof inputUrl !== 'string') {
+    return null;
+  }
+
+  // Browsers ignore tabs/newlines inside URLs (java\nscript:), so drop control characters before checking
+  // eslint-disable-next-line no-control-regex
+  const value = inputUrl.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (!value) {
+    return null;
+  }
+  try {
+    // Absolute URL (https://…, javascript:…, mailto:…)
+    const url = new URL(value);
+    return allowedProtocols.includes(url.protocol) ? url.toString() : null;
+  } catch (err) {
+    // No scheme, so it resolves against the current page and can't be javascript:, data:, etc.
+    return value;
+  }
+};
+
+/**
+ * Returns a value that stays one CSS value: it can't end its declaration (;), its rule ({ }) or the
+ * <style> element it is printed in (< >), can't hide characters behind CSS escapes (\) or comment
+ * out what follows, and can't make the browser load anything. Control characters become spaces;
+ * numbers are kept; a value that would load a resource, and anything that is not a string, becomes ''.
+ * Images go through safeCSSUrl() in getCSS.js instead.
+ */
+const sanitizeCSSValue = value => {
+  if ('number' === typeof value) {
+    return Number.isFinite(value) ? String(value) : '';
+  }
+  if ('string' !== typeof value) {
+    return '';
+  }
+  const clean = value
+  // eslint-disable-next-line no-control-regex
+  .replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\/\*|\*\//g, '').replace(/[{}<>;\\]/g, '').trim();
+  return /(?:url|image|image-set|cross-fade|element|expression|paint)\s*\(|@import|javascript:/i.test(clean) ? '' : clean;
+};
+
+/**
+ * Keeps only simple inline markup, for HTML rendered with dangerouslySetInnerHTML.
+ *
+ * Allowed: b, strong, i, em, span, a and br, with class, target, rel, href (http, https, mailto, tel
+ * or relative) and, unless `style: false`, style. Any other element is removed together with its
+ * content, and any other attribute (onerror, onclick, src…) is dropped. Links that open a new tab
+ * get rel="noopener noreferrer".
+ *
+ * The input is parsed in an inert DOMParser document, so nothing in it runs or loads while it is
+ * cleaned.
+ *
+ * HTML from another server (api.bplugins.com, api.wordpress.org, the template server) must not go
+ * into dangerouslySetInnerHTML at all, even cleaned: render it with <SafeHTML> (Components/SafeHTML),
+ * which builds React elements instead.
+ */
+const sanitizeHTML = (input, {
+  style = true
+} = {}) => {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(String(input !== null && input !== void 0 ? input : ''), 'text/html');
+  const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
+  const allowedAttrs = ['href', 'target', 'rel', 'class', ...(style ? ['style'] : [])];
+  doc.body.querySelectorAll('*').forEach(node => {
+    // Remove disallowed tags
+    if (!allowedTags.includes(node.tagName.toLowerCase())) {
+      node.remove();
+      return;
+    }
+
+    // Loop through attributes and sanitize
+    [...node.attributes].forEach(attr => {
+      if (!allowedAttrs.includes(attr.name)) {
+        node.removeAttribute(attr.name);
+        return;
+      }
+      if (attr.name === 'href') {
+        const sanitizeHref = sanitizeURL(attr.value);
+        if (sanitizeHref) {
+          node.setAttribute('href', sanitizeHref);
+        } else {
+          node.removeAttribute('href');
+        }
+      }
+    });
+
+    // A new tab must not get a handle on this page (window.opener)
+    if ('_blank' === node.getAttribute('target')) {
+      const rel = new Set((node.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      node.setAttribute('rel', [...rel].join(' '));
+    }
+  });
+  return doc.body.innerHTML;
+};
+const sanitizeInput = input => {
+  return input.replace(/[<>]/g, '').replace(/javascript:/gi, '').replace(/on\w+=/gi, '').trim();
+};
+
+//-------- Sanitize SVG ----------//
+class SVGSanitizer {
+  constructor(options = {}) {
+    this.defaultOptions = {
+      allowedTags: ['svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan', 'defs', 'clipPath', 'mask', 'linearGradient', 'radialGradient', 'stop', 'style', 'title', 'desc'],
+      allowedAttributes: [
+      // Core
+      'id', 'class', 'style', 'transform', 'xmlns', 'xmlns:xlink', 'version', 'baseProfile', 'xml:space',
+      // Geometry
+      'd', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'x1', 'y1', 'x2', 'y2', 'viewBox', 'preserveAspectRatio', 'overflow',
+      // Paint
+      'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit', 'opacity', 'color', 'paint-order', 'vector-effect', 'shape-rendering', 'display', 'visibility',
+      // Clipping and masking
+      'clip-path', 'clip-rule', 'clipPathUnits', 'mask', 'maskUnits', 'maskContentUnits',
+      // Gradients
+      'offset', 'stop-color', 'stop-opacity', 'gradientUnits', 'gradientTransform', 'spreadMethod', 'fx', 'fy', 'fr',
+      // Text
+      'dx', 'dy', 'text-anchor', 'dominant-baseline', 'alignment-baseline', 'font-family', 'font-size', 'font-style', 'font-weight', 'letter-spacing', 'word-spacing', 'textLength', 'lengthAdjust',
+      // Accessibility
+      'role', 'focusable', 'aria-hidden', 'aria-label', 'aria-labelledby', 'aria-describedby'],
+      allowedProtocols: ['http', 'https', 'data'],
+      removeScripts: true,
+      removeEvents: true,
+      removeExternalResources: true,
+      sanitizeStyle: true
+    };
+    this.options = {
+      ...this.defaultOptions,
+      ...options
+    };
+
+    // The markup is parsed as XML, which is case sensitive, but the markup this
+    // output is injected into (innerHTML) is not. Names are therefore matched
+    // lower-cased, so `onLoad` is caught the same way `onload` is - it would
+    // otherwise survive here and turn back into a live handler in the page.
+    this.allowedTagSet = new Set(this.options.allowedTags.map(tag => tag.toLowerCase()));
+    this.allowedAttributeSet = new Set(this.options.allowedAttributes.map(attr => attr.toLowerCase()));
+  }
+  sanitize(svgString) {
+    if ('string' !== typeof svgString || '' === svgString.trim()) {
+      return '';
+    }
+    const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+    const root = doc.documentElement;
+
+    // Malformed markup does not throw: the parser hands back a <parsererror>
+    // tree, which would otherwise be serialised straight into the page.
+    if (!root || 'svg' !== root.localName.toLowerCase() || doc.getElementsByTagName('parsererror').length) {
+      return '';
+    }
+    this.removeScripts(doc);
+    this.sanitizeElements(doc);
+    return new XMLSerializer().serializeToString(doc.documentElement);
+  }
+
+  // Sanitize from a File object / URL
+  async sanitizeFile(file) {
+    const response = await fetch(file);
+    const svgText = await response.text();
+    return this.sanitize(`${svgText}`);
+  }
+  removeScripts(doc) {
+    if (!this.options.removeScripts) {
+      return;
+    }
+    Array.from(doc.querySelectorAll('*')).forEach(element => {
+      if (element.localName.toLowerCase().includes('script')) {
+        element.remove();
+      }
+    });
+  }
+  sanitizeElements(doc) {
+    Array.from(doc.querySelectorAll('*')).forEach(element => {
+      const tagName = element.localName.toLowerCase();
+      if (!this.allowedTagSet.has(tagName)) {
+        element.remove();
+        return;
+      }
+
+      // A <style> element's CSS is never seen by sanitizeAttributes().
+      if ('style' === tagName && this.options.sanitizeStyle) {
+        element.textContent = this.sanitizeCss(element.textContent);
+      }
+      this.sanitizeAttributes(element);
+    });
+  }
+  sanitizeAttributes(element) {
+    Array.from(element.attributes).forEach(attr => {
+      // The case-preserved name: removeAttribute() is case sensitive on an XML
+      // document, so removing by a lower-cased name silently does nothing.
+      const name = attr.name;
+      const lowerName = name.toLowerCase();
+      const value = attr.value;
+      if (this.options.removeEvents && lowerName.startsWith('on')) {
+        element.removeAttribute(name);
+        return;
+      }
+      if (this.options.removeExternalResources && ('href' === lowerName || lowerName.endsWith(':href')) && !this.isAllowedUrl(value)) {
+        element.removeAttribute(name);
+        return;
+      }
+      const baseName = lowerName.replace('xlink:', '');
+      if (!this.allowedAttributeSet.has(lowerName) && !this.allowedAttributeSet.has(baseName)) {
+        element.removeAttribute(name);
+        return;
+      }
+
+      // url() may only reference a fragment of this same document; anything
+      // else - fill, clip-path, mask, style - is an external reference.
+      if (this.options.removeExternalResources && this.hasExternalUrl(value)) {
+        element.removeAttribute(name);
+        return;
+      }
+      if ('style' === lowerName && this.options.sanitizeStyle) {
+        element.setAttribute(name, this.sanitizeCss(value));
+      }
+    });
+  }
+  hasExternalUrl(value) {
+    if ('string' !== typeof value || !/url\s*\(/i.test(value)) {
+      return false;
+    }
+    return Array.from(value.matchAll(/url\s*\(\s*['"]?([^'")]*)/gi)).some(([, target]) => !target.trim().startsWith('#'));
+  }
+  isAllowedUrl(url) {
+    const value = String(url || '').trim();
+    if (value.startsWith('#')) {
+      return true;
+    }
+    if (/^data:/i.test(value)) {
+      // Inline images only - never data:text/html and friends.
+      return this.options.allowedProtocols.includes('data') && /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(value);
+    }
+    try {
+      return this.options.allowedProtocols.includes(new URL(value).protocol.replace(':', ''));
+    } catch {
+      return false;
+    }
+  }
+  sanitizeCss(css) {
+    return String(css || '').replace(/expression\s*\(/gi, '').replace(/javascript:/gi, '').replace(/behavior\s*:/gi, '').replace(/binding\s*:/gi, '').replace(/@import[^;]*;?/gi, '').replace(/url\s*\(\s*(['"]?)(?!#)[^)]*\)/gi, 'none');
+  }
+}
+
+// Shared instance: rebuilding the allow lists on every render is wasted work,
+// and a render sink can run this hundreds of times on one page. Memoise the
+// result at the call site (useMemo on the raw markup) rather than re-sanitizing.
+const svgSanitizer = new SVGSanitizer();
+const sanitizeSVG = svg => svgSanitizer.sanitize(svg);
 
 /***/ }),
 
@@ -1700,7 +2253,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   desktopIcon: () => (/* binding */ desktopIcon),
 /* harmony export */   docsIcon: () => (/* binding */ docsIcon),
 /* harmony export */   externalIcon: () => (/* binding */ externalIcon),
-/* harmony export */   eyeIcon: () => (/* binding */ eyeIcon),
 /* harmony export */   filterIcon: () => (/* binding */ filterIcon),
 /* harmony export */   gearIcon: () => (/* binding */ gearIcon),
 /* harmony export */   gripIcon: () => (/* binding */ gripIcon),
@@ -1974,12 +2526,6 @@ const filterIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
 }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
   d: "M3.9 54.9C10.5 40.9 24.5 32 40 32l432 0c15.5 0 29.5 8.9 36.1 22.9s4.6 30.5-5.2 42.5L320 320.9 320 448c0 12.1-6.8 23.2-17.7 28.6s-23.8 4.3-33.5-3l-64-48c-8.1-6-12.8-15.5-12.8-25.6l0-79.1L9 97.3C-.7 85.4-2.8 68.8 3.9 54.9z"
 }));
-const eyeIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 640 640"
-}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-  d: "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z"
-}));
 
 /***/ }),
 
@@ -1997,13 +2543,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _bpl_tools_TemplateLibrary__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../bpl-tools/TemplateLibrary */ "../bpl-tools/TemplateLibrary/index.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/icons */ "./src/utils/icons.js");
-/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/data */ "./src/utils/data.js");
-
-
+/* harmony import */ var _bpl_tools_TemplateLibrary__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../bpl-tools/TemplateLibrary */ "../bpl-tools/TemplateLibrary/index.js");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/icons */ "./src/utils/icons.js");
+/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/data */ "./src/utils/data.js");
 
 
 
@@ -2017,12 +2559,14 @@ __webpack_require__.r(__webpack_exports__);
  * the endpoints it talks to — is passed in here, and the shared component owns
  * the rest of the behaviour.
  *
- * The nonce and the online-templates state arrive on `window.afaqTemplateLibrary`,
+ * The nonce and the connection state arrive on `window.afaqTemplateLibrary`,
  * printed alongside this script by Templates::enqueue().
  *
- * Online templates are off until an administrator switches them on with the
- * cloud button next to the library button. Until then the library only shows
- * the templates bundled with the plugin and never contacts the template server.
+ * The library opens on a Connect screen and requests nothing until an
+ * administrator clicks Connect (saved by the afaq_template_consent action).
+ * Editors are told that only an administrator can connect. The PHP endpoints
+ * refuse to list templates until then as well; Disconnect, at the bottom of
+ * the library's sidebar, brings the Connect screen back.
  *
  * Favourites has no action prop: the shared component builds that one from
  * `prefix` as `${prefix}_template_favorites`, which is why prefix has to stay
@@ -2031,61 +2575,29 @@ __webpack_require__.r(__webpack_exports__);
 const TemplateLibrary = () => {
   const {
     nonce = '',
-    remoteEnabled = false,
-    canManage = false
+    consent = {}
   } = window.afaqTemplateLibrary || {};
-  const [remote, setRemote] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(!!remoteEnabled);
-  const [saving, setSaving] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  // Remounts the library after the switch, so it fetches its lists again.
-  const [libraryKey, setLibraryKey] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
-  const toggleRemote = () => {
-    const enable = !remote;
-    if (enable) {
-      // eslint-disable-next-line no-alert
-      const ok = window.confirm((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load more templates from the bPlugins template library?\n\nThis connects to templates.bplugins.com and sends the template type, category and search text when you browse the library. You can switch it off again at any time.', 'faq-and-answers'));
-      if (!ok) {
-        return;
-      }
-    }
-    setSaving(true);
-    window.wp.ajax.post('afaq_template_remote', {
-      _wpnonce: nonce,
-      enabled: enable ? 1 : 0
-    }).done(() => {
-      setRemote(enable);
-      setLibraryKey(k => k + 1);
-    }).always(() => setSaving(false));
-  };
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "afaqTemplateLibraryWrap",
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '4px'
-    }
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_TemplateLibrary__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    key: libraryKey,
-    prefix: _utils_data__WEBPACK_IMPORTED_MODULE_5__.prefix,
-    logo: _utils_icons__WEBPACK_IMPORTED_MODULE_4__.pluginIcon,
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_TemplateLibrary__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    prefix: _utils_data__WEBPACK_IMPORTED_MODULE_3__.prefix,
+    logo: _utils_icons__WEBPACK_IMPORTED_MODULE_2__.pluginIcon,
     buttonLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('FAQ Template Library', 'faq-and-answers'),
     modalTitle: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Awesome FAQ Templates', 'faq-and-answers'),
     types: ['patterns'],
-    pricingUrl: _utils_data__WEBPACK_IMPORTED_MODULE_5__.pricingUrl,
+    pricingUrl: _utils_data__WEBPACK_IMPORTED_MODULE_3__.pricingUrl,
     ajaxActionMain: "afaq_templates_main",
     ajaxActionTemplates: "afaq_templates",
     ajaxActionImport: "afaq_template_import",
     ajaxActionCounts: "afaq_template_counts",
-    nonce: nonce
-  }), canManage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    icon: "cloud",
-    size: "compact",
-    isPressed: remote,
-    isBusy: saving,
-    disabled: saving,
-    onClick: toggleRemote,
-    label: remote ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Online templates are on (templates.bplugins.com). Click to switch off.', 'faq-and-answers') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Online templates are off. Click to load more templates from templates.bplugins.com.', 'faq-and-answers'),
-    showTooltip: true
-  }));
+    nonce: nonce,
+    consent: {
+      granted: !!consent.granted,
+      canGrant: !!consent.canGrant,
+      ajaxAction: 'afaq_template_consent',
+      host: 'templates.bplugins.com',
+      termsUrl: 'https://bplugins.com/terms-of-service/',
+      privacyUrl: 'https://bplugins.com/privacy-policy/'
+    }
+  });
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TemplateLibrary);
 

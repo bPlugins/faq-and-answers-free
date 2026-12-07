@@ -3,6 +3,11 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import ThemeSwitch from './Components/Common/themes/ThemeSwitch/ThemeSwitch';
 import { renderFaqSchema } from './Components/Frontend/Schema';
+import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
+
+// A chosen Google Font loads only while an administrator has turned Google
+// Fonts on; the flag is printed before this script by faq-and-answers-block.php.
+setGoogleFonts('undefined' !== typeof afaqgooglefonts && true === afaqgooglefonts);
 
 /**
  * Mount the generated <style> tag and the theme for one block.

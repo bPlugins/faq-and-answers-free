@@ -1,0 +1,1912 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"X-Generator: babel-plugin-makepot\n"
+
+#: ../bpl-tools/Admin/Blocks/Block.js:26
+#: ../bpl-tools/TemplateLibrary/Components/Templates.js:166
+msgid "Get Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/Block.js:41
+#: ../bpl-tools/Admin/FeatureCompare/index.js:229
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:83
+msgid "Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/Block.js:43
+msgid "Required"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:140
+msgid "Search..."
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:146
+msgid "Activate All"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:150
+msgid "Deactivate All"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:156
+msgid "No blocks found matching your search..."
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:28
+msgid "All Blocks"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:46
+#: ../bpl-tools/Components/Loading/Loading.js:16
+msgid "Loading..."
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:49
+msgid "Saved successfully!"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:53
+msgid "Failed to save"
+msgstr ""
+
+#: ../bpl-tools/Admin/Blocks/index.js:91
+msgid "Saving changes..."
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:101
+#. 1: Number of demos, 2: Demo category name.
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/Demos/index.js:110
+#. %d: Number of demos. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/Demos/index.js:117
+#. %d: Number of demos.
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/Demos/index.js:124
+msgid "Live Demos"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:127
+#. %s: Plugin name.
+msgid "See the %s in action"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:130
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:139
+msgid "Search demos…"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:142
+#: ../bpl-tools/Admin/OurPlugins/index.js:238
+msgid "Clear search"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:156
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:81
+msgid "All"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:168
+msgid "No demos found"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:169
+msgid "Try a different search or category."
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:190
+msgid "Open demo"
+msgstr ""
+
+#: ../bpl-tools/Admin/Demos/index.js:92
+#. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:111
+msgid "Compare"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:112
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:116
+msgid "Ready to unlock everything?"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:117
+msgid ""
+"Upgrade to Pro and get every feature, future updates, and priority support "
+"— backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:118
+msgid "Get Pro now →"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:130
+msgid "See exactly what unlocks when you upgrade."
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:133
+#. %d: Number of Pro-only features.
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:156
+#: ../bpl-tools/Admin/Pricing/index.js:126
+#. %d: Annual savings percentage.
+msgid "Save %d%%"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:169
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:170
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:184
+msgid "forever"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:193
+msgid "You Already Have It"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:199
+msgid "Get Pro →"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:208
+msgid "Feature breakdown"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:214
+msgid "Filter features…"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:218
+msgid "Clear filter"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:226
+msgid "Feature"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:229
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:82
+msgid "Free"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:238
+msgid "No features match your search."
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:247
+msgid "Pro only"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:252
+msgid "Included"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:252
+msgid "Not included"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:51
+#: ../bpl-tools/Admin/Pricing/index.js:87
+msgid "Monthly"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:51
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:52
+#: ../bpl-tools/Admin/Pricing/index.js:88
+msgid "Yearly"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:52
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:53
+#: ../bpl-tools/Admin/Pricing/index.js:89
+msgid "Lifetime"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:53
+msgid "one-time"
+msgstr ""
+
+#: ../bpl-tools/Admin/FeatureCompare/index.js:65
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: ../bpl-tools/Admin/Header/index.js:40
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: ../bpl-tools/Admin/Header/index.js:48
+msgid "Toggle navigation"
+msgstr ""
+
+#: ../bpl-tools/Admin/Header/index.js:65
+msgid "Our Plugins"
+msgstr ""
+
+#: ../bpl-tools/Admin/Header/index.js:70
+msgid "Upgrade Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:112
+msgid "Activated"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:113
+msgid "Activate"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:114
+msgid "Activating…"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:115
+msgid "Installing…"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:116
+msgid "Failed"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:117
+msgid "Install & Activate"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:137
+msgid "Active"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:215
+msgid "Fetching plugins from the WordPress directory…"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:221
+msgid "Made by bPlugins"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:222
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:223
+msgid ""
+"Hand-crafted WordPress plugins built with the same care and quality. "
+"Install any of them with a single click."
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:234
+msgid "Search plugins…"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:241
+msgid "Sort by"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:245
+msgid "Popular"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:246
+msgid "Top Rated"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:247
+msgid "A–Z"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:268
+#. %d: Number of plugins. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:273
+#. %d: Number of plugins.
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:286
+msgid "No plugins match"
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:287
+msgid "Try a different keyword."
+msgstr ""
+
+#: ../bpl-tools/Admin/OurPlugins/index.js:60
+#. %s: Plugin rating, e.g. 4.5.
+msgid "%s out of 5"
+msgstr ""
+
+#: ../bpl-tools/Admin/Overview/VideoPlayer.js:21
+msgid "Video"
+msgstr ""
+
+#: ../bpl-tools/Admin/Overview/VideoPlayer.js:257
+msgid "Your browser does not support the video tag."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:104
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:133
+msgid "Pricing"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:134
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:135
+msgid ""
+"Same powerful features on every plan — just choose how many sites you need. "
+"Upgrade or downgrade any time."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:139
+msgid "Same on every plan"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:140
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:141
+msgid ""
+"Every feature is available on every license tier. The only difference is "
+"how many sites you can activate the plugin on."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:145
+msgid "14 days money back"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:145
+msgid "Risk-free purchase"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:146
+msgid "Lifetime updates"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:146
+msgid "Plugins updates"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:146
+msgid "On every plan"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:147
+msgid "Priority support"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:147
+msgid "Get help when you need it"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:148
+msgid "Secure checkout"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:148
+msgid "Powered by Freemius"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:153
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:154
+msgid ""
+"Yes - you can upgrade any time from your account. We prorate the difference "
+"automatically."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:157
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:158
+msgid ""
+"Yes, a lifetime license holds lifetime updates and never expires, ensuring "
+"you always have access to the latest features and bug fixes without "
+"recurring fees."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:160
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:161
+msgid ""
+"The plugin keeps working forever. You only lose access to premium features, "
+"updates and premium support unless you renew."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:164
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:165
+msgid ""
+"Absolutely. Every plan is backed by a 14 days no-questions-asked money-back "
+"guarantee."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:205
+msgid "Unlimited Sites"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:206
+msgid "Single Site"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:208
+#. %d: Number of sites.
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:212
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:213
+msgid "For solo creators"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:213
+msgid "For freelancers"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:216
+msgid "Most Popular"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:232
+#. %s: Price per site.
+msgid "≈ $%s per site"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:235
+msgid "Use on every site you build."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:239
+#. %s: Monthly equivalent price.
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:243
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:244
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:260
+msgid "No plans available right now."
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:294
+msgid "Frequently asked questions"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:38
+msgid "/mo"
+msgstr ""
+
+#: ../bpl-tools/Admin/Pricing/index.js:39
+msgid "/yr"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:107
+msgid "Danger Zone"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:111
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:114
+#. %s: Plugin name.
+msgid ""
+"When enabled, every piece of %s data is wiped from your database the moment "
+"the plugin is uninstalled."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:121
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:132
+msgid ""
+"This action cannot be undone. Deactivating the plugin alone is "
+"non-destructive — your data is only deleted when you also click \"Delete\" "
+"on the plugins screen."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:144
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:150
+msgid "Deletion is ON"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:150
+msgid "Deletion is OFF"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:151
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:151
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:155
+#: src/Admin/Component/GoogleFontsSetting.js:65
+msgid "Saving…"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:162
+msgid "Dismiss"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:173
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:174
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:131
+msgid "Close"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:180
+msgid ""
+"Switching this on means that the next time this plugin is uninstalled, all "
+"data, configurations, and settings will be permanently removed from your "
+"database."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:184
+msgid ""
+"There is no recovery once data is deleted. Make sure you have a recent "
+"backup."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:190
+#. Keep <code>DELETE</code> untranslated, the user has to type that exact word.
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:205
+msgid "Cancel"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:213
+msgid "Enable deletion"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:42
+#: src/Admin/Component/GoogleFontsSetting.js:29
+msgid "Failed to save setting."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:46
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:47
+msgid "Plugin settings and options"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:48
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:49
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:50
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:75
+msgid "Settings"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:76
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:79
+#. %s: Plugin name.
+msgid ""
+"Control how %s behaves on your site. Destructive options live in their own "
+"clearly-marked zone."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:90
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:90
+msgid "Your data is protected"
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:93
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: ../bpl-tools/Admin/Settings/index.js:94
+msgid ""
+"Even if you deactivate or uninstall the plugin, your settings and data stay "
+"intact."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Changelog/index.js:36
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:106
+msgid "Watch Tutorial"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:41
+msgid "Getting Started"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:42
+msgid ""
+"Pick how you'd like to start with the plugin - the steps below adapt to "
+"your workflow."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:86
+#. %s: Getting started tab label.
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:88
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:89
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/GettingStarted/index.js:93
+msgid "Read Documentation →"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:18
+msgid "Need any Assistance?"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:19
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:21
+msgid "Contact Support"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:25
+msgid "Join Our Community"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:26
+msgid ""
+"Get tutorials, plugin updates, feature announcements, and support from "
+"other WordPress users."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:28
+msgid "Join Now →"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:31
+msgid "Request a Feature"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:32
+msgid ""
+"Have an idea that would make this plugin even better? Let us know, we love "
+"hearing from you."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:34
+msgid "Submit Request →"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:37
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:38
+msgid ""
+"We're a small team pouring our heart into this plugin, your honest review "
+"keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Info/index.js:40
+msgid "Leave a Review"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:100
+msgid "Read Documentation"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:110
+msgid "View Demos"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:115
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:29
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:122
+msgid "Close video"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:133
+#. %s: Plugin name.
+msgid "%s walkthrough"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:39
+msgid "Plugin active"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:44
+msgid "Pro Plan"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:44
+msgid "Free Plan"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:52
+#. %s: Plugin name.
+msgid "Welcome to %s"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:60
+#. %s: Current user's first name.
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:70
+msgid "Play product walkthrough"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/Overview/index.js:74
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:24
+#. %s: Plugin name.
+msgid "Go %s Pro & Unlock More!"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:35
+msgid "View Pricing Plan"
+msgstr ""
+
+#: ../bpl-tools/Admin/Welcome/ProAds/index.js:41
+#. %s: Plugin name.
+msgid "%s Pro features"
+msgstr ""
+
+#: ../bpl-tools/Components/BButtonGroup/BButtonGroup.js:102
+#. %d: Button number.
+msgid "Button %d"
+msgstr ""
+
+#: ../bpl-tools/Components/BButtonGroup/BButtonGroup.js:29
+msgid "Button Group"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:100
+msgid "Repeat:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:106
+msgid "Size:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:111
+msgid "Overlay Color:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:113
+msgid "Clear"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:28
+#: src/Components/Backend/Settings/Style/Style.js:374
+msgid "Background"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:61
+msgid "Type:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:77
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:151
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:84
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:56
+msgid "Color:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:84
+#: ../bpl-tools/Components/Background/options.js:6
+msgid "Image"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:88
+msgid "Position"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/Background.js:94
+msgid "Attachment:"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:11
+msgid "Initial"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:12
+#: ../bpl-tools/utils/options.js:86
+msgid "Scroll"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:13
+msgid "Fixed"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:14
+msgid "Local"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:19
+msgid "No Repeat"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:20
+msgid "Repeat"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:21
+msgid "Repeat X"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:22
+msgid "Repeat Y"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:26
+#: ../bpl-tools/Components/Typography/options.js:17
+#: ../bpl-tools/utils/options.js:82
+msgid "Default"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:27
+msgid "Cover"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:28
+#: ../bpl-tools/utils/options.js:83
+msgid "Auto"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:29
+msgid "Contain"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:4
+#: ../bpl-tools/utils/options.js:77
+msgid "Solid"
+msgstr ""
+
+#: ../bpl-tools/Components/Background/options.js:5
+#: ../bpl-tools/utils/options.js:78
+msgid "Gradient"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:162
+msgid "Reset"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:67
+msgid "Palette"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:68
+msgid "Custom"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:72
+msgid "Global Colors"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:73
+msgid "Customize"
+msgstr ""
+
+#: ../bpl-tools/Components/ColorControl/ColorControl.js:75
+msgid "Theme Colors"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:20
+msgid "Border:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:61
+msgid "Top-left"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:62
+msgid "Top-right"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:63
+msgid "Bottom-right"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:64
+msgid "Bottom-left"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:74
+msgid "Width:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:79
+msgid "Style:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:87
+msgid "Sides:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js:93
+msgid "Radius:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:22
+msgid "Image:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:33
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:211
+msgid "Upload"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:35
+msgid "Replace"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:36
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:112
+#: ../bpl-tools/Components/ItemsPanel/Sortable.js:165
+msgid "Remove"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:60
+msgid "Alt Text (Alternative Text):"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:65
+msgid "Select Size:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:73
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:243
+msgid "Edit Image:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js:86
+msgid " Image:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:18
+msgid "Shadow"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:36
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:41
+msgid "Vertical Offset:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:46
+msgid "Blur:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:49
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:52
+msgid "Spreed:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js:58
+msgid "Shadow Inset?"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:101
+msgid "Top Bottom:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:103
+msgid "Left Right:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:107
+msgid "Top:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:109
+msgid "Right:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:111
+msgid "Bottom:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:113
+msgid "Left:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:18
+msgid "Space:"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:78
+msgid "Vertical, Horizontal"
+msgstr ""
+
+#: ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js:84
+msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:129
+msgid "All Icons"
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:244
+msgid "Icon Library"
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:263
+msgid "Filter by name..."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:269
+msgid "Could not load the icons. Please close and reopen the library to try again."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:273
+msgid "Loading icons..."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:279
+msgid "No icons found matching your search."
+msgstr ""
+
+#: ../bpl-tools/Components/IconLibrary/IconLibrary.js:318
+msgid "Insert"
+msgstr ""
+
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:107
+#: ../bpl-tools/Components/ItemsPanel/Sortable.js:163
+msgid "Duplicate"
+msgstr ""
+
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:31
+msgid "Item"
+msgstr ""
+
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:86
+#. 1: Item label, e.g. Card. 2: Item number.
+msgid "%1$s %2$d:"
+msgstr ""
+
+#: ../bpl-tools/Components/ItemsPanel/ItemsPanel.js:98
+#. %s: Item label, e.g. Slide.
+msgid "Add New %s"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:112
+msgid "Choose"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:200
+msgid "Paste or type a image URL"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:204
+#. %s: Media type name, e.g. image.
+msgid "Upload %s"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:205
+#. 1: Media type name, e.g. image.
+msgid "Upload a %1$s or paste/write %1$s url to get started."
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:216
+msgid "Or"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:219
+msgid "URL"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:228
+msgid "Apply"
+msgstr ""
+
+#: ../bpl-tools/Components/MediaControl/MediaControl.js:64
+msgid "Enter URL"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/GoogleFonts.js:35
+msgid "Google Fonts are off."
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/GoogleFonts.js:36
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/GoogleFonts.js:38
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/GoogleFonts.js:39
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:103
+msgid "Load Google Font"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:105
+msgid "Weight:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:112
+msgid "Font Size:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:121
+msgid "Font Style:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:128
+msgid "Text Transform:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:134
+msgid "Text Decoration:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:141
+msgid "Line Height:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:147
+msgid "Letter Spacing:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:28
+msgid "Typography:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:80
+msgid "Font Family:"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/Typography.js:85
+msgid "Search Font"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:11
+msgid "Capitalize"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:12
+msgid "Uppercase"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:13
+msgid "Lowercase"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:18
+msgid "Underline"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:19
+msgid "Overline"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:20
+msgid "Line Through"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:21
+#: ../bpl-tools/utils/options.js:90
+msgid "None"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:4
+#: ../bpl-tools/utils/options.js:4
+msgid "Normal"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:5
+msgid "Italic"
+msgstr ""
+
+#: ../bpl-tools/Components/Typography/options.js:6
+msgid "Oblique"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:32
+msgid "Plugin name and version"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:33
+msgid "Template type, category and results page"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:34
+msgid "Your search keywords"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:35
+msgid "Templates you import or favorite"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:35
+msgid "Only with usage tracking"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:36
+msgid "Thumbnails, loaded in your browser"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:36
+msgid "The server sees your IP address, as any website does."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:44
+msgid "Connect to the Template Library"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:48
+#. %s: The template server's host name.
+msgid ""
+"Ready-made templates are loaded from %s, a service run by bPlugins. Nothing "
+"is sent to it until you connect."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:55
+msgid "Shared while you browse"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:71
+msgid "Never shared:"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:71
+msgid "your site address or any of your content."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:79
+msgid "Connect"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:82
+msgid "You can disconnect at any time from the bottom of the library's sidebar."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:84
+msgid "Only an administrator can connect the Template Library."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:90
+msgid "Terms of service"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Consent.js:92
+msgid "Privacy policy"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:147
+msgid "Filters & Categories"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:160
+msgid "Load More"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:47
+#: ../bpl-tools/TemplateLibrary/index.js:40
+msgid "Templates Library"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:72
+msgid "Patterns"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:72
+msgid "Pages"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Modal.js:80
+msgid "Favorites"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:109
+msgid "Search templates…"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:124
+msgid "Categories"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:148
+#. %s: The template server's host name.
+msgid "Templates load from %s."
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Sidebar.js:152
+msgid "Disconnect"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Templates.js:133
+msgid "Remove from favorites"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Templates.js:133
+msgid "Add to favorites"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Templates.js:163
+msgid "Import"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/Components/Templates.js:177
+msgid "No Templates Found!!"
+msgstr ""
+
+#: ../bpl-tools/TemplateLibrary/index.js:100
+msgid "Could not save your choice. Please try again."
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:10
+msgid "Dashed"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:100
+msgid "Flip Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:101
+msgid "Flip Up"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:102
+msgid "Flip Down"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:103
+msgid "Zoom In"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:104
+msgid "Zoom In Up"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:105
+msgid "Zoom In Down"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:106
+msgid "Zoom In Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:107
+msgid "Zoom In Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:108
+msgid "Zoom Out"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:109
+msgid "Zoom Out Up"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:11
+msgid "Dotted"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:110
+msgid "Zoom Out Down"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:111
+msgid "Zoom Out Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:112
+msgid "Zoom Out Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:12
+msgid "Double"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:13
+msgid "Groove"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:14
+msgid "Inset"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:15
+msgid "Outset"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:16
+msgid "Ridge"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:27
+msgid "All Sides"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:28
+msgid "Top"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:29
+#: src/Components/Backend/Settings/Style/Style.js:183
+msgid "Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:30
+msgid "Bottom"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:31
+#: src/Components/Backend/Settings/Style/Style.js:181
+msgid "Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:32
+msgid "Top Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:33
+msgid "Top Bottom"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:34
+msgid "Top Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:35
+msgid "Top Right Bottom"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:36
+msgid "Top Right Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:37
+msgid "Top Bottom Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:38
+msgid "Right Bottom"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:39
+msgid "Right Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:40
+msgid "Right Bottom Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:41
+msgid "Bottom Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:46
+msgid "Rose Pink"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:5
+msgid "Hover"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:51
+msgid "Sky Blue"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:56
+msgid "Sunset Orange"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:61
+msgid "Emerald Green"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:66
+msgid "Lavender Red"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:71
+msgid "Violet Purple"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:84
+msgid "Hidden"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:85
+msgid "Visible"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:91
+msgid "Fade Up"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:92
+msgid "Fade Down"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:93
+msgid "Fade Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:94
+msgid "Fade Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:95
+msgid "Fade Up Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:96
+msgid "Fade Up Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:97
+msgid "Fade Down Left"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:98
+msgid "Fade Down Right"
+msgstr ""
+
+#: ../bpl-tools/utils/options.js:99
+msgid "Flip Left"
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:46
+msgid ""
+"Load the fonts chosen in the FAQ block's Typography settings from Google "
+"Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is on, the "
+"browser of everyone who views a page with such a block, in the editor and "
+"on your site, requests the font from Google, which receives their IP "
+"address and browser details. While it is off, nothing is requested from "
+"Google and a chosen font shows only if your theme or the visitor's device "
+"has it."
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:53
+msgid "Load Google Fonts"
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:58
+msgid "On"
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:58
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:60
+msgid "Fonts chosen in the FAQ block load from Google."
+msgstr ""
+
+#: src/Admin/Component/GoogleFontsSetting.js:61
+msgid "Nothing is loaded from Google."
+msgstr ""
+
+#: src/Admin/utils/data.js:522
+msgid "Advanced FAQ Categories , Search & Filtering."
+msgstr ""
+
+#: src/Admin/utils/data.js:523
+msgid "100+ Ready Pages Template library"
+msgstr ""
+
+#: src/Admin/utils/data.js:524
+msgid "FAQ Schema Rich Results – Improve SEO & Search Visibility."
+msgstr ""
+
+#: src/Admin/utils/data.js:525
+msgid "Analytics dashboard to track user interactions and popular questions."
+msgstr ""
+
+#: src/Admin/utils/data.js:526
+msgid "Advanced Classic Editor Support for Answers."
+msgstr ""
+
+#: src/Admin/utils/data.js:527
+msgid "WooCommerce Product FAQ Integration."
+msgstr ""
+
+#: src/Admin/utils/data.js:528
+msgid "AI-Powered WooCommerce Product FAQ Builder."
+msgstr ""
+
+#: src/Admin/utils/data.js:529
+msgid "Ask AI Block & Ask AI Dashboard."
+msgstr ""
+
+#: src/Admin/utils/data.js:530
+msgid ""
+"FAQ Form Block - Allow visitors to submit questions directly from the front "
+"end with custom form fields and submission management."
+msgstr ""
+
+#: src/Admin/utils/data.js:531
+msgid "FAQ Image Block - Display FAQs with images and media."
+msgstr ""
+
+#: src/Admin/utils/data.js:532
+msgid ""
+"FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ "
+"categories and smooth seamless switching."
+msgstr ""
+
+#: src/Admin/utils/data.js:533
+msgid "FAQ Post - Display FAQs from WordPress posts or custom post types."
+msgstr ""
+
+#: src/Admin/utils/data.js:534
+msgid "Nested FAQ Block & Advanced Settings Panel."
+msgstr ""
+
+#: src/Admin/utils/data.js:535
+msgid ""
+"AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically "
+"customize layout designs, colors, and backgrounds using custom prompts)."
+msgstr ""
+
+#: src/Admin/utils/data.js:536
+msgid ""
+"Global Product FAQs - Write a product FAQ once and show it on all "
+"WooCommerce products, a category, a tag or selected products."
+msgstr ""
+
+#: src/Admin/utils/data.js:537
+msgid ""
+"Tabbed FAQ Block - FAQs grouped under tabs with one to five columns, three "
+"designs and FAQPage schema."
+msgstr ""
+
+#: src/Admin/utils/data.js:538
+msgid "Interactive FAQ Block - Fourteen interactive FAQ section patterns."
+msgstr ""
+
+#: src/Admin/utils/data.js:539
+msgid "Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block."
+msgstr ""
+
+#: src/Admin/utils/data.js:821
+msgid "All FAQs (the Awesome FAQ post type) and their revisions"
+msgstr ""
+
+#: src/Admin/utils/data.js:822
+msgid ""
+"Plugin settings: Google Fonts, Template Library connection and disabled "
+"blocks"
+msgstr ""
+
+#: src/Admin/utils/data.js:823
+msgid "Favorite templates and cached template lists"
+msgstr ""
+
+#: src/Components/Backend/FrontendShortCode.js:103
+msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+#: src/Components/Backend/FrontendShortCode.js:26
+#: src/shortcode/shortcode.js:9
+msgid "Copied Successfully!"
+msgstr ""
+
+#: src/Components/Backend/FrontendShortCode.js:70
+#: src/shortcode/shortcode.js:11
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: src/Components/Backend/Settings/FaqItemPanel/FaqItemPanel.js:61
+msgid "Classic Editor For Answer setting is available in the Premium version."
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:25
+msgid "Theme Switch"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:29
+msgid "Theme"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:47
+msgid "Max FAQ Items for Schema setting is available in the Premium version."
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:53
+msgid "FAQ Item"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/General.js:74
+msgid "FAQ Icon"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:10
+msgid "Analytics Dashboard for Questions & Clicks"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:11
+msgid "WooCommerce Product FAQ + AI Generator"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:16
+msgid "PRO"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:18
+msgid "Unlock Awesome FAQ Pro"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:8
+msgid "Premium FAQ Themes & Layouts"
+msgstr ""
+
+#: src/Components/Backend/Settings/General/ProFeaturesCard.js:9
+msgid "AI-Powered FAQ Builder (Q&A, Layouts & Designs)"
+msgstr ""
+
+#: src/Components/Backend/Settings/Settings.js:39
+#: src/utils/panel/ThemeSwitcher.js:10
+msgid "More Themes"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:130
+msgid "Title  Align"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:179
+msgid "subTitle  Align"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:182
+msgid "Center"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:211
+msgid "Category Style"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:230
+msgid "button Background"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:277
+msgid "Question Style"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:315
+msgid "Answer Style"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:356
+msgid "Icon Style"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:42
+msgid "Layout Design"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:43
+msgid "Column"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:52
+msgid "Row Gap"
+msgstr ""
+
+#: src/Components/Backend/Settings/Style/Style.js:60
+msgid "Column Gap"
+msgstr ""
+
+#: src/template-library/TemplateLibrary.js:35
+msgid "FAQ Template Library"
+msgstr ""
+
+#: src/template-library/TemplateLibrary.js:36
+msgid "Awesome FAQ Templates"
+msgstr ""
+
+#: src/utils/options.js:4
+msgid "General"
+msgstr ""
+
+#: src/utils/options.js:5
+msgid "Style"
+msgstr ""

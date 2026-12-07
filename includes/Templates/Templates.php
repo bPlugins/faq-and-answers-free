@@ -43,24 +43,22 @@ class Templates {
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
 	/**
-	 * Option that turns on the online templates. Off unless an administrator
-	 * switches it on, so nothing is sent to the template server without
-	 * consent; the library then shows only the templates bundled here.
-	 */
-	const REMOTE_OPTION = 'afaq_remote_templates';
-
-	/**
-	 * Whether the online templates may be loaded from the template server.
+	 * Whether an administrator has connected the Template Library.
+	 *
+	 * Stored as `template_consent` in the plugin's options array (see
+	 * AFAQ_Options). Off by default: the library opens on a Connect screen and
+	 * nothing is requested, from the browser or from this server, until an
+	 * administrator clicks Connect.
 	 *
 	 * @return bool
 	 */
-	public static function remote_enabled() {
-		return (bool) get_option(self::REMOTE_OPTION, false);
+	public static function has_consent() {
+		return \AFAQ_Options::get('template_consent');
 	}
 
 	public function __construct() {
 		add_action('enqueue_block_editor_assets', [$this, 'enqueue']);
-		add_action('wp_ajax_afaq_template_remote', [$this, 'template_remote']);
+		add_action('wp_ajax_afaq_template_consent', [$this, 'template_consent']);
 		add_action('wp_ajax_afaq_templates_main', [$this, 'templates_main']);
 		add_action('wp_ajax_afaq_templates', [$this, 'templates']);
 		add_action('wp_ajax_afaq_template_import', [$this, 'template_import']);
@@ -118,15 +116,31 @@ class Templates {
 			'faa-template-library',
 			'window.afaqTemplateLibrary = ' . wp_json_encode(
 				[
-					'nonce'         => wp_create_nonce(self::NONCE),
-					'remoteEnabled' => self::remote_enabled(),
-					'canManage'     => current_user_can('manage_options'),
+					'nonce'   => wp_create_nonce(self::NONCE),
+					'consent' => [
+						'granted'  => self::has_consent(),
+						'canGrant' => current_user_can('manage_options'),
+					],
 				]
 			) . ';',
 			'before'
 		);
 
 		wp_set_script_translations('faa-template-library', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+	}
+
+	/**
+	 * Refuse while the library is not connected.
+	 *
+	 * Called first by every endpoint that lists templates, so nothing is read
+	 * or requested before an administrator has clicked Connect.
+	 *
+	 * @return void
+	 */
+	private function require_consent() {
+		if (!self::has_consent()) {
+			wp_send_json_error(__('The Template Library is not connected.', 'faq-and-answers'));
+		}
 	}
 
 	/**
@@ -172,7 +186,7 @@ class Templates {
 	private function remote($path, array $query = []) {
 		// No consent, no request: callers treat null as "server unavailable"
 		// and answer with the bundled templates alone.
-		if (!self::remote_enabled()) {
+		if (!self::has_consent()) {
 			return null;
 		}
 
@@ -185,7 +199,15 @@ class Templates {
 			return $this->without_pro($cached);
 		}
 
-		$response = wp_remote_get($url, ['timeout' => 12]);
+		// WordPress puts the site URL in its default User-Agent; this one
+		// names only the plugin and its version.
+		$response = wp_remote_get(
+			$url,
+			[
+				'timeout'    => 12,
+				'user-agent' => 'AwesomeFAQ/' . AFAQ_VERSION,
+			]
+		);
 
 		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
 			// Remembered briefly so a server that is down is not asked again on
@@ -236,25 +258,26 @@ class Templates {
 	/* --------------------------------------------------------- endpoints */
 
 	/**
-	 * Switch the online templates on or off.
+	 * Connect (allow=1) or disconnect (allow=0) the Template Library.
 	 *
+	 * Sent by the library's Connect screen and its Disconnect link.
 	 * Administrators only: it decides whether this site talks to the template
 	 * server at all.
 	 *
 	 * @return void
 	 */
-	public function template_remote() {
-		$this->guard();
+	public function template_consent() {
+		check_ajax_referer(self::NONCE, '_wpnonce');
 
 		if (!current_user_can('manage_options')) {
-			wp_send_json_error('Insufficient Permissions');
+			wp_send_json_error(__('Insufficient Permissions', 'faq-and-answers'));
 		}
 
-		$enabled = rest_sanitize_boolean(wp_unslash($_POST['enabled'] ?? false)); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() checks the nonce; rest_sanitize_boolean() sanitizes.
+		$allow = '1' === sanitize_text_field(wp_unslash($_POST['allow'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_ajax_referer() above.
 
-		update_option(self::REMOTE_OPTION, $enabled ? 1 : 0, false);
+		\AFAQ_Options::set('template_consent', $allow);
 
-		wp_send_json_success(['enabled' => $enabled]);
+		wp_send_json_success(['granted' => self::has_consent()]);
 	}
 
 	/**
@@ -263,6 +286,7 @@ class Templates {
 	 * @return void
 	 */
 	public function templates_main() {
+		$this->require_consent();
 		$this->guard();
 
 		$type        = $this->requested_type();
@@ -340,6 +364,7 @@ class Templates {
 	 * @return void
 	 */
 	public function templates() {
+		$this->require_consent();
 		$this->guard();
 
 		$type     = $this->requested_type();
@@ -410,6 +435,7 @@ class Templates {
 	 * @return void
 	 */
 	public function template_counts() {
+		$this->require_consent();
 		$this->guard();
 
 		wp_send_json_success($this->all_counts($this->requested_type()));
@@ -471,6 +497,9 @@ class Templates {
 	 * @return void
 	 */
 	public function template_import() {
+		// Importing can download a template's images from other servers, so it
+		// waits for the connection like the listing endpoints.
+		$this->require_consent();
 		$this->guard();
 
 		try {

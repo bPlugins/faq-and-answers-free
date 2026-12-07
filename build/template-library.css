@@ -54,8 +54,7 @@
 .bPlTemplatesModal {
   width: 100%;
   height: 100dvh;
-  -webkit-backdrop-filter: blur(4px);
-          backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   background: rgba(15, 23, 41, 0.5490196078);
   display: flex;
   align-items: center;
@@ -87,7 +86,7 @@
 }
 .bPlTemplatesModal .modalContainer {
   width: 90vw;
-  height: 80vh;
+  height: 90vh;
   border-radius: 16px;
   box-shadow: 0 24px 70px rgba(15, 23, 41, 0.35);
   background: #fff;
@@ -237,6 +236,29 @@
   border-right: 1px solid #e6e9f2;
   background: #fcfdff;
   overflow: hidden;
+}
+.bPlTemplatesModal .modalBodySidebar .sidebarService {
+  flex: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e6e9f2;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #64748b;
+}
+.bPlTemplatesModal .modalBodySidebar .sidebarService button {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bpl-template-primary-color, #146ef5);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bPlTemplatesModal .modalBodySidebar .sidebarService button:disabled {
+  cursor: default;
+  opacity: 0.6;
 }
 .bPlTemplatesModal .modalBodySidebar .sidebarSearch {
   position: relative;
@@ -478,6 +500,247 @@
   font-weight: 500;
   color: #64748b;
 }
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  border: 1px solid #e6e9f2;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 41, 0.04), 0 16px 40px -16px rgba(15, 23, 41, 0.16);
+  overflow: hidden;
+  color: #0f1729;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #64748b;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentHead {
+  padding: 32px 36px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.07) 0%, rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0) 100%);
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentHead h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #0f1729;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentHead p {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 13.5px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--bpl-template-primary-color, #146ef5), var(--bpl-template-primary-dark-color, #0b53c7));
+  box-shadow: 0 0 0 6px rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.08), 0 8px 18px -6px rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.5);
+  color: #fff;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBadge svg {
+  width: 24px;
+  height: 24px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 28px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentList {
+  border: 1px solid #e6e9f2;
+  border-radius: 12px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentList h3 {
+  margin: 0;
+  padding: 12px 16px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentList ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 16px;
+  border-top: 1px solid #e6e9f2;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentItemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.08);
+  color: var(--bpl-template-primary-color, #146ef5);
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentItemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentItemLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #0f1729;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentItemNote {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #64748b;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentTag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.1);
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentNever {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid rgba(21, 128, 61, 0.18);
+  border-radius: 12px;
+  background: rgba(21, 128, 61, 0.06);
+  color: #15803d;
+  line-height: 1.45;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentNever svg {
+  width: 18px;
+  height: 18px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentNever strong {
+  font-weight: 600;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 28px 26px;
+  text-align: center;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 260px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bpl-template-primary-color, #146ef5);
+  box-shadow: 0 6px 16px -6px rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBtn:hover:not(:disabled) {
+  background: var(--bpl-template-primary-dark-color, #0b53c7);
+  box-shadow: 0 10px 22px -8px rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.7);
+  transform: translateY(-1px);
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBtn:focus-visible {
+  outline: 2px solid var(--bpl-template-primary-color, #146ef5);
+  outline-offset: 3px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBtn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBtn .bPlSpinner {
+  margin: 0;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentNote.isLocked {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(180, 83, 9, 0.08);
+  color: #b45309;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentError {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(204, 24, 24, 0.25);
+  border-radius: 8px;
+  background: rgba(204, 24, 24, 0.06);
+  box-sizing: border-box;
+  color: #cc1818;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentLinks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-top: 1px solid #e6e9f2;
+  background: #f6f8fc;
+  font-size: 12px;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentLinks a {
+  color: #64748b;
+  text-decoration: none;
+}
+.bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentLinks a:hover, .bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentLinks a:focus {
+  color: var(--bpl-template-primary-color, #146ef5);
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentHead {
+    padding: 26px 20px 20px;
+  }
+  .bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentBody {
+    padding: 0 16px;
+  }
+  .bPlTemplatesModal .modalBodyCanvas .templatesConsent .templatesConsentActions {
+    padding: 20px 16px 22px;
+  }
+}
 
 .bPlTemplatesGallery {
   width: 100%;
@@ -500,12 +763,7 @@
   flex: 1 1 450px;
   aspect-ratio: 16/9;
   /* Pro badge */
-  /* Top-right favourite toggle — revealed on card hover */
-  /* Live Preview: a scrim over the media with the link centred on it, both
-     held hidden until the card is hovered so the gallery stays readable. */
-  /* Nothing hovers on a touch screen, so the link is simply always there
-     — as a solid pill in the corner rather than behind a scrim, which
-     would sit over the thumbnail for the whole visit. */
+  /* Top-right actions: Preview link + Favorite — revealed on card hover */
   /* Bottom bar: title left, Import / Get Pro right */
 }
 .bPlTemplatesGallery .template .templatePreview {
@@ -557,11 +815,12 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  z-index: 4;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 8px;
 }
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn,
 .bPlTemplatesGallery .template .templateActions .templateFavoriteBtn {
   display: inline-flex;
   align-items: center;
@@ -578,77 +837,28 @@
   box-shadow: 0 2px 8px rgba(15, 23, 41, 0.18);
   transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn svg,
 .bPlTemplatesGallery .template .templateActions .templateFavoriteBtn svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
 }
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn:hover,
 .bPlTemplatesGallery .template .templateActions .templateFavoriteBtn:hover {
   color: #ef4444;
   transform: scale(1.1);
 }
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn.isFav,
 .bPlTemplatesGallery .template .templateActions .templateFavoriteBtn.isFav {
   opacity: 1;
   color: #ef4444;
 }
-.bPlTemplatesGallery .template .templatePreviewOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 23, 41, 0.55);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn {
+  color: var(--bpl-template-primary-color, #146ef5);
 }
-.bPlTemplatesGallery .template .templatePreviewOverlay .templatePreviewBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  color: #fff;
-  background: transparent;
-  border: 2px solid #fff;
-  border-radius: 6px;
-  cursor: pointer;
-  transform: translateY(6px);
-  transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
-}
-.bPlTemplatesGallery .template .templatePreviewOverlay .templatePreviewBtn svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-.bPlTemplatesGallery .template .templatePreviewOverlay .templatePreviewBtn:hover {
+.bPlTemplatesGallery .template .templateActions .templatePreviewBtn:hover {
+  opacity: 1;
   color: var(--bpl-template-primary-dark-color, #0b53c7);
-  background: #fff;
-}
-@media (hover: none) {
-  .bPlTemplatesGallery .template .templatePreviewOverlay {
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 10px;
-    background: transparent;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: none;
-  }
-  .bPlTemplatesGallery .template .templatePreviewOverlay .templatePreviewBtn {
-    padding: 7px 14px;
-    font-size: 12px;
-    color: #fff;
-    background: rgba(15, 23, 41, 0.75);
-    border-color: transparent;
-    transform: none;
-    pointer-events: auto;
-  }
 }
 .bPlTemplatesGallery .template .templateFooter {
   display: flex;
@@ -679,32 +889,6 @@
   flex: 0 0 auto;
   width: 1em;
   height: 1em;
-}
-.bPlTemplatesGallery .template .templateFooter .templateViewBtn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 4px 11px;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--bpl-template-primary-color, #146ef5);
-  background: #fff;
-  border: 1px solid var(--bpl-template-primary-color, #146ef5);
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.13s ease, color 0.13s ease;
-}
-.bPlTemplatesGallery .template .templateFooter .templateViewBtn svg {
-  width: 1em;
-  height: 1em;
-  fill: currentColor;
-}
-.bPlTemplatesGallery .template .templateFooter .templateViewBtn:hover {
-  color: #fff;
-  background: var(--bpl-template-primary-color, #146ef5);
 }
 .bPlTemplatesGallery .template .templateFooter .templateImportBtn {
   flex: 0 0 auto;
@@ -747,18 +931,12 @@
   transform: translateY(-3px);
   border-color: rgba(var(--bpl-template-primary-color-rgb, 20, 110, 245), 0.5);
   box-shadow: 0 12px 28px rgba(15, 23, 41, 0.14);
-  /* Reveal the Favorite toggle and the Live Preview overlay */
+  /* Reveal the Preview link & Favorite toggle — no overlay */
   /* min() keeps short media in place (positive offset clamped to 0); tall media slides up to reveal the bottom. */
 }
+.bPlTemplatesGallery .template:hover .templateActions .templatePreviewBtn,
 .bPlTemplatesGallery .template:hover .templateActions .templateFavoriteBtn {
   opacity: 1;
-}
-.bPlTemplatesGallery .template:hover .templatePreviewOverlay {
-  opacity: 1;
-  visibility: visible;
-}
-.bPlTemplatesGallery .template:hover .templatePreviewOverlay .templatePreviewBtn {
-  transform: translateY(0);
 }
 .bPlTemplatesGallery .template:hover .templateMedia .templateThumbnail,
 .bPlTemplatesGallery .template:hover .templateMedia .block-editor-block-preview__container {

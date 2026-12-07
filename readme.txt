@@ -74,7 +74,7 @@ Upgrade to [**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/p
 - **New: Ask AI Themes** - Classic, Spotlight and Nebula designs for the Ask AI block, with matching ready-made templates.
 
 
-### AI-Powered FAQ Builder
+### AI-Powered FAQ Builder (Pro)
 
 Awesome FAQ Pro includes AI-powered tools for creating FAQ content.
 
@@ -90,7 +90,7 @@ Supported AI providers include:
 
 The AI features are designed to help you create FAQ content faster while still allowing you to review and edit the generated content before publishing.
 
-### WooCommerce Product FAQs
+### WooCommerce Product FAQs (Pro)
 
 With Awesome FAQ Pro, you can add FAQs directly to WooCommerce product pages.
 
@@ -111,7 +111,7 @@ This is useful for:
 - Warranty information
 - Customer support questions
 
-### FAQ Analytics
+### FAQ Analytics (Pro)
 
 Awesome FAQ Pro includes an analytics dashboard that helps you understand how visitors interact with your FAQ content.
 
@@ -152,27 +152,6 @@ https://www.youtube.com/watch?v=sretKkGvDd4
 - **Unanswered** – questions no FAQ covered.
 - **Found helpful** – 👍 and 👎 totals from visitors.
 - A daily bar chart splitting every answer into cached, from a FAQ, and answered by AI, so you can see whether questions are growing and how much of the load stays free.
-
-
-### Nested FAQ Block
-
-Organize related questions into parent and child levels using a multi-level accordion structure.
-
-### FAQ Form Block
-
-Allow visitors to submit questions through a front-end form with supported custom fields and submission management.
-
-### Image FAQ Block
-
-Combine questions and answers with images in supported side-by-side or stacked layouts.
-
-### Post FAQ Block
-
-Query and display FAQ content from supported WordPress posts or custom post types.
-
-### Sidebar Tab FAQ Block
-
-Organize FAQ categories in vertical sidebar navigation with tab-based content switching.
 
 
 ## Happy User of Awesome FAQ? ## 
@@ -284,42 +263,57 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code is included in the /src folder and is publicly available here:
 
 * Plugin source: https://github.com/bPlugins/faq-and-answers-free
-* Shared component library used by the source (bpl-tools): https://github.com/bPlugins/bpl-tools
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
 
 To build the plugin yourself:
 
-1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side.
+1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side, and check out the bpl-tools version named above (`git -C bpl-tools checkout v2.0.0`).
 2. In the `faq-and-answers-free` folder, run `npm install`.
 3. Run `npm run build`. The compiled files are written to /build.
 
 == External services ==
 
-This plugin connects to the third-party services listed below. No data is sent on plugin activation, and nothing is sent from the front end of your site unless noted.
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
 = bPlugins Template Library (templates.bplugins.com) =
-Used to list and import additional FAQ templates in the block editor's "FAQ Template Library". This is off by default: until an administrator switches on "Online templates" (the cloud button next to the Template Library button in the editor), the library shows only the templates bundled with the plugin and never contacts this service. Once switched on, a request is sent when someone opens the Template Library, browses a category, searches, or imports a template. It sends the template type, category, search text and page number, and the request reveals your server's IP address. When an online template is imported, the images it uses are downloaded from the template's image URLs into your Media Library. Online templates can be switched off again at any time with the same button.
-Terms of Service: https://bplugins.com/terms-of-service/
-Privacy Policy: https://bplugins.com/privacy-policy/
+Loads ready-made FAQ layouts into the "FAQ Template Library" in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. Other users see that only an administrator can connect. An administrator can disconnect it again from the bottom of the library's sidebar.
+
+* **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails load from the same server in your browser without a referrer. When a template is imported, the images it uses are downloaded from the template's image URLs into your Media Library.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Awesome FAQ > Demo & Help > Settings**, and only for an FAQ block that has a font chosen in its Typography settings. While it is off, nothing is requested from Google.
+
+* **When:** Only while Load Google Fonts is on, when a page that shows such a block is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
 
 = bPlugins product API (api.bplugins.com) =
-Used to show current prices and plan features on the plugin's own "Pricing" and "Feature Comparison" dashboard pages. A request is sent only when an administrator opens one of these pages. It sends the plugin's product ID; the request reveals the visitor's IP address.
-Terms of Service: https://bplugins.com/terms-of-service/
-Privacy Policy: https://bplugins.com/privacy-policy/
+Loads the current plans and prices of Awesome FAQ Pro for the plugin's own **Pricing** and **Feature Comparison** pages.
 
-= Freemius (checkout) =
-Freemius handles the checkout for the Pro version. The checkout (checkout.freemius.com) opens only when an administrator clicks a "Buy" button on the plugin's Pricing page; nothing is sent to Freemius before that. The purchase data you enter there is handled by Freemius.
-Terms of Service: https://freemius.com/terms/
-Privacy Policy: https://freemius.com/privacy/
+* **When:** Only when an administrator opens one of those pages.
+* **Data sent:** The product ID. Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-= Google Fonts (fonts.googleapis.com) =
-Used only when you choose a Google font in a Typography setting of the FAQ block. The font is then loaded from Google Fonts on the pages that show that block, which sends the visitor's IP address and browser information to Google.
-Terms of Service: https://developers.google.com/fonts/terms
-Privacy Policy: https://policies.google.com/privacy
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy Awesome FAQ Pro. The buy buttons on the **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this.
+
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan, number of sites, and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
 = bPlugins demo site (demo.bplugins.com) =
-The plugin dashboard's Blocks and Demos pages link to live demos. A demo is loaded only when an administrator opens it, which sends the administrator's IP address and browser information to bPlugins.
-Terms of Service: https://bplugins.com/terms-of-service/
-Privacy Policy: https://bplugins.com/privacy-policy/
+The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes.
+
+* **When:** Only when an administrator clicks a demo, which opens it on the demo site.
+* **Data sent:** The page request, so the demo site receives the administrator's IP address and browser details.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
 == Credits ==
 
@@ -345,7 +339,13 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 * Fix: Every feature included in this plugin now works without a license. Locked themes, controls, templates, preview pages and the Black Friday deal page have been removed; Pro features live only in the separate Awesome FAQ Pro plugin.
 * Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
 * Fix: FAQ schema now includes every question instead of the first four.
-* Fix: Online templates from templates.bplugins.com load only after an administrator switches them on.
+* Fix: The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.
+* Fix: The Template Library opens on a Connect screen and contacts templates.bplugins.com only after an administrator clicks Connect. Sites that had switched on online templates stay connected. Disconnect from the library's sidebar.
+* Fix: Google Fonts are off by default. A new Settings page (Awesome FAQ > Demo & Help > Settings) has a "Load Google Fonts" switch; while it is off, a chosen font is applied without loading anything from Google.
+* New: Settings page option to delete all FAQs and plugin settings when the plugin is deleted (off by default).
+* Improve: The Pricing page's buy buttons open the hosted checkout in a new tab; no checkout script is loaded.
+* Improve: Icons saved in a block are cleaned before they are shown, in the editor and on the site.
+* Improve: Updated the shared bpl-tools components to version 2.0.0; translation files are now named after the plugin's text domain, so they load.
 * Fix: Sample images are bundled with the plugin instead of loaded from a remote site.
 * Improve: Documented external services and the public source code in this readme; added the minimum PHP version to the plugin header.
 * Improve: The plugin dashboard no longer loads fonts from Google Fonts; it uses the WordPress admin font.

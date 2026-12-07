@@ -5,6 +5,17 @@ import { withSelect } from "@wordpress/data";
 //import ClipBoard from '../../shortcode/ShortcodeCopier';
 import ThemeSwitch from '../Common/themes/ThemeSwitch/ThemeSwitch';
 import FrontShortCode from "./FrontendShortCode";
+import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
+
+/*
+ * Google Fonts load only after an administrator turns them on in Awesome FAQ >
+ * Demo & Help > Settings. Both consts are printed by FAQBlock::editorGoogleFonts();
+ * the settings URL is empty for anyone who cannot change the setting.
+ */
+setGoogleFonts({
+  enabled: "undefined" !== typeof afaqgooglefonts && true === afaqgooglefonts,
+  settingsUrl: "undefined" !== typeof afaqgooglefontsurl && "string" === typeof afaqgooglefontsurl ? afaqgooglefontsurl : "",
+});
 
 
 const Edit = (props) => {

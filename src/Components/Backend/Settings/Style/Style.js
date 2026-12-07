@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { PanelBody, PanelRow, RangeControl, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 /*
  * Imported one component at a time rather than from bpl-tools/Components.
  *
@@ -25,7 +25,6 @@ import Label from '../../../../../../bpl-tools/Components/Label/Label';
 import Typography from '../../../../../../bpl-tools/Components/Typography/Typography';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { BorderControl } from '../../../../../../bpl-tools/Components/Deprecated';
-import Notice from '../../../../../../bpl-tools/Components/Notice';
 
 const Style = ({ attributes, setAttributes, device }) => {
 
@@ -41,9 +40,13 @@ const Style = ({ attributes, setAttributes, device }) => {
     <>
       {
         ['default', 'themeOne','themeThirteen','themeNine', 'themeThree', 'themeFour'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__('Layout Design', 'faq-and-answers')} initialOpen={false}>
-          <Notice status='premium' isIcon={true} className='mb10'>
-            {__('Column setting is available in the Premium version.', 'faq-and-answers')}
-          </Notice>
+          <PanelRow><Label className=''>{__('Column', 'faq-and-answers')}</Label> <Device /> </PanelRow>
+          <RangeControl
+            min={1}
+            max={12}
+            value={column?.[device]}
+            onChange={v => setAttributes({ column: updateData(column, v, device) })}
+          />
 
           <UnitControl
             label={__("Row Gap", "faq-and-answers")}

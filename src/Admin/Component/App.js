@@ -11,11 +11,13 @@ import Demos from "../../../../bpl-tools/Admin/Demos";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
+import Settings from "../../../../bpl-tools/Admin/Settings";
 
 import Layout from "./Layout";
+import GoogleFontsSetting from "./GoogleFontsSetting";
 import blocks from "../utils/blocks";
 import useBlocksSettings from "../utils/useBlocksSettings";
-import { demoInfo, pricingInfo, welcomeInfo } from "../utils/data";
+import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from "../utils/data";
 
 const App = (props) => {
   const { adminUrl, action, nonce } = props;
@@ -48,7 +50,7 @@ const App = (props) => {
           <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={{ ...pricingInfo, logo: props.media?.logo }} options={{}} {...props} />
+              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
             }
           />
 
@@ -58,6 +60,15 @@ const App = (props) => {
           />
 
           <Route path="our-plugins" element={<OurPlugins {...props} />} />
+
+          <Route
+            path="settings"
+            element={
+              <Settings {...props} {...settingsInfo}>
+                <GoogleFontsSetting {...props} />
+              </Settings>
+            }
+          />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>

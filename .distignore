@@ -15,3 +15,5 @@ package-lock.json
 plugin-slug.zip
 *.map
 .DS_Store
+.bpl-tools-ref
+languages/faq-and-answers-js.pot

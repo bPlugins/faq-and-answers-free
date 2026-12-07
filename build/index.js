@@ -5621,7 +5621,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/data */ "../bpl-tools/utils/data.js");
 
 /**
 	* BButtonGroup Component
@@ -5647,11 +5649,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const BButtonGroup = props => {
   const {
     className = '',
     options = [],
-    label = 'Button Group',
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Button Group', "faq-and-answers"),
     value,
     defaultValue = '',
     onChange = () => {},
@@ -5748,10 +5751,10 @@ const BButtonGroup = props => {
     key: i,
     onClick: e => handleSetValue(e, option, i),
     className: `${activeButton !== i ? `bpl-buttonGroupHover-${uniqId}` : ''} bpl-button-group-${uniqId}`
-  }, options.length ? option.label : `Button ${i + 1}`)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, options.length ? option.label : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Button number. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Button %d', "faq-and-answers"), i + 1))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ref: bgSlideRef,
     style: {
-      background: activeBg || _utils_data__WEBPACK_IMPORTED_MODULE_1__.primaryColor,
+      background: activeBg || _utils_data__WEBPACK_IMPORTED_MODULE_2__.primaryColor,
       transition: 'left 0.2s ease-in-out',
       position: 'absolute',
       top: 0,
@@ -5783,12 +5786,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../BtnGroup/BtnGroup */ "../bpl-tools/Components/BtnGroup/BtnGroup.js");
-/* harmony import */ var _ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
-/* harmony import */ var _MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
-/* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./options */ "../bpl-tools/Components/Background/options.js");
-/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../BtnGroup/BtnGroup */ "../bpl-tools/Components/BtnGroup/BtnGroup.js");
+/* harmony import */ var _ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
+/* harmony import */ var _MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
+/* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./options */ "../bpl-tools/Components/Background/options.js");
+/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/data */ "../bpl-tools/utils/data.js");
 
 /**
  * Background Component
@@ -5829,7 +5832,7 @@ const Background = props => {
   const defaultVal = {
     type: 'solid',
     color: '',
-    gradient: _utils_data__WEBPACK_IMPORTED_MODULE_9__.gradient,
+    gradient: _utils_data__WEBPACK_IMPORTED_MODULE_4__.gradient,
     image: {},
     position: 'center center',
     attachment: '',
@@ -5866,7 +5869,7 @@ const Background = props => {
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, {
     className: `bPlDropdown ${className}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
     className: "mb5"
   }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Dropdown, {
     className: "bPlDropdownContainer",
@@ -5882,12 +5885,12 @@ const Background = props => {
       onClick: onToggle,
       "aria-expanded": isOpen
     }),
-    renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_6__["default"], {
       value: getValue('type'),
       onChange: val => setValue('type', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_8__.bgTypes.filter(bgType => {
+      options: _options__WEBPACK_IMPORTED_MODULE_7__.bgTypes.filter(bgType => {
         switch (bgType.value) {
           case 'solid':
             return isSolid;
@@ -5899,7 +5902,7 @@ const Background = props => {
             return true;
         }
       })
-    })), 'solid' === getValue('type') && isSolid && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_6__.ColorControl, {
+    })), 'solid' === getValue('type') && isSolid && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_8__.ColorControl, {
       className: "mt20",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
       value: getValue('color'),
@@ -5911,41 +5914,41 @@ const Background = props => {
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
       variant: "tertiary",
       onClick: () => setDefault('color')
-    }, "Clear"))), 'gradient' === getValue('type') && isGradient && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Gradient, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Clear', "faq-and-answers")))), 'gradient' === getValue('type') && isGradient && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Gradient, {
       className: "mt20",
       value: getValue('gradient'),
       onChange: val => setValue('gradient', val),
       gradients: gradients
-    }), 'image' === getValue('type') && isImage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }), 'image' === getValue('type') && isImage && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: "mb5"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_7__.InlineDetailMediaUpload, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_9__.InlineDetailMediaUpload, {
       types: ['image'],
       value: getValue('image'),
       onChange: val => setValue('image', val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Position', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.__experimentalAlignmentMatrixControl, {
       value: getValue('position'),
       onChange: val => setValue('position', val)
-    }), resetValue('position')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }), resetValue('position')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Attachment:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('attachment'),
       onChange: val => setValue('attachment', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_8__.attachments
-    }), resetValue('attachments')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      options: _options__WEBPACK_IMPORTED_MODULE_7__.attachments
+    }), resetValue('attachments')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Repeat:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('repeat'),
       onChange: val => setValue('repeat', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_8__.repeats
-    }), resetValue('repeat')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      options: _options__WEBPACK_IMPORTED_MODULE_7__.repeats
+    }), resetValue('repeat')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SelectControl, {
       value: getValue('size'),
       onChange: val => setValue('size', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_8__.sizes
-    }), resetValue('size')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_6__.ColorControl, {
+      options: _options__WEBPACK_IMPORTED_MODULE_7__.sizes
+    }), resetValue('size')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_8__.ColorControl, {
       className: "mt20",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Overlay Color:', "faq-and-answers"),
       value: getValue('overlayColor'),
@@ -5957,7 +5960,7 @@ const Background = props => {
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
       variant: "tertiary",
       onClick: clearImageSettings
-    }, "Clear"))))
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Clear', "faq-and-answers")))))
   }));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
@@ -5984,59 +5987,62 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   repeats: () => (/* binding */ repeats),
 /* harmony export */   sizes: () => (/* binding */ sizes)
 /* harmony export */ });
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+
 const bgTypes = [{
-  label: 'Solid',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Solid', "faq-and-answers"),
   value: 'solid'
 }, {
-  label: 'Gradient',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Gradient', "faq-and-answers"),
   value: 'gradient'
 }, {
-  label: 'Image',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Image', "faq-and-answers"),
   value: 'image'
 }];
 const attachments = [{
-  label: 'Default',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default', "faq-and-answers"),
   value: ''
 }, {
-  label: 'Initial',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Initial', "faq-and-answers"),
   value: 'initial'
 }, {
-  label: 'Scroll',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Scroll', "faq-and-answers"),
   value: 'scroll'
 }, {
-  label: 'Fixed',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fixed', "faq-and-answers"),
   value: 'fixed'
 }, {
-  label: 'Local',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Local', "faq-and-answers"),
   value: 'local'
 }];
 const repeats = [{
-  label: 'Default',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default', "faq-and-answers"),
   value: ''
 }, {
-  label: 'No Repeat',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('No Repeat', "faq-and-answers"),
   value: 'no-repeat'
 }, {
-  label: 'Repeat',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Repeat', "faq-and-answers"),
   value: 'repeat'
 }, {
-  label: 'Repeat X',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Repeat X', "faq-and-answers"),
   value: 'repeat-x'
 }, {
-  label: 'Repeat Y',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Repeat Y', "faq-and-answers"),
   value: 'repeat-y'
 }];
 const sizes = [{
-  label: 'Default',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Default', "faq-and-answers"),
   value: ''
 }, {
-  label: 'Cover',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Cover', "faq-and-answers"),
   value: 'cover'
 }, {
-  label: 'Auto',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Auto', "faq-and-answers"),
   value: 'auto'
 }, {
-  label: 'Contain',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Contain', "faq-and-answers"),
   value: 'contain'
 }];
 
@@ -6056,8 +6062,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _BoxControl_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BoxControl.scss */ "../bpl-tools/Components/BoxControl/BoxControl.scss");
+/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _BoxControl_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BoxControl.scss */ "../bpl-tools/Components/BoxControl/BoxControl.scss");
 
 /**
 	* BoxControl Component
@@ -6152,7 +6158,7 @@ const BoxControl = props => {
       ...style
     },
     className: `bPlBoxControl ${className}`
-  }, label && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  }, label && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
     className: "mb5"
   }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: `sides ${sides && sides.includes('horizontal', 'vertical') ? 'gap' : ''}`
@@ -6238,8 +6244,9 @@ const BtnGroup = props => {
   } = props;
   const Buttons = ({
     className = ''
-  }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ButtonGroup, {
-    className: `bPlBtnGroup ${className || null}`
+  }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    role: "group",
+    className: `components-button-group bPlBtnGroup ${className || ''}`
   }, Object.values(options).map(obj => {
     const {
       value: val,
@@ -6294,18 +6301,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _ColorControl_scss__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ColorControl.scss */ "../bpl-tools/Components/ColorControl/ColorControl.scss");
+/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _ColorControl_scss__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ColorControl.scss */ "../bpl-tools/Components/ColorControl/ColorControl.scss");
+/* harmony import */ var _GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../GlobalColors/config */ "../bpl-tools/GlobalColors/config.js");
+/* harmony import */ var _GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../GlobalColors/utils */ "../bpl-tools/GlobalColors/utils.js");
 
 /**
  * @props className (optional): 'mt20' (String)
  * @props label: 'Color' (String)
  * @props value: value of color (String)
  * @props defaultColor: default color for reset color
+ * @props fallback (optional): the colour an empty value renders, e.g. var(--apb-color-primary, #146EF5). Reset then empties the value.
  * @props onChange: (Function)
  * @props disableAlpha: Disable alpha of color (Boolean)
+ * @props palette (optional): false keeps the classic picker, without Global Colors (Boolean)
  * @return color (String)
  */
+
+
 
 
 
@@ -6343,6 +6356,229 @@ const ThemeColors = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(
     }
   })))) : null;
 });
+const EMPTY = [];
+const Swatches = ({
+  label,
+  action,
+  colors,
+  onPick
+}) => colors.length ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "bPlColorGroup"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "bPlColorGroupHead"
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, label), action), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: "bPlThemeColors"
+}, colors.map(({
+  slug,
+  name,
+  color,
+  saved,
+  active
+}) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Tooltip, {
+  key: slug,
+  text: name || slug
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  className: `bPlColorButtonContainer ${active ? 'bPlColorActive' : ''}`
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+  type: "button",
+  className: "bPlColorButton",
+  "aria-label": name || slug,
+  "aria-pressed": active,
+  style: {
+    backgroundColor: color
+  },
+  onClick: () => onPick(saved)
+})))))) : null;
+
+// Palette + Custom tabs. A palette or theme swatch saves a reference; the Custom tab saves a plain colour.
+const PaletteContent = ({
+  value,
+  resolved,
+  palette,
+  themeColors,
+  onChange,
+  onClose,
+  disableAlpha
+}) => {
+  const ref = (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.parseRef)(value);
+  const [tab, setTab] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(ref || !value ? 'palette' : 'custom');
+
+  // The fallback saved with a reference is the colour at the time it was picked, so the active swatch is matched by slug.
+  const global = (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.paletteColors)(palette).map(c => ({
+    ...c,
+    saved: (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.toVar)(c.slug, c.color),
+    active: 'global' === ref?.type && ref.slug === c.slug
+  }));
+  // A theme colour whose slug WordPress would rewrite is saved as a plain colour, as before.
+  const theme = themeColors.map(c => (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.isSafeThemeSlug)(c.slug) ? {
+    ...c,
+    saved: (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.toThemeVar)(c.slug, c.color),
+    active: 'theme' === ref?.type && ref.slug === c.slug
+  } : {
+    ...c,
+    saved: c.color,
+    active: !ref && value === c.color
+  });
+  const pick = saved => {
+    onChange(saved);
+    onClose();
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlColorPalette"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlColorTabs",
+    role: "tablist"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    role: "tab",
+    "aria-selected": 'palette' === tab,
+    className: 'palette' === tab ? 'active' : '',
+    onClick: () => setTab('palette')
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Palette', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    role: "tab",
+    "aria-selected": 'custom' === tab,
+    className: 'custom' === tab ? 'active' : '',
+    onClick: () => setTab('custom')
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Custom', "faq-and-answers"))), 'palette' === tab ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Swatches, {
+    label: (0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.getConfig)().title || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Global Colors', "faq-and-answers"),
+    colors: global,
+    onPick: pick,
+    action: (0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.getConfig)().hasSidebar ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+      type: "button",
+      className: "bPlColorCustomize",
+      onClick: () => {
+        onClose();
+        (0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.openGlobalColors)();
+      }
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Customize', "faq-and-answers")) : null
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Swatches, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Theme Colors', "faq-and-answers"),
+    colors: theme,
+    onPick: pick
+  })) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ColorPicker, {
+    color: resolved || '',
+    disableAlpha: disableAlpha,
+    onChangeComplete: c => onChange(`rgba(${c.rgb.r}, ${c.rgb.g}, ${c.rgb.b}, ${c.rgb.a})`)
+  }));
+};
+
+// With a fallback, an empty value is the default: Reset empties it. Otherwise Reset sets defaultColor.
+const ColorControlLayout = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(({
+  className,
+  label,
+  value,
+  display,
+  onChange,
+  defaultColor,
+  fallback,
+  renderContent
+}, ref) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, {
+  ref: ref,
+  className: className
+}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
+  className: ""
+}, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dropdown, {
+  className: "bPlDropdownContainer bPlColor",
+  contentClassName: "bPlDropdownPopover",
+  popoverProps: {
+    placement: 'top-end'
+  },
+  renderToggle: ({
+    isOpen,
+    onToggle
+  }) => {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      className: "bPlColorButtonContainer"
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+      type: "button",
+      className: "bPlColorButton",
+      onClick: onToggle,
+      "aria-expanded": isOpen,
+      style: {
+        backgroundColor: display || 'transparent'
+      }
+    })), fallback ? value && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+      className: "bPlResetVal",
+      icon: "image-rotate",
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset', "faq-and-answers"),
+      onClick: () => onChange('')
+    }) : defaultColor && defaultColor != value && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+      className: "bPlResetVal",
+      icon: "image-rotate",
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset', "faq-and-answers"),
+      onClick: () => onChange(defaultColor)
+    }));
+  },
+  renderContent: renderContent
+})));
+
+// The swatch can show a fallback reference as it is: the browser resolves the variable like the block does.
+const ClassicColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(({
+  value,
+  onChange,
+  disableAlpha,
+  ...rest
+}, ref) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ColorControlLayout, {
+  ref: ref,
+  ...rest,
+  value: value,
+  display: value || rest.fallback,
+  onChange: onChange,
+  renderContent: ({
+    isOpen,
+    onClose
+  }) => {
+    var _parseRef$fallback;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ColorPicker, {
+      color: value || ((_parseRef$fallback = (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.parseRef)(rest.fallback)?.fallback) !== null && _parseRef$fallback !== void 0 ? _parseRef$fallback : rest.fallback) || '',
+      disableAlpha: disableAlpha,
+      onChangeComplete: c => onChange(`rgba(${c.rgb.r}, ${c.rgb.g}, ${c.rgb.b}, ${c.rgb.a})`)
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ThemeColors, {
+      isOpen,
+      onClose,
+      onChange
+    }));
+  }
+}));
+const PaletteColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)(({
+  value,
+  onChange,
+  disableAlpha,
+  ...rest
+}, ref) => {
+  const {
+    palette,
+    isActive,
+    themeColors
+  } = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.useSelect)(select => ({
+    palette: select((0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.getStore)())?.getPalette(),
+    isActive: select((0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.getStore)())?.isActive(),
+    themeColors: select('core/block-editor')?.getSettings()?.colors || EMPTY
+  }), []);
+  // The picker and the preview dot need the real colour, not the reference. An empty value shows the
+  // fallback it renders, and a reference resolves to the palette only while the variables are printed.
+  const effective = value || rest.fallback || '';
+  const resolved = (0,_GlobalColors_utils__WEBPACK_IMPORTED_MODULE_5__.resolveColor)(effective, isActive ? palette : null, themeColors);
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ColorControlLayout, {
+    ref: ref,
+    ...rest,
+    value: value,
+    display: resolved,
+    onChange: onChange,
+    renderContent: ({
+      onClose
+    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(PaletteContent, {
+      value: effective,
+      resolved,
+      palette,
+      themeColors,
+      onChange,
+      onClose,
+      disableAlpha
+    })
+  });
+});
 
 /**
  * ColorControl Component - A color picker component that supports RGBA color format
@@ -6350,10 +6586,14 @@ const ThemeColors = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(
  * @param {Object} props
  * @param {string} [props.className=''] - Additional CSS class for styling
  * @param {string} [props.label='Color:'] - Label text for the color control
- * @param {string} [props.value=''] - Current color value in RGBA format
+ * @param {string} [props.value=''] - Current color value: RGBA, or a palette reference such as var(--apb-color-primary, #3b4bdb)
  * @param {Function} props.onChange - Callback function when color changes, receives color string as parameter
  * @param {string} [props.defaultColor] - Default color value for reset functionality
+ * @param {string} [props.fallback=''] - The colour an empty value renders (often a palette reference). The control shows it
+ *                                        for an empty value, and Reset empties the value instead of setting defaultColor.
  * @param {boolean} [props.disableAlpha=false] - Whether to disable alpha channel in color picker
+ * @param {boolean} [props.palette=true] - Offer Global Colors when the plugin has enabled them. Pass false where the
+ *                                          colour is handed to a script (chart, canvas, animation) that cannot read a CSS variable.
  * @returns {JSX.Element} ColorControl component with color picker and theme colors
  */
 const ColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)((props, ref) => {
@@ -6363,53 +6603,21 @@ const ColorControl = (0,react__WEBPACK_IMPORTED_MODULE_0__.forwardRef)((props, r
     value = '',
     onChange,
     defaultColor,
-    disableAlpha = false
+    fallback = '',
+    disableAlpha = false,
+    palette = true
   } = props;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, {
+  const Control = palette && (0,_GlobalColors_config__WEBPACK_IMPORTED_MODULE_6__.isGlobalColorsEnabled)() ? PaletteColorControl : ClassicColorControl;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(Control, {
     ref: ref,
-    className: className
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    className: ""
-  }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dropdown, {
-    className: "bPlDropdownContainer bPlColor",
-    contentClassName: "bPlDropdownPopover",
-    popoverProps: {
-      placement: 'top-end'
-    },
-    renderToggle: ({
-      isOpen,
-      onToggle
-    }) => {
-      return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-        className: "bPlColorButtonContainer"
-      }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-        type: "button",
-        className: "bPlColorButton",
-        onClick: onToggle,
-        "aria-expanded": isOpen,
-        style: {
-          backgroundColor: value || 'transparent'
-        }
-      })), defaultColor && defaultColor != value && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
-        className: "bPlResetVal",
-        icon: "image-rotate",
-        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Reset', "faq-and-answers"),
-        onClick: () => onChange(defaultColor)
-      }));
-    },
-    renderContent: ({
-      isOpen,
-      onClose
-    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ColorPicker, {
-      color: value || '',
-      disableAlpha: disableAlpha,
-      onChangeComplete: c => onChange(`rgba(${c.rgb.r}, ${c.rgb.g}, ${c.rgb.b}, ${c.rgb.a})`)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ThemeColors, {
-      isOpen,
-      onClose,
-      onChange
-    }))
-  }));
+    className,
+    label,
+    value,
+    onChange,
+    defaultColor,
+    fallback,
+    disableAlpha
+  });
 });
 const HexColorControl = props => {
   const {
@@ -6422,7 +6630,7 @@ const HexColorControl = props => {
   } = props;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelRow, {
     className: className
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
     className: ""
   }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dropdown, {
     className: "bPlDropdownContainer bPlColor",
@@ -6558,8 +6766,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../utils/options */ "../bpl-tools/utils/options.js");
 
 /**
  * @props className (optional): 'mt20' (String)
@@ -6567,6 +6775,7 @@ __webpack_require__.r(__webpack_exports__);
  * @props border: { width, style, color, side, radius } (Object)
  * @props onChange: (Function)
  * @props defaults (optional): { width, style, color, side, radius } (Object)
+ * @props colorFallback (optional): the colour an empty colour renders, e.g. var(--apb-color-border, #0c0d3c1a). Reset then empties it.
  * @return Border Properties (Object)
  */
 
@@ -6582,7 +6791,8 @@ const BorderControl = props => {
     label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Border:', "faq-and-answers"),
     value,
     onChange,
-    defaults = {}
+    defaults = {},
+    colorFallback = ''
   } = props;
   const [radiusLinked, setRadiusLinked] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true);
   const defaultVal = {
@@ -6675,24 +6885,25 @@ const BorderControl = props => {
       labelPosition: "left",
       value: getValue('width'),
       onChange: val => setValue('width', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)()]
+      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.emUnit)()]
     }), value?.width && value?.width !== getDefault('width') && resetValue('width')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Style:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('style'),
       onChange: val => setValue('style', val),
-      options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.borderStyles
-    }), value?.style && value?.style !== getDefault('style') && resetValue('style')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
+      options: _utils_options__WEBPACK_IMPORTED_MODULE_4__.borderStyles
+    }), value?.style && value?.style !== getDefault('style') && resetValue('style')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
-      value: getValue('color'),
+      value: colorFallback ? value?.color || '' : getValue('color'),
       onChange: val => setValue('color', val),
-      defaultColor: getDefault('color')
+      defaultColor: getDefault('color'),
+      fallback: colorFallback
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sides:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('side'),
       onChange: val => setValue('side', val),
-      options: _utils_options__WEBPACK_IMPORTED_MODULE_5__.sides
+      options: _utils_options__WEBPACK_IMPORTED_MODULE_4__.sides
     }), value?.side && value?.side !== getDefault('side') && resetValue('side')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "bPlBoxControl mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
@@ -6705,7 +6916,7 @@ const BorderControl = props => {
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
       onChange: v => handleRadiusChange(v, corner.key),
       value: radiusValues[corner.index],
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(50), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(50), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(3), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)(3)],
+      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.pxUnit)(50), (0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.perUnit)(50), (0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.emUnit)(3), (0,_utils_options__WEBPACK_IMPORTED_MODULE_4__.remUnit)(3)],
       isResetValueOnUnitChange: true
     }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
       className: `bplBoxControlLinkButton ${radiusLinked ? 'activeLink' : ''}`,
@@ -6723,581 +6934,6 @@ const BorderControl = props => {
   }));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BorderControl);
-
-/***/ }),
-
-/***/ "../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js":
-/*!***********************************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js ***!
-  \***********************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ChangeImageData: () => (/* binding */ ChangeImageData),
-/* harmony export */   ImageEditControl: () => (/* binding */ ImageEditControl),
-/* harmony export */   ImageHolderControl: () => (/* binding */ ImageHolderControl),
-/* harmony export */   ImagePlaceholder: () => (/* binding */ ImagePlaceholder)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _wordpress_blob__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/blob */ "@wordpress/blob");
-/* harmony import */ var _wordpress_blob__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blob__WEBPACK_IMPORTED_MODULE_5__);
-/* harmony import */ var _ImageControl_scss__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./ImageControl.scss */ "../bpl-tools/Components/Deprecated/ImageControl/ImageControl.scss");
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../utils/functions */ "../bpl-tools/utils/functions.js");
-
-/**
-	* ImageHolderControl Component
-	*
-	* @props className (optional): Wrapper CSS class (String)
-	* @props label (optional): __('Image:') (String)
-	* @props value (optional): {} Selected image data (Object)
-	* @props onChange (required): Change handler receiving the updated image data (Function)
-	*/
-
-
-
-
-
-
-
-
-
-const ImageHolderControl = props => {
-  const {
-    className,
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Image:', "faq-and-answers"),
-    value = {},
-    onChange
-  } = props;
-  const onImageSelect = ({
-    id,
-    url,
-    alt,
-    title
-  }) => onChange({
-    ...value,
-    id,
-    url,
-    alt,
-    title
-  });
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: className
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
-    className: "mb5"
-  }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "editImageHolder"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "mediaControl"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__.MediaUpload, {
-    allowedTypes: ['image'],
-    value: value?.id,
-    onSelect: onImageSelect,
-    render: ({
-      open
-    }) => !value.url ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "btnControl"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-      icon: "upload",
-      onClick: open
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Upload', "faq-and-answers"))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "btnControl"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-      icon: "controls-repeat",
-      onClick: open
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Replace', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.Button, {
-      icon: "exit",
-      onClick: () => onChange({}),
-      className: "btnRed"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Remove', "faq-and-answers")))
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    src: value?.url,
-    alt: value?.alt || value?.title
-  })));
-};
-const ChangeImageData = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)((select, props) => {
-  const {
-    value
-  } = props;
-  return {
-    image: value?.id ? select('core').getMedia(value?.id) : null,
-    imageSizes: select('core/block-editor').getSettings().imageSizes
-  };
-})(props => {
-  const {
-    className,
-    value = {},
-    onChange,
-    image,
-    imageSizes
-  } = props;
-  const setValue = (property, val) => onChange({
-    ...value,
-    [property]: val
-  });
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: className
-  }, value?.url && !(0,_wordpress_blob__WEBPACK_IMPORTED_MODULE_5__.isBlobURL)(value?.url) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
-    className: "mb5"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Alt Text (Alternative Text):', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.TextControl, {
-    value: value?.alt,
-    onChange: val => setValue('alt', val)
-  })), value?.id && 0 !== (0,_utils_functions__WEBPACK_IMPORTED_MODULE_8__.getImageSizes)(image, imageSizes)?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
-    className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Select Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.SelectControl, {
-    value: value?.url,
-    onChange: val => setValue('url', val),
-    options: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_8__.getImageSizes)(image, imageSizes)
-  })));
-});
-const ImageEditControl = props => {
-  const {
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit Image:', "faq-and-answers"),
-    value = {},
-    onChange
-  } = props;
-  const onImageSelect = ({
-    id,
-    url,
-    alt,
-    title
-  }) => onChange({
-    ...value,
-    id,
-    url,
-    alt,
-    title
-  });
-  return value?.url && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToolbarGroup, {
-    className: "bPlToolbar"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__.MediaUpload, {
-    allowedTypes: ['image'],
-    value: value?.id,
-    onSelect: onImageSelect,
-    render: ({
-      open
-    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.ToolbarButton, {
-      label: label,
-      icon: "format-image",
-      onClick: open
-    })
-  })));
-};
-const ImagePlaceholder = (0,_wordpress_components__WEBPACK_IMPORTED_MODULE_4__.withNotices)(props => {
-  const {
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(' Image:', "faq-and-answers"),
-    icon = 'format-image',
-    value = {},
-    onChange,
-    noticeOperations,
-    noticeUI
-  } = props;
-  const onImageSelect = ({
-    id,
-    url,
-    alt,
-    title
-  }) => onChange({
-    ...value,
-    id,
-    url,
-    alt,
-    title
-  });
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_3__.MediaPlaceholder, {
-    labels: {
-      title: label
-    },
-    icon: icon,
-    allowedTypes: ['image'],
-    accept: "image/*",
-    onSelect: onImageSelect,
-    onSelectURL: val => onChange({
-      ...value,
-      id: null,
-      url: val,
-      alt: '',
-      title: ''
-    }),
-    onError: val => noticeOperations.createErrorNotice(val),
-    notices: noticeUI
-  });
-});
-
-/***/ }),
-
-/***/ "../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js":
-/*!*************************************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js ***!
-  \*************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../utils/options */ "../bpl-tools/utils/options.js");
-
-/**
- * @props className (optional): 'mt20' (String)
- * @props label: 'Box Shadow' (String)
- * @props shadow: { hOffset, vOffset, blur, spreed, color, isInset } (Object)
- * @props onChange: (Function)
- * @props defaults (optional): { hOffset, vOffset, blur, spreed, color, isInset } (Object)
- * @return Shadow Properties (Object)
- */
-
-
-
-
-
-
-const ShadowControl = props => {
-  const {
-    className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow', "faq-and-answers"),
-    value,
-    onChange,
-    defaults = {},
-    type = 'box'
-  } = props;
-  const defaultVal = {
-    hOffset: '0px',
-    vOffset: '0px',
-    blur: '0px',
-    spreed: '0px',
-    color: '#7090b0',
-    isInset: false
-  };
-  const getDefault = property => defaults?.[property] || defaultVal[property];
-  const setDefault = property => onChange({
-    ...value,
-    [property]: getDefault(property)
-  });
-  const getValue = property => value?.[property] || getDefault(property);
-  const setValue = (property, val) => onChange({
-    ...value,
-    [property]: val
-  });
-  const resetValue = property => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    icon: "image-rotate",
-    className: "bPlResetVal",
-    onClick: () => setDefault(property)
-  });
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
-    className: `bPlDropdown ${className}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "mt5"
-  }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dropdown, {
-    className: "bPlDropdownContainer",
-    contentClassName: "bPlDropdownPopover",
-    popoverProps: {
-      placement: 'bottom-end'
-    },
-    renderToggle: ({
-      isOpen,
-      onToggle
-    }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-      icon: "edit",
-      onClick: onToggle,
-      "aria-expanded": isOpen
-    }),
-    renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Horizontal Offset:', "faq-and-answers"),
-      labelPosition: "left",
-      value: getValue('hOffset'),
-      onChange: val => setValue('hOffset', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-    }), value?.hOffset && value?.hOffset !== getDefault('hOffset') && resetValue('hOffset')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical Offset:', "faq-and-answers"),
-      labelPosition: "left",
-      value: getValue('vOffset'),
-      onChange: val => setValue('vOffset', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-    }), value?.vOffset && value?.vOffset !== getDefault('vOffset') && resetValue('vOffset')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur:', "faq-and-answers"),
-      labelPosition: "left",
-      value: getValue('blur'),
-      onChange: val => setValue('blur', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-    }), value?.blur && value?.blur !== getDefault('blur') && resetValue('blur')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Blur cannot be negative value!', "faq-and-answers")), 'box' === type && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Spreed:', "faq-and-answers"),
-      labelPosition: "left",
-      value: getValue('spreed'),
-      onChange: val => setValue('spreed', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-    }), value?.spreed && value?.spreed !== getDefault('spreed') && resetValue('spreed')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Color:', "faq-and-answers"),
-      value: getValue('color'),
-      onChange: val => setValue('color', val),
-      defaultColor: getDefault('color')
-    }), 'box' === type && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
-      className: "mt20",
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Shadow Inset?', "faq-and-answers"),
-      checked: getValue('isInset'),
-      onChange: val => setValue('isInset', val),
-      __nextHasNoMarginBottom: true
-    }))
-  }));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ShadowControl);
-
-/***/ }),
-
-/***/ "../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js":
-/*!***********************************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js ***!
-  \***********************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
-/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _SpaceControl_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./SpaceControl.scss */ "../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.scss");
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../utils/options */ "../bpl-tools/utils/options.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../utils/icons */ "../bpl-tools/utils/icons.js");
-
-/**
- * @props className (optional): 'mt20' (String)
- * @props label (optional): 'Space' (String)
- * @props space (required): {side, vertical, horizontal, top, right, bottom, left} (Object)
- * @props onChange (required): (Function)
- * @props defaults (optional): { side, vertical, horizontal, top, right, bottom, left } (Object)
- */
-
-
-
-
-
-
-
-const SpaceControl = props => {
-  const {
-    className = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Space:', "faq-and-answers"),
-    value,
-    onChange,
-    defaults = {}
-  } = props;
-  const defaultVal = {
-    side: 2,
-    vertical: '0px',
-    horizontal: '0px',
-    top: '0px',
-    right: '0px',
-    bottom: '0px',
-    left: '0px'
-  };
-  const getDefault = property => defaults?.[property] || defaultVal[property];
-  const getValue = property => value?.[property] || getDefault(property);
-  const setValue = (property, val) => onChange({
-    ...value,
-    [property]: val
-  });
-  const getIntVal = property => parseInt(getValue(property)?.replace(/([a-z])+/g, ''));
-
-  // Check if space property and value are equals to defaults or defaultVal
-  const isObject = object => object != null && typeof object === 'object';
-  const triCompare = (main, defaults, defaultVal) => {
-    const mainAllKeys = Object.keys(main || {});
-    const mainKeys = mainAllKeys.filter(arr => arr !== 'styles');
-    const equalSpecific = (main, defaults) => {
-      const mainKeys = Object.keys(main);
-      for (const key of mainKeys) {
-        const mainVal = main[key];
-        const defaultVal = defaults[key];
-        const areObjects = isObject(mainVal) && isObject(defaultVal);
-        if (areObjects && !equalSpecific(mainVal, defaultVal) || !areObjects && mainVal !== defaultVal) {
-          return false;
-        }
-      }
-      return true;
-    };
-    for (const key of mainKeys) {
-      const mainSingle = main[key];
-      const defaultsSingle = defaults[key];
-      const defaultValSingle = defaultVal[key];
-      const areObjects1 = isObject(mainSingle) && isObject(defaultsSingle);
-      const areObjects2 = isObject(mainSingle) && isObject(defaultValSingle);
-      if (!defaultsSingle) {
-        if (areObjects2 && !equalSpecific(mainSingle, defaultValSingle) || !areObjects2 && mainSingle !== defaultValSingle) {
-          return false;
-        }
-      } else {
-        if (areObjects1 && !equalSpecific(mainSingle, defaultsSingle) || !areObjects1 && mainSingle !== defaultsSingle) {
-          return false;
-        }
-      }
-    }
-    return true;
-  };
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `bPlSpaceControl ${className}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    className: ""
-  }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ButtonGroup, {
-    className: `bPlBtnGroup`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
-    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Vertical, Horizontal', "faq-and-answers"),
-    placement: "top",
-    position: "top"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    className: "side2",
-    size: "small",
-    isPrimary: 2 === getValue('side'),
-    "aria-pressed": 2 === getValue('side'),
-    onClick: () => onChange({
-      ...value,
-      ['side']: 2,
-      ['vertical']: `${(getIntVal('top') + getIntVal('bottom')) / 2}px`,
-      ['horizontal']: `${(getIntVal('left') + getIntVal('right')) / 2}px`
-    })
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "scrollIcon"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.scrollIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "sideScrollIcon"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.scrollIcon))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Tooltip, {
-    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top, Right, Bottom, Left', "faq-and-answers"),
-    placement: "top",
-    position: "top"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    size: "small",
-    isPrimary: 4 === getValue('side'),
-    "aria-pressed": 4 === getValue('side'),
-    onClick: () => onChange({
-      ...value,
-      ['side']: 4,
-      ['top']: getValue('vertical'),
-      ['right']: getValue('horizontal'),
-      ['bottom']: getValue('vertical'),
-      ['left']: getValue('horizontal')
-    })
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
-    icon: "arrow-up-alt"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
-    icon: "arrow-right-alt"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
-    icon: "arrow-down-alt"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dashicon, {
-    icon: "arrow-left-alt"
-  })))), !triCompare(value, defaults, defaultVal) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
-    icon: "image-rotate",
-    className: "bPlResetVal",
-    onClick: () => {
-      const obj = {
-        side: getDefault('side'),
-        vertical: getDefault('vertical'),
-        horizontal: getDefault('horizontal'),
-        top: getDefault('top'),
-        right: getDefault('right'),
-        bottom: getDefault('bottom'),
-        left: getDefault('left')
-      };
-      onChange({
-        ...value,
-        ...obj
-      });
-    }
-  })), 2 === getValue('side') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
-    className: "twoColumn"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top Bottom:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('vertical'),
-    onChange: val => setValue('vertical', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left Right:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('horizontal'),
-    onChange: val => setValue('horizontal', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  })), 4 === getValue('side') && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
-    className: "fourColumn"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Top:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('top'),
-    onChange: val => setValue('top', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Right:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('right'),
-    onChange: val => setValue('right', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Bottom:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('bottom'),
-    onChange: val => setValue('bottom', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Left:', "faq-and-answers"),
-    labelPosition: "top",
-    value: getValue('left'),
-    onChange: val => setValue('left', val),
-    units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.perUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_5__.remUnit)()]
-  })));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SpaceControl);
-
-/***/ }),
-
-/***/ "../bpl-tools/Components/Deprecated/index.js":
-/*!***************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/index.js ***!
-  \***************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   BDevice: () => (/* reexport safe */ _BDevice_BDevice__WEBPACK_IMPORTED_MODULE_0__["default"]),
-/* harmony export */   BorderControl: () => (/* reexport safe */ _BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_1__["default"]),
-/* harmony export */   ChangeImageData: () => (/* reexport safe */ _ImageControl_ImageControl__WEBPACK_IMPORTED_MODULE_2__.ChangeImageData),
-/* harmony export */   ImageEditControl: () => (/* reexport safe */ _ImageControl_ImageControl__WEBPACK_IMPORTED_MODULE_2__.ImageEditControl),
-/* harmony export */   ImageHolderControl: () => (/* reexport safe */ _ImageControl_ImageControl__WEBPACK_IMPORTED_MODULE_2__.ImageHolderControl),
-/* harmony export */   ImagePlaceholder: () => (/* reexport safe */ _ImageControl_ImageControl__WEBPACK_IMPORTED_MODULE_2__.ImagePlaceholder),
-/* harmony export */   ShadowControl: () => (/* reexport safe */ _ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_3__["default"]),
-/* harmony export */   SpaceControl: () => (/* reexport safe */ _SpaceControl_SpaceControl__WEBPACK_IMPORTED_MODULE_4__["default"])
-/* harmony export */ });
-/* harmony import */ var _BDevice_BDevice__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BDevice/BDevice */ "../bpl-tools/Components/Deprecated/BDevice/BDevice.js");
-/* harmony import */ var _BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BorderControl/BorderControl */ "../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js");
-/* harmony import */ var _ImageControl_ImageControl__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ImageControl/ImageControl */ "../bpl-tools/Components/Deprecated/ImageControl/ImageControl.js");
-/* harmony import */ var _ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./ShadowControl/ShadowControl */ "../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js");
-/* harmony import */ var _SpaceControl_SpaceControl__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./SpaceControl/SpaceControl */ "../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.js");
-
-
-
-
-
-
 
 /***/ }),
 
@@ -7320,27 +6956,31 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Components/Device/style.scss");
 
 /**
-	* Device Component
-	*
-	* @props className (optional): (String)
-	* @props style (optional): Inline style object (Object)
-	* @props position (optional): 'horizontal' (String)
-	* @props device (optional): The active device type (String)
-	* @props setDevice (optional): (Function)
-	* @props onChange (optional): (Function)
-	*/
+ * Device Component
+ *
+ * @props className (optional): (String)
+ * @props style (optional): Inline style object (Object)
+ * @props position (optional): 'horizontal' (String): 'horizontal': every device in a row; 'vertical': only the
+ *        active one, a click on it reveals the others below it, a click on one switches to it
+ * @props device (optional): The active device type (String)
+ * @props setDevice (optional): (Function)
+ * @props onChange (optional): (Function)
+ */
+
 
 
 
 
 const Device = ({
   style,
-  className,
+  className = '',
   position = 'horizontal',
-  device,
+  device = 'desktop',
   setDevice,
   onChange = () => {}
 }) => {
+  const [isOpen, setIsOpen] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
+  const ref = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   const deviceValue = [{
     label: 'Desktop',
     name: 'desktop',
@@ -7354,40 +6994,114 @@ const Device = ({
     name: 'mobile',
     icon: 'dashicons-smartphone'
   }];
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `bPlDeviceControl ${className}`,
-    style: {
-      ...{
-        display: position === 'horizontal' ? 'flex' : 'grid'
-      },
-      ...style
+  const isVertical = 'vertical' === position;
+  const active = deviceValue.find(({
+    name
+  }) => name === (device || '').toLowerCase()) || deviceValue[0];
+
+  // Vertical: close on outside click or Escape
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!isOpen || !isVertical) return undefined;
+    const doc = ref.current?.ownerDocument || document;
+    const canvasIframe = doc.querySelector('iframe[name="editor-canvas"]');
+    const canvasDoc = canvasIframe?.contentDocument;
+    const onOutside = event => {
+      if (ref.current && !ref.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    const onKey = event => {
+      if ('Escape' === event.key) {
+        setIsOpen(false);
+      }
+    };
+    doc.addEventListener('mousedown', onOutside);
+    doc.addEventListener('keydown', onKey);
+    if (canvasDoc) {
+      canvasDoc.addEventListener('mousedown', onOutside);
     }
-  }, deviceValue.map(({
-    label,
-    name,
-    icon
-  }, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    key: i,
-    className: name === device ? 'active' : '',
-    onClick: () => {
-      setDevice(label);
-      onChange(label.toLowerCase());
+    return () => {
+      doc.removeEventListener('mousedown', onOutside);
+      doc.removeEventListener('keydown', onKey);
+      if (canvasDoc) {
+        canvasDoc.removeEventListener('mousedown', onOutside);
+      }
+    };
+  }, [isOpen, isVertical]);
+  const handleSelect = (e, targetDevice) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isVertical && targetDevice.name === active.name) {
+      setIsOpen(prev => !prev);
+      return;
     }
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: `dashicons ${icon} ${name === device ? 'active' : ''} `
-  }))));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_1__.compose)((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
-  const {
-    getDeviceType
-  } = select('core/editor');
-  return {
-    device: getDeviceType()?.toLowerCase()
+    if (setDevice) {
+      setDevice(targetDevice.label);
+    }
+    onChange(targetDevice.name);
+    setIsOpen(false);
   };
-}), (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withDispatch)(dispatch => {
+  const renderButton = (item, isTrigger = false) => {
+    const {
+      label,
+      name,
+      icon
+    } = item;
+    const isActive = name === active.name;
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+      key: name,
+      type: "button",
+      className: `${isActive ? 'active' : ''} ${isTrigger && isOpen ? 'isOpen' : ''}`,
+      "aria-label": label,
+      title: label,
+      "aria-expanded": isTrigger ? isOpen : undefined,
+      onMouseDown: e => {
+        e.stopPropagation();
+      },
+      onClick: e => handleSelect(e, item)
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+      className: `dashicons ${icon} ${isActive ? 'active' : ''}`
+    }));
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    ref: ref,
+    className: `bPlDeviceControl ${isVertical ? 'bPlDeviceControlVertical' : ''} ${className}`,
+    style: {
+      display: isVertical ? 'inline-flex' : 'flex',
+      ...style
+    },
+    onMouseDown: e => e.stopPropagation(),
+    onClick: e => e.stopPropagation()
+  }, isVertical ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, renderButton(active, true), isOpen && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDeviceControlList"
+  }, deviceValue.filter(({
+    name
+  }) => name !== active.name).map(item => renderButton(item, false)))) : deviceValue.map(item => renderButton(item, false)));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_1__.compose)((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)((select, ownProps) => {
+  const editor = select('core/editor');
+  const editPost = select('core/edit-post');
+  const getDeviceType = editor?.getDeviceType || editPost?.getDeviceType || editPost?.__experimentalGetPreviewDeviceType;
+  return {
+    device: ownProps.device !== undefined ? ownProps.device?.toLowerCase() : getDeviceType ? getDeviceType()?.toLowerCase() : 'desktop'
+  };
+}), (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withDispatch)((dispatch, ownProps) => {
   return {
     setDevice(device) {
-      return dispatch('core/editor').setDeviceType(device);
+      if (ownProps.setDevice) {
+        return ownProps.setDevice(device);
+      }
+      const editor = dispatch('core/editor');
+      const editPost = dispatch('core/edit-post');
+      if (editor?.setDeviceType) {
+        return editor.setDeviceType(device);
+      }
+      if (editPost?.setDeviceType) {
+        return editPost.setDeviceType(device);
+      }
+      if (editPost?.__experimentalSetPreviewDeviceType) {
+        return editPost.__experimentalSetPreviewDeviceType(device);
+      }
     }
   };
 }))(Device));
@@ -7410,8 +7124,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _Sortable__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Sortable */ "../bpl-tools/Components/ItemsPanel/Sortable.js");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _Sortable__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Sortable */ "../bpl-tools/Components/ItemsPanel/Sortable.js");
 
 /**
 	* ItemsPanel Component
@@ -7450,7 +7164,7 @@ const ItemsPanel = properties => {
     arrKey,
     newItem,
     ItemSettings,
-    itemLabel = 'Item',
+    itemLabel = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Item', "faq-and-answers"),
     activeIndex,
     setActiveIndex,
     design = 'single',
@@ -7530,7 +7244,7 @@ const ItemsPanel = properties => {
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, 'single' === design && undefined !== activeIndex && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
     className: "bplItemTitle"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${activeIndex + 1}:`, "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: 1: Item label, e.g. Card. 2: Item number. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('%1$s %2$d:', "faq-and-answers"), itemLabel, activeIndex + 1)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
     ...itemProps,
     index: activeIndex
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemAction, {
@@ -7542,7 +7256,7 @@ const ItemsPanel = properties => {
     return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
       key: index,
       className: "bPlPanelBody itemPanelBody",
-      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)(`${itemLabel} ${index + 1}:`, "faq-and-answers"),
+      title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: 1: Item label, e.g. Card. 2: Item number. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('%1$s %2$d:', "faq-and-answers"), itemLabel, index + 1),
       initialOpen: activeIndex ? activeIndex === index ? true : false : 0 !== index ? false : true
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
       ...itemProps,
@@ -7553,18 +7267,18 @@ const ItemsPanel = properties => {
       duplicateItem: duplicateItem,
       removeItem: removeItem
     }));
-  }), 'sortable' === design && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sortable__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), 'sortable' === design && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Sortable__WEBPACK_IMPORTED_MODULE_3__["default"], {
     ...props
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Flex, {
     justify: "center",
     className: "addItem mt15"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
     variant: "primary",
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New', "faq-and-answers") + ' ' + itemLabel,
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %s: Item label, e.g. Slide. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New %s', "faq-and-answers"), itemLabel),
     onClick: addNewItem
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Dashicon, {
     icon: "plus"
-  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New', "faq-and-answers") + ' ' + itemLabel)));
+  }), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %s: Item label, e.g. Slide. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add New %s', "faq-and-answers"), itemLabel))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemsPanel);
 const ItemAction = ({
@@ -7578,7 +7292,7 @@ const ItemAction = ({
   className: "duplicateItem",
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate', "faq-and-answers"),
   onClick: e => duplicateItem(e, index)
-}, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.copyIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate', "faq-and-answers")), 1 < items?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+}, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.copyIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Duplicate', "faq-and-answers")), 1 < items?.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
   className: "removeItem",
   label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove', "faq-and-answers"),
   onClick: e => removeItem(e, index)
@@ -7604,7 +7318,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _dnd_kit_sortable__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @dnd-kit/sortable */ "../bpl-tools/node_modules/@dnd-kit/sortable/dist/sortable.esm.js");
 /* harmony import */ var _dnd_kit_utilities__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @dnd-kit/utilities */ "../bpl-tools/node_modules/@dnd-kit/utilities/dist/utilities.esm.js");
 /* harmony import */ var _dnd_kit_modifiers__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @dnd-kit/modifiers */ "../bpl-tools/node_modules/@dnd-kit/modifiers/dist/modifiers.esm.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
 /* harmony import */ var _Sortable_scss__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Sortable.scss */ "../bpl-tools/Components/ItemsPanel/Sortable.scss");
 
 /**
@@ -7699,12 +7415,13 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 const DragHandle = ({
   listeners
 }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
   className: "gripIcon",
   ...listeners
-}, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.gripIcon);
+}, _utils_icons__WEBPACK_IMPORTED_MODULE_7__.gripIcon);
 const SortableItem = ({
   id,
   index,
@@ -7758,11 +7475,17 @@ const SortableItem = ({
     }
   }, title ? itemTitle : `${itemLabel} ${index + 1}`), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "itemAction"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Duplicate', "faq-and-answers"),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Duplicate', "faq-and-answers"),
     onClick: e => duplicateItem(e, index)
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.copyIcon), items.length > Number(minItem) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, _utils_icons__WEBPACK_IMPORTED_MODULE_7__.copyIcon), items.length > Number(minItem) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Remove', "faq-and-answers"),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_5__.__)('Remove', "faq-and-answers"),
     onClick: e => removeItem(e, index)
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+  }, _utils_icons__WEBPACK_IMPORTED_MODULE_7__.closeIcon)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: `itemsPanelBody ${active === index ? '' : 'hidden'}`
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ItemSettings, {
     ...props,
@@ -8034,7 +7757,7 @@ const InlineDetailMediaUpload = props => {
 const MediaArea = props => {
   const {
     className = '',
-    label = 'Choose',
+    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Choose', "faq-and-answers"),
     value,
     types = ['image/*'],
     onChange = () => {},
@@ -8180,8 +7903,8 @@ const MediaPlaceholder = props => {
   const [mediaSource, setMediaSource] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)();
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Placeholder, {
     className: `bPlMediaPlaceholder ${className}`,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload ${typeName || type}`, "faq-and-answers"),
-    instructions: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)(`Upload a ${typeName || type} or paste/write ${typeName || type} url to get started.`, "faq-and-answers"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.sprintf)(/* translators: %s: Media type name, e.g. image. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Upload %s', "faq-and-answers"), typeName || type),
+    instructions: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.sprintf)(/* translators: 1: Media type name, e.g. image. */(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Upload a %1$s or paste/write %1$s url to get started.', "faq-and-answers"), typeName || type),
     icon: icon
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.MediaUploadCheck, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.MediaUpload, {
     allowedTypes: [type],
@@ -8305,8 +8028,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Components/Notice/style.scss");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Components/Notice/style.scss");
 
 /**
  * Notice Component
@@ -8406,7 +8129,7 @@ const Notice = ({
       x2: "12.01",
       y2: "16"
     })),
-    premium: _utils_icons__WEBPACK_IMPORTED_MODULE_1__.crownIcon
+    premium: _utils_icons__WEBPACK_IMPORTED_MODULE_2__.crownIcon
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: `bPlNotice ${status} ${className}`
@@ -8415,6 +8138,62 @@ const Notice = ({
   }, icons[status] || icons.info), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, children));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Notice);
+
+/***/ }),
+
+/***/ "../bpl-tools/Components/Typography/GoogleFonts.js":
+/*!*********************************************************!*\
+  !*** ../bpl-tools/Components/Typography/GoogleFonts.js ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GoogleFontsNote: () => (/* binding */ GoogleFontsNote),
+/* harmony export */   GoogleFontsProvider: () => (/* binding */ GoogleFontsProvider),
+/* harmony export */   useGoogleFonts: () => (/* binding */ useGoogleFonts)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _utils_googleFonts__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/googleFonts */ "../bpl-tools/utils/googleFonts.js");
+
+/**
+ * Google Fonts note for <Typography />.
+ *
+ * Typography follows the plugin's Google Fonts switch, setGoogleFonts() in utils/googleFonts.js.
+ * That switch is off until the plugin turns it on, and it also decides whether getTypoCSS() builds a
+ * Google Font link. So a plugin only calls setGoogleFonts() (in Edit.js and the view script):
+ *
+ *   setGoogleFonts({ enabled: Boolean(prefixgooglefonts ?? false), settingsUrl: prefixgooglefontsurl ?? '' });
+ *
+ * While it is off, Typography drops its "Load Google Font" toggle and, once a font is chosen, says the font
+ * shows only if the theme or the device has it, with a link to `settingsUrl` (or "ask an administrator" without one).
+ *
+ * GoogleFontsProvider still works and overrides the switch for the note in its subtree, but it does not
+ * change the CSS: prefer setGoogleFonts().
+ *
+ * @value enabled (required): Whether the plugin loads Google Fonts (Boolean)
+ * @value settingsUrl (optional): Where Google Fonts are turned on. Print it for administrators only (String)
+ */
+
+
+
+
+const GoogleFontsContext = (0,react__WEBPACK_IMPORTED_MODULE_0__.createContext)(null);
+const GoogleFontsProvider = GoogleFontsContext.Provider;
+const useGoogleFonts = () => (0,react__WEBPACK_IMPORTED_MODULE_0__.useContext)(GoogleFontsContext) || (0,_utils_googleFonts__WEBPACK_IMPORTED_MODULE_2__.getGoogleFonts)();
+const GoogleFontsNote = ({
+  settingsUrl
+}) => {
+  const url = 'string' === typeof settingsUrl ? settingsUrl : '';
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Google Fonts are off.', "faq-and-answers")), ' ', (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This font shows only if your theme or the visitor\'s device has it.', "faq-and-answers"), ' ', url ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+    href: url,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Turn on Google Fonts', "faq-and-answers")) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ask an administrator to turn on Google Fonts.', "faq-and-answers"));
+};
 
 /***/ }),
 
@@ -8434,14 +8213,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! immer */ "../bpl-tools/node_modules/immer/dist/immer.mjs");
+/* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! immer */ "../bpl-tools/node_modules/immer/dist/immer.mjs");
 /* harmony import */ var _Typography_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Typography.scss */ "../bpl-tools/Components/Typography/Typography.scss");
-/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../BtnGroup/BtnGroup */ "../bpl-tools/Components/BtnGroup/BtnGroup.js");
-/* harmony import */ var _Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../Deprecated/BDevice/BDevice */ "../bpl-tools/Components/Deprecated/BDevice/BDevice.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/options */ "../bpl-tools/utils/options.js");
-/* harmony import */ var _fontLists__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./fontLists */ "../bpl-tools/Components/Typography/fontLists.js");
-/* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./options */ "../bpl-tools/Components/Typography/options.js");
+/* harmony import */ var _Label_Label__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../BtnGroup/BtnGroup */ "../bpl-tools/Components/BtnGroup/BtnGroup.js");
+/* harmony import */ var _Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../Deprecated/BDevice/BDevice */ "../bpl-tools/Components/Deprecated/BDevice/BDevice.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _fontLists__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./fontLists */ "../bpl-tools/Components/Typography/fontLists.js");
+/* harmony import */ var _options__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./options */ "../bpl-tools/Components/Typography/options.js");
+/* harmony import */ var _GoogleFonts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./GoogleFonts */ "../bpl-tools/Components/Typography/GoogleFonts.js");
 
 /**
  * @props className (optional): 'mt20' (String)
@@ -8449,7 +8229,12 @@ __webpack_require__.r(__webpack_exports__);
  * @props typography (required): {fontFamily, fontWeight, fontSize, fontStyle, textTransform, textDecoration, lineHeight, letterSpace} (Object)
  * @props onChange (required): (Function)
  * @props defaults (optional): { fontFamily, fontWeight, fontSize, fontStyle, textTransform, textDecoration, lineHeight, letterSpace } (Object)
+ * @props googleFontsNote (optional): overrides the note shown while Google Fonts are off (String|ReactNode)
+ *
+ * Plugins that keep Google Fonts off until an administrator turns them on wrap their controls in
+ * <GoogleFontsProvider> (./GoogleFonts.js) instead of passing anything here.
  */
+
 
 
 
@@ -8469,7 +8254,8 @@ const Typography = props => {
     value,
     onChange,
     defaults = {},
-    isFamily = true
+    isFamily = true,
+    googleFontsNote = ''
   } = props;
   const defaultVal = {
     fontFamily: 'Default',
@@ -8494,6 +8280,15 @@ const Typography = props => {
   });
   const getValue = property => undefined === value?.[property] ? getDefault(property) : value?.[property];
   // const setValue = (property, val) => onChange({ ...value, [property]: val });
+  // The note is about loading the chosen font, so it shows only once a font is chosen.
+  const hasFontFamily = !!getValue('fontFamily') && 'Default' !== getValue('fontFamily');
+
+  // The plugin's setGoogleFonts() switch (or a <GoogleFontsProvider>): while it is off, a note replaces the "Load Google Font" toggle.
+  // isUploadFont defaults to true, the same as in getTypoCSS(), so the toggle shows what the CSS does.
+  const googleFonts = (0,_GoogleFonts__WEBPACK_IMPORTED_MODULE_4__.useGoogleFonts)();
+  const fontNote = googleFontsNote || (googleFonts && !googleFonts.enabled ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GoogleFonts__WEBPACK_IMPORTED_MODULE_4__.GoogleFontsNote, {
+    settingsUrl: googleFonts.settingsUrl
+  }) : '');
   const resetValue = property => value?.[property] && value?.[property] !== getDefault(property) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Button, {
     icon: "image-rotate",
     className: "bPlResetVal",
@@ -8504,13 +8299,13 @@ const Typography = props => {
   const [device, setDevice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('desktop');
   const [query, setQuery] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
   const [isSearching, setIsSearching] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const searchFonts = _fontLists__WEBPACK_IMPORTED_MODULE_8__["default"].filter(({
+  const searchFonts = _fontLists__WEBPACK_IMPORTED_MODULE_5__["default"].filter(({
     family
   }) => family.toLowerCase().includes(query.toLowerCase()));
 
   // Get Font weights
   const fontWeights = () => {
-    const currentFontWeights = _fontLists__WEBPACK_IMPORTED_MODULE_8__["default"].find(font => font.family === getValue('fontFamily'))?.variants;
+    const currentFontWeights = _fontLists__WEBPACK_IMPORTED_MODULE_5__["default"].find(font => font.family === getValue('fontFamily'))?.variants;
     let weights = [];
     currentFontWeights?.map(weight => weights?.push({
       label: weight,
@@ -8519,7 +8314,7 @@ const Typography = props => {
     return 0 === weights.length ? [400] : weights;
   };
   const setValue = (property, val, otherProperty) => {
-    const newTypo = (0,immer__WEBPACK_IMPORTED_MODULE_10__.produce)(value, draft => {
+    const newTypo = (0,immer__WEBPACK_IMPORTED_MODULE_6__.produce)(value, draft => {
       if (otherProperty) {
         draft[property] = {
           ...draft[property],
@@ -8533,7 +8328,7 @@ const Typography = props => {
   };
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
     className: `bPlDropdown ${className}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
     className: ""
   }, label), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Dropdown, {
     className: "bPlDropdownContainer",
@@ -8551,9 +8346,9 @@ const Typography = props => {
     }),
     renderContent: () => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, isFamily ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "bPlTypoFontTitle"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Family:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Family:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:', "faq-and-answers"))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "bPlTypoFont"
@@ -8563,7 +8358,7 @@ const Typography = props => {
       type: "search",
       value: query,
       onClick: () => setIsSearching(!isSearching),
-      placeholder: getValue('fontFamily') || 'Search Font',
+      placeholder: getValue('fontFamily') || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Search Font', "faq-and-answers"),
       onChange: e => setQuery(e.target.value)
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
       className: `dashicon dashicons dashicons-${isSearching ? 'arrow-up' : 'arrow-down'} `,
@@ -8593,13 +8388,15 @@ const Typography = props => {
         });
       },
       options: fontWeights()
-    })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+    })), fontNote ? hasFontFamily && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+      className: "mt10 bPlTypoFontNote"
+    }, fontNote) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load Google Font', "faq-and-answers"),
       checked: getValue('isUploadFont'),
       onChange: val => setValue('isUploadFont', val),
       __nextHasNoMarginBottom: true
-    })) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    })) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Weight:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('fontWeight') || '',
@@ -8607,43 +8404,43 @@ const Typography = props => {
       options: fontWeights()
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.Flex, {
       className: "mt20"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Size:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Deprecated_BDevice_BDevice__WEBPACK_IMPORTED_MODULE_8__["default"], {
       device: device,
       onChange: val => setDevice(val)
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
       value: getValue('fontSize')?.[device] || getValue('fontSize'),
       onChange: val => setValue('fontSize', val, device),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.pxUnit)(16), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.remUnit)(1), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.emUnit)(1), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.vwUnit)(0.85)],
+      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.pxUnit)(16), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.remUnit)(1), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.emUnit)(1), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.vwUnit)(0.85)],
       style: {
         width: '100px'
       }
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font Style:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('fontStyle') || '',
       onChange: val => setValue('fontStyle', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_9__.fontStyles
+      options: _options__WEBPACK_IMPORTED_MODULE_10__.fontStyles
     }), resetValue('fontStyle')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: "mt5"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Transform:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Transform:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BtnGroup_BtnGroup__WEBPACK_IMPORTED_MODULE_11__["default"], {
       value: getValue('textTransform'),
       onChange: val => setValue('textTransform', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_9__.textTransforms,
+      options: _options__WEBPACK_IMPORTED_MODULE_10__.textTransforms,
       isTextIcon: true
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Label_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
       className: ""
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Text Decoration:', "faq-and-answers")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.SelectControl, {
       value: getValue('textDecoration') || '',
       onChange: val => setValue('textDecoration', val),
-      options: _options__WEBPACK_IMPORTED_MODULE_9__.textDecorations
+      options: _options__WEBPACK_IMPORTED_MODULE_10__.textDecorations
     }), resetValue('textDecoration')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
@@ -8651,7 +8448,7 @@ const Typography = props => {
       labelPosition: "left",
       value: getValue('lineHeight'),
       onChange: val => setValue('lineHeight', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.pxUnit)(24), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.perUnit)(135), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.emUnit)(2), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.remUnit)(2)],
+      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.pxUnit)(24), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.perUnit)(135), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.emUnit)(2), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.remUnit)(2)],
       isResetValueOnUnitChange: true
     }), resetValue('lineHeight')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, {
       className: "mt20"
@@ -8660,7 +8457,7 @@ const Typography = props => {
       labelPosition: "left",
       value: getValue('letterSpace'),
       onChange: val => setValue('letterSpace', val),
-      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_7__.remUnit)()]
+      units: [(0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.pxUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.emUnit)(), (0,_utils_options__WEBPACK_IMPORTED_MODULE_9__.remUnit)()]
     }), resetValue('letterSpace')))
   }));
 };
@@ -12955,6 +12752,248 @@ const textDecorations = [{
 
 /***/ }),
 
+/***/ "../bpl-tools/GlobalColors/config.js":
+/*!*******************************************!*\
+  !*** ../bpl-tools/GlobalColors/config.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   DEFAULT_PALETTE: () => (/* binding */ DEFAULT_PALETTE),
+/* harmony export */   ROLES: () => (/* binding */ ROLES),
+/* harmony export */   THEME_PREFIX: () => (/* binding */ THEME_PREFIX),
+/* harmony export */   getConfig: () => (/* binding */ getConfig),
+/* harmony export */   getPluginName: () => (/* binding */ getPluginName),
+/* harmony export */   getSidebarId: () => (/* binding */ getSidebarId),
+/* harmony export */   getStore: () => (/* binding */ getStore),
+/* harmony export */   getVarPrefix: () => (/* binding */ getVarPrefix),
+/* harmony export */   isGlobalColorsEnabled: () => (/* binding */ isGlobalColorsEnabled),
+/* harmony export */   openGlobalColors: () => (/* binding */ openGlobalColors),
+/* harmony export */   serverData: () => (/* binding */ serverData),
+/* harmony export */   setConfig: () => (/* binding */ setConfig)
+/* harmony export */ });
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_0__);
+/**
+ * Plugin colours: names, the per-plugin switch and the roles.
+ *
+ * Each plugin has its own palette. It turns the feature on from its editor entry with
+ * enableGlobalColors({ prefix: 'apb', ... }) (see index.js); every name below comes from that
+ * prefix: CSS variables --apb-color-*, the data store apb/global-colors, the sidebar
+ * apb-global-colors and the data PHP prints as window.apbGlobalColors.
+ * Each plugin bundles its own copy of bpl-tools, so the switch only affects that plugin:
+ * plugins that have not been checked for script-fed colours keep the classic picker.
+ */
+
+const THEME_PREFIX = '--wp--preset--color--';
+
+// extension: what a plugin's Pro edition adds to the palette (see Pro/index.js). Empty in a free build.
+const config = {
+  enabled: false,
+  prefix: '',
+  title: '',
+  icon: 'art',
+  upgradeUrl: '',
+  hasSidebar: false,
+  extension: null
+};
+const setConfig = values => Object.assign(config, values);
+const getConfig = () => config;
+const getStore = () => `${config.prefix}/global-colors`;
+const getVarPrefix = () => `--${config.prefix}-color-`;
+const getPluginName = () => `${config.prefix}-global-colors`;
+const getSidebarId = () => `${getPluginName()}/panel`;
+
+// Fixed roles: every palette fills the same slots. Keep in sync with ROLES in the plugin's GlobalColors.php (APB: APB\GlobalColors::ROLES).
+// Only what a content block needs: the theme owns page backgrounds. `color` is the role's default.
+const ROLES = [{
+  slug: 'primary',
+  name: 'Primary',
+  use: 'Buttons, links, active states',
+  color: '#3b4bdb'
+}, {
+  slug: 'secondary',
+  name: 'Secondary',
+  use: 'Hover states, badges',
+  color: '#2a36a8'
+}, {
+  slug: 'on-primary',
+  name: 'On Primary',
+  use: 'Text on Primary and Secondary',
+  color: '#ffffff'
+}, {
+  slug: 'heading',
+  name: 'Heading',
+  use: 'Titles and headings',
+  color: '#12142e'
+}, {
+  slug: 'text',
+  name: 'Text',
+  use: 'Body text, excerpts',
+  color: '#2b2f52'
+}, {
+  slug: 'muted',
+  name: 'Muted',
+  use: 'Meta text, icons, captions',
+  color: '#5a5f7d'
+}, {
+  slug: 'surface',
+  name: 'Surface',
+  use: 'Chips, date badges, light panels',
+  color: '#eef0fb'
+}, {
+  slug: 'border',
+  name: 'Border',
+  use: 'Borders, lines, dividers',
+  color: '#d5d9ee'
+}];
+
+// The palette a site starts with: every role at its default colour.
+const DEFAULT_PALETTE = {
+  colors: Object.fromEntries(ROLES.map(({
+    slug,
+    color
+  }) => [slug, color]))
+};
+
+// What the plugin's PHP hands to the editor (APB: APB\GlobalColors::enqueueEditorData).
+const serverData = () => config.prefix && window[`${config.prefix}GlobalColors`] || null;
+
+// True when this plugin opted in and its PHP is loaded.
+const isGlobalColorsEnabled = () => config.enabled && !!serverData();
+
+// Opens the plugin's colour panel in the editor sidebar.
+const openGlobalColors = () => {
+  const editPost = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_0__.dispatch)('core/edit-post');
+  if (editPost?.openGeneralSidebar) {
+    editPost.openGeneralSidebar(getSidebarId());
+    return;
+  }
+  (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_0__.dispatch)('core/interface')?.enableComplementaryArea?.('core', getSidebarId());
+};
+
+/***/ }),
+
+/***/ "../bpl-tools/GlobalColors/utils.js":
+/*!******************************************!*\
+  !*** ../bpl-tools/GlobalColors/utils.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isSafeThemeSlug: () => (/* binding */ isSafeThemeSlug),
+/* harmony export */   paletteCSS: () => (/* binding */ paletteCSS),
+/* harmony export */   paletteColors: () => (/* binding */ paletteColors),
+/* harmony export */   parseRef: () => (/* binding */ parseRef),
+/* harmony export */   resolveColor: () => (/* binding */ resolveColor),
+/* harmony export */   toThemeVar: () => (/* binding */ toThemeVar),
+/* harmony export */   toVar: () => (/* binding */ toVar)
+/* harmony export */ });
+/* harmony import */ var _config__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./config */ "../bpl-tools/GlobalColors/config.js");
+/**
+ * Global Colors helpers: build, read and resolve colour references.
+ *
+ * A block saves "var(--apb-color-primary, #3b4bdb)". The part after the comma is the colour at
+ * the time it was picked, used when the palette is not printed (plugin off, colour deleted).
+ *
+ * A tint mixes a reference into another colour, for example light text on a dark image overlay:
+ * "color-mix(in srgb, var(--apb-color-primary, #146EF5) 25%, #fff)".
+ */
+
+const toVar = (slug, color) => `var(${(0,_config__WEBPACK_IMPORTED_MODULE_0__.getVarPrefix)()}${slug}, ${color})`;
+const toThemeVar = (slug, color) => `var(${_config__WEBPACK_IMPORTED_MODULE_0__.THEME_PREFIX}${slug}, ${color})`;
+
+/**
+ * @param {string} value A saved colour.
+ * @returns {{type: 'global'|'theme', slug: string, fallback: string}|null} null for a plain colour.
+ */
+const parseRef = value => {
+  if ('string' !== typeof value) {
+    return null;
+  }
+  const own = (0,_config__WEBPACK_IMPORTED_MODULE_0__.getVarPrefix)();
+  const match = value.trim().match(/^var\(\s*(--[a-z0-9]+-color-|--wp--preset--color--)([a-z0-9-]+)\s*(?:,\s*(.+))?\)$/i);
+  // Another plugin's palette is not this one: treat its reference as a plain colour.
+  if (!match || _config__WEBPACK_IMPORTED_MODULE_0__.THEME_PREFIX !== match[1].toLowerCase() && own !== match[1].toLowerCase()) {
+    return null;
+  }
+  return {
+    type: own === match[1].toLowerCase() ? 'global' : 'theme',
+    slug: match[2].toLowerCase(),
+    fallback: (match[3] || '').trim()
+  };
+};
+
+// The colours of a palette: [{ slug, name, color }]. The roles, then the colours the plugin's extension adds.
+const paletteColors = palette => [..._config__WEBPACK_IMPORTED_MODULE_0__.ROLES.map(({
+  slug,
+  name
+}) => ({
+  slug,
+  name,
+  color: palette?.colors?.[slug] || ''
+})), ...((0,_config__WEBPACK_IMPORTED_MODULE_0__.getConfig)().extension?.colors?.(palette) || [])].filter(({
+  color
+}) => color);
+const isMix = value => 'string' === typeof value && /^\s*color-mix\(.*var\(/i.test(value);
+// A var() with its fallback, which may hold one level of brackets: var(--x, rgba(0, 0, 0, .5))
+const INNER_REF = /var\((?:[^()]|\([^()]*\))*\)/gi;
+const mixed = new Map();
+
+// The browser mixes the colours, so the result is exactly what the block shows.
+// Empty when the browser does not know color-mix().
+const mixColor = css => {
+  if (mixed.has(css)) {
+    return mixed.get(css);
+  }
+  let color = '';
+  if ('undefined' !== typeof document && document.body) {
+    const probe = document.createElement('i');
+    probe.style.display = 'none';
+    probe.style.color = css;
+    if (probe.style.color) {
+      var _parts$;
+      document.body.appendChild(probe);
+      // Computed as "color(srgb 0.92 0.93 0.98)" or "color(srgb 0.92 0.93 0.98 / 0.5)"
+      const computed = getComputedStyle(probe).color;
+      const parts = computed.match(/^color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)$/i);
+      color = parts ? `rgba(${parts.slice(1, 4).map(v => Math.round(parseFloat(v) * 255)).join(', ')}, ${(_parts$ = parts[4]) !== null && _parts$ !== void 0 ? _parts$ : 1})` : computed;
+      probe.remove();
+    }
+  }
+  mixed.set(css, color);
+  return color;
+};
+
+/**
+ * The real colour behind a saved value, for places that cannot read a CSS variable:
+ * the colour picker, a canvas, a chart or animation library.
+ */
+const resolveColor = (value, palette, themeColors = []) => {
+  const ref = parseRef(value);
+  if (!ref) {
+    // A tint: resolve the references inside it, then mix what is left.
+    return isMix(value) ? mixColor(value.replace(INNER_REF, inner => resolveColor(inner, palette, themeColors) || 'transparent')) || value : value;
+  }
+  const found = 'global' === ref.type ? paletteColors(palette).find(({
+    slug
+  }) => slug === ref.slug) : themeColors.find(({
+    slug
+  }) => slug === ref.slug);
+  return found?.color || ref.fallback || '';
+};
+
+// WordPress turns a theme slug into kebab-case for the variable name; only slugs it leaves alone can be referenced safely.
+const isSafeThemeSlug = slug => 'string' === typeof slug && /^[a-z]+(?:-[a-z0-9]+)*$/.test(slug) && !/[a-z][0-9]|[0-9][a-z]/.test(slug);
+const paletteCSS = palette => `:root{${paletteColors(palette).map(({
+  slug,
+  color
+}) => `${(0,_config__WEBPACK_IMPORTED_MODULE_0__.getVarPrefix)()}${slug}:${color};`).join('')}}`;
+
+/***/ }),
+
 /***/ "../bpl-tools/utils/common.js":
 /*!************************************!*\
   !*** ../bpl-tools/utils/common.js ***!
@@ -12966,9 +13005,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   SVGSanitizer: () => (/* binding */ SVGSanitizer),
 /* harmony export */   escapeHTML: () => (/* binding */ escapeHTML),
 /* harmony export */   isExist: () => (/* binding */ isExist),
+/* harmony export */   sanitizeCSSValue: () => (/* binding */ sanitizeCSSValue),
 /* harmony export */   sanitizeHTML: () => (/* binding */ sanitizeHTML),
 /* harmony export */   sanitizeInput: () => (/* binding */ sanitizeInput),
-/* harmony export */   sanitizeURL: () => (/* binding */ sanitizeURL)
+/* harmony export */   sanitizeSVG: () => (/* binding */ sanitizeSVG),
+/* harmony export */   sanitizeURL: () => (/* binding */ sanitizeURL),
+/* harmony export */   svgSanitizer: () => (/* binding */ svgSanitizer)
 /* harmony export */ });
 const isExist = value => {
   if (value === undefined || value === null || value === '') {
@@ -13014,33 +13056,74 @@ const escapeHTML = (input = '') => {
     return match?.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   });
 };
-const sanitizeURL = inputUrl => {
+
+/**
+ * Returns a URL that is safe for href, src or CSS url(), or null.
+ * Absolute URLs must use an allowed protocol; relative URLs (#section, ?query, /path, page.html) are kept as written.
+ */
+const sanitizeURL = (inputUrl, allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:']) => {
+  if (typeof inputUrl !== 'string') {
+    return null;
+  }
+
+  // Browsers ignore tabs/newlines inside URLs (java\nscript:), so drop control characters before checking
+  // eslint-disable-next-line no-control-regex
+  const value = inputUrl.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  if (!value) {
+    return null;
+  }
   try {
-    const url = new URL(inputUrl);
-
-    // 1. Check for safe protocols
-    if (!['http:', 'https:'].includes(url.protocol)) {
-      return null;
-    } else {
-      // 2. Strip query and fragment for safety
-      // url.search = '';
-      // url.hash = '';
-
-      return url.toString();
-    }
+    // Absolute URL (https://…, javascript:…, mailto:…)
+    const url = new URL(value);
+    return allowedProtocols.includes(url.protocol) ? url.toString() : null;
   } catch (err) {
-    if (typeof inputUrl === 'string' && inputUrl.startsWith('/') && !inputUrl.startsWith('//')) {
-      return inputUrl;
-    } else {
-      return null;
-    }
+    // No scheme, so it resolves against the current page and can't be javascript:, data:, etc.
+    return value;
   }
 };
-const sanitizeHTML = input => {
+
+/**
+ * Returns a value that stays one CSS value: it can't end its declaration (;), its rule ({ }) or the
+ * <style> element it is printed in (< >), can't hide characters behind CSS escapes (\) or comment
+ * out what follows, and can't make the browser load anything. Control characters become spaces;
+ * numbers are kept; a value that would load a resource, and anything that is not a string, becomes ''.
+ * Images go through safeCSSUrl() in getCSS.js instead.
+ */
+const sanitizeCSSValue = value => {
+  if ('number' === typeof value) {
+    return Number.isFinite(value) ? String(value) : '';
+  }
+  if ('string' !== typeof value) {
+    return '';
+  }
+  const clean = value
+  // eslint-disable-next-line no-control-regex
+  .replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\/\*|\*\//g, '').replace(/[{}<>;\\]/g, '').trim();
+  return /(?:url|image|image-set|cross-fade|element|expression|paint)\s*\(|@import|javascript:/i.test(clean) ? '' : clean;
+};
+
+/**
+ * Keeps only simple inline markup, for HTML rendered with dangerouslySetInnerHTML.
+ *
+ * Allowed: b, strong, i, em, span, a and br, with class, target, rel, href (http, https, mailto, tel
+ * or relative) and, unless `style: false`, style. Any other element is removed together with its
+ * content, and any other attribute (onerror, onclick, src…) is dropped. Links that open a new tab
+ * get rel="noopener noreferrer".
+ *
+ * The input is parsed in an inert DOMParser document, so nothing in it runs or loads while it is
+ * cleaned.
+ *
+ * HTML from another server (api.bplugins.com, api.wordpress.org, the template server) must not go
+ * into dangerouslySetInnerHTML at all, even cleaned: render it with <SafeHTML> (Components/SafeHTML),
+ * which builds React elements instead.
+ */
+const sanitizeHTML = (input, {
+  style = true
+} = {}) => {
   const parser = new DOMParser();
-  const doc = parser.parseFromString(input, 'text/html');
+  const doc = parser.parseFromString(String(input !== null && input !== void 0 ? input : ''), 'text/html');
   const allowedTags = ['b', 'strong', 'i', 'em', 'span', 'a', 'br'];
-  const allowedAttrs = ['style', 'href', 'target', 'rel', 'class'];
+  const allowedAttrs = ['href', 'target', 'rel', 'class', ...(style ? ['style'] : [])];
   doc.body.querySelectorAll('*').forEach(node => {
     // Remove disallowed tags
     if (!allowedTags.includes(node.tagName.toLowerCase())) {
@@ -13052,12 +13135,8 @@ const sanitizeHTML = input => {
     [...node.attributes].forEach(attr => {
       if (!allowedAttrs.includes(attr.name)) {
         node.removeAttribute(attr.name);
+        return;
       }
-
-      // if (attr.name === 'href' && attr.value.trim().toLowerCase().startsWith('javascript:')) {
-      // 	node.removeAttribute('href');
-      // }
-
       if (attr.name === 'href') {
         const sanitizeHref = sanitizeURL(attr.value);
         if (sanitizeHref) {
@@ -13067,6 +13146,14 @@ const sanitizeHTML = input => {
         }
       }
     });
+
+    // A new tab must not get a handle on this page (window.opener)
+    if ('_blank' === node.getAttribute('target')) {
+      const rel = new Set((node.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      node.setAttribute('rel', [...rel].join(' '));
+    }
   });
   return doc.body.innerHTML;
 };
@@ -13079,7 +13166,21 @@ class SVGSanitizer {
   constructor(options = {}) {
     this.defaultOptions = {
       allowedTags: ['svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan', 'defs', 'clipPath', 'mask', 'linearGradient', 'radialGradient', 'stop', 'style', 'title', 'desc'],
-      allowedAttributes: ['id', 'class', 'style', 'transform', 'd', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'x1', 'y1', 'x2', 'y2', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'viewBox', 'preserveAspectRatio', 'xmlns', 'xmlns:xlink'],
+      allowedAttributes: [
+      // Core
+      'id', 'class', 'style', 'transform', 'xmlns', 'xmlns:xlink', 'version', 'baseProfile', 'xml:space',
+      // Geometry
+      'd', 'x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'x1', 'y1', 'x2', 'y2', 'viewBox', 'preserveAspectRatio', 'overflow',
+      // Paint
+      'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-opacity', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit', 'opacity', 'color', 'paint-order', 'vector-effect', 'shape-rendering', 'display', 'visibility',
+      // Clipping and masking
+      'clip-path', 'clip-rule', 'clipPathUnits', 'mask', 'maskUnits', 'maskContentUnits',
+      // Gradients
+      'offset', 'stop-color', 'stop-opacity', 'gradientUnits', 'gradientTransform', 'spreadMethod', 'fx', 'fy', 'fr',
+      // Text
+      'dx', 'dy', 'text-anchor', 'dominant-baseline', 'alignment-baseline', 'font-family', 'font-size', 'font-style', 'font-weight', 'letter-spacing', 'word-spacing', 'textLength', 'lengthAdjust',
+      // Accessibility
+      'role', 'focusable', 'aria-hidden', 'aria-label', 'aria-labelledby', 'aria-describedby'],
       allowedProtocols: ['http', 'https', 'data'],
       removeScripts: true,
       removeEvents: true,
@@ -13090,88 +13191,125 @@ class SVGSanitizer {
       ...this.defaultOptions,
       ...options
     };
+
+    // The markup is parsed as XML, which is case sensitive, but the markup this
+    // output is injected into (innerHTML) is not. Names are therefore matched
+    // lower-cased, so `onLoad` is caught the same way `onload` is - it would
+    // otherwise survive here and turn back into a live handler in the page.
+    this.allowedTagSet = new Set(this.options.allowedTags.map(tag => tag.toLowerCase()));
+    this.allowedAttributeSet = new Set(this.options.allowedAttributes.map(attr => attr.toLowerCase()));
   }
   sanitize(svgString) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(svgString, 'image/svg+xml');
+    if ('string' !== typeof svgString || '' === svgString.trim()) {
+      return '';
+    }
+    const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml');
+    const root = doc.documentElement;
+
+    // Malformed markup does not throw: the parser hands back a <parsererror>
+    // tree, which would otherwise be serialised straight into the page.
+    if (!root || 'svg' !== root.localName.toLowerCase() || doc.getElementsByTagName('parsererror').length) {
+      return '';
+    }
     this.removeScripts(doc);
     this.sanitizeElements(doc);
-    const serializer = new XMLSerializer();
-    return serializer.serializeToString(doc.documentElement);
+    return new XMLSerializer().serializeToString(doc.documentElement);
   }
 
-  // ✅ New method: sanitize from File object
+  // Sanitize from a File object / URL
   async sanitizeFile(file) {
     const response = await fetch(file);
     const svgText = await response.text();
-    // console.log(svgText)
     return this.sanitize(`${svgText}`);
-    // return "";
   }
   removeScripts(doc) {
-    if (this.options.removeScripts) {
-      const scripts = doc.querySelectorAll('script');
-      scripts.forEach(script => script.remove());
-      const allElements = doc.querySelectorAll('*');
-      allElements.forEach(el => {
-        if (el.tagName.toLowerCase().includes('script')) {
-          el.remove();
-        }
-      });
+    if (!this.options.removeScripts) {
+      return;
     }
+    Array.from(doc.querySelectorAll('*')).forEach(element => {
+      if (element.localName.toLowerCase().includes('script')) {
+        element.remove();
+      }
+    });
   }
   sanitizeElements(doc) {
-    const allElements = doc.querySelectorAll('*');
-    allElements.forEach(element => {
-      const tagName = element.tagName.toLowerCase();
-      if (!this.options.allowedTags.includes(tagName)) {
+    Array.from(doc.querySelectorAll('*')).forEach(element => {
+      const tagName = element.localName.toLowerCase();
+      if (!this.allowedTagSet.has(tagName)) {
         element.remove();
         return;
+      }
+
+      // A <style> element's CSS is never seen by sanitizeAttributes().
+      if ('style' === tagName && this.options.sanitizeStyle) {
+        element.textContent = this.sanitizeCss(element.textContent);
       }
       this.sanitizeAttributes(element);
     });
   }
   sanitizeAttributes(element) {
-    const attributes = Array.from(element.attributes);
-    attributes.forEach(attr => {
-      const attrName = attr.name.toLowerCase();
-      const attrValue = attr.value;
-      if (this.options.removeEvents && attrName.startsWith('on')) {
-        element.removeAttribute(attrName);
+    Array.from(element.attributes).forEach(attr => {
+      // The case-preserved name: removeAttribute() is case sensitive on an XML
+      // document, so removing by a lower-cased name silently does nothing.
+      const name = attr.name;
+      const lowerName = name.toLowerCase();
+      const value = attr.value;
+      if (this.options.removeEvents && lowerName.startsWith('on')) {
+        element.removeAttribute(name);
         return;
       }
-      if (this.options.removeExternalResources) {
-        if ((attrName === 'href' || attrName === 'xlink:href') && !this.isAllowedUrl(attrValue)) {
-          element.removeAttribute(attrName);
-          return;
-        }
-      }
-      const baseAttrName = attrName.replace('xlink:', '');
-      if (!this.options.allowedAttributes.includes(baseAttrName)) {
-        element.removeAttribute(attrName);
+      if (this.options.removeExternalResources && ('href' === lowerName || lowerName.endsWith(':href')) && !this.isAllowedUrl(value)) {
+        element.removeAttribute(name);
         return;
       }
-      if (attrName === 'style' && this.options.sanitizeStyle) {
-        this.sanitizeStyleAttribute(element, attrValue);
+      const baseName = lowerName.replace('xlink:', '');
+      if (!this.allowedAttributeSet.has(lowerName) && !this.allowedAttributeSet.has(baseName)) {
+        element.removeAttribute(name);
+        return;
+      }
+
+      // url() may only reference a fragment of this same document; anything
+      // else - fill, clip-path, mask, style - is an external reference.
+      if (this.options.removeExternalResources && this.hasExternalUrl(value)) {
+        element.removeAttribute(name);
+        return;
+      }
+      if ('style' === lowerName && this.options.sanitizeStyle) {
+        element.setAttribute(name, this.sanitizeCss(value));
       }
     });
   }
+  hasExternalUrl(value) {
+    if ('string' !== typeof value || !/url\s*\(/i.test(value)) {
+      return false;
+    }
+    return Array.from(value.matchAll(/url\s*\(\s*['"]?([^'")]*)/gi)).some(([, target]) => !target.trim().startsWith('#'));
+  }
   isAllowedUrl(url) {
-    if (url.startsWith('data:') || url.startsWith('#')) {
+    const value = String(url || '').trim();
+    if (value.startsWith('#')) {
       return true;
     }
+    if (/^data:/i.test(value)) {
+      // Inline images only - never data:text/html and friends.
+      return this.options.allowedProtocols.includes('data') && /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(value);
+    }
     try {
-      const parsedUrl = new URL(url);
-      return this.options.allowedProtocols.includes(parsedUrl.protocol.replace(':', ''));
+      return this.options.allowedProtocols.includes(new URL(value).protocol.replace(':', ''));
     } catch {
       return false;
     }
   }
-  sanitizeStyleAttribute(element, styleValue) {
-    const safeStyle = styleValue.replace(/expression\(|javascript:|url\(javascript:/gi, '').replace(/behavior\s*:/gi, '').replace(/binding\s*:/gi, '');
-    element.setAttribute('style', safeStyle);
+  sanitizeCss(css) {
+    return String(css || '').replace(/expression\s*\(/gi, '').replace(/javascript:/gi, '').replace(/behavior\s*:/gi, '').replace(/binding\s*:/gi, '').replace(/@import[^;]*;?/gi, '').replace(/url\s*\(\s*(['"]?)(?!#)[^)]*\)/gi, 'none');
   }
 }
+
+// Shared instance: rebuilding the allow lists on every render is wasted work,
+// and a render sink can run this hundreds of times on one page. Memoise the
+// result at the call site (useMemo on the raw markup) rather than re-sanitizing.
+const svgSanitizer = new SVGSanitizer();
+const sanitizeSVG = svg => svgSanitizer.sanitize(svg);
 
 /***/ }),
 
@@ -13519,14 +13657,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getTypoCSS: () => (/* binding */ getTypoCSS),
 /* harmony export */   isValidCSS: () => (/* binding */ isValidCSS)
 /* harmony export */ });
-/* harmony import */ var _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/blob.svg */ "../bpl-tools/Components/Mask/assets/shapes/blob.svg");
-/* harmony import */ var _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/circle.svg */ "../bpl-tools/Components/Mask/assets/shapes/circle.svg");
-/* harmony import */ var _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/flower.svg */ "../bpl-tools/Components/Mask/assets/shapes/flower.svg");
-/* harmony import */ var _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/hexagon.svg */ "../bpl-tools/Components/Mask/assets/shapes/hexagon.svg");
-/* harmony import */ var _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/sketch.svg */ "../bpl-tools/Components/Mask/assets/shapes/sketch.svg");
-/* harmony import */ var _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/triangle.svg */ "../bpl-tools/Components/Mask/assets/shapes/triangle.svg");
-/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./common */ "../bpl-tools/utils/common.js");
-/* harmony import */ var _data__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/blob.svg */ "../bpl-tools/Components/Mask/assets/shapes/blob.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/circle.svg */ "../bpl-tools/Components/Mask/assets/shapes/circle.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/flower.svg */ "../bpl-tools/Components/Mask/assets/shapes/flower.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/hexagon.svg */ "../bpl-tools/Components/Mask/assets/shapes/hexagon.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/sketch.svg */ "../bpl-tools/Components/Mask/assets/shapes/sketch.svg");
+/* harmony import */ var _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../Components/Mask/assets/shapes/triangle.svg */ "../bpl-tools/Components/Mask/assets/shapes/triangle.svg");
+/* harmony import */ var _common__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./common */ "../bpl-tools/utils/common.js");
+/* harmony import */ var _data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _googleFonts__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./googleFonts */ "../bpl-tools/utils/googleFonts.js");
 
 
 
@@ -13535,7 +13674,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const safeCSSUrl = url => {
-  const sanitized = (0,_common__WEBPACK_IMPORTED_MODULE_6__.sanitizeURL)(url);
+  const sanitized = (0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeURL)(url);
   if (!sanitized) {
     return 'none';
   }
@@ -13543,12 +13682,18 @@ const safeCSSUrl = url => {
   return `url('${cleanUrl}')`;
 };
 
-const isValidCSS = (p, v) => (0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(v) ? `${p}: ${v};` : '';
+
+
+// Nothing is printed when the value is empty or the cleaning leaves nothing of it.
+const isValidCSS = (p, v) => {
+  const value = (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(v) ? (0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(v) : '';
+  return '' !== value ? `${p}: ${value};` : '';
+};
 const getBackgroundCSS = (bg, isSolid = true, isGradient = true, isImage = true) => {
   const {
     type = 'solid',
     color = '',
-    gradient = _data__WEBPACK_IMPORTED_MODULE_7__.gradient,
+    gradient = _data__WEBPACK_IMPORTED_MODULE_1__.gradient,
     image = {},
     position = 'center center',
     attachment = '',
@@ -13578,7 +13723,7 @@ const getBorderCSS = border => {
     const bSide = side?.toLowerCase();
     return bSide?.includes('all') || bSide?.includes(s);
   };
-  const borderCSS = `${width} ${style} ${color}`;
+  const borderCSS = `${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(width)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(style)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(color)}`;
   const styles = `
 		${!width || parseInt(width) === 0 ? '' : ['top', 'right', 'bottom', 'left'].map(side => borderSideCheck(side) ? `border-${side}: ${borderCSS};` : '').join('')}
 		${isValidCSS('border-radius', radius)}
@@ -13610,7 +13755,7 @@ const getColorsCSS = colors => {
     color = '',
     bgType = 'solid',
     bg = '',
-    gradient = _data__WEBPACK_IMPORTED_MODULE_7__.gradient
+    gradient = _data__WEBPACK_IMPORTED_MODULE_1__.gradient
   } = colors || {};
   const styles = `
 		${isValidCSS('color', color)}
@@ -13623,7 +13768,7 @@ const getIconCSS = (icon, isSize = true, isColor = true) => {
     fontSize = 16,
     colorType = 'solid',
     color = 'inherit',
-    gradient = _data__WEBPACK_IMPORTED_MODULE_7__.gradient
+    gradient = _data__WEBPACK_IMPORTED_MODULE_1__.gradient
   } = icon || {};
   const colorCSS = 'gradient' === colorType ? `color: transparent; background-image: ${gradient}; -webkit-background-clip: text; background-clip: text;` : isValidCSS('color', color);
   const styles = `
@@ -13655,7 +13800,7 @@ const getSeparatorCSS = separator => {
     width = '50%',
     height = '2px',
     style = 'solid',
-    color = _data__WEBPACK_IMPORTED_MODULE_7__.primaryColor300
+    color = _data__WEBPACK_IMPORTED_MODULE_1__.primaryColor300
   } = separator || {};
   const styles = `
 		${isValidCSS('width', width)}
@@ -13687,7 +13832,7 @@ const getSpaceCSS = space => {
     bottom = '0px',
     left = '0px'
   } = space || {};
-  const styles = 2 === side ? `${vertical} ${horizontal}` : `${top} ${right} ${bottom} ${left}`;
+  const styles = (2 === side ? [vertical, horizontal] : [top, right, bottom, left]).map(_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue).join(' ');
   return styles;
 };
 const getTypoCSS = (selector, typo, isFamily = true) => {
@@ -13723,7 +13868,7 @@ const getTypoCSS = (selector, typo, isFamily = true) => {
     return '';
   };
   const styles = `
-		${isEmptyFamily ? '' : `font-family: '${fontFamily}', ${fontCategory};`}
+		${isEmptyFamily ? '' : `font-family: '${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(fontFamily).replace(/['"]/g, '')}', ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(fontCategory)};`}
 		${isValidCSS('font-weight', fontWeight)}
 		${isValidCSS('font-size', checkUnit(desktopFontSize))}
 		${isValidCSS('font-style', fontStyle)}
@@ -13737,16 +13882,18 @@ const getTypoCSS = (selector, typo, isFamily = true) => {
   const linkQuery = !fontVariant || 400 === fontVariant ? '' : '400i' === fontVariant ? ':ital@1' : fontVariant?.includes('00i') ? `: ital, wght@1, ${fontVariant?.replace('00i', '00')} ` : `: wght@${fontVariant} `;
   const link = isEmptyFamily ? '' : `https://fonts.googleapis.com/css2?family=${fontFamily?.split(' ').join('+')}${linkQuery.replace(/ /g, '')}&display=swap`;
   return {
-    googleFontLink: !isUploadFont || isEmptyFamily ? '' : `@import url(${link});`,
+    // The link sits in an unquoted url(), so it must not contain quotes, parentheses, backslashes or whitespace
+    // Only once the plugin has turned Google Fonts on (setGoogleFonts in utils/googleFonts.js): off by default
+    googleFontLink: !(0,_googleFonts__WEBPACK_IMPORTED_MODULE_2__.isGoogleFontsOn)() || !isUploadFont || isEmptyFamily ? '' : `@import url(${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(link).replace(/[()'"\\\s]/g, '')});`,
     styles: `${selector}{
 			${styles}
 		}
-		${_data__WEBPACK_IMPORTED_MODULE_7__.tabBreakpoint} {
+		${_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint} {
 			${selector}{
 				${isValidCSS('font-size', checkUnit(tabletFontSize))}
 			}
 		}
-		${_data__WEBPACK_IMPORTED_MODULE_7__.mobileBreakpoint} {
+		${_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint} {
 			${selector}{
 				${isValidCSS('font-size', checkUnit(mobileFontSize))}
 			}
@@ -13777,7 +13924,7 @@ const getGradientCSS = gradient => {
     },
     angel = 0
   } = gradient || {};
-  if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(gradient)) {
+  if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(gradient)) {
     const gradientColors = colors?.map(({
       color,
       position
@@ -13798,7 +13945,7 @@ const getImagePosition = img => {
     size = 'cover',
     customSize = '0px'
   } = img || {};
-  const cd = v => 'initial' !== v || (0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(v);
+  const cd = v => 'initial' !== v || (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(v);
   return `
 		${cd(position) ? `background-position: ${'custom' === position ? `${xPosition} ${yPosition}` : position};` : ''}
 		${attachment && cd(attachment) ? `background-attachment: ${attachment};` : ''}
@@ -13809,9 +13956,9 @@ const getImagePosition = img => {
 const getImageCSS = (img = {}) => {
   if (img) {
     return {
-      desktop: (0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(img.url) ? `background-image: ${safeCSSUrl(img.url)}; ${getImagePosition(img?.desktop)}` : '',
-      tablet: (0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(img.url) ? getImagePosition(img?.tablet) : '',
-      mobile: (0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(img.url) ? getImagePosition(img?.mobile) : ''
+      desktop: (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(img.url) ? `background-image: ${safeCSSUrl(img.url)}; ${getImagePosition(img?.desktop)}` : '',
+      tablet: (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(img.url) ? getImagePosition(img?.tablet) : '',
+      mobile: (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(img.url) ? getImagePosition(img?.mobile) : ''
     };
   }
   return '';
@@ -13829,7 +13976,7 @@ const getVideoCSS = (video, selector) => {
   videoEl.classList.add('bPlVideo');
   if (!el) {
     if (parentEl && url) {
-      const sanitizedUrl = (0,_common__WEBPACK_IMPORTED_MODULE_6__.sanitizeURL)(url);
+      const sanitizedUrl = (0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeURL)(url);
       if (sanitizedUrl) {
         const sourceEl = document.createElement('source');
         sourceEl.src = sanitizedUrl;
@@ -13869,13 +14016,13 @@ const getAdvBGCSS = (background, selector, isHover = false) => {
 			${bgCSS}
 		}` : ''}
 
-		${tablet ? `${_data__WEBPACK_IMPORTED_MODULE_7__.tabBreakpoint} {
+		${tablet ? `${_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint} {
 			${sl}{
 				${tablet}
 			}
 		}` : ''}
 
-		${mobile ? `${_data__WEBPACK_IMPORTED_MODULE_7__.mobileBreakpoint} {
+		${mobile ? `${_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint} {
 			${sl}{
 				${mobile}
 			}
@@ -13913,10 +14060,10 @@ const getOverlayCSS = (overlay, selector, isHover = false) => {
 		${selector}::after{
 			content: '';
 			position: absolute;
-			top:${(0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(position.top) ? position.top : 0};
-			right:${(0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(position.right) ? position.right : 0};
-			bottom:${(0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(position.bottom) ? position.bottom : 0};
-			left:${(0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(position.left) ? position.left : 0};
+			top:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.top) ? position.top : 0};
+			right:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.right) ? position.right : 0};
+			bottom:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.bottom) ? position.bottom : 0};
+			left:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.left) ? position.left : 0};
 			z-index:${zIndex};
 		}
 		${getAdvBGCSS(colors, sl, false)}
@@ -13929,7 +14076,7 @@ const getOverlayCSS = (overlay, selector, isHover = false) => {
 };
 const getTransformCSS = (transform, selector, isHover = false) => {
   const generateTransformCSS = (value, device = 'desktop') => {
-    if (!(0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(value)) return '';
+    if (!(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(value)) return '';
     const {
       skew,
       scale,
@@ -13946,36 +14093,36 @@ const getTransformCSS = (transform, selector, isHover = false) => {
     } = scale || {};
     const transforms = [];
     //skew
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(skew)) {
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(skew?.[device]?.x)) transforms.push(`skewX(${skew[device].x}deg)`);
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(skew?.[device]?.y)) transforms.push(`skewY(${skew[device].y}deg)`);
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(skew)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(skew?.[device]?.x)) transforms.push(`skewX(${skew[device].x}deg)`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(skew?.[device]?.y)) transforms.push(`skewY(${skew[device].y}deg)`);
     }
     //scale
     if (isProportion) {
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(scale?.[device]?.scale)) transforms.push(`scale(${scale[device].scale})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(scale?.[device]?.scale)) transforms.push(`scale(${scale[device].scale})`);
     } else {
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(scale?.[device]?.x)) transforms.push(`scaleX(${scale[device].x})`);
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(scale?.[device]?.y)) transforms.push(`scaleY(${scale[device].y})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(scale?.[device]?.x)) transforms.push(`scaleX(${scale[device].x})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(scale?.[device]?.y)) transforms.push(`scaleY(${scale[device].y})`);
     }
 
     //rotate
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(rotate)) {
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(rotate?.[device]?.z)) transforms.push(`rotateZ(${rotate[device].z}deg)`);
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(rotate)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(rotate?.[device]?.z)) transforms.push(`rotateZ(${rotate[device].z}deg)`);
       if (threeDRotate) {
-        if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(rotate?.[device]?.x)) transforms.push(`rotateX(${rotate[device].x}deg)`);
-        if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(rotate?.[device]?.y)) transforms.push(`rotateY(${rotate[device].y}deg)`);
+        if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(rotate?.[device]?.x)) transforms.push(`rotateX(${rotate[device].x}deg)`);
+        if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(rotate?.[device]?.y)) transforms.push(`rotateY(${rotate[device].y}deg)`);
       }
     }
 
     //offset
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(offset)) {
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(offset?.[device]?.x)) transforms.push(`translateX(${offset[device].x})`);
-      if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(offset?.[device]?.y)) transforms.push(`translateY(${offset[device].y})`);
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(offset)) {
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(offset?.[device]?.x)) transforms.push(`translateX(${offset[device].x})`);
+      if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(offset?.[device]?.y)) transforms.push(`translateY(${offset[device].y})`);
     }
 
     //flip
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(flipX)) transforms.push(flipX ? 'scaleX(-1)' : '');
-    if ((0,_common__WEBPACK_IMPORTED_MODULE_6__.isExist)(flipY)) transforms.push(flipY ? 'scaleY(-1)' : '');
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(flipX)) transforms.push(flipX ? 'scaleX(-1)' : '');
+    if ((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(flipY)) transforms.push(flipY ? 'scaleY(-1)' : '');
     if (transforms.length === 0) return '';
     return isValidCSS('transform', transforms.join(' '));
   };
@@ -13986,12 +14133,12 @@ const getTransformCSS = (transform, selector, isHover = false) => {
 		${sl} {
 			${generateTransformCSS(transform, 'desktop')}
 		}
-		${_data__WEBPACK_IMPORTED_MODULE_7__.tabBreakpoint}{
+		${_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{
 			${sl} {
 				${generateTransformCSS(transform, 'tablet')}
 			}
 		}
-		${_data__WEBPACK_IMPORTED_MODULE_7__.mobileBreakpoint}{
+		${_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{
 			${sl} {
 				${generateTransformCSS(transform, 'mobile')}
 			}
@@ -14016,22 +14163,22 @@ const getMaskCSS = mask => {
     repeat = 'no-repeat'
   } = mask || {};
   const svgShape = [{
-    svg: _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_1__["default"],
+    svg: _Components_Mask_assets_shapes_circle_svg__WEBPACK_IMPORTED_MODULE_3__["default"],
     type: 'circle'
   }, {
-    svg: _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_2__["default"],
+    svg: _Components_Mask_assets_shapes_flower_svg__WEBPACK_IMPORTED_MODULE_4__["default"],
     type: 'flower'
   }, {
-    svg: _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_4__["default"],
+    svg: _Components_Mask_assets_shapes_sketch_svg__WEBPACK_IMPORTED_MODULE_5__["default"],
     type: 'sketch'
   }, {
-    svg: _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_5__["default"],
+    svg: _Components_Mask_assets_shapes_triangle_svg__WEBPACK_IMPORTED_MODULE_6__["default"],
     type: 'triangle'
   }, {
-    svg: _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_0__["default"],
+    svg: _Components_Mask_assets_shapes_blob_svg__WEBPACK_IMPORTED_MODULE_7__["default"],
     type: 'blob'
   }, {
-    svg: _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_3__["default"],
+    svg: _Components_Mask_assets_shapes_hexagon_svg__WEBPACK_IMPORTED_MODULE_8__["default"],
     type: 'hexagon'
   }];
   const getShape = type => svgShape.find(e => e.type === type);
@@ -14041,6 +14188,57 @@ const getMaskCSS = mask => {
 			${isValidCSS('-webkit-mask-position-y', position.y)}` : `${isValidCSS('-webkit-mask-position', position.type)}`}
 		${size.type !== 'cover' ? `-webkit-mask-repeat: ${repeat};` : ''}` : '';
 };
+
+/***/ }),
+
+/***/ "../bpl-tools/utils/googleFonts.js":
+/*!*****************************************!*\
+  !*** ../bpl-tools/utils/googleFonts.js ***!
+  \*****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getGoogleFonts: () => (/* binding */ getGoogleFonts),
+/* harmony export */   isGoogleFontsOn: () => (/* binding */ isGoogleFontsOn),
+/* harmony export */   setGoogleFonts: () => (/* binding */ setGoogleFonts)
+/* harmony export */ });
+/**
+ * Whether this plugin may load Google Fonts. **Off until the plugin turns it on.**
+ *
+ * While it is off, getTypoCSS() returns an empty googleFontLink, so no request goes to
+ * fonts.googleapis.com, and <Typography /> shows a note instead of the "Load Google Font" toggle.
+ *
+ * Each plugin bundles its own copy of bpl-tools, so the switch belongs to that plugin alone. Turn it
+ * on in every bundle that renders block CSS: the editor (Edit.js) and the frontend (view script).
+ *
+ *   setGoogleFonts({ enabled: Boolean(prefixgooglefonts ?? false), settingsUrl: prefixgooglefontsurl ?? '' });
+ *
+ * `enabled` should follow a setting an administrator turned on (WordPress.org guideline 7: no
+ * request to another server without consent). `settingsUrl` is where that setting is; the
+ * Typography note links to it. Leave it '' for users who can't change it.
+ *
+ * Passing a boolean works too: setGoogleFonts(true).
+ */
+
+let state = {
+  enabled: false,
+  settingsUrl: ''
+};
+const setGoogleFonts = (value = false) => {
+  const {
+    enabled = false,
+    settingsUrl = ''
+  } = 'object' === typeof value && null !== value ? value : {
+    enabled: value
+  };
+  state = {
+    enabled: true === enabled,
+    settingsUrl: 'string' === typeof settingsUrl ? settingsUrl : ''
+  };
+};
+const getGoogleFonts = () => state;
+const isGoogleFontsOn = () => state.enabled;
 
 /***/ }),
 
@@ -14062,7 +14260,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   desktopIcon: () => (/* binding */ desktopIcon),
 /* harmony export */   docsIcon: () => (/* binding */ docsIcon),
 /* harmony export */   externalIcon: () => (/* binding */ externalIcon),
-/* harmony export */   eyeIcon: () => (/* binding */ eyeIcon),
 /* harmony export */   filterIcon: () => (/* binding */ filterIcon),
 /* harmony export */   gearIcon: () => (/* binding */ gearIcon),
 /* harmony export */   gripIcon: () => (/* binding */ gripIcon),
@@ -14336,12 +14533,6 @@ const filterIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
 }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
   d: "M3.9 54.9C10.5 40.9 24.5 32 40 32l432 0c15.5 0 29.5 8.9 36.1 22.9s4.6 30.5-5.2 42.5L320 320.9 320 448c0 12.1-6.8 23.2-17.7 28.6s-23.8 4.3-33.5-3l-64-48c-8.1-6-12.8-15.5-12.8-25.6l0-79.1L9 97.3C-.7 85.4-2.8 68.8 3.9 54.9z"
 }));
-const eyeIcon = (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 640 640"
-}, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-  d: "M320 96C239.2 96 174.5 132.8 127.4 176.6C80.6 220.1 49.3 272 34.4 307.7C31.1 315.6 31.1 324.4 34.4 332.3C49.3 368 80.6 420 127.4 463.4C174.5 507.1 239.2 544 320 544C400.8 544 465.5 507.2 512.6 463.4C559.4 419.9 590.7 368 605.6 332.3C608.9 324.4 608.9 315.6 605.6 307.7C590.7 272 559.4 220 512.6 176.6C465.5 132.9 400.8 96 320 96zM176 320C176 240.5 240.5 176 320 176C399.5 176 464 240.5 464 320C464 399.5 399.5 464 320 464C240.5 464 176 399.5 176 320zM320 256C320 291.3 291.3 320 256 320C244.5 320 233.7 317 224.3 311.6C223.3 322.5 224.2 333.7 227.2 344.8C240.9 396 293.6 426.4 344.8 412.7C396 399 426.4 346.3 412.7 295.1C400.5 249.4 357.2 220.3 311.6 224.3C316.9 233.6 320 244.4 320 256z"
-}));
 
 /***/ }),
 
@@ -14378,28 +14569,28 @@ const normalHoverTabs = [{
   name: 'hover'
 }];
 const borderStyles = [{
-  label: 'Solid',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Solid', "faq-and-answers"),
   value: 'solid'
 }, {
-  label: 'Dashed',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Dashed', "faq-and-answers"),
   value: 'dashed'
 }, {
-  label: 'Dotted',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Dotted', "faq-and-answers"),
   value: 'dotted'
 }, {
-  label: 'Double',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Double', "faq-and-answers"),
   value: 'double'
 }, {
-  label: 'Groove',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Groove', "faq-and-answers"),
   value: 'groove'
 }, {
-  label: 'Inset',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Inset', "faq-and-answers"),
   value: 'inset'
 }, {
-  label: 'Outset',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Outset', "faq-and-answers"),
   value: 'outset'
 }, {
-  label: 'Ridge',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Ridge', "faq-and-answers"),
   value: 'ridge'
 }];
 const pxUnit = (def = 0) => ({
@@ -14434,80 +14625,80 @@ const vhUnit = (def = 0) => ({
 });
 const sides = [{
   value: 'all',
-  label: 'All Sides'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('All Sides', "faq-and-answers")
 }, {
   value: 'top',
-  label: 'Top'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top', "faq-and-answers")
 }, {
   value: 'right',
-  label: 'Right'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Right', "faq-and-answers")
 }, {
   value: 'bottom',
-  label: 'Bottom'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Bottom', "faq-and-answers")
 }, {
   value: 'left',
-  label: 'Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Left', "faq-and-answers")
 }, {
   value: 'topRight',
-  label: 'Top Right'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Right', "faq-and-answers")
 }, {
   value: 'topBottom',
-  label: 'Top Bottom'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Bottom', "faq-and-answers")
 }, {
   value: 'topLeft',
-  label: 'Top Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Left', "faq-and-answers")
 }, {
   value: 'topRightBottom',
-  label: 'Top Right Bottom'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Right Bottom', "faq-and-answers")
 }, {
   value: 'topRightLeft',
-  label: 'Top Right Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Right Left', "faq-and-answers")
 }, {
   value: 'topBottomLeft',
-  label: 'Top Bottom Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Top Bottom Left', "faq-and-answers")
 }, {
   value: 'rightBottom',
-  label: 'Right Bottom'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Right Bottom', "faq-and-answers")
 }, {
   value: 'rightLeft',
-  label: 'Right Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Right Left', "faq-and-answers")
 }, {
   value: 'rightBottomLeft',
-  label: 'Right Bottom Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Right Bottom Left', "faq-and-answers")
 }, {
   value: 'bottomLeft',
-  label: 'Bottom Left'
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Bottom Left', "faq-and-answers")
 }];
 const gradients = [{
-  name: 'Rose Pink',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Rose Pink', "faq-and-answers"),
   slug: 'rose-pink',
   gradient: 'linear-gradient(135deg, #F64C7F, #FC8CAD)'
 }, {
-  name: 'Sky Blue',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sky Blue', "faq-and-answers"),
   slug: 'sky-blue',
   gradient: 'linear-gradient(135deg, #0040E3, #18D4FD)'
 }, {
-  name: 'Sunset Orange',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sunset Orange', "faq-and-answers"),
   slug: 'sunset-orange',
   gradient: 'linear-gradient(135deg, #E47B00, #FFB460)'
 }, {
-  name: 'Emerald Green',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Emerald Green', "faq-and-answers"),
   slug: 'emerald-green',
   gradient: 'linear-gradient(135deg, #0B8E41, #34E074)'
 }, {
-  name: 'Lavender Red',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Lavender Red', "faq-and-answers"),
   slug: 'lavender-red',
   gradient: 'linear-gradient(135deg, #8237FF, #EF6D7F)'
 }, {
-  name: 'Violet Purple',
+  name: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Violet Purple', "faq-and-answers"),
   slug: 'violet-purple',
   gradient: 'linear-gradient(135deg, #856BFE, #A997F7)'
 }];
 const bgTypes = [{
-  label: 'Solid',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Solid', "faq-and-answers"),
   value: 'solid'
 }, {
-  label: 'Gradient',
+  label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Gradient', "faq-and-answers"),
   value: 'gradient'
 }];
 const overflows = [{
@@ -14619,6 +14810,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_4__);
 /* harmony import */ var _Common_themes_ThemeSwitch_ThemeSwitch__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common/themes/ThemeSwitch/ThemeSwitch */ "./src/Components/Common/themes/ThemeSwitch/ThemeSwitch.js");
 /* harmony import */ var _FrontendShortCode__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./FrontendShortCode */ "./src/Components/Backend/FrontendShortCode.js");
+/* harmony import */ var _bpl_tools_utils_googleFonts__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/utils/googleFonts */ "../bpl-tools/utils/googleFonts.js");
 
 
 
@@ -14627,6 +14819,17 @@ __webpack_require__.r(__webpack_exports__);
 //import ClipBoard from '../../shortcode/ShortcodeCopier';
 
 
+
+
+/*
+ * Google Fonts load only after an administrator turns them on in Awesome FAQ >
+ * Demo & Help > Settings. Both consts are printed by FAQBlock::editorGoogleFonts();
+ * the settings URL is empty for anyone who cannot change the setting.
+ */
+(0,_bpl_tools_utils_googleFonts__WEBPACK_IMPORTED_MODULE_7__.setGoogleFonts)({
+  enabled: "undefined" !== typeof afaqgooglefonts && true === afaqgooglefonts,
+  settingsUrl: "undefined" !== typeof afaqgooglefontsurl && "string" === typeof afaqgooglefontsurl ? afaqgooglefontsurl : ""
+});
 const Edit = props => {
   const {
     attributes,
@@ -14800,10 +15003,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
-/* harmony import */ var _bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Notice */ "../bpl-tools/Components/Notice/index.js");
-/* harmony import */ var _utils_sampleImage__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../utils/sampleImage */ "./src/utils/sampleImage.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
+/* harmony import */ var _bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Notice */ "../bpl-tools/Components/Notice/index.js");
+/* harmony import */ var _utils_sampleImage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../utils/sampleImage */ "./src/utils/sampleImage.js");
 
 
 
@@ -14832,15 +15035,15 @@ const FaqItemPanel = ({
     label: "Category",
     value: categories,
     onChange: v => setAttributes({
-      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(faqData, v, index, 'categories')
+      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(faqData, v, index, 'categories')
     })
-  }), ['default', 'themeOne', 'themeThirteen', 'themeNine', 'themeTwo', 'themeThree'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_4__.InlineMediaUpload, {
+  }), ['default', 'themeOne', 'themeThirteen', 'themeNine', 'themeTwo', 'themeThree'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_5__.InlineMediaUpload, {
     label: "Image",
     className: "m20",
-    value: (0,_utils_sampleImage__WEBPACK_IMPORTED_MODULE_6__.sampleImage)(image),
+    value: (0,_utils_sampleImage__WEBPACK_IMPORTED_MODULE_3__.sampleImage)(image),
     onChange: v => {
       setAttributes({
-        faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(faqData, v, index, 'image')
+        faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(faqData, v, index, 'image')
       });
     }
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
@@ -14848,9 +15051,9 @@ const FaqItemPanel = ({
     label: "Question",
     value: question,
     onChange: v => setAttributes({
-      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(faqData, v, index, 'question')
+      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(faqData, v, index, 'question')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_5__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_6__["default"], {
     status: "premium",
     isIcon: true,
     className: "mb20 mt10"
@@ -14860,7 +15063,7 @@ const FaqItemPanel = ({
     className: "mb20",
     value: answer,
     onChange: v => setAttributes({
-      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_3__.updateData)(faqData, v, index, 'answer')
+      faqData: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(faqData, v, index, 'answer')
     })
   }));
 };
@@ -14886,10 +15089,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../utils/options */ "./src/utils/options.js");
 /* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../utils/functions */ "./src/utils/functions.js");
-/* harmony import */ var _bpl_tools_Components_ItemsPanel_ItemsPanel__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel */ "../bpl-tools/Components/ItemsPanel/ItemsPanel.js");
-/* harmony import */ var _FaqItemPanel_FaqItemPanel__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../FaqItemPanel/FaqItemPanel */ "./src/Components/Backend/Settings/FaqItemPanel/FaqItemPanel.js");
+/* harmony import */ var _bpl_tools_Components_ItemsPanel_ItemsPanel__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel */ "../bpl-tools/Components/ItemsPanel/ItemsPanel.js");
+/* harmony import */ var _FaqItemPanel_FaqItemPanel__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../FaqItemPanel/FaqItemPanel */ "./src/Components/Backend/Settings/FaqItemPanel/FaqItemPanel.js");
 /* harmony import */ var _bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Notice */ "../bpl-tools/Components/Notice/index.js");
-/* harmony import */ var _ProFeaturesCard__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./ProFeaturesCard */ "./src/Components/Backend/Settings/General/ProFeaturesCard.js");
+/* harmony import */ var _ProFeaturesCard__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./ProFeaturesCard */ "./src/Components/Backend/Settings/General/ProFeaturesCard.js");
 
 
 
@@ -14945,7 +15148,7 @@ const General = ({
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("FAQ Item", "faq-and-answers"),
     initialOpen: true
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ItemsPanel_ItemsPanel__WEBPACK_IMPORTED_MODULE_5__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ItemsPanel_ItemsPanel__WEBPACK_IMPORTED_MODULE_8__["default"], {
     attributes,
     setAttributes,
     arrKey: "faqData",
@@ -14955,7 +15158,7 @@ const General = ({
       "question": "What services do you offer?",
       "answer": "We offer a comprehensive range of services including web development, cloud solutions, digital marketing, and technical support. Our team of experts is dedicated to providing high-quality solutions tailored to your specific needs."
     },
-    ItemSettings: _FaqItemPanel_FaqItemPanel__WEBPACK_IMPORTED_MODULE_6__["default"],
+    ItemSettings: _FaqItemPanel_FaqItemPanel__WEBPACK_IMPORTED_MODULE_5__["default"],
     design: "sortable",
     title: ['default', 'themeOne', 'themeNine', 'themeTwo', 'themeThree', 'themeFour'].includes(theme) ? 'question' : 'categories'
   })), ['themeTwo', 'themeNine'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
@@ -14978,7 +15181,7 @@ const General = ({
     onChange: v => setAttributes({
       faqIcon: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_4__.updateData)(faqIcon, v, 'close')
     })
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ProFeaturesCard__WEBPACK_IMPORTED_MODULE_8__["default"], {
+  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ProFeaturesCard__WEBPACK_IMPORTED_MODULE_6__["default"], {
     pricingUrl: pricingUrl
   }));
 };
@@ -15051,16 +15254,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../utils/options */ "./src/utils/options.js");
-/* harmony import */ var _General_General__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./General/General */ "./src/Components/Backend/Settings/General/General.js");
-/* harmony import */ var _Style_Style__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Style/Style */ "./src/Components/Backend/Settings/Style/Style.js");
-/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/compose */ "@wordpress/compose");
-/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_wordpress_compose__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
-/* harmony import */ var _utils_panel_ThemeSwitcher__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../utils/panel/ThemeSwitcher */ "./src/utils/panel/ThemeSwitcher.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../utils/options */ "./src/utils/options.js");
+/* harmony import */ var _General_General__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./General/General */ "./src/Components/Backend/Settings/General/General.js");
+/* harmony import */ var _Style_Style__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Style/Style */ "./src/Components/Backend/Settings/Style/Style.js");
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @wordpress/compose */ "@wordpress/compose");
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(_wordpress_compose__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _utils_panel_ThemeSwitcher__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../utils/panel/ThemeSwitcher */ "./src/utils/panel/ThemeSwitcher.js");
 
 
 
@@ -15086,27 +15289,27 @@ const Settings = ({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.TabPanel, {
     className: "bPlTabPanel wp-block-b-blocks-test-purpose",
     activeClass: "activeTab",
-    tabs: _utils_options__WEBPACK_IMPORTED_MODULE_5__.generalStyleTabs,
-    onSelect: _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_4__.tabController
-  }, tab => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, 'general' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_General_General__WEBPACK_IMPORTED_MODULE_6__["default"], {
+    tabs: _utils_options__WEBPACK_IMPORTED_MODULE_4__.generalStyleTabs,
+    onSelect: _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.tabController
+  }, tab => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, 'general' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_General_General__WEBPACK_IMPORTED_MODULE_5__["default"], {
     attributes,
     setAttributes,
     device,
     pricingUrl: siteLocation
-  }), 'style' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Style_Style__WEBPACK_IMPORTED_MODULE_7__["default"], {
+  }), 'style' === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Style_Style__WEBPACK_IMPORTED_MODULE_6__["default"], {
     attributes,
     setAttributes,
     device
-  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.BlockControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_panel_ThemeSwitcher__WEBPACK_IMPORTED_MODULE_11__["default"], {
-    themes: _utils_options__WEBPACK_IMPORTED_MODULE_5__.toolTipPresets,
+  })))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.BlockControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_utils_panel_ThemeSwitcher__WEBPACK_IMPORTED_MODULE_10__["default"], {
+    themes: _utils_options__WEBPACK_IMPORTED_MODULE_4__.toolTipPresets,
     value: theme,
     isTooltip: false,
     visibleCount: 7,
     buttonLabel: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("More Themes", "faq-and-answers"),
-    onChange: val => setAttributes((0,_utils_functions__WEBPACK_IMPORTED_MODULE_10__.themeSwitch)(val, attributes))
+    onChange: val => setAttributes((0,_utils_functions__WEBPACK_IMPORTED_MODULE_9__.themeSwitch)(val, attributes))
   })));
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_8__.compose)((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_9__.withSelect)(select => {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_7__.compose)((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_8__.withSelect)(select => {
   return {
     siteUrl: select('core').getSite()?.url
   };
@@ -15131,16 +15334,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _bpl_tools_Components_style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/style.scss */ "../bpl-tools/Components/style.scss");
-/* harmony import */ var _bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Background/Background */ "../bpl-tools/Components/Background/Background.js");
-/* harmony import */ var _bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/BButtonGroup/BButtonGroup */ "../bpl-tools/Components/BButtonGroup/BButtonGroup.js");
-/* harmony import */ var _bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/BoxControl/BoxControl */ "../bpl-tools/Components/BoxControl/BoxControl.js");
-/* harmony import */ var _bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
-/* harmony import */ var _bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Device/Device */ "../bpl-tools/Components/Device/Device.js");
-/* harmony import */ var _bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Background/Background */ "../bpl-tools/Components/Background/Background.js");
+/* harmony import */ var _bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/BButtonGroup/BButtonGroup */ "../bpl-tools/Components/BButtonGroup/BButtonGroup.js");
+/* harmony import */ var _bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/BoxControl/BoxControl */ "../bpl-tools/Components/BoxControl/BoxControl.js");
+/* harmony import */ var _bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
+/* harmony import */ var _bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Device/Device */ "../bpl-tools/Components/Device/Device.js");
+/* harmony import */ var _bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
 /* harmony import */ var _bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Typography/Typography */ "../bpl-tools/Components/Typography/Typography.js");
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated */ "../bpl-tools/Components/Deprecated/index.js");
-/* harmony import */ var _bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Notice */ "../bpl-tools/Components/Notice/index.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated */ "../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js");
 
 
 
@@ -15159,7 +15361,6 @@ __webpack_require__.r(__webpack_exports__);
  * stylesheet of their own and read every inspector rule — .bPlPanelBody,
  * .bPlBtnGroup, .bPlLabel, .addItem — from that one shared file.
  */
-
 
 
 
@@ -15208,67 +15409,72 @@ const Style = ({
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout Design', 'faq-and-answers'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Notice__WEBPACK_IMPORTED_MODULE_13__["default"], {
-    status: "premium",
-    isIcon: true,
-    className: "mb10"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column setting is available in the Premium version.', 'faq-and-answers')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    className: ""
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Column', 'faq-and-answers')), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+    min: 1,
+    max: 12,
+    value: column?.[device],
+    onChange: v => setAttributes({
+      column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(column, v, device)
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Row Gap", "faq-and-answers"),
     value: column?.gapX,
     onChange: v => setAttributes({
-      column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(column, v, 'gapX')
+      column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(column, v, 'gapX')
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Column Gap", "faq-and-answers"),
     value: column?.gapY,
     onChange: v => setAttributes({
-      column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(column, v, 'gapY')
+      column: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(column, v, 'gapY')
     })
   })), ['default', 'themeOne', 'themeThirteen', 'themeThree', 'themeNine', 'themeFour'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faq-and-answers'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
     value: container?.background,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'container', 'background')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'container', 'background')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__["default"], {
     label: "Padding",
     values: container?.padding?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'container', 'padding', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'container', 'padding', device)
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_12__.BorderControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_9__["default"], {
     label: theme === 'themeTwo' ? 'Border' : 'Border',
     value: container?.border,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'container', 'border')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'container', 'border')
     })
   })), displayHeader === true ? ['default', 'themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faq-and-answers'),
     initialOpen: false
-  }, ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }, ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
     value: heading?.bg,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'bg')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'bg')
     })
   }), displayHeadingTitle === true && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_10__["default"], {
     label: theme === 'themeTwo' ? 'Number Typo' : 'Title Typo',
     value: title?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'title', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'title', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: theme === 'themeTwo' ? 'Number Color' : 'Title Color',
     value: title?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'title', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'title', 'colors', 'color')
     })
-  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_12__["default"], {
     className: "mt10",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Title  Align', 'faq-and-answers'),
     options: [{
@@ -15283,7 +15489,7 @@ const Style = ({
     }],
     value: title?.textAlign,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'title', 'textAlign')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'title', 'textAlign')
     }),
     activeBg: "#007cba",
     inactiveColor: "#555",
@@ -15297,15 +15503,15 @@ const Style = ({
     label: "subTitle Typography",
     value: subTitle?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'subTitle', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'subTitle', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "subTitle Color",
     value: subTitle?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'subTitle', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'subTitle', 'colors', 'color')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_5__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BButtonGroup_BButtonGroup__WEBPACK_IMPORTED_MODULE_12__["default"], {
     className: "mt10",
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('subTitle  Align', 'faq-and-answers'),
     options: [{
@@ -15320,7 +15526,7 @@ const Style = ({
     }],
     value: subTitle?.textAlign,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'subTitle', 'textAlign')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'subTitle', 'textAlign')
     }),
     activeBg: "#007cba",
     inactiveColor: "#555",
@@ -15338,43 +15544,43 @@ const Style = ({
     label: "button Typography",
     value: button?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'button', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'button', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "button Color",
     value: button?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'button', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'button', 'colors', 'color')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('button Background', 'faq-and-answers'),
     value: button?.background,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'button', 'background')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'button', 'background')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__["default"], {
     label: "button Padding",
     values: button?.padding?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'button', 'padding', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'button', 'padding', device)
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_12__.BorderControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_9__["default"], {
     label: "button Border",
     value: button?.border,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'heading', 'button', 'border')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'heading', 'button', 'border')
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null)), displayFaqTitle === true && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_10__["default"], {
     label: "Category Title Typography",
     value: categoryTitle?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'categoryTitle', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'categoryTitle', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "Category Title Color",
     value: categoryTitle?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'categoryTitle', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'categoryTitle', 'colors', 'color')
     })
   })))) : null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
@@ -15384,24 +15590,24 @@ const Style = ({
     label: "Typography",
     value: question?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'question', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'question', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "Color",
     value: question?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'question', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'question', 'colors', 'color')
     })
-  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
     value: question?.background,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'question', 'background')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'question', 'background')
     })
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_9__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_8__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__["default"], {
     values: question?.padding?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'question', 'padding', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'question', 'padding', device)
     })
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
@@ -15411,56 +15617,56 @@ const Style = ({
     label: "Typography",
     value: answer?.typo || {},
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'answer', 'typo')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'answer', 'typo')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "Color",
     value: answer?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'answer', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'answer', 'colors', 'color')
     })
-  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
     value: answer?.background,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'answer', 'background')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'answer', 'background')
     })
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_9__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_8__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__["default"], {
     values: answer?.padding?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'answer', 'padding', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'answer', 'padding', device)
     })
   })), ['themeTwo'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
     className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Icon Style', 'faq-and-answers'),
     initialOpen: false
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_9__["default"], null, "Size"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_8__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], null, "Size"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.__experimentalUnitControl, {
     value: icon?.size?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'icon', 'size', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'icon', 'size', device)
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_7__.ColorControl, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_11__.ColorControl, {
     label: "Color",
     value: icon?.colors?.color,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'icon', 'colors', 'color')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'icon', 'colors', 'color')
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_4__["default"], {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Background_Background__WEBPACK_IMPORTED_MODULE_7__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Background', 'faq-and-answers'),
     value: icon?.background,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'icon', 'background')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'icon', 'background')
     })
-  }), ['themeNine'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_9__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_8__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
+  }), ['themeNine'].includes(theme) ? null : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_4__["default"], null, "Padding"), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_5__["default"], null), " "), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_BoxControl_BoxControl__WEBPACK_IMPORTED_MODULE_8__["default"], {
     values: icon?.padding?.[device],
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'icon', 'padding', device)
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'icon', 'padding', device)
     })
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_12__.BorderControl, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated__WEBPACK_IMPORTED_MODULE_9__["default"], {
     label: "Border",
     value: icon?.border,
     onChange: v => setAttributes({
-      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_11__.updateData)(Styles, v, 'content', 'icon', 'border')
+      Styles: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(Styles, v, 'content', 'icon', 'border')
     })
   }))));
 };
@@ -15529,8 +15735,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
-/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
 
 
 
@@ -15593,58 +15799,58 @@ const Style = ({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", {
     dangerouslySetInnerHTML: {
       __html: `
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", title?.typo).googleFontLink}
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", subTitle?.typo).googleFontLink} 
-	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", question?.typo).googleFontLink}  
-        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", answer?.typo).googleFontLink} 
-        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", categoryTitle?.typo).googleFontLink} 
-        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", button?.typo).googleFontLink} 
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", sectionTitle?.typo).googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", title?.typo).googleFontLink}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", subTitle?.typo).googleFontLink} 
+	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", question?.typo).googleFontLink}  
+        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", answer?.typo).googleFontLink} 
+        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", categoryTitle?.typo).googleFontLink} 
+        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", button?.typo).googleFontLink} 
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)("", sectionTitle?.typo).googleFontLink}
 
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(headingTitleSl, title?.typo).styles}  
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(headingSubTitleSl, subTitle?.typo).styles}  
-	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(questionSl, question?.typo).styles} 
-	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(timelineIconSl, question?.typo).styles} 
-        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(answerSl, answer?.typo).styles}  
-        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(categoryTitleSl, categoryTitle?.typo).styles}  
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(btnSl, button?.typo).styles} 
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(numberSl, title?.typo).styles}   
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(sectionTitleSl, sectionTitle?.typo).styles}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(headingTitleSl, title?.typo).styles}  
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(headingSubTitleSl, subTitle?.typo).styles}  
+	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(questionSl, question?.typo).styles} 
+	    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(timelineIconSl, question?.typo).styles} 
+        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(answerSl, answer?.typo).styles}  
+        ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(categoryTitleSl, categoryTitle?.typo).styles}  
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(btnSl, button?.typo).styles} 
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(numberSl, title?.typo).styles}   
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getTypoCSS)(sectionTitleSl, sectionTitle?.typo).styles}
 
 		${containerSl}{
-		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.desktop)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(container?.border)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(container?.background)}
+		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.desktop)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBorderCSS)(container?.border)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(container?.background)}
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${containerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.tablet)};
 			} 
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${containerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.mobile)};
 			} 
 		}
 		${headingContainerSl}{
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(heading?.bg)}
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(heading?.bg)}
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.deskBreakpoint}{
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.deskBreakpoint}{
 		   ${contentWrapperSl}{
 		      grid-template-columns: repeat(${align ? column?.desktop : 2}, 1fr);
 			  column-gap : ${column?.gapY};
 			  row-gap : ${column?.gapX};
 		   }
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${contentWrapperSl}{ 
 			   grid-template-columns: repeat(${align ? column?.tablet : 1}, 1fr);
 			   column-gap : ${column?.gapY};
 			   row-gap : ${column?.gapX};
 			} 
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${contentWrapperSl}{ 
 			   grid-template-columns: repeat(${align ? column?.mobile : 1}, 1fr);
 			   column-gap : ${column?.gapY};
@@ -15662,19 +15868,19 @@ const Style = ({
 
 		${btnSl}{
 		   color: ${button?.colors?.color};
-		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(button?.padding?.desktop)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(button?.border)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(button?.background)}
+		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(button?.padding?.desktop)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBorderCSS)(button?.border)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(button?.background)}
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${btnSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(button?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(button?.padding?.tablet)};
 			} 
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${btnSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(button?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(button?.padding?.mobile)};
 			} 
 		}
 
@@ -15687,38 +15893,38 @@ const Style = ({
 		}
 
 		${progressSl}{
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(progress?.background)}
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(progress?.background)}
 		}
 
 		${faqQuestionsContainerSl}{
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(faqQuestionsContainer?.background)} 
-		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(faqQuestionsContainer?.padding?.desktop)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(faqQuestionsContainer?.background)} 
+		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(faqQuestionsContainer?.padding?.desktop)};
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${faqQuestionsContainerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(faqQuestionsContainer?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(faqQuestionsContainer?.padding?.tablet)};
 			} 
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${faqQuestionsContainerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(faqQuestionsContainer?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(faqQuestionsContainer?.padding?.mobile)};
 			} 
 		}
 
 		${questionDivSl}{
-		 ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(question?.background)} 
-		 padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(question?.padding?.desktop)};
+		 ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(question?.background)} 
+		 padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(question?.padding?.desktop)};
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${questionDivSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(question?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(question?.padding?.tablet)};
 			} 
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${questionDivSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(question?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(question?.padding?.mobile)};
 			} 
 		}
 
@@ -15728,20 +15934,20 @@ const Style = ({
 		
 
 		${answerDivSl}{
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(answer?.background)}
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(answer?.background)}
 		}
 		${answerSl}{
-		  padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.desktop)};
+		  padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.desktop)};
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${answerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.tablet)};
 			} 
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${answerSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.mobile)};
 			} 
 		}
 
@@ -15750,28 +15956,28 @@ const Style = ({
 		}
 
 		${iconSl}{	  
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('width', icon?.size?.desktop)}
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('height', icon?.size?.desktop)}
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)('width', icon?.size?.desktop)}
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)('height', icon?.size?.desktop)}
 		  fill: ${icon?.colors?.color};
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(icon?.border)};
-		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(icon?.background)}
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBorderCSS)(icon?.border)};
+		  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(icon?.background)}
 		  
 		}
 		${timelineIconSl}{
 		   color : ${icon?.colors?.color};
-		    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(icon?.border)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(icon?.background)}
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('width', icon?.size?.desktop)}
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.isValidCSS)('height', icon?.size?.desktop)}
+		    ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBorderCSS)(icon?.border)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(icon?.background)}
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)('width', icon?.size?.desktop)}
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)('height', icon?.size?.desktop)}
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.deskBreakpoint}{
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.deskBreakpoint}{
 		   ${iconSl}{ 
-		      padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(icon?.padding?.desktop)};
+		      padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(icon?.padding?.desktop)};
 	       }
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		   ${iconSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(icon?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(icon?.padding?.tablet)};
 			   width: ${icon?.size?.tablet};
 			   height: ${icon?.size?.tablet};
 			} 
@@ -15781,9 +15987,9 @@ const Style = ({
 	     	}
 		}
 
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		   ${iconSl}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(icon?.padding?.mobile)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(icon?.padding?.mobile)};
 			   width: ${icon?.size?.mobile};
 			   height: ${icon?.size?.mobile};
 			} 
@@ -15794,42 +16000,42 @@ const Style = ({
 		}
 	
 		${theme === 'themeTwo' && `${cardSl}{
-		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.desktop)};
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBackgroundCSS)(container?.background)}
-		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(container?.border)};	
+		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.desktop)};
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBackgroundCSS)(container?.background)}
+		   ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBorderCSS)(container?.border)};	
 		
 		}`}
 
 		${theme === 'themeTwo' && `${numberSl}{
 		     color: ${title?.colors?.color};
 		}`}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 	     	${theme === 'themeTwo' && `${cardSl}{
-		        padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.tablet)};
+		        padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.tablet)};
 		    }`}
 		}
-		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		  ${theme === 'themeTwo' && `${cardSl}{
-		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(container?.padding?.mobile)};		  
+		   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(container?.padding?.mobile)};		  
 		   }`}
 		}	
 		${theme === 'themeFour' && `
 			${cardThemeFour} {
-			     padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.desktop)};
+			     padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.desktop)};
 			 }
 			${themeFourSectionSl}{
 				border: 1px solid ${question?.colors?.color}; 
 			}
 			 
-		   ${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.tabBreakpoint}{ 
+		   ${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.tabBreakpoint}{ 
 		      ${cardThemeFour}{ 
-			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.tablet)};
+			   padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.tablet)};
 			  } 
 		    }
 
-		   ${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_1__.mobileBreakpoint}{ 
+		   ${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_2__.mobileBreakpoint}{ 
 		        ${cardThemeFour}{ 
-			      padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(answer?.padding?.mobile)};
+			      padding: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getBoxCSS)(answer?.padding?.mobile)};
 			    } 
 		    }
 		`};
@@ -15908,9 +16114,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
-/* harmony import */ var _utils_sampleImage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../utils/sampleImage */ "./src/utils/sampleImage.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
+/* harmony import */ var _utils_sampleImage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../utils/sampleImage */ "./src/utils/sampleImage.js");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+
 
 
 
@@ -15924,10 +16132,9 @@ const ThemeEight = ({
     faqData = [],
     faqIcon = {}
   } = attributes || {};
-  const {
-    open,
-    close
-  } = faqIcon;
+  // Saved attributes: cleaned before they are injected.
+  const open = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.open);
+  const close = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.close);
   const [openIndex, setOpenIndex] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const refs = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
   const toggleFAQ = index => {
@@ -15940,9 +16147,9 @@ const ThemeEight = ({
     refs.current.forEach((el, i) => {
       if (!el) return;
       if (openIndex === i) {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideDown)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideDown)(el, 700);
       } else {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideUp)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideUp)(el, 700);
       }
     });
   }, [openIndex]);
@@ -15980,7 +16187,7 @@ const ThemeEight = ({
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "faq-content"
   }, item?.image && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    src: (0,_utils_sampleImage__WEBPACK_IMPORTED_MODULE_2__.sampleImage)(item.image),
+    src: (0,_utils_sampleImage__WEBPACK_IMPORTED_MODULE_3__.sampleImage)(item.image),
     alt: "FAQ visual",
     loading: "lazy",
     decoding: "async"
@@ -16007,6 +16214,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+
 
 
 const ThemeNine = ({
@@ -16017,10 +16226,9 @@ const ThemeNine = ({
     faqData = [],
     faqIcon = {}
   } = attributes || {};
-  const {
-    open,
-    close
-  } = faqIcon;
+  // Saved attributes: cleaned before they are injected.
+  const open = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.open);
+  const close = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.close);
   const [activeIndex, setActiveIndex] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
   const handleClick = i => {
     setActiveIndex(i);
@@ -16077,7 +16285,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
+
 
 
 
@@ -16089,10 +16299,10 @@ function ThemeOne({
     faqData = [],
     faqIcon = {}
   } = attributes || {};
-  const {
-    open,
-    close
-  } = faqIcon;
+
+  // Saved attributes: cleaned before they are injected.
+  const open = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.open);
+  const close = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.close);
   const [active, setActive] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [closedIndexes, setClosedIndexes] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const refs = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
@@ -16111,9 +16321,9 @@ function ThemeOne({
       if (!el) return;
       const isOpen = attributes?.openByDefault ? !closedIndexes.includes(i) : active === i;
       if (isOpen) {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideDown)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideDown)(el, 700);
       } else {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideUp)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideUp)(el, 700);
       }
     });
   }, [active, closedIndexes, attributes?.openByDefault]);
@@ -16171,8 +16381,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+
 
 
 
@@ -16185,10 +16397,10 @@ const ThemeSeven = ({
     faqData = [],
     faqIcon = {}
   } = attributes || {};
-  const {
-    open,
-    close
-  } = faqIcon;
+
+  // Saved attributes: cleaned before they are injected.
+  const open = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.open);
+  const close = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.close);
   const [active, setActive] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [closedIndexes, setClosedIndexes] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const refs = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
@@ -16207,9 +16419,9 @@ const ThemeSeven = ({
       if (!el) return;
       const isOpen = attributes?.openByDefault ? !closedIndexes.includes(i) : active === i;
       if (isOpen) {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideDown)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideDown)(el, 700);
       } else {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideUp)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideUp)(el, 700);
       }
     });
   }, [active, closedIndexes, attributes?.openByDefault]);
@@ -16393,8 +16605,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../utils/functions */ "./src/utils/functions.js");
+/* harmony import */ var _animation_animation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../animation/animation */ "./src/Components/Common/animation/animation.js");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../style.scss */ "./src/style.scss");
+
 
 
 
@@ -16407,10 +16621,10 @@ const ThemeTwelve = ({
     faqData = [],
     faqIcon = {}
   } = attributes || {};
-  const {
-    open,
-    close
-  } = faqIcon;
+
+  // Saved attributes: cleaned before they are injected.
+  const open = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.open);
+  const close = (0,_utils_functions__WEBPACK_IMPORTED_MODULE_1__.safeSVG)(faqIcon?.close);
   const [active, setActive] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
   const [closedIndexes, setClosedIndexes] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
   const refs = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
@@ -16429,9 +16643,9 @@ const ThemeTwelve = ({
       if (!el) return;
       const isOpen = attributes?.openByDefault ? !closedIndexes.includes(i) : active === i;
       if (isOpen) {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideDown)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideDown)(el, 700);
       } else {
-        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_1__.slideUp)(el, 700);
+        (0,_animation_animation__WEBPACK_IMPORTED_MODULE_2__.slideUp)(el, 700);
       }
     });
   }, [active, closedIndexes, attributes?.openByDefault]);
@@ -16576,10 +16790,13 @@ function TimelineAccordion01({
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   safeSVG: () => (/* binding */ safeSVG),
 /* harmony export */   themeSwitch: () => (/* binding */ themeSwitch),
 /* harmony export */   updateData: () => (/* binding */ updateData)
 /* harmony export */ });
+/* harmony import */ var _bpl_tools_utils_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../bpl-tools/utils/common */ "../bpl-tools/utils/common.js");
 /* harmony import */ var immer__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! immer */ "./node_modules/immer/dist/immer.mjs");
+
 
 const updateData = (attr, value, ...props) => {
   if (props.length === 0) {
@@ -18321,6 +18538,28 @@ const themeSwitch = (theme, attributes) => {
     }
   });
 };
+/**
+ * An SVG string, cleaned before it is injected with dangerouslySetInnerHTML.
+ *
+ * The open/close icons are saved block attributes, so anyone who can edit a
+ * post could otherwise put a script into the page. Every theme re-renders on
+ * each change, so each cleaned icon is cached by its markup.
+ */
+const safeSVGCache = new Map();
+const safeSVG = svg => {
+  if ('string' !== typeof svg || '' === svg) {
+    return '';
+  }
+  if (!safeSVGCache.has(svg)) {
+    // The block's default icons were saved with a JSX-style attribute
+    // (strokeWidth={0}). Browsers' HTML parser let that through, but the SVG
+    // sanitizer parses strictly as XML and would reject the whole icon, so
+    // such values are quoted first.
+    const xml = svg.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=\{([^{}"'<>]*)\}/g, '$1="$2"');
+    safeSVGCache.set(svg, (0,_bpl_tools_utils_common__WEBPACK_IMPORTED_MODULE_1__.sanitizeSVG)(xml));
+  }
+  return safeSVGCache.get(svg);
+};
 
 /***/ }),
 
@@ -18563,30 +18802,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "../bpl-tools/Components/Deprecated/ImageControl/ImageControl.scss":
-/*!*************************************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/ImageControl/ImageControl.scss ***!
-  \*************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
-/***/ "../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.scss":
-/*!*************************************************************************!*\
-  !*** ../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.scss ***!
-  \*************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "../bpl-tools/Components/Device/style.scss":
 /*!*************************************************!*\
   !*** ../bpl-tools/Components/Device/style.scss ***!
@@ -18724,16 +18939,6 @@ module.exports = window["React"];
 /***/ ((module) => {
 
 module.exports = window["ReactDOM"];
-
-/***/ }),
-
-/***/ "@wordpress/blob":
-/*!******************************!*\
-  !*** external ["wp","blob"] ***!
-  \******************************/
-/***/ ((module) => {
-
-module.exports = window["wp"]["blob"];
 
 /***/ }),
 
@@ -21297,7 +21502,7 @@ function castImmutable(value) {
   \************************/
 /***/ ((module) => {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"faa/faq-and-answers","version":"2.5.6","title":"Awesome FAQ","icon":"feedback","category":"awesome-faq","description":"Create responsive, customizable FAQ sections with ready-made templates. Enhance trust with automatic FAQPage JSON-LD schema for SEO and Google rich results.","keywords":["FAQ And Answers","faq","Simple FAQ Plugin","Responsive Accordion Toggle","SEO Friendly FAQ Schema","Awesome FAQ","gutenberg block","simple faq","faq schema","accordion","toggle","block","WordPress FAQ Block","expand-collapse","JSON-LD Schema Support","custom-block","responsive-faq","easy-to-use","rich snippet"],"textdomain":"faq-and-answers","attributes":{"alignment":{"type":"string","default":"center"},"align":{"type":"string","default":"wide"},"activeItem":{"type":"number","default":0},"enableFaqSchema":{"type":"boolean","default":true},"maxFaqItems":{"type":"number","default":4},"theme":{"type":"string","default":"default"},"pattern":{"type":"object","default":{}},"faqOptions":{"type":"object","default":{"displayHeader":true,"displayContent":true,"displaySearchBar":true,"displayCategory":true,"displayHeadingTitle":true,"displayHeadingDescription":true,"displayFaqTitle":true}},"faqHeader":{"type":"object","default":{"title":"Frequently Asked Questions","subTitle":"Find answers to common questions about our products and services"}},"faqData":{"type":"array","default":[{"categories":"General","question":"What services do you offer?","answer":"We offer a comprehensive range of services including web development, cloud solutions, digital marketing, and technical support. Our team of experts is dedicated to providing high-quality solutions tailored to your specific needs.","image":"faq-sample-1.webp"},{"categories":"General","question":"How can I contact customer support?","answer":"You can reach our customer support team through multiple channels: email at support@example.com, phone at +1 (555) 123-4567, or through our live chat feature available 24/7 on our website.","image":"faq-sample-2.webp"},{"categories":"Account","question":"How do I create an account?","answer":"Creating an account is simple! Click the Sign Up button in the top right corner, fill in your details, verify your email address, and you\'re ready to go. The entire process takes less than 2 minutes..","image":"faq-sample-3.webp"},{"categories":"Account","question":"How can I reset my password?","answer":"To reset your password, click on the Forgot Password link on the login page. Enter your email address, and we\'ll send you a password reset link. Follow the instructions in the email to create a new password.","image":"faq-sample-1.webp"},{"categories":"Billing","question":"What payment methods do you accept?","answer":"We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers. For enterprise customers, we also offer custom payment terms and invoicing options.","image":"faq-sample-4.webp"},{"categories":"Billing","question":"How do I update my billing information?","answer":"You can update your billing information by logging into your account, navigating to the Billing section, and clicking on Update Payment Method. Here you can add, remove, or modify your payment details..","image":"faq-sample-1.webp"},{"categories":"Technical","question":"What are your system requirements?","answer":"Our platform is designed to work on all modern browsers (Chrome, Firefox, Safari, Edge) and devices. We recommend using the latest version of your preferred browser for the best experience.","image":"faq-sample-4.webp"},{"categories":"Technical","question":"How do I integrate your API?","answer":"We provide comprehensive API documentation and SDKs for various programming languages. You can find detailed integration guides, code examples, and API references in our Developer Portal.","image":"faq-sample-4.webp"}]},"faqIcon":{"type":"object","default":{"open":"<svg stroke=\'currentColor\' fill=\'currentColor\' strokeWidth={0} viewBox=\'0 0 512 512\' height=\'1em\' width=\'1em\'><path d=\'M368.5 240h-225c-8.8 0-16 7.2-16 16 0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7h225c8.8 0 16-7.2 16-16s-7.2-16-16-16z\' /></svg>","close":"<svg stroke=\'currentColor\' fill=\'currentColor\' strokeWidth={0} viewBox=\'0 0 512 512\' height=\'1em\' width=\'1em\' ><path d=\'M368.5 240H272v-96.5c0-8.8-7.2-16-16-16s-16 7.2-16 16V240h-96.5c-8.8 0-16 7.2-16 16 0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7H240v96.5c0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7 8.8 0 16-7.2 16-16V272h96.5c8.8 0 16-7.2 16-16s-7.2-16-16-16z\' /></svg>"}},"Styles":{"type":"object","default":{"container":{"background":{"color":"#fff"},"padding":{"desktop":{"top":"10px","left":"10px","bottom":"10px","right":"10px"},"tablet":{"top":"8px","left":"8px","bottom":"8px","right":"8px"},"mobile":{"top":"8px","left":"8px","bottom":"8px","right":"8px"}},"border":{"width":"2px","style":"solid","color":"black","side":"all","radius":"5px"}},"heading":{"bg":{"color":"linear-gradient(135deg, #4a90e2, #2c5282)"},"title":{"typo":{"fontWeight":600,"fontSize":{"desktop":24,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"textAlign":"center","colors":{"color":"#1a202c"}},"subTitle":{"typo":{"fontWeight":600,"fontSize":{"desktop":14,"tablet":12,"mobile":9},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"textAlign":"center","colors":{"color":"#1a202c"}},"button":{"typo":{"fontWeight":600,"fontSize":{"desktop":14,"tablet":12,"mobile":9},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"colors":{"color":"#ffff"},"background":{"color":"transparent"},"padding":{"desktop":{"top":"8px","left":"20px","bottom":"8px","right":"20px"},"tablet":{"top":"8px","left":"18px","bottom":"8px","right":"18px"},"mobile":{"top":"8px","left":"18px","bottom":"8px","right":"18px"}},"border":{"width":"2px","style":"solid","color":"#fff","side":"all","radius":"25px"}}},"content":{"question":{"typo":{"fontWeight":400,"fontSize":{"desktop":20,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Aleo"},"colors":{"color":"#2d3e50"},"background":{"color":"#e9e9e9"},"padding":{"desktop":{"top":"15px","left":"20px","bottom":"15px","right":"20px"},"tablet":{"top":"12px","left":"18px","bottom":"12px","right":"18px"},"mobile":{"top":"10px","left":"14px","bottom":"10px","right":"14px"}},"border":{"width":"0px","style":"solid","color":"","side":"all","radius":"2px"}},"answer":{"typo":{"fontWeight":400,"fontSize":{"desktop":17,"tablet":13,"mobile":11},"lineHeight":1.5,"fontFamily":"Aleo"},"colors":{"color":"#444"},"background":{"color":"#f9f9f9"},"padding":{"desktop":{"top":"25px","left":"35px","bottom":"25px","right":"10px"},"tablet":{"top":"10px","left":"26px","bottom":"10px","right":"26px"},"mobile":{"top":"10px","left":"18px","bottom":"10px","right":"18px"}}},"icon":{"background":{"color":"#5a7184"},"size":{"desktop":"40px","tablet":null,"mobile":null},"colors":{"color":"#fff"},"padding":{"desktop":{"top":"5px","left":"5px","bottom":"5px","right":"5px"},"tablet":{"top":"3px","left":"3px","bottom":"3px","right":"3px"},"mobile":{"top":"2px","left":"2px","bottom":"2px","right":"2px"}},"border":{"width":"0px","style":"solid","color":"","side":"all","radius":"2px"}},"categoryTitle":{"typo":{"fontWeight":600,"fontSize":{"desktop":18,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"colors":{"color":"#2d3e50"}},"sectionTitle":{"typo":{"fontWeight":700,"fontSize":{"desktop":12,"tablet":12,"mobile":12},"lineHeight":1.5,"fontFamily":"sans-serif"},"colors":{"color":"#47b4eb"}},"progress":{"background":{"color":"#30abe8"}},"faqQuestionsContainer":{"background":{"color":"#191d34"},"padding":{"desktop":{"top":"30px","left":"30px","bottom":"30px","right":"30px"},"tablet":{"top":"20px","left":"20px","bottom":"20px","right":"20px"},"mobile":{"top":"20px","left":"20px","bottom":"20px","right":"20px"}}}}}},"column":{"type":"object","default":{"desktop":1,"tablet":1,"mobile":1,"gapX":"5px","gapY":"14px"}},"faqTitle":{"type":"string","default":""},"faqId":{"type":"number","default":0}},"supports":{"align":["wide","full"],"html":true,"anchor":false},"example":{"attributes":{}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"faa/faq-and-answers","version":"2.5.6","title":"Awesome FAQ","icon":"feedback","category":"awesome-faq","description":"Create responsive, customizable FAQ sections with ready-made templates. Enhance trust with automatic FAQPage JSON-LD schema for SEO and Google rich results.","keywords":["FAQ And Answers","faq","Simple FAQ Plugin","Responsive Accordion Toggle","SEO Friendly FAQ Schema","Awesome FAQ","gutenberg block","simple faq","faq schema","accordion","toggle","block","WordPress FAQ Block","expand-collapse","JSON-LD Schema Support","custom-block","responsive-faq","easy-to-use","rich snippet"],"textdomain":"faq-and-answers","attributes":{"alignment":{"type":"string","default":"center"},"align":{"type":"string","default":"wide"},"activeItem":{"type":"number","default":0},"enableFaqSchema":{"type":"boolean","default":true},"maxFaqItems":{"type":"number","default":4},"theme":{"type":"string","default":"default"},"pattern":{"type":"object","default":{}},"faqOptions":{"type":"object","default":{"displayHeader":true,"displayContent":true,"displaySearchBar":true,"displayCategory":true,"displayHeadingTitle":true,"displayHeadingDescription":true,"displayFaqTitle":true}},"faqHeader":{"type":"object","default":{"title":"Frequently Asked Questions","subTitle":"Find answers to common questions about our products and services"}},"faqData":{"type":"array","default":[{"categories":"General","question":"What services do you offer?","answer":"We offer a comprehensive range of services including web development, cloud solutions, digital marketing, and technical support. Our team of experts is dedicated to providing high-quality solutions tailored to your specific needs.","image":"faq-sample-1.webp"},{"categories":"General","question":"How can I contact customer support?","answer":"You can reach our customer support team through multiple channels: email at support@example.com, phone at +1 (555) 123-4567, or through our live chat feature available 24/7 on our website.","image":"faq-sample-2.webp"},{"categories":"Account","question":"How do I create an account?","answer":"Creating an account is simple! Click the Sign Up button in the top right corner, fill in your details, verify your email address, and you\'re ready to go. The entire process takes less than 2 minutes..","image":"faq-sample-3.webp"},{"categories":"Account","question":"How can I reset my password?","answer":"To reset your password, click on the Forgot Password link on the login page. Enter your email address, and we\'ll send you a password reset link. Follow the instructions in the email to create a new password.","image":"faq-sample-1.webp"},{"categories":"Billing","question":"What payment methods do you accept?","answer":"We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers. For enterprise customers, we also offer custom payment terms and invoicing options.","image":"faq-sample-4.webp"},{"categories":"Billing","question":"How do I update my billing information?","answer":"You can update your billing information by logging into your account, navigating to the Billing section, and clicking on Update Payment Method. Here you can add, remove, or modify your payment details..","image":"faq-sample-1.webp"},{"categories":"Technical","question":"What are your system requirements?","answer":"Our platform is designed to work on all modern browsers (Chrome, Firefox, Safari, Edge) and devices. We recommend using the latest version of your preferred browser for the best experience.","image":"faq-sample-4.webp"},{"categories":"Technical","question":"How do I integrate your API?","answer":"We provide comprehensive API documentation and SDKs for various programming languages. You can find detailed integration guides, code examples, and API references in our Developer Portal.","image":"faq-sample-4.webp"}]},"faqIcon":{"type":"object","default":{"open":"<svg stroke=\'currentColor\' fill=\'currentColor\' stroke-width=\'0\' viewBox=\'0 0 512 512\' height=\'1em\' width=\'1em\'><path d=\'M368.5 240h-225c-8.8 0-16 7.2-16 16 0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7h225c8.8 0 16-7.2 16-16s-7.2-16-16-16z\' /></svg>","close":"<svg stroke=\'currentColor\' fill=\'currentColor\' stroke-width=\'0\' viewBox=\'0 0 512 512\' height=\'1em\' width=\'1em\' ><path d=\'M368.5 240H272v-96.5c0-8.8-7.2-16-16-16s-16 7.2-16 16V240h-96.5c-8.8 0-16 7.2-16 16 0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7H240v96.5c0 4.4 1.8 8.4 4.7 11.3 2.9 2.9 6.9 4.7 11.3 4.7 8.8 0 16-7.2 16-16V272h96.5c8.8 0 16-7.2 16-16s-7.2-16-16-16z\' /></svg>"}},"Styles":{"type":"object","default":{"container":{"background":{"color":"#fff"},"padding":{"desktop":{"top":"10px","left":"10px","bottom":"10px","right":"10px"},"tablet":{"top":"8px","left":"8px","bottom":"8px","right":"8px"},"mobile":{"top":"8px","left":"8px","bottom":"8px","right":"8px"}},"border":{"width":"2px","style":"solid","color":"black","side":"all","radius":"5px"}},"heading":{"bg":{"color":"linear-gradient(135deg, #4a90e2, #2c5282)"},"title":{"typo":{"fontWeight":600,"fontSize":{"desktop":24,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"textAlign":"center","colors":{"color":"#1a202c"}},"subTitle":{"typo":{"fontWeight":600,"fontSize":{"desktop":14,"tablet":12,"mobile":9},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"textAlign":"center","colors":{"color":"#1a202c"}},"button":{"typo":{"fontWeight":600,"fontSize":{"desktop":14,"tablet":12,"mobile":9},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"colors":{"color":"#ffff"},"background":{"color":"transparent"},"padding":{"desktop":{"top":"8px","left":"20px","bottom":"8px","right":"20px"},"tablet":{"top":"8px","left":"18px","bottom":"8px","right":"18px"},"mobile":{"top":"8px","left":"18px","bottom":"8px","right":"18px"}},"border":{"width":"2px","style":"solid","color":"#fff","side":"all","radius":"25px"}}},"content":{"question":{"typo":{"fontWeight":400,"fontSize":{"desktop":20,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Aleo"},"colors":{"color":"#2d3e50"},"background":{"color":"#e9e9e9"},"padding":{"desktop":{"top":"15px","left":"20px","bottom":"15px","right":"20px"},"tablet":{"top":"12px","left":"18px","bottom":"12px","right":"18px"},"mobile":{"top":"10px","left":"14px","bottom":"10px","right":"14px"}},"border":{"width":"0px","style":"solid","color":"","side":"all","radius":"2px"}},"answer":{"typo":{"fontWeight":400,"fontSize":{"desktop":17,"tablet":13,"mobile":11},"lineHeight":1.5,"fontFamily":"Aleo"},"colors":{"color":"#444"},"background":{"color":"#f9f9f9"},"padding":{"desktop":{"top":"25px","left":"35px","bottom":"25px","right":"10px"},"tablet":{"top":"10px","left":"26px","bottom":"10px","right":"26px"},"mobile":{"top":"10px","left":"18px","bottom":"10px","right":"18px"}}},"icon":{"background":{"color":"#5a7184"},"size":{"desktop":"40px","tablet":null,"mobile":null},"colors":{"color":"#fff"},"padding":{"desktop":{"top":"5px","left":"5px","bottom":"5px","right":"5px"},"tablet":{"top":"3px","left":"3px","bottom":"3px","right":"3px"},"mobile":{"top":"2px","left":"2px","bottom":"2px","right":"2px"}},"border":{"width":"0px","style":"solid","color":"","side":"all","radius":"2px"}},"categoryTitle":{"typo":{"fontWeight":600,"fontSize":{"desktop":18,"tablet":16,"mobile":12},"lineHeight":1.5,"fontFamily":"Montserrat, sans-serif"},"colors":{"color":"#2d3e50"}},"sectionTitle":{"typo":{"fontWeight":700,"fontSize":{"desktop":12,"tablet":12,"mobile":12},"lineHeight":1.5,"fontFamily":"sans-serif"},"colors":{"color":"#47b4eb"}},"progress":{"background":{"color":"#30abe8"}},"faqQuestionsContainer":{"background":{"color":"#191d34"},"padding":{"desktop":{"top":"30px","left":"30px","bottom":"30px","right":"30px"},"tablet":{"top":"20px","left":"20px","bottom":"20px","right":"20px"},"mobile":{"top":"20px","left":"20px","bottom":"20px","right":"20px"}}}}}},"column":{"type":"object","default":{"desktop":1,"tablet":1,"mobile":1,"gapX":"5px","gapY":"14px"}},"faqTitle":{"type":"string","default":""},"faqId":{"type":"number","default":0}},"supports":{"align":["wide","full"],"html":true,"anchor":false},"example":{"attributes":{}},"editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./view.css","render":"file:./render.php","viewScript":"file:./view.js"}');
 
 /***/ })
 
@@ -21340,6 +21545,36 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/tru
 /******/ 				() => (module);
 /******/ 			__webpack_require__.d(getter, { a: getter });
 /******/ 			return getter;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/create fake namespace object */
+/******/ 	(() => {
+/******/ 		var getProto = Object.getPrototypeOf ? (obj) => (Object.getPrototypeOf(obj)) : (obj) => (obj.__proto__);
+/******/ 		var leafPrototypes;
+/******/ 		// create a fake namespace object
+/******/ 		// mode & 1: value is a module id, require it
+/******/ 		// mode & 2: merge all properties of value into the ns
+/******/ 		// mode & 4: return value when already ns object
+/******/ 		// mode & 16: return value when it's Promise-like
+/******/ 		// mode & 8|1: behave like require
+/******/ 		__webpack_require__.t = function(value, mode) {
+/******/ 			if(mode & 1) value = this(value);
+/******/ 			if(mode & 8) return value;
+/******/ 			if(typeof value === 'object' && value) {
+/******/ 				if((mode & 4) && value.__esModule) return value;
+/******/ 				if((mode & 16) && typeof value.then === 'function') return value;
+/******/ 			}
+/******/ 			var ns = Object.create(null);
+/******/ 			__webpack_require__.r(ns);
+/******/ 			var def = {};
+/******/ 			leafPrototypes = leafPrototypes || [null, getProto({}), getProto([]), getProto(getProto)];
+/******/ 			for(var current = mode & 2 && value; typeof current == 'object' && !~leafPrototypes.indexOf(current); current = getProto(current)) {
+/******/ 				Object.getOwnPropertyNames(current).forEach((key) => (def[key] = () => (value[key])));
+/******/ 			}
+/******/ 			def['default'] = () => (value);
+/******/ 			__webpack_require__.d(ns, def);
+/******/ 			return ns;
 /******/ 		};
 /******/ 	})();
 /******/ 	

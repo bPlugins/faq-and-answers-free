@@ -14,6 +14,10 @@ if (!class_exists('AFAQ_Plugin')) {
 
         public function pluginsDependency()
         {
+            // Settings (Google Fonts, Template Library connection, uninstall).
+            require_once AFAQ_DIR_PATH . 'includes/class-afaq-options.php';
+            new AFAQ_Options();
+
             require_once AFAQ_DIR_PATH . 'faq-and-answers-block.php';
             require_once AFAQ_DIR_PATH . 'includes/class_faaAdmin.php';
             require_once AFAQ_DIR_PATH . 'includes/class_faaAjax.php';
@@ -44,6 +48,7 @@ if (!class_exists('AFAQ_Plugin')) {
                 $asset = include AFAQ_DIR_PATH . 'build/admin-dashboard.asset.php';
                 wp_enqueue_script('vgb-admin-script', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
                 wp_enqueue_style('vgb-admin-style', AFAQ_DIR_URL . '/build/admin-dashboard.css', false, AFAQ_VERSION);
+                wp_set_script_translations('vgb-admin-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
             }
 
         }

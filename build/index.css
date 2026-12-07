@@ -179,7 +179,11 @@
   display: flex;
   height: 100%;
 }
-.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > div {
+.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
   border-left: 1px solid #ccc;
   height: 100%;
   display: flex;
@@ -189,11 +193,11 @@
   cursor: pointer;
   font-size: 17px;
 }
-.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > div svg {
+.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > button svg {
   width: 18px;
   height: 18px;
 }
-.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > div:hover {
+.bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > button:hover, .bPlSortablePanelItem .itemsPanelHeader .panel-header-title .itemAction > button:focus-visible {
   background-color: #ccc;
 }
 .bPlSortablePanelItem .itemsPanelBody {
@@ -281,8 +285,7 @@
 .bPlMediaArea .mediaAreaContainer .mediaPlusBtnWrapper .mediaPlusBtnCircle {
   width: 30px;
   height: 30px;
-  -webkit-backdrop-filter: blur(3px);
-          backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1341,6 +1344,70 @@ svg.bPlBlockIcon {
   flex-wrap: wrap;
   gap: 3px;
 }
+
+.bPlColorPalette {
+  width: 216px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bPlColorPalette .bPlColorTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+.bPlColorPalette .bPlColorTabs button {
+  padding: 5px 0;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  color: #50575e;
+  font-size: 12px;
+  cursor: pointer;
+}
+.bPlColorPalette .bPlColorTabs button.active {
+  background: #fff;
+  color: #1e1e1e;
+  box-shadow: 0 0 0 1px #ddd;
+}
+.bPlColorPalette .bPlColorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bPlColorPalette .bPlColorGroupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #757575;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.bPlColorPalette .bPlColorCustomize {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--wp-admin-theme-color, #3858e9);
+  font-size: 11px;
+  text-transform: none;
+  cursor: pointer;
+}
+.bPlColorPalette .bPlThemeColors {
+  gap: 6px;
+}
+.bPlColorPalette .bPlColorButtonContainer {
+  height: 26px;
+  width: 26px;
+}
+.bPlColorPalette .bPlColorButtonContainer.bPlColorActive {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #3858e9);
+}
+.bPlColorPalette .components-color-picker {
+  width: 100%;
+}
 /*!*************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[5].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[5].use[3]!../bpl-tools/Components/BoxControl/BoxControl.scss ***!
   \*************************************************************************************************************************************************************************************************************************************************************************/
@@ -1411,32 +1478,136 @@ svg.bPlBlockIcon {
   \****************************************************************************************************************************************************************************************************************************************************************/
 .bPlDeviceControl {
   gap: 5px;
+  align-items: center;
 }
 .bPlDeviceControl button {
   border: 1px solid #ccc;
   border-radius: 2px;
-  padding: 1px;
+  padding: 0;
   height: 17px !important;
   width: 17px !important;
-  display: flex;
+  min-width: 17px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
   cursor: pointer;
+  box-sizing: border-box;
+  line-height: 1;
+  color: #555;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.bPlDeviceControl button:hover {
+  border-color: #146EF5;
+  color: #146EF5;
+}
+.bPlDeviceControl button:hover .dashicons {
+  color: #146EF5;
 }
 .bPlDeviceControl button .dashicons {
   font-size: 13px;
+  width: 13px;
+  height: 13px;
+  line-height: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .bPlDeviceControl button.active {
   border-color: #146EF5;
+  background: #ffffff;
 }
 .bPlDeviceControl button.active .dashicons {
   color: #146EF5;
 }
+
+/* position='vertical': only the active device is shown; clicking it reveals the other devices directly below */
+.bPlDeviceControlVertical {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.bPlDeviceControlVertical button.isOpen {
+  border-color: #146EF5;
+  box-shadow: 0 0 0 1px #146EF5;
+}
+.bPlDeviceControlVertical button.isOpen .dashicons {
+  color: #146EF5;
+}
+.bPlDeviceControlVertical .bPlDeviceControlList {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: -3px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: bPlDeviceControlReveal 0.12s ease-out;
+}
+.bPlDeviceControlVertical .bPlDeviceControlList button {
+  margin: 0;
+}
+.bPlDeviceControlVertical .bPlDeviceControlList button:hover {
+  border-color: #146EF5;
+  background: #f0f6ff;
+}
+.bPlDeviceControlVertical .bPlDeviceControlList button:hover .dashicons {
+  color: #146EF5;
+}
+
+@keyframes bPlDeviceControlReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /*!*************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[5].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[5].use[3]!../bpl-tools/Components/Typography/Typography.scss ***!
   \*************************************************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
 .bPlDropdown .dashicon {
   margin-right: 0 !important;
 }
 
+.bPlDropdownPopover .bPlTypoFontNote {
+  margin-bottom: 0;
+  padding: 8px 10px;
+  border-left: 3px solid #dba617;
+  border-radius: 2px;
+  background: #fcf9e8;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #50575e;
+}
+.bPlDropdownPopover .bPlTypoFontNote strong {
+  color: #1e1e1e;
+  font-weight: 600;
+}
+.bPlDropdownPopover .bPlTypoFontNote a {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--wp-admin-theme-color, #3858e9);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bPlDropdownPopover .bPlTypoFontNote a::after {
+  content: " ↗";
+}
+.bPlDropdownPopover .bPlTypoFontNote a:focus {
+  box-shadow: 0 0 0 1.5px var(--wp-admin-theme-color, #3858e9);
+  border-radius: 2px;
+  outline: none;
+}
 .bPlDropdownPopover .bPlTypoFontTitle p:last-child {
   width: 73px;
   margin-right: 0;
@@ -1537,94 +1708,6 @@ svg.bPlBlockIcon {
 .bPlPanelBody .iconButton span:before,
 .bPlDropdownPopover .components-popover__content .iconButton span:before {
   font-size: inherit;
-}
-/*!****************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[5].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[5].use[3]!../bpl-tools/Components/Deprecated/ImageControl/ImageControl.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************/
-.editImageHolder {
-  position: relative;
-  min-height: 40px;
-  text-align: center;
-}
-.editImageHolder .mediaControl {
-  position: absolute;
-  text-align: center;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 5px;
-  width: -moz-fit-content;
-  width: fit-content;
-  z-index: 100;
-}
-.editImageHolder .mediaControl .btnControl {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.8);
-  padding: 0 10px;
-  border-radius: 3px;
-  width: -moz-max-content;
-  width: max-content;
-}
-.editImageHolder .mediaControl .btnControl button {
-  color: #146EF5;
-  font-weight: bold;
-}
-.editImageHolder .mediaControl .btnControl button.btnRed {
-  color: red;
-}
-.editImageHolder img {
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-/*!****************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[5].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[5].use[3]!../bpl-tools/Components/Deprecated/SpaceControl/SpaceControl.scss ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************/
-.bPlSpaceControl .components-unit-control-wrapper .components-unit-control__select {
-  width: 18px !important;
-}
-.bPlSpaceControl .fourColumn {
-  justify-content: space-between;
-}
-.bPlSpaceControl .fourColumn > .components-unit-control-wrapper > .components-unit-control {
-  width: 55px;
-}
-.bPlSpaceControl .fourColumn > .components-unit-control-wrapper > .components-unit-control > .css-d373l0-Item-LabelWrapper {
-  margin-right: 0;
-}
-.bPlSpaceControl .twoColumn {
-  justify-content: space-between;
-}
-.bPlSpaceControl .twoColumn > .components-unit-control-wrapper > .components-unit-control {
-  width: 110px;
-}
-.bPlSpaceControl .twoColumn > .components-unit-control-wrapper > .components-unit-control > .css-d373l0-Item-LabelWrapper {
-  margin-right: 0;
-}
-.bPlSpaceControl .bPlBtnGroup {
-  display: flex;
-}
-.bPlSpaceControl .bPlBtnGroup .components-button,
-.bPlSpaceControl .bPlBtnGroup .bPlBtnGroup .is-primary {
-  height: auto;
-  padding: 6px;
-}
-.bPlSpaceControl .bPlBtnGroup .components-button.side2 {
-  align-items: baseline;
-}
-.bPlSpaceControl .bPlBtnGroup .bPlBtnGroup .is-primary:hover {
-  color: #fff;
-}
-.bPlSpaceControl .bPlBtnGroup .sideScrollIcon svg {
-  transform: rotate(90deg);
-}
-.bPlSpaceControl .bPlBtnGroup .scrollIcon,
-.bPlSpaceControl .bPlBtnGroup .sideScrollIcon,
-.bPlSpaceControl .bPlBtnGroup .dashicons {
-  width: 14px;
-  height: 14px;
-  font-size: 14px;
 }
 /*!***************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[5].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[5].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[5].use[3]!./src/utils/panel/style.scss ***!

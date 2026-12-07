@@ -197,6 +197,10 @@ if (!class_exists('AFAQ_Admin')) {
                 'nonce' => wp_create_nonce('afaq_admin_nonce'),
                 'action' => 'afaq_get_blocks',
                 'logo' => AFAQ_DIR_URL . 'assets/images/promo-icon.svg',
+                // Settings page: Google Fonts and data deletion on uninstall.
+                'googleFonts' => AFAQ_Options::googleFonts(),
+                'deleteDataOnUninstall' => AFAQ_Options::get('delete_data'),
+                'settingsNonce' => wp_create_nonce(AFAQ_Options::NONCE),
             ])); ?>'></div>
             <?php
         }

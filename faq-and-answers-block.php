@@ -128,6 +128,7 @@ if (!class_exists('FAQBlock')) {
         {
             add_action('init', [$this, 'onInit']);
             add_action('after_setup_theme', [$this, 'setupThemeSupports']);
+            add_action('enqueue_block_editor_assets', [$this, 'editorGoogleFonts']);
             add_filter('block_categories_all', [$this, 'registerBlockCategory'], 10, 1);
         }
 
@@ -171,9 +172,47 @@ if (!class_exists('FAQBlock')) {
                     'window.afaqBlock = ' . wp_json_encode(['samplesUrl' => self::samplesUrl()]) . ';',
                     'before'
                 );
+
+                // The front end builds the block's CSS in view.js; it loads a
+                // Google Font only while an administrator has turned them on.
+                // Always printed, true or false, so the name is always declared.
+                wp_add_inline_script(
+                    'faa-faq-and-answers-view-script',
+                    sprintf('const afaqgooglefonts = %s;', wp_json_encode(AFAQ_Options::googleFonts())),
+                    'before'
+                );
             }
 
             wp_set_script_translations('faa-faq-and-answers-editor-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+            wp_set_script_translations('faa-faq-and-answers-view-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+        }
+
+        /**
+         * The Google Fonts setting, for the editor.
+         *
+         * The settings URL is printed for administrators only, and only while
+         * the setting is off: the Typography note links to it so they can turn
+         * Google Fonts on. Everyone else is told to ask an administrator.
+         *
+         * @return void
+         */
+        public function editorGoogleFonts()
+        {
+            if (!wp_script_is('faa-faq-and-answers-editor-script', 'registered')) {
+                return;
+            }
+
+            $google_fonts = AFAQ_Options::googleFonts();
+
+            wp_add_inline_script(
+                'faa-faq-and-answers-editor-script',
+                sprintf(
+                    'const afaqgooglefonts = %s; const afaqgooglefontsurl = %s;',
+                    wp_json_encode($google_fonts),
+                    wp_json_encode(!$google_fonts && current_user_can('manage_options') ? AFAQ_Options::settingsUrl() : '')
+                ),
+                'before'
+            );
         }
     }
     new FAQBlock();
