@@ -20,7 +20,7 @@ Deadline: closure 4 Dec 2026 → **≈ 2 Feb 2027 এর আগে** নতু�
 |-----|----------|---------|------------------|
 | A. Email issue (7টা) | 7 | 0 | — |
 | B. Sheet issue (faq এর জন্য প্রযোজ্য) | 14 | 1 | — |
-| C. Doc checklist | বেশিরভাগ | 2 | 4 |
+| C. Doc checklist | বেশিরভাগ | 2 (lock CSS, repo tag) | 4 |
 | D. bpl-tools release checklist (10টা) | 8 | 0 | 2 |
 
 **মূল কথা:** email এ যেগুলো ধরা হয়েছিল সবগুলো ঠিক হয়েছে। এখন বাকি আছে কয়েকটা ছোট code issue (নিচে **Part E**), কিছু manual test, আর release এর কাজ (version, SVN, reply email)।
@@ -111,7 +111,7 @@ Deadline: closure 4 Dec 2026 → **≈ 2 Feb 2027 এর আগে** নতু�
 | Header ↔ readme এর Requires / Tested / Stable tag মেলে | ✅ |
 | Source code section | ✅ |
 | External services section | ✅ |
-| **Description এর word count ≤ 2500** | ❌ এখন **2555** শব্দ (Description 1820 + Source 99 + External services 603 + Credits 19)। অন্তত 55+ শব্দ কমাতে হবে। Pro feature list বা "Use Cases" ছোট করা সবচেয়ে সহজ। |
+| Description এর word count ≤ 2500 | ✅ এখন **1923** শব্দ (Description 1202 + Source 99 + External services 603 + Credits 19) |
 | Changelog 2.5.7 | ✅ |
 | `.distignore` (dev file, `.bpl-tools-ref`, js.pot বাদ) | ✅ |
 | Production build commit করা | ⏳ এখন repo তে dev build (`.map` file সহ) আছে। Cold production build commit করতে হবে। |
@@ -148,7 +148,8 @@ Deadline: closure 4 Dec 2026 → **≈ 2 Feb 2027 এর আগে** নতু�
 ### Code — release এর আগে ঠিক করা দরকার
 1. ✅ ~~`WP_PLUGIN_DIR`~~ → ঠিক করা হয়েছে।
 2. ✅ ~~`time()` asset version~~ → ঠিক করা হয়েছে।
-3. ❌ **readme 2555 শব্দ** → 2500 এর নিচে আনতে হবে।
+3. ✅ ~~readme 2555 শব্দ~~ → এখন 1923 শব্দ।
+3b. ❌ **Public repo (faq-and-answers-free) তে কোনো tag নেই** → release এর সময় `v2.5.7` tag push করতে হবে (Guideline 4)।
 4. ❌ **Pro-lock CSS** (`.labelPro`, `lockIcon`, `isPro`) → plugin এর দিকে strip করতে হবে (bpl-tools এ হাত দেওয়া যাবে না)।
 
 ### Cleanup (করলে ভালো)
@@ -167,3 +168,13 @@ Deadline: closure 4 Dec 2026 → **≈ 2 Feb 2027 এর আগে** নতু�
 ---
 
 > ⚠️ মনে রাখবেন: email এ লেখা আছে *"If more issues of the same nature are found… will not be reviewed again."* তাই Part E এর **1–4 নম্বর** (বিশেষ করে Pro-lock CSS, যেটা trialware এর মতো দেখায়) submit করার আগে অবশ্যই ঠিক করতে হবে।
+
+---
+
+## Update — 7 Dec 2026 (ORG checklist + Detailed Guidelines audit)
+
+পুরো audit Google Doc এ save করা হয়েছে: https://docs.google.com/document/d/10wUSPR_ZcwHzTaFlNWxm5x2COidgvbM6UlJJupuUHuM/edit
+
+- ✅ issue 1 (`WP_PLUGIN_DIR`), 2 (`time()`) আর 3 (readme 1923 শব্দ) এখন solved
+- ❌ খোলা: Pro-lock CSS / `isPro` class, public repo তে কোনো version tag নেই
+- ⚠️ নোট: template image import এ host allow-list নেই, "Best audio player" wording, cross-promo link, Plugin URI নেই, Tested up to 7.1 নিশ্চিত করতে হবে
