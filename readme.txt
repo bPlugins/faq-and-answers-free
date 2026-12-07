@@ -25,11 +25,7 @@ https://www.youtube.com/watch?v=d7ZqxArtfGg
 
 ### Why Awesome FAQ?
 
-**Awesome FAQ** is a lightweight, user-friendly WordPress plugin that lets you create beautiful and responsive FAQ sections using **Gutenberg Blocks** or **shortcodes**. It's perfect for bloggers, business owners, online shops, portfolios, and anyone who needs a simple and elegant way to display frequently asked questions.
-
-FAQ Schema (JSON-LD) is built right in. With one click, your FAQs are marked up with Google-recommended structured data – increasing the chances of rich results and "People Also Ask" snippets in search engines. No extra SEO plugin needed. With Awesome FAQ Pro, an analytics dashboard also shows which questions get the most views, clicks, and engagement, so you can continuously improve your content.
-
-The Pro version goes further with an AI-powered FAQ generator: draft product FAQs for WooCommerce using OpenAI (GPT-4o), Anthropic (Claude Sonnet), or the native WordPress 7.0 Connectors API, and generate Q&A content with custom layout prompts right inside the Block Editor.
+FAQ Schema (JSON-LD) is built right in. Your FAQs are marked up with Google-recommended structured data, which can help them appear as rich results. No extra SEO plugin needed.
 
 ### Free Features
 Get started with the essential tools for creating WordPress FAQ sections.
@@ -46,35 +42,17 @@ Get started with the essential tools for creating WordPress FAQ sections.
 
 ### Awesome FAQ Pro – Advanced FAQ Builder
 
-Upgrade to [**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/pricing/) for advanced customization, automated layout generation, and AI power.
+[**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/pricing/) is a separate plugin that adds:
 
-**Pro features include:**
-
-- **100+ Ready-Made FAQ Templates:** Exclusive interactive, pre-designed accordion & grid layouts.
-- **Category & Filter FAQ:** Organize your FAQs with filterable tabs for a cleaner presentation.
-- **FAQ Search System:** Real-time live search bar so users find answers instantly.
-- **Multi-Column FAQ Grid:** Multi-column and grid layouts to present FAQs beautifully.
-- **Design & Typography Controls:** Full control over backgrounds, text colors, icons, borders, margins, and typography.
-- **AI-Powered Product FAQ Builder:** Generate product-specific FAQs in seconds using OpenAI (GPT-4o), Anthropic (Claude Sonnet), or the native WordPress 7.0 Connectors API.
-- **WooCommerce Product FAQ Integration:** Show custom FAQ sections directly on product pages, in a dedicated product tab or below the product summary.
-- **Block Editor AI Builder:** Auto-generate Q&A content and dynamically customize layout designs, colors, and backgrounds in Gutenberg using custom prompts.
-- **Global Settings Panel:** Configure AI models, API keys, and display options under **WooCommerce → Settings → FAQ AI Settings**.
-- **Analytics Dashboard:** Track user interactions, views, and clicks to optimize your questions and answers.
-- **New: Ask AI Block** - Interactive AI answer assistant that answers visitor questions instantly using your FAQ content, complete with source citations and user feedback.
-- **New: Bento FAQ Block** - Modern asymmetric bento grid layout for FAQ cards with interactive focused modal previews, custom card sizing, and scroll animations.
-- **New: Nested FAQ Block** - Multi-level accordion structure allowing sub-questions and multi-tier Q&A hierarchy with separate parent/child design controls.
-- **New: FAQ Form Block** - Allow visitors to submit questions directly from the front end with custom form fields and submission management.
-- **New: Image FAQ Block** - Present FAQs alongside images and media with side-by-side or stacked custom layouts.
-- **New: Post FAQ Block** - Dynamically query and display FAQs from WordPress posts or custom post types.
-- **New: Sidebar Tab FAQ Block** - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.
-- **New: Interactive FAQ block (Pro)** - Fourteen interactive FAQ section patterns: Expanding Cards (team), Feature Showcase with image, Numbered Services (dark), Case Study Rows, Dark FAQ with Side Image, Gradient Hero FAQ, Property Gallery, Playful Colour, Minimal Dark List, Colour Panels, Synced Accordion (autoplay), Searchable FAQ with categories, Chat Conversation FAQ (typing animation) and FAQ with Image & Video answers (MP4, YouTube, Vimeo). Each has its own content and style settings, is fully responsive, and is available from the block toolbar, the Pattern switch and the Template Library.
-- **New: Ask AI Dashboard** - Centralized admin dashboard for managing AI provider settings, custom system prompts, real-time query logs, token usage, and visitor feedback analytics.
-- **New: Global Product FAQs** - Write a product FAQ once under **Awesome FAQ › All Product FAQs** and show it automatically on all WooCommerce products, a category, a tag or only the products you pick.
-- **New: Tabbed FAQ Block** - FAQs grouped under tabs, one panel per topic, with a heading and questions in one to five columns. Three designs, fully responsive, with FAQPage schema.
-- **New: Ask AI Themes** - Classic, Spotlight and Nebula designs for the Ask AI block, with matching ready-made templates.
+- **More blocks:** Ask AI, Bento FAQ, Nested FAQ, FAQ Form, Image FAQ, Post FAQ, Sidebar Tab FAQ, Tabbed FAQ and Interactive FAQ.
+- **100+ ready-made templates:** accordion, grid and interactive layouts.
+- **Category filters, live search and multi-column grids.**
+- **AI FAQ builder:** draft FAQs in the block editor or for WooCommerce products with OpenAI, Anthropic or the WordPress 7.0 Connectors API.
+- **WooCommerce product FAQs:** in a product tab or below the product summary.
+- **Analytics and Ask AI dashboard:** views, clicks, questions asked and visitor feedback.
 
 
-## Happy User of Awesome FAQ? ## 
+## Happy User of Awesome FAQ? ##
 
 - Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabgK/)
 - Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
@@ -98,27 +76,7 @@ Upgrade to [**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/p
 3. Copy the generated shortcode and paste it into any post, page, or widget.
 
 
-### Use Cases
-
-Awesome FAQ can help solve common content and customer-support needs.
-
-- **Service FAQs** – Explain services, pricing, policies, and processes.
-- **SaaS FAQs** – Answer questions about software features, plans, integrations, and onboarding.
-- **Support FAQs** – Reduce repetitive questions by making common answers easy to find.
-- **Documentation FAQs** – Organize common questions for documentation and help centers.
-- **Blog FAQs** – Add useful Q&A sections to blog posts and articles.
-- **Agency FAQs** – Explain services, workflows, pricing, and project processes.
-- **Portfolio FAQs** – Answer questions about services, experience, projects, and availability.
-
 Love the plugin? Want new features? Need support? **[Send your feedback](https://bplugins.com/support/ "Send feedback")**
-
-### ⭐ Check out our other WordPress Plugins
-
-🔥 **[Html5 Audio Player](https://audioplayerwp.com/)** – Best audio player plugin for WordPress.
-🔥 **[Html5 Video Player](https://wpvideoplayer.com/)** – Fully customizable video player plugin.
-🔥 **[PDF Poster](http://pdfposter.com/)** – Display PDFs beautifully on your website.
-🔥 **[StreamCast](https://wordpress.org/plugins/streamcast)** – Powerful radio player plugin.
-🔥 **[3D Viewer](https://3d-viewer.bplugins.com/)** – Display interactive 3D models easily.
 
 == Installation ==
 
@@ -157,13 +115,7 @@ Yes, with the Pro version you can show FAQ sections on product pages, either in 
 Yes, with Awesome FAQ Pro. Its analytics dashboard shows which questions get the most views, clicks, and engagement so you can improve your content. The free plugin does not collect any visitor data.
 
 = Does Awesome FAQ support AI-generated questions and answers? =
-The Pro version includes AI-assisted FAQ generation using supported integrations. Available providers and setup requirements depend on the selected feature.
-
-= Can visitors submit their own questions? =
-The Pro FAQ Form Block supports front-end question submissions with configurable fields and submission management.
-
-= Which AI providers does the FAQ generator support? =
-The Pro AI builder supports OpenAI (GPT-4o), Anthropic (Claude Sonnet), and the native WordPress 7.0 Connectors API, which runs a core-registered AI client with zero key setup.
+Yes, with Awesome FAQ Pro. Its AI builder works with OpenAI, Anthropic or the WordPress 7.0 Connectors API.
 
 = Where do I report security bugs found in this plugin? =
 Please report security bugs found in the source code of the Awesome FAQ plugin through the Patchstack Vulnerability Disclosure Program. The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
@@ -236,7 +188,7 @@ The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ them
 
 == Credits ==
 
-The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.webp) are from Unsplash and are used under the Unsplash License: https://unsplash.com/license
+The sample images in assets/images/samples (faq-sample-1.webp to faq-sample-4.webp and story-1.webp to story-4.webp) were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3 or later). They are generated by build-tools/generate-sample-images.js.
 
 == Screenshots ==
 
@@ -271,7 +223,8 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 * Improve: No stylesheet is printed on other admin pages for the plugin's menu items.
 * Improve: Removed the bundled usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.
 * Fix: All text uses the plugin's own text domain (faq-and-answers), so every string can be translated.
-* Fix: The plugin no longer deactivates Awesome FAQ Pro or any other plugin; while Pro is active, this plugin simply stays idle.
+* Fix: The plugin no longer deactivates any plugin, itself included. While Awesome FAQ Pro is active, this plugin stays idle, and it takes over again if Pro is deactivated.
+
 
 = 2.5.6 - 2026-12-02 =
 * New: Black Friday deal page (free version) - a "Black Friday" item under the Awesome FAQ menu with live sale prices, a countdown and one-click checkout with the coupon applied.

@@ -2,7 +2,7 @@
  * Sample photos that earlier versions of the block loaded from Unsplash's
  * image CDN, keyed by photo ID. They now ship in assets/images/samples, and
  * blocks saved with the old URLs show the same photo from the plugin instead.
- * Kept in step with FAQBlock::LEGACY_SAMPLE_IMAGES.
+ * Kept in step with AFAQ_Block::LEGACY_SAMPLE_IMAGES.
  */
 const LEGACY_SAMPLE_IMAGES = {
 	'photo-1507525428034-b723cf961d3e': 'faq-sample-1.webp',

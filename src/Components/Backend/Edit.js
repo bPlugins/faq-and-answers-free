@@ -9,7 +9,7 @@ import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
 
 /*
  * Google Fonts load only after an administrator turns them on in Awesome FAQ >
- * Demo & Help > Settings. Both consts are printed by FAQBlock::editorGoogleFonts();
+ * Demo & Help > Settings. Both consts are printed by AFAQ_Block::editorGoogleFonts();
  * the settings URL is empty for anyone who cannot change the setting.
  */
 setGoogleFonts({
@@ -30,7 +30,7 @@ const Edit = (props) => {
 
         <div className='faq-main-wrapper'>
           {postType == "faq_cpt" && (
-            <FrontShortCode shortCode={`[faq id=${postId}]`} />
+            <FrontShortCode shortCode={`[afaq id=${postId}]`} />
           )} 
           <ThemeSwitch {...{ attributes, setAttributes }} />
 

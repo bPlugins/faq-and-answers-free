@@ -305,7 +305,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 2,
 							title: 'Copy Shortcode',
-							body: 'Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[faq id="123"]</code>.',
+							body: 'Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[afaq id="123"]</code>.',
 							link: { url: `${baseAdminUrl}edit.php?post_type=faq_cpt`, label: 'View Shortcodes' }
 						},
 						{
@@ -328,7 +328,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 1,
 							title: 'Copy Shortcode',
-							body: 'Create and configure your social share, then copy the shortcode <code>[faq id="123"]</code> from the list.'
+							body: 'Create and configure your FAQ, then copy the shortcode <code>[afaq id="123"]</code> from the list.'
 						},
 						{
 							num: 2,

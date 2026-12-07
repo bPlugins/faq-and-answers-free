@@ -73,9 +73,17 @@ if (!afaq_pro_is_active()) {
     define('AFAQ_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
     /*
-     * Hand-off to Awesome FAQ Pro.
-     * This is not an SDK and sends nothing anywhere. set_basename() deactivates
-     * only this plugin, so Pro takes over on the next page load.
+     * Compatibility with Awesome FAQ Pro.
+     *
+     * Pro's main file starts with
+     *   if (function_exists('faa_fs')) { faa_fs()->set_basename(true, __FILE__); } else { ...load Pro... }
+     * so while this plugin is loaded, faa_fs() must exist: it is what stops Pro
+     * from loading a second copy of the same code in the request that activates
+     * Pro. This is not an SDK and sends nothing anywhere.
+     *
+     * set_basename() does nothing. This plugin deactivates no plugin, itself
+     * included: from the next page load afaq_pro_is_active() is true and this
+     * plugin stays idle, and it takes over again if Pro is deactivated.
      */
     if (!class_exists('AFAQ_Pro_Handoff')) {
         class AFAQ_Pro_Handoff
@@ -93,23 +101,15 @@ if (!afaq_pro_is_active()) {
             }
 
             /**
-             * Called by Awesome FAQ Pro when it loads while this plugin is active.
+             * Called by Awesome FAQ Pro when it loads while this plugin is
+             * active. Intentionally does nothing; see the comment above.
              *
              * @param bool   $is_premium Unused; passed by Pro.
-             * @param string $file       Pro's main plugin file.
+             * @param string $file       Unused; Pro's main plugin file.
              * @return void
              */
-            public function set_basename($is_premium, $file)
+            public function set_basename($is_premium, $file) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature Pro calls.
             {
-                if (!is_string($file) || 0 !== strpos(plugin_basename($file), 'faq-and-answers-pro/')) {
-                    return;
-                }
-
-                if (!function_exists('deactivate_plugins')) {
-                    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-                }
-
-                deactivate_plugins(AFAQ_PLUGIN_BASENAME, true);
             }
         }
     }

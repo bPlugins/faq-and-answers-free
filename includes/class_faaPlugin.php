@@ -9,7 +9,24 @@ if (!class_exists('AFAQ_Plugin')) {
         {
             add_action('plugins_loaded', [$this, 'pluginsDependency']);
             add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
-            add_shortcode('faq', [$this, 'faq_shortcode']);
+            add_action('init', [$this, 'registerShortcodes'], 20);
+        }
+
+        /**
+         * [afaq id=…] is the plugin's own shortcode and is always registered.
+         *
+         * [faq id=…] is kept so FAQs already placed with it keep working, but
+         * only when no other plugin or theme has claimed that generic name.
+         * Priority 20 runs after the usual init registrations, so another
+         * plugin's [faq] is never replaced.
+         */
+        public function registerShortcodes()
+        {
+            add_shortcode('afaq', [$this, 'faq_shortcode']);
+
+            if (!shortcode_exists('faq')) {
+                add_shortcode('faq', [$this, 'faq_shortcode']);
+            }
         }
 
         public function pluginsDependency()
@@ -41,14 +58,14 @@ if (!class_exists('AFAQ_Plugin')) {
             global $typenow;
 
             if ('faq_cpt' === $typenow) {
-                wp_enqueue_script('shortcode-js', AFAQ_DIR_URL . '/build/shortcode.js', [], AFAQ_VERSION, true);
-                wp_enqueue_style('shortcode-css', AFAQ_DIR_URL . '/build/shortcode.css', [], AFAQ_VERSION);
+                wp_enqueue_script('afaq-shortcode', AFAQ_DIR_URL . '/build/shortcode.js', [], AFAQ_VERSION, true);
+                wp_enqueue_style('afaq-shortcode-style', AFAQ_DIR_URL . '/build/shortcode.css', [], AFAQ_VERSION);
             }
             if ('faq_cpt_page_faq_Dashboard' === $screen) {
                 $asset = include AFAQ_DIR_PATH . 'build/admin-dashboard.asset.php';
-                wp_enqueue_script('vgb-admin-script', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
-                wp_enqueue_style('vgb-admin-style', AFAQ_DIR_URL . '/build/admin-dashboard.css', false, AFAQ_VERSION);
-                wp_set_script_translations('vgb-admin-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+                wp_enqueue_script('afaq-admin-dashboard', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
+                wp_enqueue_style('afaq-admin-dashboard-style', AFAQ_DIR_URL . '/build/admin-dashboard.css', false, AFAQ_VERSION);
+                wp_set_script_translations('afaq-admin-dashboard', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
             }
 
         }

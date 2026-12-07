@@ -4,11 +4,11 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-if (!class_exists('FAQBlock')) {
+if (!class_exists('AFAQ_Block')) {
     /**
      * Registers the Awesome FAQ block.
      */
-    class FAQBlock
+    class AFAQ_Block
     {
         /**
          * Sample photos that earlier versions loaded from Unsplash's image CDN,
@@ -215,5 +215,5 @@ if (!class_exists('FAQBlock')) {
             );
         }
     }
-    new FAQBlock();
+    new AFAQ_Block();
 }

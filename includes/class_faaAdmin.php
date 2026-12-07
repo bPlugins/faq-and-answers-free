@@ -213,7 +213,7 @@ if (!class_exists('AFAQ_Admin')) {
         public function sc_manageCustomColumn($column_name, $post_id) {
             if ($column_name == 'shortcode') {
                 echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_id) . '">
-						<input value="[faq id=' . esc_attr($post_id) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_id) . '\')" readonly>
+						<input value="[afaq id=' . esc_attr($post_id) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_id) . '\')" readonly>
 						<span class="tooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
 					  </div>';
             }
