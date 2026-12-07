@@ -74,86 +74,6 @@ Upgrade to [**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/p
 - **New: Ask AI Themes** - Classic, Spotlight and Nebula designs for the Ask AI block, with matching ready-made templates.
 
 
-### AI-Powered FAQ Builder (Pro)
-
-Awesome FAQ Pro includes AI-powered tools for creating FAQ content.
-
-You can generate Q&A content directly inside the Gutenberg editor using custom prompts.
-
-For WooCommerce products, the AI FAQ builder can generate product-specific questions and answers using supported AI providers.
-
-Supported AI providers include:
-
-- OpenAI (GPT-4o)
-- Anthropic (Claude Sonnet)
-- Native WordPress 7.0 Connectors API
-
-The AI features are designed to help you create FAQ content faster while still allowing you to review and edit the generated content before publishing.
-
-### WooCommerce Product FAQs (Pro)
-
-With Awesome FAQ Pro, you can add FAQs directly to WooCommerce product pages.
-
-Choose where your FAQ section appears:
-
-- In a dedicated product tab
-- Below the product summary
-
-You can write product FAQs manually or use the AI-powered product FAQ generator to create an initial set of questions and answers.
-
-This is useful for:
-
-- Product specifications
-- Shipping questions
-- Return policies
-- Product usage
-- Compatibility questions
-- Warranty information
-- Customer support questions
-
-### FAQ Analytics (Pro)
-
-Awesome FAQ Pro includes an analytics dashboard that helps you understand how visitors interact with your FAQ content.
-
-Track:
-
-- FAQ views
-- Question clicks
-- User interactions
-- Popular questions
-- Engagement
-
-Use these insights to identify the questions visitors care about most and improve your FAQ content.
-
-### Ask AI block features (Pro)
-
-- **Answers from your own content only** – the model receives your matching FAQ snippets and is told to reply from them, so it cannot invent an answer.
-- **Source citations** – every answer can list the FAQ entries it was built from, which is what makes visitors trust it.
-- **Rotating placeholders** – example questions cycle through the empty field so visitors know the box is worth using.
-- **Suggested question chips** – clickable questions under the field that answer instantly.
-- **Visitor feedback** – a customisable question with 👍/👎 buttons, so you can see which answers miss.
-- **Fallback link** – send anyone the assistant could not help to your contact or support page.
-- **Disclaimer line** – editable AI notice under the box.
-- **No answer, no guess** – when nothing is close enough, the visitor gets related questions instead of a made-up answer.
-- **Full design control** – colors for every part (heading, input, chips, answer box, labels, sources, feedback text), typography, background, borders, padding, and alignment.
-
-
-### Ask AI Dashboard (Pro)
-
-Everything the assistant does is reported under **Awesome FAQ → Ask AI**, built around the two questions a site owner actually has: what is this costing me, and what are people asking that I have not answered yet.
-
-https://www.youtube.com/watch?v=sretKkGvDd4
-
-**Dashboard Features:**
-
-- **Questions today** with a trend against the previous 7 days.
-- **Answered for free** – how many replies came from the cache or straight from a FAQ, so cost nothing.
-- **AI calls today** against your daily allowance.
-- **Unanswered** – questions no FAQ covered.
-- **Found helpful** – 👍 and 👎 totals from visitors.
-- A daily bar chart splitting every answer into cached, from a FAQ, and answered by AI, so you can see whether questions are growing and how much of the load stays free.
-
-
 ## Happy User of Awesome FAQ? ## 
 
 - Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabgK/)
@@ -177,21 +97,13 @@ https://www.youtube.com/watch?v=sretKkGvDd4
 2. Enter your questions and answers, assign categories if needed, and click **Publish**.
 3. Copy the generated shortcode and paste it into any post, page, or widget.
 
-**Using WooCommerce Product FAQs (Pro):**
-
-1. Edit a WooCommerce product and scroll to the **Product FAQ — Awesome FAQ** box.
-2. Check **Show FAQ Section on This Product**.
-3. Write FAQs manually or click **Auto-Generate from Product** to draft them with AI.
-4. Pick a theme, click **Update**, and configure global options at **WooCommerce → Settings → FAQ AI Settings**.
 
 ### Use Cases
 
 Awesome FAQ can help solve common content and customer-support needs.
 
-- **Product FAQs** – Answer common product questions before customers contact support.
 - **Service FAQs** – Explain services, pricing, policies, and processes.
 - **SaaS FAQs** – Answer questions about software features, plans, integrations, and onboarding.
-- **WooCommerce FAQs** – Provide product-specific information directly on product pages.
 - **Support FAQs** – Reduce repetitive questions by making common answers easy to find.
 - **Documentation FAQs** – Organize common questions for documentation and help centers.
 - **Blog FAQs** – Add useful Q&A sections to blog posts and articles.
@@ -257,7 +169,6 @@ The Pro AI builder supports OpenAI (GPT-4o), Anthropic (Claude Sonnet), and the 
 Please report security bugs found in the source code of the Awesome FAQ plugin through the Patchstack Vulnerability Disclosure Program. The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
-
 == Source Code ==
 
 The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code is included in the /src folder and is publicly available here:
@@ -307,6 +218,14 @@ Processes the purchase when you buy Awesome FAQ Pro. The buy buttons on the **Pr
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 
+= WordPress.org Plugin Directory API (api.wordpress.org) =
+Lists other free bPlugins plugins on the plugin dashboard's **Our Plugins** page, with their names, descriptions, icons and ratings from WordPress.org.
+
+* **When:** Only when an administrator opens the Our Plugins page.
+* **Data sent:** A query for plugins by the author "bplugins". Your browser makes the request, so WordPress.org also receives your IP address and browser details.
+* **Terms of service:** https://wordpress.org/about/
+* **Privacy policy:** https://wordpress.org/about/privacy/
+
 = bPlugins demo site (demo.bplugins.com) =
 The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes.
 
@@ -336,7 +255,7 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 == Changelog == 
 
 = 2.5.7 - 2026-12-05 =
-* Fix: Every feature included in this plugin now works without a license. Locked themes, controls, templates, preview pages and the Black Friday deal page have been removed; Pro features live only in the separate Awesome FAQ Pro plugin.
+* Fix: Every feature included in this plugin now works without a license.
 * Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
 * Fix: FAQ schema now includes every question instead of the first four.
 * Fix: The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.
@@ -353,7 +272,6 @@ The sample photos in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 * Improve: Removed the bundled usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.
 * Fix: All text uses the plugin's own text domain (faq-and-answers), so every string can be translated.
 * Fix: The plugin no longer deactivates Awesome FAQ Pro or any other plugin; while Pro is active, this plugin simply stays idle.
-* Improve: The readme now marks the analytics dashboard and AI answer generation as Awesome FAQ Pro features; neither is part of this plugin.
 
 = 2.5.6 - 2026-12-02 =
 * New: Black Friday deal page (free version) - a "Black Friday" item under the Awesome FAQ menu with live sale prices, a countdown and one-click checkout with the coupon applied.

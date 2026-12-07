@@ -60,16 +60,9 @@ if (!afaq_pro_is_active()) {
     $afaq_header = get_file_data(__FILE__, ['Version' => 'Version'], 'plugin');
 
     /*
-     * The plugin version, so browsers fetch new files after an update. While
-     * editing stylesheets a developer can put define('AFAQ_DEV', true); in
-     * wp-config.php to get a new version on every page load instead.
+     * The plugin version, so browsers fetch new files after an update.
      */
-    define(
-        'AFAQ_VERSION',
-        (defined('AFAQ_DEV') && AFAQ_DEV)
-            ? time()
-            : (!empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.7')
-    );
+    define('AFAQ_VERSION', !empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.7');
 
     unset($afaq_header);
     define('AFAQ_DIR_URL', plugin_dir_url(__FILE__));

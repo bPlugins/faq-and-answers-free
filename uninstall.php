@@ -15,7 +15,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
  * The shared fs_lite_accounts and fs_lite_unique_id options belong to every
  * plugin that uses the SDK and are never touched.
  */
-if (!is_dir(WP_PLUGIN_DIR . '/faq-and-answers-pro')) {
+if (!is_dir(dirname(__DIR__) . '/faq-and-answers-pro')) {
     foreach (['faq-and-answers-redirect', 'faq-and-answers-opt_in', 'faq-and-answers-info-check', 'faq-and-answers-marketing-allowed'] as $afaq_option) {
         delete_option($afaq_option);
     }
