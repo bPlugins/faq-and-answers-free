@@ -95,10 +95,15 @@ class Image
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom image hash metadata lookup.
 		$post_id = $wpdb->get_var($wpdb->prepare('SELECT `post_id` FROM `' . $wpdb->postmeta . '` WHERE `meta_key` = \'_afaq_templates_image_hash\' AND `meta_value` = %s;', $this->get_hash_image($attachment['url'])));
 
-		if (empty($post_id)) {
-			$filename = basename($attachment['url']);
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Media library attachment file path lookup.
-			$post_id = $wpdb->get_var($wpdb->prepare("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s", '%/' . $wpdb->esc_like($filename) . '%'));
+		/*
+		 * Matched only by the hash of the source URL, which import() stores on
+		 * every attachment it creates. There is no lookup by file name: any
+		 * media file with the same name (a "photo-1.jpg" the site owner
+		 * uploaded) would have been used in place of the template's image.
+		 * An image this plugin imported that was later deleted is fetched again.
+		 */
+		if ($post_id && !wp_get_attachment_url($post_id)) {
+			$post_id = 0;
 		}
 
 		if ($post_id) {
@@ -154,9 +159,21 @@ class Image
 			return $attachment;
 		}
 
+		/*
+		 * Too large: rejected, never saved cut short. The server's
+		 * Content-Length is checked first. When it sends none,
+		 * limit_response_size stops reading at MAX_BYTES, so a body that
+		 * reaches the limit is taken as cut off and refused as well.
+		 */
+		$length = wp_remote_retrieve_header($response, 'content-length');
+
+		if (is_numeric($length) && (int) $length > self::MAX_BYTES) {
+			return $attachment;
+		}
+
 		$file_content = wp_remote_retrieve_body($response);
 
-		if (empty($file_content)) {
+		if (empty($file_content) || strlen($file_content) >= self::MAX_BYTES) {
 			return $attachment;
 		}
 

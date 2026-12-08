@@ -1,15 +1,16 @@
 import { __ } from '@wordpress/i18n';
 
-import BPLTemplateLibrary from '../../../bpl-tools/TemplateLibrary';
+import Library from './Library';
 
 import { pluginIcon } from '../utils/icons';
-import { prefix, pricingUrl } from '../utils/data';
+import { prefix } from '../utils/data';
 
 /**
  * Awesome FAQ's Template Library button and modal.
  *
  * A thin wrapper: everything specific to this plugin — its name, its icon and
- * the endpoints it talks to — is passed in here, and the shared component owns
+ * the endpoints it talks to — is passed in here, and ./Library (built on the
+ * shared bpl-tools Template Library, without its Free/Pro parts) owns
  * the rest of the behaviour.
  *
  * The nonce and the connection state arrive on `window.afaqTemplateLibrary`,
@@ -21,7 +22,7 @@ import { prefix, pricingUrl } from '../utils/data';
  * refuse to list templates until then as well; Disconnect, at the bottom of
  * the library's sidebar, brings the Connect screen back.
  *
- * Favourites has no action prop: the shared component builds that one from
+ * Favourites has no action prop: the library builds that one from
  * `prefix` as `${prefix}_template_favorites`, which is why prefix has to stay
  * "afaq" to match the endpoint registered in PHP.
  */
@@ -29,13 +30,12 @@ const TemplateLibrary = () => {
 	const { nonce = '', consent = {} } = window.afaqTemplateLibrary || {};
 
 	return (
-		<BPLTemplateLibrary
+		<Library
 			prefix={prefix}
 			logo={pluginIcon}
 			buttonLabel={__('FAQ Template Library', 'faq-and-answers')}
 			modalTitle={__('Awesome FAQ Templates', 'faq-and-answers')}
 			types={['patterns']}
-			pricingUrl={pricingUrl}
 			ajaxActionMain='afaq_templates_main'
 			ajaxActionTemplates='afaq_templates'
 			ajaxActionImport='afaq_template_import'

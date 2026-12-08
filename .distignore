@@ -19,3 +19,9 @@ plugin-slug.zip
 languages/faq-and-answers-js.pot
 *.zip
 *.log
+# Build setup: published with the source on GitHub (see Source Code in readme.txt), not shipped.
+src
+build-tools
+package.json
+webpack.config.js
+babel.config.js

@@ -5,7 +5,7 @@ import { themeSwitch, updateData } from "../../../../utils/functions";
 // Direct paths, not the bpl-tools/Components barrel — see the note in Style.js.
 
 import { lazy, Suspense } from "react";
-import ItemsPanel from '../../../../../../bpl-tools/Components/ItemsPanel/ItemsPanel';
+import ItemsPanel from '../../ItemsPanel';
 import FaqItemPanel from '../FaqItemPanel/FaqItemPanel';
 import Notice from '../../../../../../bpl-tools/Components/Notice';
 import ProFeaturesCard from './ProFeaturesCard';

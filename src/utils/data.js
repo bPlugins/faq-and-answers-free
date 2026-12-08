@@ -13,4 +13,4 @@ export const prefix = 'afaq';
  * Built from the site's own admin URL rather than hard-coded, so it still
  * works on a subdirectory install.
  */
-export const pricingUrl = `${window.location.origin}/wp-admin/edit.php?post_type=faq_cpt&page=faq_Dashboard#/pricing`;
+export const pricingUrl = `${window.location.origin}/wp-admin/edit.php?post_type=faq_cpt&page=afaq_dashboard#/pricing`;

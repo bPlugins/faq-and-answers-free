@@ -9,9 +9,9 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Build responsive FAQ sections with accordion themes, FAQ schema for SEO rich results, Gutenberg block and shortcode support – no coding needed.
+Build responsive FAQ sections with accordion themes, FAQ Patterns, Gutenberg block and shortcode support – no coding needed.
  
-== Description ==  
+== Description ==   
 
 **Answer your visitors' questions before they hit the contact form – FAQ sections with built-in FAQ schema, no code required.**
 
@@ -21,11 +21,6 @@ Build responsive FAQ sections with accordion themes, FAQ schema for SEO rich res
 
 Whether you run a business website, blog, WooCommerce store, SaaS product, agency, or documentation site, Awesome FAQ helps you build organized FAQ sections that make information easier to find.
 
-https://www.youtube.com/watch?v=d7ZqxArtfGg
-
-### Why Awesome FAQ?
-
-FAQ Schema (JSON-LD) is built right in. Each FAQ section is marked up as FAQPage structured data, so search engines can read its questions and answers. No extra SEO plugin needed.
 
 ### Free Features
 Get started with the essential tools for creating WordPress FAQ sections.
@@ -104,9 +99,6 @@ No. The plugin shows no ads on your site. Its admin dashboard has links to the s
 = How many FAQ areas can I create? =
 There is no limit – you can create unlimited questions, answers, and FAQ sections.
 
-= Does Awesome FAQ add FAQ schema for SEO? =
-Yes. FAQ Schema (JSON-LD, FAQPage) is built in – no extra SEO plugin needed. Search engines decide whether to show rich results: Google currently shows FAQ rich results only for some well-known government and health websites, so the markup does not guarantee one.
-
 = Can I add FAQs to WooCommerce product pages? =
 Yes, with the Pro version you can show FAQ sections on product pages, either in a dedicated product tab or below the product summary, and even auto-generate the FAQs with AI.
 
@@ -122,14 +114,14 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 == Source Code ==
 
-The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code is included in the /src folder and is publicly available here:
+The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code and the whole build setup (`src`, `package.json`, `webpack.config.js`, `babel.config.js` and the build scripts in `build-tools`) are not included in this package; they are publicly available here:
 
 * Plugin source: https://github.com/bPlugins/faq-and-answers-free
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1)
 
 To build the plugin yourself:
 
-1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side, and check out the bpl-tools version named above (`git -C bpl-tools checkout v2.0.0`).
+1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side, and check out the bpl-tools version named above (`git -C bpl-tools checkout v2.0.1`).
 2. In the `faq-and-answers-free` folder, run `npm install`.
 3. Run `npm run build`. The compiled files are written to /build.
 
@@ -137,11 +129,11 @@ To build the plugin yourself:
 
 This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
-= bPlugins Template Library (templates.bplugins.com) =
+= bPlugins Template Library (templates.bplugins.com, forum.bplugins.com, csb.bplugins.com) =
 Loads ready-made FAQ layouts into the "FAQ Template Library" in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. Other users see that only an administrator can connect. An administrator can disconnect it again from the bottom of the library's sidebar.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails load from the same server in your browser without a referrer. When a template is imported, the images it uses are downloaded from the template's image URLs into your Media Library.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, from the image addresses the template server lists, so the server that hosts each image receives the viewer's IP address and browser details. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left as they are and never downloaded.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -178,16 +170,16 @@ Lists other free bPlugins plugins on the plugin dashboard's **Our Plugins** page
 * **Privacy policy:** https://wordpress.org/about/privacy/
 
 = bPlugins demo site (demo.bplugins.com) =
-The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes.
+The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes, and the **Live Preview** link of each template in the editor's FAQ Template Library opens that template's demo page (demo.bplugins.com/demo/faq-and-answers-…). Nothing from the demo site is loaded or embedded in your dashboard or editor; it is only linked.
 
-* **When:** Only when an administrator clicks a demo, which opens it on the demo site.
-* **Data sent:** The page request, so the demo site receives the administrator's IP address and browser details.
+* **When:** Only when a user clicks a demo or a template's Live Preview link, which opens it on the demo site in a new tab.
+* **Data sent:** The page request, so the demo site receives that user's IP address and browser details.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 == Credits ==
 
-The sample images in assets/images/samples (faq-sample-1.webp to faq-sample-4.webp and story-1.webp to story-4.webp) were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3 or later). They are generated by build-tools/generate-sample-images.js.
+The sample images in assets/images/samples (faq-sample-1.webp to faq-sample-4.webp and story-1.webp to story-4.webp) were drawn for this plugin by bPlugins and are released under the plugin's license (GPLv3 or later). They are generated by build-tools/generate-sample-images.js in the plugin's source repository (see Source Code).
 
 The block editor's icon picker includes three icon sets, bundled in build/bpl-icons-fontawesome.js, build/bpl-icons-bootstrap.js and build/bpl-icons-lucid.js. They load only when the icon picker is opened.
 
@@ -211,7 +203,7 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 == Changelog == 
 
-= 2.5.7 - 2026-12-05 =
+= 2.5.7 - 2026-12-08 =
 * Fix: Every feature included in this plugin now works without a license.
 * Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
 * Fix: FAQ schema now includes every question instead of the first four.
@@ -219,16 +211,13 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 * Fix: The Template Library opens on a Connect screen and contacts templates.bplugins.com only after an administrator clicks Connect. Sites that had switched on online templates stay connected. Disconnect from the library's sidebar.
 * Fix: Google Fonts are off by default. A new Settings page (Awesome FAQ > Demo & Help > Settings) has a "Load Google Fonts" switch; while it is off, a chosen font is applied without loading anything from Google.
 * New: Settings page option to delete all FAQs and plugin settings when the plugin is deleted (off by default).
-* Improve: The Pricing page's buy buttons open the hosted checkout in a new tab; no checkout script is loaded.
-* Improve: Icons saved in a block are cleaned before they are shown, in the editor and on the site.
-* Improve: Updated the shared bpl-tools components to version 2.0.0; translation files are now named after the plugin's text domain, so they load.
+* Improve: Updated the shared bpl-tools components to version 2.0.1. The plugin ships one translation template (languages/faq-and-answers.pot); translations come from translate.wordpress.org.
 * Fix: Sample images are bundled with the plugin instead of loaded from a remote site.
 * Improve: Documented external services and the public source code in this readme; added the minimum PHP version to the plugin header.
 * Improve: The plugin dashboard no longer loads fonts from Google Fonts; it uses the WordPress admin font.
 * Improve: No stylesheet is printed on other admin pages for the plugin's menu items.
 * Improve: Removed the bundled usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.
 * Fix: All text uses the plugin's own text domain (faq-and-answers), so every string can be translated.
-* Fix: The plugin no longer deactivates any plugin, itself included. While Awesome FAQ Pro is active, this plugin stays idle, and it takes over again if Pro is deactivated.
 
 
 = 2.5.6 - 2026-12-02 =
@@ -298,7 +287,6 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 = 2.0.4 - 2026-01-18 =
 * Add FAQ Schema (JSON-LD).
-* Fully compatible with Google Rich Results (FAQ rich snippet).
 
 = 2.0.3 - 2025-12-23 =
 * Add new template. 
@@ -330,21 +318,3 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 = 2.5.7 =
 All features in this plugin now work without a license, and the FAQ post type accepts any core block. Online templates are now opt-in.
 
-= 2.0.4 - 2026-01-18 =
-* Add FAQ Schema (JSON-LD).
-* Fully compatible with Google Rich Results (FAQ rich snippet).
-
-= 2.0.3 - 2025-12-23 =
-* Add new template.
-
-= 2.0.2 - 2025-12-03 =
-* Reduced PHP code.
-
-= 2.0.1 - 2025-12-01 =
-* Add new template & smooth open/close animations. Performance & bug fixes.
-
-= 2.0.0 - 2025-11-24 =
-* Updated with new a lot features and major updates of the plugin
-
-= 1.0.0 =
-* Initial Release

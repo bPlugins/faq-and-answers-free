@@ -31,13 +31,11 @@ class Templates {
 	/** Nonce action shared by every endpoint here. */
 	const NONCE = 'afaq_template';
 
-	/**
-	 * The only prefix the favourites option may be saved under.
-	 *
-	 * It names an option, so it cannot be whatever the request says it is —
-	 * see template_favorites().
-	 */
-	const FAVORITES_PREFIX = 'afaq';
+	/** Per-user option (user meta, per site) holding a user's favourite templates. */
+	const FAVORITES_USER_OPTION = 'afaq_template_favorites';
+
+	/** The site-wide option favourites were kept in up to 2.5.6; read once per user. */
+	const LEGACY_FAVORITES_OPTION = 'afaqFavoritesTemplates';
 
 	/** How long a remote answer is reused before it is asked for again. */
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
@@ -155,11 +153,11 @@ class Templates {
 		$nonce = sanitize_text_field(wp_unslash($_POST['_wpnonce'] ?? ''));
 
 		if (!wp_verify_nonce($nonce, self::NONCE)) {
-			wp_send_json_error('Invalid Request');
+			wp_send_json_error(__('Invalid request.', 'faq-and-answers'));
 		}
 
 		if (!current_user_can('edit_posts')) {
-			wp_send_json_error('Insufficient Permissions');
+			wp_send_json_error(__('Insufficient Permissions', 'faq-and-answers'));
 		}
 	}
 
@@ -200,8 +198,10 @@ class Templates {
 		}
 
 		// WordPress puts the site URL in its default User-Agent; this one
-		// names only the plugin and its version.
-		$response = wp_remote_get(
+		// names only the plugin and its version. wp_safe_remote_get() like the
+		// image download: the host is a constant, but this way a filtered or
+		// redirected URL still cannot reach a local or private address.
+		$response = wp_safe_remote_get(
 			$url,
 			[
 				'timeout'    => 12,
@@ -255,6 +255,21 @@ class Templates {
 		return $body;
 	}
 
+	/**
+	 * The category slugs of a template, without the server's plan tags.
+	 *
+	 * The template server tags each template "free" or "pro" as well as with
+	 * its real categories. Those tags are not categories a visitor can browse,
+	 * and after without_pro() every template here is usable anyway, so they
+	 * are left out of the sidebar and its counts.
+	 *
+	 * @param array $slugs Category slugs as the server sent them.
+	 * @return array
+	 */
+	private function content_categories(array $slugs) {
+		return array_values(array_diff($slugs, ['free', 'pro']));
+	}
+
 	/* --------------------------------------------------------- endpoints */
 
 	/**
@@ -302,7 +317,7 @@ class Templates {
 			foreach ($body->{$taxonomy} as $category) {
 				// Only categories that actually hold a template for this plugin,
 				// and never a second copy of one the built-ins already offer.
-				if (!isset($category->name) || in_array($category->name, $known_slugs, true) || !in_array($category->name, $remote_slugs, true)) {
+				if (!isset($category->name) || !$this->content_categories([$category->name]) || in_array($category->name, $known_slugs, true) || !in_array($category->name, $remote_slugs, true)) {
 					continue;
 				}
 
@@ -422,10 +437,6 @@ class Templates {
 			return (int) $counts['all'];
 		}
 
-		if ('free' === $category || 'pro' === $category) {
-			return (int) $counts[$category];
-		}
-
 		return (int) ($counts['categories'][$category]['total'] ?? 0);
 	}
 
@@ -442,7 +453,8 @@ class Templates {
 	}
 
 	/**
-	 * Free and pro totals across both sources, overall and per category.
+	 * How many templates there are across both sources, overall and per
+	 * category: { all, categories: { slug: { total } } }.
 	 *
 	 * Shared by the counts endpoint and by the template list, which needs the
 	 * same figure to know whether there is another page to offer.
@@ -451,7 +463,7 @@ class Templates {
 	 * @return array
 	 */
 	private function all_counts($type) {
-		$counts = 'patterns' === $type ? BuiltIn::counts() : ['all' => 0, 'free' => 0, 'pro' => 0, 'categories' => []];
+		$counts = 'patterns' === $type ? BuiltIn::counts() : ['all' => 0, 'categories' => []];
 
 		$body = $this->remote(
 			'blocks',
@@ -468,22 +480,15 @@ class Templates {
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
 			foreach ($body->patterns as $template) {
 				$categories = isset($template->category) && is_array($template->category) ? $template->category : [];
-				$is_pro     = in_array('pro', $categories, true);
 
 				$counts['all']++;
-				$counts[$is_pro ? 'pro' : 'free']++;
 
-				foreach ($categories as $slug) {
-					if ('free' === $slug || 'pro' === $slug) {
-						continue;
-					}
-
+				foreach ($this->content_categories($categories) as $slug) {
 					if (!isset($counts['categories'][$slug])) {
-						$counts['categories'][$slug] = ['total' => 0, 'free' => 0, 'pro' => 0];
+						$counts['categories'][$slug] = ['total' => 0];
 					}
 
 					$counts['categories'][$slug]['total']++;
-					$counts['categories'][$slug][$is_pro ? 'pro' : 'free']++;
 				}
 			}
 		}
@@ -513,50 +518,68 @@ class Templates {
 
 			wp_send_json_success($data);
 		} catch (\Throwable $th) {
-			wp_send_json_error($th->getMessage());
+			// The exception text can hold server paths; it stays on the server.
+			wp_send_json_error(__('The template could not be imported. Please try again.', 'faq-and-answers'));
 		}
 	}
 
 	/**
-	 * Read, and optionally write, this site's favourite templates.
+	 * Read, and optionally write, the current user's favourite templates.
+	 *
+	 * Favourites belong to the person who marked them: they are stored per
+	 * user (a user option, so per site on multisite), not in one site-wide
+	 * option that every author could overwrite.
+	 *
+	 * Up to 2.5.6 they were one site-wide option. A user who has no
+	 * favourites of their own yet starts from that list, so nobody loses the
+	 * favourites they had; the old option is left as it is and removed with
+	 * the plugin's data on uninstall.
 	 *
 	 * @return void
 	 */
 	public function template_favorites() {
 		$this->guard();
 
-		/*
-		 * The prefix names an option, so it is checked rather than trusted.
-		 *
-		 * It arrives from the shared library component and is always "afaq" —
-		 * the same value builds the `afaq_template_favorites` action that
-		 * reaches this method, so nothing else can legitimately get here. Taken
-		 * from the request as it stood, anybody who can edit a post could name
-		 * the option instead, and write a row into wp_options for every request
-		 * they cared to send.
-		 */
-		$prefix = sanitize_key(wp_unslash($_POST['prefix'] ?? self::FAVORITES_PREFIX)); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-
-		if (self::FAVORITES_PREFIX !== $prefix) {
-			$prefix = self::FAVORITES_PREFIX;
-		}
-
-		$option_key = $prefix . 'FavoritesTemplates';
+		$user_id = get_current_user_id();
+		$empty   = ['patterns' => [], 'pages' => []];
 
 		if (isset($_POST['favorites'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- a JSON string, and every decoded value is hard-cast through absint() below.
 			$raw = json_decode(wp_unslash($_POST['favorites']), true);
+			$raw = is_array($raw) ? $raw : [];
 
-			update_option(
-				$option_key,
+			update_user_option(
+				$user_id,
+				self::FAVORITES_USER_OPTION,
 				[
-					'patterns' => array_values(array_unique(array_map('absint', (array) ($raw['patterns'] ?? [])))),
-					'pages'    => array_values(array_unique(array_map('absint', (array) ($raw['pages'] ?? [])))),
-				],
-				false
+					'patterns' => self::ids($raw['patterns'] ?? []),
+					'pages'    => self::ids($raw['pages'] ?? []),
+				]
 			);
 		}
 
-		wp_send_json_success(get_option($option_key, ['patterns' => [], 'pages' => []]));
+		$favorites = get_user_option(self::FAVORITES_USER_OPTION, $user_id);
+
+		if (!is_array($favorites)) {
+			$legacy    = get_option(self::LEGACY_FAVORITES_OPTION, $empty);
+			$favorites = is_array($legacy) ? $legacy : $empty;
+		}
+
+		wp_send_json_success(
+			[
+				'patterns' => self::ids($favorites['patterns'] ?? []),
+				'pages'    => self::ids($favorites['pages'] ?? []),
+			]
+		);
+	}
+
+	/**
+	 * A clean list of template ids.
+	 *
+	 * @param mixed $ids
+	 * @return int[]
+	 */
+	private static function ids($ids) {
+		return array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
 	}
 }

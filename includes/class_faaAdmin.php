@@ -4,8 +4,20 @@ if (!defined('ABSPATH')) {
 }
 if (!class_exists('AFAQ_Admin')) {
     class AFAQ_Admin {
+        /**
+         * Slug of the dashboard page (Demo & Help).
+         */
+        const DASHBOARD_SLUG = 'afaq_dashboard';
+
+        /**
+         * The slug the dashboard had up to 2.5.6. Requests for it are sent
+         * on to the new slug, so bookmarks and old links keep working.
+         */
+        const LEGACY_DASHBOARD_SLUG = 'faq_Dashboard';
+
         public function __construct() {
             add_action('init', [$this, 'afaq_create_post_type']);
+            add_action('admin_menu', [$this, 'redirect_legacy_dashboard'], 0);
             add_action('admin_menu', [$this, 'faa_sub_Menu']);
 
             if (defined('AFAQ_FILE')) {
@@ -54,7 +66,7 @@ if (!class_exists('AFAQ_Admin')) {
                 // and nothing loaded on admin screens that are not this plugin's.
                 __('Demo & Help', 'faq-and-answers'),
                 'manage_options',
-                'faq_Dashboard',
+                self::DASHBOARD_SLUG,
                 [$this, 'faq_Dashboard_page']
             );
         }
@@ -79,11 +91,46 @@ if (!class_exists('AFAQ_Admin')) {
 
             $links['afaq_dashboard'] = sprintf(
                 '<a href="%1$s">%2$s</a>',
-                esc_url(admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard')),
+                esc_url(self::dashboard_url()),
                 esc_html__('Dashboard', 'faq-and-answers')
             );
 
             return $links;
+        }
+
+        /**
+         * The dashboard's URL, optionally with a page of it (#/settings…).
+         *
+         * @param string $route Dashboard route, e.g. "settings". Empty for the start page.
+         * @return string
+         */
+        public static function dashboard_url($route = '') {
+            $url = admin_url('edit.php?post_type=faq_cpt&page=' . self::DASHBOARD_SLUG);
+
+            return '' === $route ? $url : $url . '#/' . $route;
+        }
+
+        /**
+         * Send the old dashboard address on to the new one.
+         *
+         * Runs on admin_menu, before WordPress checks the requested page: by
+         * then a page with the old slug no longer exists, and WordPress would
+         * stop with "Sorry, you are not allowed to access this page". The part
+         * after # (#/settings, #/pricing) never reaches the server; browsers
+         * keep it across the redirect, so the same dashboard page opens.
+         *
+         * @return void
+         */
+        public function redirect_legacy_dashboard() {
+            // Read-only: only decides where to send the browser, changes nothing.
+            $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+            if (self::LEGACY_DASHBOARD_SLUG !== $page) {
+                return;
+            }
+
+            wp_safe_redirect(self::dashboard_url());
+            exit;
         }
 
         public function faq_Dashboard_page() {

@@ -5,15 +5,3 @@
 	--bpl-template-primary-dark-color: #0967be;
 }
 
-/*
- * No "All / Free / Pro" filter.
- *
- * This plugin's library lists only templates that can be imported here: the
- * server's pro templates are dropped in PHP (Templates::without_pro()), so a
- * Free/Pro filter has nothing to sort and a "Pro" button would only point at
- * an empty list. Scoped to this plugin's own mount point, so the libraries of
- * other plugins on the same screen keep theirs.
- */
-.afaqTemplateLibrary .bPlTemplatesModal .sidebarAccess {
-	display: none;
-}

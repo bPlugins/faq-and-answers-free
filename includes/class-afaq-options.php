@@ -103,7 +103,7 @@ if (!class_exists('AFAQ_Options')) {
          */
         public static function settingsUrl()
         {
-            return admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard#/settings');
+            return AFAQ_Admin::dashboard_url('settings');
         }
 
         /**

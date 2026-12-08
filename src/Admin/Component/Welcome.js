@@ -1,28 +1,45 @@
-import Overview from "../../../../bpl-tools/Admin/Overview";
-import Changelog from "../../../../bpl-tools/Admin/Changelog";
-import ProAds from "../../../../bpl-tools/Admin/ProAds";
-import Card from "./BlockManager/Card";
-import blocks from "../utils/blocks";
+import '../../../../bpl-tools/Admin/Welcome/style.scss';
 
+import GettingStarted from './Dashboard/GettingStarted';
+import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
+import ProAds from './Dashboard/ProAds';
+import Info from '../../../../bpl-tools/Admin/Welcome/Info';
+
+import Overview from './Dashboard/WelcomeOverview';
+
+/**
+ * The dashboard's Welcome page.
+ *
+ * Same layout as bpl-tools/Admin/Welcome, which composes Overview,
+ * GettingStarted, Changelog, ProAds and Info. That one switches between a free
+ * and a premium layout with a premium-plan prop; this is the free plugin, so the
+ * layout is always the free one and there is no premium branch. The parts are
+ * the shared ones, except the hero card (./Dashboard/WelcomeOverview.js) and
+ * the getting-started guide (./Dashboard/GettingStarted.js), which leave out
+ * the unused video player; the hero card also
+ * had its own premium branches.
+ *
+ * Spread both `dashboardInfo` and `welcomeInfo(adminUrl)` as props.
+ */
 const Welcome = (props) => {
-  const { blocksProps = {} } = props;
+	const { gettingStarted, pages, changelogsLimit, changelogsReadMoreLabel } = props;
+	const hasTabs = gettingStarted?.tabs?.length > 0;
 
-  return (
-    <Overview {...props}>
-      <Card {...blocksProps} allBlocks={blocks} />
+	return <div className='bPlDashboardWelcome'>
+		<div className={`heroRow ${hasTabs ? '' : 'singleCol'}`}>
+			<Overview {...props} />
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(min(480px, 100%), 1fr))",
-          gap: "32px",
-        }}
-      >
-        <Changelog {...props} />
+			{hasTabs && <GettingStarted {...gettingStarted} pages={pages} />}
+		</div>
 
-        <ProAds {...props} />
-      </div>
-    </Overview>
-  );
+		<div className='contentRow'>
+			<Changelog {...props} limit={changelogsLimit} loadMoreLabel={changelogsReadMoreLabel} />
+
+			<ProAds {...props} />
+		</div>
+
+		<Info {...props} />
+	</div>;
 };
+
 export default Welcome;

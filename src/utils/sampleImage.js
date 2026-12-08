@@ -1,8 +1,13 @@
 /**
- * Sample photos that earlier versions of the block loaded from Unsplash's
- * image CDN, keyed by photo ID. They now ship in assets/images/samples, and
- * blocks saved with the old URLs show the same photo from the plugin instead.
- * Kept in step with AFAQ_Block::LEGACY_SAMPLE_IMAGES.
+ * Old Unsplash sample-image URLs, keyed by Unsplash photo ID, each mapped to
+ * the bundled drawing that replaces it.
+ *
+ * Earlier versions of the block used these Unsplash photos as sample images.
+ * The plugin no longer ships or loads any Unsplash photo: the bundled samples
+ * in assets/images/samples are drawings made for this plugin (see Credits in
+ * readme.txt). A block saved with one of the old URLs shows the matching
+ * drawing instead (a different picture in the same place), so nothing is
+ * requested from Unsplash. Kept in step with AFAQ_Block::LEGACY_SAMPLE_IMAGES.
  */
 const LEGACY_SAMPLE_IMAGES = {
 	'photo-1507525428034-b723cf961d3e': 'faq-sample-1.webp',

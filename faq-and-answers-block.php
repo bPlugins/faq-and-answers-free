@@ -1,6 +1,4 @@
 <?php
-// phpcs:disable
-
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -11,9 +9,15 @@ if (!class_exists('AFAQ_Block')) {
     class AFAQ_Block
     {
         /**
-         * Sample photos that earlier versions loaded from Unsplash's image CDN,
-         * keyed by photo ID. They now ship in assets/images/samples; blocks saved
-         * with the old URLs show the same photo, served from this plugin.
+         * Old Unsplash sample-image URLs, each mapped to the bundled drawing
+         * that replaces it.
+         *
+         * Older versions of the block used these Unsplash photo URLs as sample
+         * images. The plugin no longer ships or loads any Unsplash photo: the
+         * bundled samples in assets/images/samples are drawings made for this
+         * plugin (see Credits in readme.txt). A block saved with one of the old
+         * URLs shows the matching drawing instead, so nothing is requested from
+         * Unsplash and the block keeps an image in the same place.
          */
         const LEGACY_SAMPLE_IMAGES = [
             'photo-1507525428034-b723cf961d3e' => 'faq-sample-1.webp',
@@ -23,7 +27,7 @@ if (!class_exists('AFAQ_Block')) {
         ];
 
         /**
-         * The URL of the folder the sample photos ship in.
+         * The URL of the folder the sample drawings ship in.
          *
          * @return string
          */
@@ -32,16 +36,6 @@ if (!class_exists('AFAQ_Block')) {
             return AFAQ_DIR_URL . 'assets/images/samples/';
         }
 
-        /**
-         * A FAQ item's image as a URL the browser can load.
-         *
-         * The block's default items name a bundled sample by file name only
-         * ("faq-sample-1.webp"), so the same post keeps working if the plugin
-         * folder moves. Anything else (a Media Library URL) is returned as is.
-         *
-         * @param mixed $src Image value from the block attributes.
-         * @return mixed
-         */
         public static function sampleImage($src)
         {
             if (!is_string($src) || '' === $src) {
@@ -82,11 +76,6 @@ if (!class_exists('AFAQ_Block')) {
 
         /**
          * Keep the block's design values from breaking out of its stylesheet.
-         *
-         * Styles and column (gaps) are written into a <style> element on the
-         * front end. A value such as "red;} body{display:none}" would close
-         * the block's own rule and style the rest of the page, so the few
-         * characters that can end a CSS rule or open a tag are removed.
          *
          * Real design values never contain them: colours, sizes, rgba(),
          * linear-gradient(), url('…') and font names come through unchanged.
@@ -164,7 +153,7 @@ if (!class_exists('AFAQ_Block')) {
             if (!in_array('faq-and-answers', $disabled_blocks, true)) {
                 register_block_type(__DIR__ . '/build');
 
-                // The editor resolves the bundled sample photos itself (the
+                // The editor resolves the bundled sample drawings itself (the
                 // front end gets them resolved by render.php), so it needs to
                 // know where they are.
                 wp_add_inline_script(

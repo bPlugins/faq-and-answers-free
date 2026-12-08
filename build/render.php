@@ -2,9 +2,9 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
-$afaq_id = wp_unique_id('bBlocksTestPurpose-');
+$afaq_id = wp_unique_id('afaq-');
 
-// Bundled sample photos are stored by file name; give the browser a URL.
+// Bundled sample drawings are stored by file name; give the browser a URL.
 // $attributes is passed in by WordPress and left untouched; the resolved copy
 // gets a prefixed name of its own.
 $afaq_attributes = class_exists('AFAQ_Block') ? AFAQ_Block::resolveSampleImages($attributes) : $attributes;

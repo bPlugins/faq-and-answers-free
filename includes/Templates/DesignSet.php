@@ -149,7 +149,6 @@ class DesignSet {
 							'theme'       => 'themeThree',
 							'faqData'     => $faqs,
 							'faqIcon'     => Parts::icons('minus-plus'),
-							'maxFaqItems' => count($faqs),
 							'Styles'      => $styles,
 						]
 					),
@@ -257,7 +256,6 @@ class DesignSet {
 					'theme'       => 'default',
 					'faqData'     => $faqs,
 					'faqIcon'     => Parts::icons('minus-plus'),
-					'maxFaqItems' => count($faqs),
 					'Styles'      => $styles,
 				]
 			),
@@ -378,7 +376,6 @@ class DesignSet {
 					'theme'       => 'themeOne',
 					'faqData'     => $faqs,
 					'faqIcon'     => Parts::icons('chevron'),
-					'maxFaqItems' => count($faqs),
 					'Styles'      => $styles,
 				]
 			);
@@ -514,7 +511,6 @@ class DesignSet {
 							'theme'       => 'themeFour',
 							'faqData'     => $faqs,
 							'faqIcon'     => Parts::icons('minus-plus'),
-							'maxFaqItems' => count($faqs),
 							'Styles'      => $styles,
 						]
 					),
@@ -623,7 +619,6 @@ class DesignSet {
 							'theme'       => 'themeOne',
 							'faqData'     => $faqs,
 							'faqIcon'     => Parts::icons('cross-check'),
-							'maxFaqItems' => count($faqs),
 							'Styles'      => $styles,
 						]
 					),
@@ -734,7 +729,6 @@ class DesignSet {
 				'theme'       => 'themeOne',
 				'faqData'     => $faqs,
 				'faqIcon'     => Parts::icons('minus-plus'),
-				'maxFaqItems' => count($faqs),
 				'Styles'      => $styles,
 			]
 		);

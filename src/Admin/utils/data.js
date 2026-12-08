@@ -286,8 +286,7 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.0.4 – 2026-01-18",
 				type: 'update',
 				list: [
-					"<strong>New:</strong> Add FAQ Schema (JSON-LD)",
-					"<strong>Improvement:</strong> Fully compatible with Google Rich Results (FAQ rich snippet)."
+					"<strong>New:</strong> Add FAQ Schema (JSON-LD)"
 				],
 			},
 			{
@@ -348,7 +347,7 @@ export const welcomeInfo = (adminUrl) => {
 		proFeatures: [
 			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
 			__('100+ Ready Pages Template library', 'faq-and-answers'),
-			__('FAQ Schema Rich Results – Improve SEO & Search Visibility.', 'faq-and-answers'),
+			__('FAQ Schema (FAQPage JSON-LD) – structured data for search engines.', 'faq-and-answers'),
 			__('Analytics dashboard to track user interactions and popular questions.', 'faq-and-answers'),
 			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
 			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
@@ -467,157 +466,131 @@ export const demoInfo = {
 		{
 			icon: listIcon,
 			title: 'Default',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-default/',
 		},
 		{
 			icon: bubbleIcon,
 			title: 'Theme One',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-one/',
 		},
 		{
 			icon: accordionIcon,
 			title: 'Theme Two',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-two/',
 		},
 		{
 			icon: accordionListIcon,
 			title: 'Theme Three',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-three/',
 		},
 		{
 			icon: helpIcon,
 			title: 'Theme Four',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-four/',
 		},
 		{
 			icon: gridIcon,
 			title: 'Multi-Column Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-multi-column-theme/',
 		},
 		{
 			icon: columnsIcon,
 			title: 'Vertical Tabs Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-vertical/',
 		},
 		{
 			icon: folderIcon,
 			title: 'Category wise Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-five/',
 		},
 		{
 			icon: searchIcon,
 			title: 'Minimalist Search Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-six/',
 		},
 		{
 			icon: layoutIcon,
 			title: 'Hero Category & Search Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-seven/',
 		},
 		{
 			icon: splitIcon,
 			title: 'Side-by-Side Preview Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-side-by-side-preview-theme/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'Badge List Theme',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-badge-list-theme/',
 		},
 		{
 			icon: columnsIcon,
 			title: 'WooCommerce FAQ Tabs Theme ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/product/pro-gaming-microphone/',
 		},
 		{
 			icon: accordionIcon,
 			title: 'WooCommerce FAQ Tabs Open Style',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/product/wireless-gaming-headset-with-premium-rgb-audio-design/',
 		},
 		{
 			icon: accordionIcon,
 			title: 'Nested FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/',
 		},
 		{
 			icon: layoutIcon,
 			title: 'Bento FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'Ask AI FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/',
 		},
 		{
 			icon: splitIcon,
 			title: 'Sidebar FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'Post FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'FAQ Form',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'Sidebar Post Tab- Two',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab-two/',
 		},
 		{
 			icon: checklistIcon,
 			title: 'Image FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/',
 		},
 		{
 			icon: gridIcon,
 			title: 'Image FAQ - Two',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq-two/',
 		},
 		{
 			icon: gridIcon,
 			title: 'Interactive FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/',
 		},
 		{
 			icon: gridIcon,
 			title: 'Tabbed FAQ',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/',
 		},
 		{
 			icon: gridIcon,
 			title: 'Tabbed FAQ One',
-			type: 'iframe',
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq-one/',
 		}
 	]

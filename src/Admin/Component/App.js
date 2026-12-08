@@ -6,10 +6,10 @@ import {
 } from "react-router-dom";
 
 import BlocksPage from "./BlocksPage";
-import Welcome from "../../../../bpl-tools/Admin/Welcome";
-import Demos from "../../../../bpl-tools/Admin/Demos";
+import Welcome from "./Welcome";
+import Demos from "./Dashboard/Demos";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
-import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
+import FeatureCompare from "./Dashboard/FeatureCompare";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 import Settings from "../../../../bpl-tools/Admin/Settings";
 

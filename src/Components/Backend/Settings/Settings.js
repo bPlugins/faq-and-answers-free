@@ -14,7 +14,7 @@ const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
 
 	const { theme } = attributes || {};
 
-	const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=faq_cpt&page=faq_Dashboard#/pricing`;
+	const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=faq_cpt&page=afaq_dashboard#/pricing`;
 
 	return <>
 		<InspectorControls>

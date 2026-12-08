@@ -234,7 +234,7 @@ class BuiltIn {
 				'ID'               => $id,
 				'title'            => $template['title'],
 				'type'             => 'patterns',
-				'category'         => array_merge($template['groups'], ['free']),
+				'category'         => $template['groups'],
 				'keywords'         => $template['keywords'],
 				'thumbnail'        => Parts::thumb($template['thumbnail']),
 				'preview_url'      => self::preview($template),
@@ -274,7 +274,7 @@ class BuiltIn {
 	 * The built-in templates a request asks for.
 	 *
 	 * @param string $type     patterns|pages — built-ins are all patterns.
-	 * @param string $category A category slug, "all", "free" or "pro".
+	 * @param string $category A category slug, or "all".
 	 * @param string $search   Free text matched against title and keywords.
 	 * @return array
 	 */
@@ -307,31 +307,26 @@ class BuiltIn {
 	}
 
 	/**
-	 * Free and pro totals, overall and per category, in the shape the counts
-	 * endpoint returns.
+	 * How many built-in templates there are, overall and per category, in the
+	 * shape the counts endpoint returns: { all, categories: { slug: { total } } }.
+	 *
+	 * Every built-in template can be imported, so there is one total, not a
+	 * split by plan.
 	 *
 	 * @return array
 	 */
 	public static function counts() {
-		$counts = ['all' => 0, 'free' => 0, 'pro' => 0, 'categories' => []];
+		$counts = ['all' => 0, 'categories' => []];
 
 		foreach (self::templates() as $template) {
-			$is_pro = in_array('pro', $template['category'], true);
-
 			$counts['all']++;
-			$counts[$is_pro ? 'pro' : 'free']++;
 
 			foreach ($template['category'] as $slug) {
-				if ('free' === $slug || 'pro' === $slug) {
-					continue;
-				}
-
 				if (!isset($counts['categories'][$slug])) {
-					$counts['categories'][$slug] = ['total' => 0, 'free' => 0, 'pro' => 0];
+					$counts['categories'][$slug] = ['total' => 0];
 				}
 
 				$counts['categories'][$slug]['total']++;
-				$counts['categories'][$slug][$is_pro ? 'pro' : 'free']++;
 			}
 		}
 

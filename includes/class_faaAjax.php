@@ -28,11 +28,11 @@ if (!class_exists('AFAQ_Ajax')) {
             $nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
 
             if (!wp_verify_nonce($nonce, 'afaq_admin_nonce')) {
-                wp_send_json_error('Invalid Request');
+                wp_send_json_error(__('Invalid request.', 'faq-and-answers'));
             }
 
             if (!current_user_can('manage_options')) {
-                wp_send_json_error('Permission denied');
+                wp_send_json_error(__('Permission denied.', 'faq-and-answers'));
             }
 
             // Read path: no data posted -> return the currently disabled blocks.
@@ -40,13 +40,16 @@ if (!class_exists('AFAQ_Ajax')) {
                 wp_send_json_success((array) get_option('afaq_disabled_blocks', []));
             }
 
-            $data = json_decode(sanitize_text_field(wp_unslash($_POST['data'])), true);
+            // Decoded first, then every item is cleaned: sanitize_text_field()
+            // on the JSON string itself could change it before it is read.
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, each decoded item is sanitized below.
+            $data = json_decode(wp_unslash($_POST['data']), true);
 
             if (!is_array($data)) {
                 $data = [];
             }
 
-            $data = array_values(array_map('sanitize_text_field', $data));
+            $data = array_values(array_filter(array_map('sanitize_text_field', array_filter($data, 'is_string'))));
 
             update_option('afaq_disabled_blocks', $data);
 

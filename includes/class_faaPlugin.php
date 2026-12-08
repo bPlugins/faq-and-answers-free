@@ -63,7 +63,7 @@ if (!class_exists('AFAQ_Plugin')) {
                 wp_set_script_translations('afaq-shortcode', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
                 wp_enqueue_style('afaq-shortcode-style', AFAQ_DIR_URL . 'build/shortcode.css', [], AFAQ_VERSION);
             }
-            if ('faq_cpt_page_faq_Dashboard' === $screen) {
+            if ('faq_cpt_page_' . AFAQ_Admin::DASHBOARD_SLUG === $screen) {
                 $asset = include AFAQ_DIR_PATH . 'build/admin-dashboard.asset.php';
                 wp_enqueue_script('afaq-admin-dashboard', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
                 wp_enqueue_style('afaq-admin-dashboard-style', AFAQ_DIR_URL . 'build/admin-dashboard.css', false, AFAQ_VERSION);
@@ -212,13 +212,29 @@ if (!class_exists('AFAQ_Plugin')) {
                             $attrs['Styles']['content']['answer']['colors']['color'] = $ans_font_color;
                             $attrs['Styles']['content']['answer']['typo']['fontSize']['desktop'] = $ans_font_size;
                         }
+                        /*
+                         * FAQs saved by the old meta-box editor.
+                         *
+                         * The front end prints question and answer as HTML
+                         * (dangerouslySetInnerHTML in view.js). Block attributes
+                         * pass core's kses filter when a post is saved, but this
+                         * post meta never did, so it is filtered here, on output,
+                         * with the same rules as post content.
+                         */
                         if (!empty($post_meta) && is_array($post_meta)) {
                             $attrs['faqData'] = [];
                             foreach ($post_meta as $item) {
+                                if (!is_array($item)) {
+                                    continue;
+                                }
+
+                                $question = isset($item['ba_re_text_field_id']) && is_scalar($item['ba_re_text_field_id']) ? (string) $item['ba_re_text_field_id'] : '';
+                                $answer = isset($item['ba_re_textarea_field_id']) && is_scalar($item['ba_re_textarea_field_id']) ? (string) $item['ba_re_textarea_field_id'] : '';
+
                                 $attrs['faqData'][] = [
                                     "categories" => "",
-                                    "question" => isset($item['ba_re_text_field_id']) ? $item['ba_re_text_field_id'] : '',
-                                    "answer" => isset($item['ba_re_textarea_field_id']) ? $item['ba_re_textarea_field_id'] : ''
+                                    "question" => wp_kses_post($question),
+                                    "answer" => wp_kses_post($answer)
                                 ];
                             }
                         }

@@ -2,31 +2,17 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "faa/faq-and-answers",
-	"version": "2.5.6",
+	"version": "2.5.7",
 	"title": "Awesome FAQ",
 	"icon": "feedback",
 	"category": "awesome-faq",
-	"description": "Create responsive, customizable FAQ sections with ready-made templates. Enhance trust with automatic FAQPage JSON-LD schema for SEO and Google rich results.",
+	"description": "Create responsive, customizable FAQ sections with ready-made templates, using a Gutenberg block or a shortcode.",
 	"keywords": [
-		"FAQ And Answers",
 		"faq",
-		"Simple FAQ Plugin",
-		"Responsive Accordion Toggle",
-		"SEO Friendly FAQ Schema",
-		"Awesome FAQ",
-		"gutenberg block",
-		"simple faq",
-		"faq schema",
+		"questions",
+		"answers",
 		"accordion",
-		"toggle",
-		"block",
-		"WordPress FAQ Block",
-		"expand-collapse",
-		"JSON-LD Schema Support",
-		"custom-block",
-		"responsive-faq",
-		"easy-to-use",
-		"rich snippet"
+		"toggle"
 	],
 	"textdomain": "faq-and-answers",
 	"attributes": {
@@ -46,10 +32,6 @@
 			"type": "boolean",
 			"default": true
 		},
-		"maxFaqItems": {
-			"type": "number",
-			"default": 4
-		},
 		"theme": {
 			"type": "string",
 			"default": "default"
@@ -63,8 +45,6 @@
 			"default": {
 				"displayHeader": true,
 				"displayContent": true,
-				"displaySearchBar": true,
-				"displayCategory": true,
 				"displayHeadingTitle": true,
 				"displayHeadingDescription": true,
 				"displayFaqTitle": true

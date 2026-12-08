@@ -32,7 +32,7 @@ const Style = ({ attributes, setAttributes, device }) => {
   const { heading = {}, content = {}, container = {} } = Styles || {};
   const { title = {}, subTitle = {}, button = {} } = heading || {};
   const { question = {}, answer = {}, icon = {}, categoryTitle = {} } = content || {};
-  const { displayHeader, displayHeadingTitle, displayHeadingDescription, displayCategory, displayFaqTitle } = faqOptions || {};
+  const { displayHeader, displayHeadingTitle, displayHeadingDescription, displayFaqTitle } = faqOptions || {};
 
 
 
@@ -208,7 +208,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       }
 
       {
-        displayCategory === true ? ['default','themeThirteen','themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__('Category Style', 'faq-and-answers')} initialOpen={false}>
+        ['default','themeThirteen','themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__('Category Style', 'faq-and-answers')} initialOpen={false}>
           <>
             {
               (<>
@@ -271,7 +271,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             }
 
           </>
-        </PanelBody> : null
+        </PanelBody>
       }
 
       <PanelBody className='bPlPanelBody' title={__('Question Style', 'faq-and-answers')} initialOpen={false}>

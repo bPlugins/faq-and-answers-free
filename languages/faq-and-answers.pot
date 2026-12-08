@@ -9,362 +9,101 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T04:44:59+00:00\n"
+"POT-Creation-Date: 2026-12-08T08:26:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: faq-and-answers\n"
 
-#. translators: 1: Number of demos, 2: Demo category name.
-#: build/index.js:1
-#: build/admin-dashboard.js:229
-#, js-format
-msgid "<strong>%1$d</strong> demo in %2$s"
-msgid_plural "<strong>%1$d</strong> demos in %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of demos. <search /> is replaced with the search term.
-#: build/index.js:1
-#: build/admin-dashboard.js:230
-#, js-format
-msgid "<strong>%d</strong> demo matching \"<search />\""
-msgid_plural "<strong>%d</strong> demos matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of demos.
-#: build/index.js:1
-#: build/admin-dashboard.js:231
-#, js-format
-msgid "<strong>%d</strong> demo"
-msgid_plural "<strong>%d</strong> demos"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:231
-msgid "Live Demos"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/index.js:1
-#: build/admin-dashboard.js:232
-#, js-format
-msgid "See the %s in action"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:232
-msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:232
-msgid "Search demos…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:129
-#: build/admin-dashboard.js:233
-#: build/admin-dashboard.js:291
-msgid "Clear search"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:233
-#: build/template-library.js:76
-msgid "All"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:234
-msgid "No demos found"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:234
-msgid "Try a different search or category."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:235
-msgid "Open demo"
-msgstr ""
-
-#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
-#: build/index.js:1
-#: build/admin-dashboard.js:228
-#, js-format
-msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
-msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:266
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:266
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:266
-msgid "Ready to unlock everything?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:267
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:267
-msgid "Get Pro now →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:268
-msgid "See exactly what unlocks when you upgrade."
-msgstr ""
-
-#. translators: %d: Number of Pro-only features.
-#: build/index.js:1
-#: build/admin-dashboard.js:269
-#, js-format
-msgid "<strong>%d</strong> feature is exclusive to Pro."
-msgid_plural "<strong>%d</strong> features are exclusive to Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Annual savings percentage.
-#: build/index.js:1
-#: build/admin-dashboard.js:245
-#: build/admin-dashboard.js:271
-#, js-format
-msgid "Save %d%%"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:271
-msgid "Free forever — all the essentials to get started."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:271
-msgid "Everything in Free, plus advanced features and priority support."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:273
-msgid "forever"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:273
-msgid "You Already Have It"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:273
-msgid "Get Pro →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:273
-msgid "Feature breakdown"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:274
-msgid "Filter features…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:274
-msgid "Clear filter"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:275
-msgid "Feature"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:275
-#: build/template-library.js:76
-msgid "Free"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:275
-#: build/template-library.js:76
-msgid "Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:275
-msgid "No features match your search."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:276
-msgid "Pro only"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:277
-msgid "Included"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:277
-msgid "Not included"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:241
-#: build/admin-dashboard.js:262
-msgid "Monthly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:262
-msgid "/mo · billed monthly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:241
-#: build/admin-dashboard.js:263
-msgid "Yearly"
-msgstr ""
-
 #: build/index.js:1
 #: build/admin-dashboard.js:263
-msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:242
-#: build/admin-dashboard.js:263
-msgid "Lifetime"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:263
-msgid "one-time"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:264
-msgid "Loading feature comparison…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:313
-msgid "Plugin from bPlugins"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:313
-msgid "Toggle navigation"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:314
-msgid "Our Plugins"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:314
-msgid "Upgrade Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:280
 msgid "Activated"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:264
 msgid "Activate"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:264
 msgid "Activating…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:264
 msgid "Installing…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:264
 msgid "Failed"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:264
 msgid "Install & Activate"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:283
+#: build/admin-dashboard.js:266
 msgid "Active"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:289
+#: build/admin-dashboard.js:272
 msgid "Fetching plugins from the WordPress directory…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:289
+#: build/admin-dashboard.js:272
 msgid "Made by bPlugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:289
+#: build/admin-dashboard.js:272
 msgid "Discover more plugins from our team"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:290
+#: build/admin-dashboard.js:273
 msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:291
+#: build/admin-dashboard.js:274
 msgid "Search plugins…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:291
+#: build/admin-dashboard.js:129
+#: build/admin-dashboard.js:216
+#: build/admin-dashboard.js:274
+msgid "Clear search"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:274
 msgid "Sort by"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:292
+#: build/admin-dashboard.js:275
 msgid "Popular"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:292
+#: build/admin-dashboard.js:275
 msgid "Top Rated"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:292
+#: build/admin-dashboard.js:275
 msgid "A–Z"
 msgstr ""
 
 #. translators: %d: Number of plugins. <search /> is replaced with the search term.
 #: build/index.js:1
-#: build/admin-dashboard.js:294
+#: build/admin-dashboard.js:277
 #, js-format
 msgid "<strong>%d</strong> plugin matching \"<search />\""
 msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
@@ -373,7 +112,7 @@ msgstr[1] ""
 
 #. translators: %d: Number of plugins.
 #: build/index.js:1
-#: build/admin-dashboard.js:295
+#: build/admin-dashboard.js:278
 #, js-format
 msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
@@ -381,165 +120,163 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:296
+#: build/admin-dashboard.js:279
 msgid "No plugins match"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:296
+#: build/admin-dashboard.js:279
 msgid "Try a different keyword."
 msgstr ""
 
 #. translators: %s: Plugin rating, e.g. 4.5.
 #: build/index.js:1
-#: build/admin-dashboard.js:280
+#: build/admin-dashboard.js:263
 #, js-format
 msgid "%s out of 5"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:179
-msgid "Video"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:185
-msgid "Your browser does not support the video tag."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:242
+#: build/admin-dashboard.js:225
 msgid "Loading the latest pricing…"
 msgstr ""
 
+#. translators: %d: Annual savings percentage.
 #: build/index.js:1
-#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:228
+#: build/admin-dashboard.js:254
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:228
 msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:228
 msgid "Pick the plan that fits your project"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:228
 msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:229
 msgid "Same on every plan"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:229
 msgid "Everything you get, on every license"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:229
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:229
 msgid "14 days money back"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:229
 msgid "Risk-free purchase"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Lifetime updates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Plugins updates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "On every plan"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Priority support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Get help when you need it"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Secure checkout"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Powered by Freemius"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:247
+#: build/admin-dashboard.js:230
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:231
 msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:231
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:231
 msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:231
 msgid "What happens after my license expires?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:249
+#: build/admin-dashboard.js:232
 msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:249
+#: build/admin-dashboard.js:232
 msgid "Do you offer refunds?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:249
+#: build/admin-dashboard.js:232
 msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 msgid "Unlimited Sites"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:251
+#: build/admin-dashboard.js:234
 msgid "Single Site"
 msgstr ""
 
 #. translators: %d: Number of sites.
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 #, js-format
 msgid "%d Site"
 msgid_plural "%d Sites"
@@ -547,433 +284,326 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 msgid "For agencies & enterprise"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 msgid "For solo creators"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 msgid "For freelancers"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:253
+#: build/admin-dashboard.js:236
 msgid "Most Popular"
 msgstr ""
 
 #. translators: %s: Price per site.
 #: build/index.js:1
-#: build/admin-dashboard.js:256
+#: build/admin-dashboard.js:239
 #, js-format
 msgid "≈ $%s per site"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:256
+#: build/admin-dashboard.js:239
 msgid "Use on every site you build."
 msgstr ""
 
 #. translators: %s: Monthly equivalent price.
 #: build/index.js:1
-#: build/admin-dashboard.js:257
+#: build/admin-dashboard.js:240
 #, js-format
 msgid "Billed yearly · $%s/mo"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:257
+#: build/admin-dashboard.js:240
 msgid "One-time payment, pay once forever."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:257
+#: build/admin-dashboard.js:240
 msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:258
+#: build/admin-dashboard.js:241
 msgid "No plans available right now."
 msgstr ""
 
 #: build/index.js:1
-#: includes/Templates/LayoutSet.php:312
-#: includes/Templates/LayoutSet.php:354
-#: includes/Templates/LayoutSet.php:383
-#: build/admin-dashboard.js:260
+#: includes/Templates/LayoutSet.php:311
+#: includes/Templates/LayoutSet.php:353
+#: includes/Templates/LayoutSet.php:382
+#: build/admin-dashboard.js:243
 msgid "Frequently asked questions"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:251
+#: build/admin-dashboard.js:234
 msgid "/mo"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:251
+#: build/admin-dashboard.js:234
 msgid "/yr"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:302
+#: build/admin-dashboard.js:224
+#: build/admin-dashboard.js:245
+msgid "Monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:224
+#: build/admin-dashboard.js:246
+msgid "Yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:225
+#: build/admin-dashboard.js:246
+msgid "Lifetime"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:285
 msgid "Danger Zone"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:303
+#: build/admin-dashboard.js:286
 msgid "Delete plugin data on uninstall"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: build/index.js:1
-#: build/admin-dashboard.js:304
+#: build/admin-dashboard.js:287
 #, js-format
 msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:304
+#: build/admin-dashboard.js:287
 msgid "What will be permanently deleted:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:305
+#: build/admin-dashboard.js:288
 msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:306
+#: build/admin-dashboard.js:289
 msgid "Toggle data deletion on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:306
+#: build/admin-dashboard.js:289
 msgid "Deletion is ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:306
+#: build/admin-dashboard.js:289
 msgid "Deletion is OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:306
+#: build/admin-dashboard.js:289
 msgid "Data will be removed on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:307
+#: build/admin-dashboard.js:290
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:307
-#: build/admin-dashboard.js:320
+#: build/admin-dashboard.js:290
+#: build/admin-dashboard.js:303
 msgid "Saving…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:307
+#: build/admin-dashboard.js:290
 msgid "Dismiss"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:308
+#: build/admin-dashboard.js:291
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:308
-#: build/template-library.js:93
+#: build/admin-dashboard.js:291
+#: build/template-library.js:91
 msgid "Close"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:309
+#: build/admin-dashboard.js:292
 msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:309
+#: build/admin-dashboard.js:292
 msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
 msgstr ""
 
 #. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
 #: build/index.js:1
-#: build/admin-dashboard.js:311
+#: build/admin-dashboard.js:294
 msgid "Type <code>DELETE</code> to confirm"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:311
+#: build/admin-dashboard.js:294
 msgid "Cancel"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:312
+#: build/admin-dashboard.js:295
 msgid "Enable deletion"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:298
-#: build/admin-dashboard.js:316
+#: build/admin-dashboard.js:281
+#: build/admin-dashboard.js:299
 msgid "Failed to save setting."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:299
+#: build/admin-dashboard.js:282
 msgid "All plugin posts and custom post types"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:299
+#: build/admin-dashboard.js:282
 msgid "Plugin settings and options"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:299
+#: build/admin-dashboard.js:282
 msgid "Layout configuration and meta data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:299
+#: build/admin-dashboard.js:282
 msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:299
+#: build/admin-dashboard.js:282
 msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:300
+#: build/admin-dashboard.js:283
 msgid "Settings"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:300
+#: build/admin-dashboard.js:283
 msgid "Manage plugin preferences"
 msgstr ""
 
 #. translators: %s: Plugin name.
 #: build/index.js:1
-#: build/admin-dashboard.js:301
+#: build/admin-dashboard.js:284
 #, js-format
 msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:301
+#: build/admin-dashboard.js:284
 msgid "Data deletion is enabled"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:301
+#: build/admin-dashboard.js:284
 msgid "Your data is protected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:301
+#: build/admin-dashboard.js:284
 msgid "All plugin data will be permanently removed if the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:302
+#: build/admin-dashboard.js:285
 msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:209
+#: build/admin-dashboard.js:153
 msgid "Release Notes(Changelog)..."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:203
-#: build/admin-dashboard.js:205
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/index.js:1
-#: includes/Templates/CoreSet.php:270
-#: build/admin-dashboard.js:198
-msgid "Getting Started"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:198
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
-msgstr ""
-
-#. translators: %s: Getting started tab label.
-#: build/index.js:1
-#: build/admin-dashboard.js:202
-#, js-format
-msgid "Read the %s Documentation"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:202
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:202
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:202
-msgid "Read Documentation →"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:211
+#: build/admin-dashboard.js:189
 msgid "Need any Assistance?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:211
+#: build/admin-dashboard.js:189
 msgid "Our Expert Support Team is always ready to help you out promptly."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:189
 msgid "Contact Support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:189
 msgid "Join Our Community"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:189
 msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:190
 msgid "Join Now →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:190
 msgid "Request a Feature"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:212
+#: build/admin-dashboard.js:190
 msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:213
+#: build/admin-dashboard.js:190
 msgid "Submit Request →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:213
+#: build/admin-dashboard.js:191
 msgid "Loving This Plugin? ⭐"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:213
+#: build/admin-dashboard.js:191
 msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:214
+#: build/admin-dashboard.js:191
 msgid "Leave a Review"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:194
-msgid "Read Documentation"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:195
-msgid "View Demos"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:195
-#: build/index.js:254
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:196
-msgid "Close video"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/index.js:1
-#: build/admin-dashboard.js:197
-#, js-format
-msgid "%s walkthrough"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:190
-msgid "Plugin active"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:191
-msgid "Pro Plan"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:191
-msgid "Free Plan"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/index.js:1
-#: build/admin-dashboard.js:192
-#, js-format
-msgid "Welcome to %s"
-msgstr ""
-
-#. translators: %s: Current user's first name.
-#: build/index.js:1
-#: build/admin-dashboard.js:193
-#, js-format
-msgid "Hi <strong>%s</strong>,"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:193
-msgid "Play product walkthrough"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:193
-msgid "Watch quick start · 2 min"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/index.js:1
-#: build/admin-dashboard.js:208
-#, js-format
-msgid "Go %s Pro & Unlock More!"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:208
-msgid "View Pricing Plan"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/index.js:1
-#: build/admin-dashboard.js:209
-#, js-format
-msgid "%s Pro features"
 msgstr ""
 
 #. translators: %d: Button number.
@@ -1344,26 +974,6 @@ msgid "Duplicate"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:236
-msgid "Item"
-msgstr ""
-
-#. translators: 1: Item label, e.g. Card. 2: Item number.
-#: build/index.js:1
-#: build/index.js:238
-#: build/index.js:239
-#, js-format
-msgid "%1$s %2$d:"
-msgstr ""
-
-#. translators: %s: Item label, e.g. Slide.
-#: build/index.js:1
-#: build/index.js:240
-#, js-format
-msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:126
 #: build/icon-library.js:1
 msgid "Loading..."
@@ -1535,173 +1145,90 @@ msgid "Oblique"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:6
+#: build/template-library.js:8
 msgid "Plugin name and version"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:6
+#: build/template-library.js:8
 msgid "Template type, category and results page"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:7
+#: build/template-library.js:8
 msgid "Your search keywords"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:7
+#: build/template-library.js:8
 msgid "Templates you import or favorite"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:7
+#: build/template-library.js:8
 msgid "Only with usage tracking"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:7
+#: build/template-library.js:9
 msgid "Thumbnails, loaded in your browser"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:7
+#: build/template-library.js:9
 msgid "The server sees your IP address, as any website does."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:8
+#: build/template-library.js:10
 msgid "Connect to the Template Library"
 msgstr ""
 
 #. translators: %s: The template server's host name.
 #: build/index.js:1
-#: build/template-library.js:9
+#: build/template-library.js:11
 #, js-format
 msgid "Ready-made templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:9
+#: build/template-library.js:11
 msgid "Shared while you browse"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:10
+#: build/template-library.js:12
 msgid "Never shared:"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:11
+#: build/template-library.js:13
 msgid "your site address or any of your content."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:11
+#: build/template-library.js:13
 msgid "Connect"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:12
+#: build/template-library.js:14
 msgid "You can disconnect at any time from the bottom of the library's sidebar."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:12
+#: build/template-library.js:14
 msgid "Only an administrator can connect the Template Library."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:13
+#: build/template-library.js:15
 msgid "Terms of service"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:13
+#: build/template-library.js:15
 msgid "Privacy policy"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:94
-msgid "Filters & Categories"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:95
-msgid "Load More"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:90
-#: build/template-library.js:97
-msgid "Templates Library"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:90
-msgid "Patterns"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:90
-msgid "Pages"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:91
-msgid "Favorites"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:77
-msgid "Search templates…"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:78
-msgid "Categories"
-msgstr ""
-
-#. translators: %s: The template server's host name.
-#: build/index.js:1
-#: build/template-library.js:81
-#, js-format
-msgid "Templates load from %s."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:81
-msgid "Disconnect"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:87
-msgid "Remove from favorites"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:87
-msgid "Add to favorites"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:89
-msgid "Import"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:89
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:89
-msgid "No Templates Found!!"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:107
-msgid "Could not save your choice. Please try again."
 msgstr ""
 
 #: build/index.js:1
@@ -2034,34 +1561,360 @@ msgstr ""
 msgid "Saving changes..."
 msgstr ""
 
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
 #: build/index.js:1
-#: build/admin-dashboard.js:317
+#: build/admin-dashboard.js:213
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Live Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+msgid "Search demos…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:216
+#: build/template-library.js:77
+msgid "All"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:217
+msgid "No demos found"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:217
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:218
+msgid "Open demo"
+msgstr ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/index.js:1
+#: build/admin-dashboard.js:211
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/index.js:1
+#: build/admin-dashboard.js:212
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+#: build/index.js:253
+msgid "Get more with Awesome FAQ Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:251
+msgid "See what Awesome FAQ Pro adds to the free plugin."
+msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/index.js:1
+#: build/admin-dashboard.js:252
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:254
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:254
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "forever"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "You Already Have It"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "Get Pro →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:257
+msgid "Filter features…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:257
+msgid "Clear filter"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:258
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:258
+msgid "Free"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:258
+msgid "Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:258
+msgid "No features match your search."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:259
+msgid "Pro only"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:260
+msgid "Included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:260
+msgid "Not included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:245
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:246
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:246
+msgid "one-time"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:247
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: build/index.js:1
+#: includes/Templates/CoreSet.php:270
+#: build/admin-dashboard.js:148
+msgid "Getting Started"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:148
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/index.js:1
+#: build/admin-dashboard.js:152
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:152
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:152
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:152
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:296
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:296
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:297
+msgid "Our Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:297
+msgid "Upgrade Pro"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:188
+#, js-format
+msgid "Get more with %s Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:188
+msgid "View Pricing Plan"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:189
+#, js-format
+msgid "%s Pro features"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:194
+msgid "Plugin active"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:194
+msgid "Free Plan"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:195
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/index.js:1
+#: build/admin-dashboard.js:196
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:197
+msgid "Read Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:197
+msgid "View Demos"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:197
+#: build/index.js:254
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:300
 msgid "Load the fonts chosen in the FAQ block's Typography settings from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is on, the browser of everyone who views a page with such a block, in the editor and on your site, requests the font from Google, which receives their IP address and browser details. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:317
-#: build/admin-dashboard.js:319
+#: build/admin-dashboard.js:300
+#: build/admin-dashboard.js:302
 msgid "Load Google Fonts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:319
+#: build/admin-dashboard.js:302
 msgid "On"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:320
+#: build/admin-dashboard.js:303
 msgid "Off"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:320
+#: build/admin-dashboard.js:303
 msgid "Fonts chosen in the FAQ block load from Google."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:320
+#: build/admin-dashboard.js:303
 msgid "Nothing is loaded from Google."
 msgstr ""
 
@@ -2081,107 +1934,107 @@ msgid "See Pricing"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:343
+#: build/admin-dashboard.js:326
 msgid "Advanced FAQ Categories, Search & Filtering."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:343
+#: build/admin-dashboard.js:326
 msgid "100+ Ready Pages Template library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:343
-msgid "FAQ Schema Rich Results – Improve SEO & Search Visibility."
+#: build/admin-dashboard.js:326
+msgid "FAQ Schema (FAQPage JSON-LD) – structured data for search engines."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:326
 msgid "Analytics dashboard to track user interactions and popular questions."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:326
 msgid "Advanced Classic Editor Support for Answers."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:326
 msgid "WooCommerce Product FAQ Integration."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:327
 msgid "AI-Powered WooCommerce Product FAQ Builder."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:327
 msgid "Ask AI Block & Ask AI Dashboard."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:344
+#: build/admin-dashboard.js:327
 msgid "FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:327
 msgid "FAQ Image Block - Display FAQs with images and media."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:327
 msgid "FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:328
 msgid "FAQ Post - Display FAQs from WordPress posts or custom post types."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:328
 msgid "Nested FAQ Block & Advanced Settings Panel."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:346
+#: build/admin-dashboard.js:328
 msgid "AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:346
+#: build/admin-dashboard.js:328
 msgid "Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:346
+#: build/admin-dashboard.js:329
 msgid "Tabbed FAQ Block - FAQs grouped under tabs with one to five columns, three designs and FAQPage schema."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:347
+#: build/admin-dashboard.js:329
 msgid "Interactive FAQ Block - Fourteen interactive FAQ section patterns."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:347
+#: build/admin-dashboard.js:329
 msgid "Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:362
+#: build/admin-dashboard.js:344
 msgid "All FAQs (the Awesome FAQ post type) and their revisions"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:363
+#: build/admin-dashboard.js:344
 msgid "Plugin settings: Google Fonts, Template Library connection and disabled blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:363
+#: build/admin-dashboard.js:344
 msgid "Favorite templates and cached template lists"
 msgstr ""
 
@@ -2197,11 +2050,31 @@ msgid "Copied Successfully!"
 msgstr ""
 
 #: build/index.js:1
-#: includes/class_faaAdmin.php:119
+#: includes/class_faaAdmin.php:166
 #: build/index.js:529
 #: build/index.js:530
 #: build/shortcode.js:2
 msgid "Copy To Clipboard"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:236
+msgid "Item"
+msgstr ""
+
+#. translators: 1: Item label, e.g. Card. 2: Item number.
+#: build/index.js:1
+#: build/index.js:238
+#: build/index.js:239
+#, js-format
+msgid "%1$s %2$d:"
+msgstr ""
+
+#. translators: %s: Item label, e.g. Slide.
+#: build/index.js:1
+#: build/index.js:240
+#, js-format
+msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
@@ -2250,11 +2123,6 @@ msgid "PRO"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:253
-msgid "Get more with Awesome FAQ Pro"
-msgstr ""
-
-#: build/index.js:1
 #: build/index.js:252
 msgid "Premium FAQ Themes & Layouts"
 msgstr ""
@@ -2297,7 +2165,7 @@ msgid "button Background"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:488
+#: build/index.js:487
 msgid "Question Style"
 msgstr ""
 
@@ -2332,12 +2200,99 @@ msgid "Column Gap"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:112
+#: build/template-library.js:91
+msgid "Filters & Categories"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:93
+msgid "Load More"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:88
+msgid "Patterns"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:88
+msgid "Pages"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:88
+msgid "Favorites"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:77
+msgid "Search templates…"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:77
+msgid "Search templates"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:77
+msgid "Categories"
+msgstr ""
+
+#. translators: %s: The template server's host name.
+#: build/index.js:1
+#: build/template-library.js:80
+#, js-format
+msgid "Templates load from %s."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:80
+msgid "Disconnect"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:87
+msgid "Import"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:87
+msgid "No Templates Found!!"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:83
+msgid "Preview (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:85
+msgid "Remove from favorites"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:85
+msgid "Add to favorites"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:102
+msgid "Could not save your choice. Please try again."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:93
+msgid "Templates Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:107
 msgid "FAQ Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:112
+#: build/template-library.js:107
 msgid "Awesome FAQ Templates"
 msgstr ""
 
@@ -2371,9 +2326,9 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: faq-and-answers-block.php:148
-#: includes/class_faaAdmin.php:20
-#: includes/class_faaAdmin.php:23
+#: faq-and-answers-block.php:137
+#: includes/class_faaAdmin.php:32
+#: includes/class_faaAdmin.php:35
 msgid "Awesome FAQ"
 msgstr ""
 
@@ -2406,6 +2361,7 @@ msgid "Edit the copy"
 msgstr ""
 
 #: includes/class-afaq-options.php:140
+#: includes/class_faaAjax.php:35
 msgid "Permission denied."
 msgstr ""
 
@@ -2425,61 +2381,66 @@ msgstr ""
 msgid "Your FAQs and settings will be kept when the plugin is deleted."
 msgstr ""
 
-#: includes/class_faaAdmin.php:21
+#: includes/class_faaAdmin.php:33
 msgid "FAQ sections for the Awesome FAQ block and shortcode."
 msgstr ""
 
-#: includes/class_faaAdmin.php:24
+#: includes/class_faaAdmin.php:36
 msgid "FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:25
+#: includes/class_faaAdmin.php:37
 msgid "Add New "
 msgstr ""
 
-#: includes/class_faaAdmin.php:26
+#: includes/class_faaAdmin.php:38
 msgid "Add New FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:27
+#: includes/class_faaAdmin.php:39
 msgid "Edit FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:28
+#: includes/class_faaAdmin.php:40
 msgid "New FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:29
+#: includes/class_faaAdmin.php:41
 msgid "View FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:30
+#: includes/class_faaAdmin.php:42
 msgid "Search FAQ"
 msgstr ""
 
-#: includes/class_faaAdmin.php:31
+#: includes/class_faaAdmin.php:43
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/class_faaAdmin.php:52
-#: includes/class_faaAdmin.php:55
+#: includes/class_faaAdmin.php:64
+#: includes/class_faaAdmin.php:67
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/class_faaAdmin.php:83
+#: includes/class_faaAdmin.php:95
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class_faaAdmin.php:107
+#: includes/class_faaAdmin.php:154
 msgid "ShortCode"
 msgstr ""
 
-#: includes/class_faaAdmin.php:108
+#: includes/class_faaAdmin.php:155
 msgid "Date"
 msgstr ""
 
+#: includes/class_faaAjax.php:31
+#: includes/Templates/Templates.php:156
+msgid "Invalid request."
+msgstr ""
+
 #. translators: %s: FAQ post ID used in the shortcode.
-#: includes/class_faaPlugin.php:241
+#: includes/class_faaPlugin.php:257
 #, php-format
 msgid "Error: Awesome FAQ with ID %s not found."
 msgstr ""
@@ -2488,7 +2449,7 @@ msgstr ""
 #: includes/Templates/CoreSet.php:52
 #: includes/Templates/CoreSet.php:57
 #: includes/Templates/CoreSet.php:62
-#: includes/Templates/LayoutSet.php:366
+#: includes/Templates/LayoutSet.php:365
 msgid "Getting started"
 msgstr ""
 
@@ -2940,1142 +2901,1142 @@ msgstr ""
 msgid "Event Ticket Booking FAQ"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:176
-#: includes/Templates/DesignSet.php:181
-#: includes/Templates/DesignSet.php:186
+#: includes/Templates/DesignSet.php:175
+#: includes/Templates/DesignSet.php:180
+#: includes/Templates/DesignSet.php:185
 #: includes/Templates/SectorSet.php:43
 #: includes/Templates/SectorSet.php:48
 msgid "Booking"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:177
+#: includes/Templates/DesignSet.php:176
 msgid "How do I book a home service?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:178
+#: includes/Templates/DesignSet.php:177
 msgid "Pick the service you need, choose a time that suits you, add your address and confirm. The booking is accepted straight away and matched to a verified professional working in your area — there is no callback to wait for."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:182
+#: includes/Templates/DesignSet.php:181
 msgid "What happens after booking confirmation?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:183
+#: includes/Templates/DesignSet.php:182
 msgid "You get a confirmation with the name and photograph of the professional assigned to you, and a message on the morning of the visit with a narrower arrival window. Both also appear under Bookings in your account."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:187
+#: includes/Templates/DesignSet.php:186
 msgid "Can I reschedule my booking easily?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:188
+#: includes/Templates/DesignSet.php:187
 msgid "Up to four hours before the slot, yes, and as many times as you need. Open the booking, choose a new slot, and the professional is notified for you. Inside four hours it counts as a late change and a small fee applies."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:191
-#: includes/Templates/DesignSet.php:201
+#: includes/Templates/DesignSet.php:190
+#: includes/Templates/DesignSet.php:200
 msgid "Service"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:192
+#: includes/Templates/DesignSet.php:191
 msgid "How are service professionals assigned?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:193
+#: includes/Templates/DesignSet.php:192
 msgid "By trade, by distance and by rating, in that order. Everybody on the platform is background checked and carries their own insurance, and anyone whose rating falls below four stars stops receiving new work until it recovers."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:196
+#: includes/Templates/DesignSet.php:195
 msgid "Payment"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:197
+#: includes/Templates/DesignSet.php:196
 msgid "What payment methods are available?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:198
+#: includes/Templates/DesignSet.php:197
 msgid "Card, bank transfer and the usual digital wallets. Nothing is taken until the job is marked complete, so a visit that does not happen is never a visit you have paid for."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:202
+#: includes/Templates/DesignSet.php:201
 msgid "How is service quality ensured?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:203
+#: includes/Templates/DesignSet.php:202
 msgid "Every job is rated, and every rating is read. Work that falls short is put right at our expense within seven days — you do not pay twice to have something finished properly."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:269
+#: includes/Templates/DesignSet.php:267
 msgid "Home Service Booking"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:274
+#: includes/Templates/DesignSet.php:272
 msgid "Easy Home Service Booking Guide"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:300
+#: includes/Templates/DesignSet.php:298
 msgid "Consulting"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:301
+#: includes/Templates/DesignSet.php:299
 msgid "How can business consulting improve company growth?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:302
+#: includes/Templates/DesignSet.php:300
 msgid "Consulting helps an organisation see where the opportunities actually are, work through the operational problems holding it back, and put a plan behind the answer. The value is rarely the advice on its own — it is having someone whose whole job that week is the decision you have been putting off."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:305
-#: includes/Templates/DesignSet.php:320
-#: includes/Templates/LayoutSet.php:557
+#: includes/Templates/DesignSet.php:303
+#: includes/Templates/DesignSet.php:318
+#: includes/Templates/LayoutSet.php:556
 msgid "Support"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:306
+#: includes/Templates/DesignSet.php:304
 msgid "Why is professional IT support important?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:307
+#: includes/Templates/DesignSet.php:305
 msgid "Because the cost of an outage is almost never the outage. Monitored systems, tested backups and somebody who answers out of hours turn a day lost into an hour lost, and that difference compounds across a year."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:310
+#: includes/Templates/DesignSet.php:308
 msgid "Marketing"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:311
+#: includes/Templates/DesignSet.php:309
 msgid "What benefits does digital marketing provide?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:312
+#: includes/Templates/DesignSet.php:310
 msgid "Reach you can measure and spend you can stop. Every channel reports what it returned, which means the budget moves towards what is working rather than towards what was agreed in January."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:315
+#: includes/Templates/DesignSet.php:313
 msgid "Delivery"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:316
+#: includes/Templates/DesignSet.php:314
 msgid "How does project management ensure success?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:317
+#: includes/Templates/DesignSet.php:315
 msgid "By making scope, owner and date visible to everyone at once. Most projects do not fail on capability — they fail because two people held different versions of the same deadline for six weeks."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:321
+#: includes/Templates/DesignSet.php:319
 msgid "Why invest in customer support services?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:322
+#: includes/Templates/DesignSet.php:320
 msgid "Support is where a customer finds out whether the promise was real. It is also the cheapest research a company can buy: the same three questions arriving every week are a product decision waiting to be made."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:372
-#: includes/Templates/LayoutSet.php:311
+#: includes/Templates/DesignSet.php:370
+#: includes/Templates/LayoutSet.php:310
 msgid "FAQs"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:374
+#: includes/Templates/DesignSet.php:372
 msgid "Frequently Asked Questions About Business Services"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:387
+#: includes/Templates/DesignSet.php:384
 msgid "Business Services"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:427
-#: includes/Templates/DesignSet.php:433
+#: includes/Templates/DesignSet.php:424
+#: includes/Templates/DesignSet.php:430
 msgid "Styles"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:428
+#: includes/Templates/DesignSet.php:425
 msgid "What makes bold abstract art so visually powerful?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:429
+#: includes/Templates/DesignSet.php:426
 msgid "Abstract work gives up the job of depicting something, and gets colour, form and texture back in exchange. Nothing in the frame tells you what to think about it, so the reading is yours — which is why two people can stand in front of the same canvas and describe two different paintings."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:434
+#: includes/Templates/DesignSet.php:431
 msgid "How does minimalist line art say so much with so little?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:435
+#: includes/Templates/DesignSet.php:432
 msgid "By trusting the eye to finish the sentence. A single continuous line describing a shoulder reads as a whole figure because we supply the rest without noticing, and the restraint is what makes the gesture land."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:439
-#: includes/Templates/DesignSet.php:445
+#: includes/Templates/DesignSet.php:436
+#: includes/Templates/DesignSet.php:442
 msgid "Medium"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:440
+#: includes/Templates/DesignSet.php:437
 msgid "Can digital tools replace canvas and paintbrush?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:441
+#: includes/Templates/DesignSet.php:438
 msgid "They replace some of the constraints, not the practice. Undo, layers and infinite colour change what is easy, but they do not change what is worth making — and plenty of painters work in both without feeling they have swapped one for the other."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:446
+#: includes/Templates/DesignSet.php:443
 msgid "Why is mixed media considered the most expressive form?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:447
+#: includes/Templates/DesignSet.php:444
 msgid "Because the materials argue with each other. Paper against paint against thread gives a surface with real depth and real accident in it, and the places where two materials refuse to sit together are usually the places the eye goes first."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:504
+#: includes/Templates/DesignSet.php:501
 msgid "Gallery Questions"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:509
+#: includes/Templates/DesignSet.php:506
 msgid "About the Work"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:510
+#: includes/Templates/DesignSet.php:507
 msgid "What people ask most often about the pieces on show."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:541
-#: includes/Templates/DesignSet.php:546
+#: includes/Templates/DesignSet.php:537
+#: includes/Templates/DesignSet.php:542
+#: includes/Templates/DesignSet.php:645
 #: includes/Templates/DesignSet.php:650
-#: includes/Templates/DesignSet.php:655
-#: includes/Templates/LayoutSet.php:156
+#: includes/Templates/LayoutSet.php:155
 msgid "Products"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:542
-#: includes/Templates/DesignSet.php:651
+#: includes/Templates/DesignSet.php:538
+#: includes/Templates/DesignSet.php:646
 msgid "What materials do you use?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:543
+#: includes/Templates/DesignSet.php:539
 msgid "Solid North American oak, top-grain leather and recycled fabric, and nothing that needs an asterisk. Every piece is built the way furniture was built before veneer became the default, which is the reason we are comfortable quoting decades rather than years."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:547
-#: includes/Templates/DesignSet.php:656
+#: includes/Templates/DesignSet.php:543
+#: includes/Templates/DesignSet.php:651
 msgid "Is assembly required for items?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:548
+#: includes/Templates/DesignSet.php:544
 msgid "Most pieces arrive assembled. The few that do not — beds, and the larger dining tables — take two people about twenty minutes with the tool included in the box, and there is nothing to buy separately."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:551
-#: includes/Templates/DesignSet.php:556
-#: includes/Templates/DesignSet.php:561
+#: includes/Templates/DesignSet.php:547
+#: includes/Templates/DesignSet.php:552
+#: includes/Templates/DesignSet.php:557
+#: includes/Templates/DesignSet.php:655
 #: includes/Templates/DesignSet.php:660
 #: includes/Templates/DesignSet.php:665
-#: includes/Templates/DesignSet.php:670
 msgid "Orders"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:552
-#: includes/Templates/DesignSet.php:661
+#: includes/Templates/DesignSet.php:548
+#: includes/Templates/DesignSet.php:656
 msgid "Do you offer custom sizes?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:553
+#: includes/Templates/DesignSet.php:549
 msgid "On tables, shelving and beds, yes. Send the measurements you need and you will have a quote and a lead time within two working days. Custom pieces carry the same guarantee as everything else."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:557
-#: includes/Templates/DesignSet.php:666
+#: includes/Templates/DesignSet.php:553
+#: includes/Templates/DesignSet.php:661
 msgid "What is your shipping cost?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:558
+#: includes/Templates/DesignSet.php:554
 msgid "Free above the order threshold, a flat rate below it, and no surcharge for a piece being heavy or awkward. Delivery is to the room of your choice, not to the kerb."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:562
-#: includes/Templates/DesignSet.php:671
+#: includes/Templates/DesignSet.php:558
+#: includes/Templates/DesignSet.php:666
 msgid "Can I order fabric samples?"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:563
+#: includes/Templates/DesignSet.php:559
 msgid "Up to five swatches, posted free. Colour on a screen is a promise nobody can keep, so we would much rather you held the fabric next to your floor before deciding."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:614
+#: includes/Templates/DesignSet.php:610
 msgid "Materials & Care"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:619
+#: includes/Templates/DesignSet.php:615
 msgid "Before You Order"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:652
+#: includes/Templates/DesignSet.php:647
 msgid "Solid oak, top-grain leather and recycled fabric throughout. The specification for every piece is published on its own page, down to the finish and the hardware, because a material list nobody can check is just a adjective."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:657
+#: includes/Templates/DesignSet.php:652
 msgid "Rarely. Most pieces arrive built; the few that do not come with the tool and a single sheet of instructions, and take two people about twenty minutes."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:662
+#: includes/Templates/DesignSet.php:657
 msgid "On tables, shelving and beds. Send your measurements and a quote comes back within two working days, with the same guarantee as a stock piece."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:667
+#: includes/Templates/DesignSet.php:662
 msgid "Free above the order threshold and a flat rate below it, delivered to the room you want it in rather than left at the door."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:672
+#: includes/Templates/DesignSet.php:667
 msgid "Five swatches, posted free, no order required. Screens lie about colour and we would rather you found that out before the sofa arrives."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:723
+#: includes/Templates/DesignSet.php:718
 msgid "If your question is not listed here, reach out and we will help."
 msgstr ""
 
-#: includes/Templates/DesignSet.php:724
-#: includes/Templates/LayoutSet.php:209
-#: includes/Templates/LayoutSet.php:306
+#: includes/Templates/DesignSet.php:719
+#: includes/Templates/LayoutSet.php:208
+#: includes/Templates/LayoutSet.php:305
 msgid "Contact Us"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:729
+#: includes/Templates/DesignSet.php:724
 msgid "Your Questions, Answered"
 msgstr ""
 
-#: includes/Templates/DesignSet.php:743
+#: includes/Templates/DesignSet.php:737
 msgid "Questions Answered"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:157
+#: includes/Templates/LayoutSet.php:156
 msgid "Are your products natural or chemical-based?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:157
+#: includes/Templates/LayoutSet.php:156
 msgid "Our skincare products are made mainly from natural ingredients. They are gentle on the skin and dermatologically tested."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:158
+#: includes/Templates/LayoutSet.php:157
 msgid "How long will it take to see results?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:158
+#: includes/Templates/LayoutSet.php:157
 msgid "Most people see a brighter, calmer complexion within two to four weeks of daily use."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:159
+#: includes/Templates/LayoutSet.php:158
 msgid "Which product is best for my skin type?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:159
+#: includes/Templates/LayoutSet.php:158
 msgid "Take our two-minute skin quiz and we will suggest a routine for dry, oily, combination or sensitive skin."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:160
+#: includes/Templates/LayoutSet.php:159
 msgid "Which age group are your products suitable for?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:160
+#: includes/Templates/LayoutSet.php:159
 msgid "Everyone from 16 upwards. Our gentle range is also safe for teenage and mature skin."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:161
+#: includes/Templates/LayoutSet.php:160
 msgid "Do you test on animals?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:161
+#: includes/Templates/LayoutSet.php:160
 msgid "Never. Every product is certified cruelty free and most of the range is vegan."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:166
+#: includes/Templates/LayoutSet.php:165
 msgid "Do you have more questions?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:167
+#: includes/Templates/LayoutSet.php:166
 msgid "Our skin experts reply within a day, with advice for your own routine."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:168
+#: includes/Templates/LayoutSet.php:167
 msgid "Direct Mail"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:176
+#: includes/Templates/LayoutSet.php:175
 msgid "Skincare FAQ with Contact Card"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:182
+#: includes/Templates/LayoutSet.php:181
 msgid "Frequently Ask any Questions"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:183
+#: includes/Templates/LayoutSet.php:182
 msgid "Rejuvenate with soothing therapies crafted to bring harmony, peace and natural balance."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:197
+#: includes/Templates/LayoutSet.php:196
 msgid "Plans"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:198
+#: includes/Templates/LayoutSet.php:197
 msgid "Is there a free plan available?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:198
+#: includes/Templates/LayoutSet.php:197
 msgid "Yes. The free plan covers one project and three teammates, forever."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:199
+#: includes/Templates/LayoutSet.php:198
 msgid "Can I invite my team members?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:199
+#: includes/Templates/LayoutSet.php:198
 msgid "Absolutely. Invite teammates, assign roles and collaborate in real time from a shared workspace."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:200
+#: includes/Templates/LayoutSet.php:199
 msgid "Does it integrate with other tools?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:200
+#: includes/Templates/LayoutSet.php:199
 msgid "Slack, Google Drive, Notion, GitHub and more than forty others connect in a couple of clicks."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:201
+#: includes/Templates/LayoutSet.php:200
 msgid "Can I upgrade or downgrade my plan anytime?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:201
+#: includes/Templates/LayoutSet.php:200
 msgid "Yes. Changes apply straight away and billing is prorated to the day."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:202
+#: includes/Templates/LayoutSet.php:201
 msgid "Is my project data secure?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:202
+#: includes/Templates/LayoutSet.php:201
 msgid "Data is encrypted in transit and at rest, backed up daily and hosted in the region you choose."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:205
+#: includes/Templates/LayoutSet.php:204
 msgid "• FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:206
-#: includes/Templates/LayoutSet.php:251
+#: includes/Templates/LayoutSet.php:205
+#: includes/Templates/LayoutSet.php:250
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:207
+#: includes/Templates/LayoutSet.php:206
 msgid "Still have a question?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:208
+#: includes/Templates/LayoutSet.php:207
 msgid "Do not worry, we are here for you. Book a free consultation with our team."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:214
+#: includes/Templates/LayoutSet.php:213
 msgid "SaaS FAQ with Heading Column"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:233
+#: includes/Templates/LayoutSet.php:232
 msgid "Cleaning"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:234
+#: includes/Templates/LayoutSet.php:233
 msgid "What types of cleaning services do you offer?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:234
+#: includes/Templates/LayoutSet.php:233
 msgid "Regular home cleaning, deep cleaning, move-in and move-out cleaning, and seasonal deep cleans."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:235
+#: includes/Templates/LayoutSet.php:234
 msgid "Are your cleaning products eco-friendly?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:235
+#: includes/Templates/LayoutSet.php:234
 msgid "Yes. We use plant-based products that are safe for children, pets and the planet."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:236
+#: includes/Templates/LayoutSet.php:235
 msgid "How do I schedule a cleaning service?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:236
+#: includes/Templates/LayoutSet.php:235
 msgid "Book online in under a minute. Pick a date, a time and the rooms you want cleaned."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:237
+#: includes/Templates/LayoutSet.php:236
 msgid "Do I need to be home during the cleaning?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:237
+#: includes/Templates/LayoutSet.php:236
 msgid "No. Many clients leave a key or a door code. Every cleaner is vetted and insured."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:238
+#: includes/Templates/LayoutSet.php:237
 msgid "What if I am not satisfied with the cleaning?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:238
+#: includes/Templates/LayoutSet.php:237
 msgid "Tell us within 24 hours and we will come back and re-clean the area for free."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:244
+#: includes/Templates/LayoutSet.php:243
 msgid "Cleaning Service FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:250
+#: includes/Templates/LayoutSet.php:249
 msgid "Spotless • Home solution"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:262
+#: includes/Templates/LayoutSet.php:261
 msgid "App"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:263
+#: includes/Templates/LayoutSet.php:262
 msgid "How does this work?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:263
+#: includes/Templates/LayoutSet.php:262
 msgid "Create an account, connect your bank and the app sorts your spending into simple categories automatically."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:264
+#: includes/Templates/LayoutSet.php:263
 msgid "Are there any additional fees?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:264
+#: includes/Templates/LayoutSet.php:263
 msgid "No hidden fees. The basic plan is free, and Plus is one flat monthly price."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:265
+#: includes/Templates/LayoutSet.php:264
 msgid "How can I get the app?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:265
+#: includes/Templates/LayoutSet.php:264
 msgid "Download it from the App Store or Google Play, or use it in any browser."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:266
+#: includes/Templates/LayoutSet.php:265
 msgid "What features do you offer?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:266
+#: includes/Templates/LayoutSet.php:265
 msgid "Budgets, bill reminders, savings goals and shared accounts for couples and families."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:269
+#: includes/Templates/LayoutSet.php:268
 msgid "Any questions? We got you."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:270
+#: includes/Templates/LayoutSet.php:269
 msgid "Everything you need to know about the app, billing and your data, in plain words."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:271
+#: includes/Templates/LayoutSet.php:270
 msgid "More FAQs →"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:276
+#: includes/Templates/LayoutSet.php:275
 msgid "Any Questions? We Got You"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:295
+#: includes/Templates/LayoutSet.php:294
 msgid "Insurance"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:296
+#: includes/Templates/LayoutSet.php:295
 msgid "What types of coverage do you offer?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:296
+#: includes/Templates/LayoutSet.php:295
 msgid "Liability, full coverage and comprehensive plans. Each one can be tailored to what you need."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:297
+#: includes/Templates/LayoutSet.php:296
 msgid "How do I file a claim?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:297
+#: includes/Templates/LayoutSet.php:296
 msgid "Report it in the app or call us 24/7. Most claims are settled within ten days."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:298
+#: includes/Templates/LayoutSet.php:297
 msgid "Can I change my policy?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:298
+#: includes/Templates/LayoutSet.php:297
 msgid "Yes, at any time. Changes take effect from the next day with no admin fee."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:299
+#: includes/Templates/LayoutSet.php:298
 msgid "What is a deductible?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:299
+#: includes/Templates/LayoutSet.php:298
 msgid "The amount you pay towards a claim before your insurance covers the rest."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:300
+#: includes/Templates/LayoutSet.php:299
 msgid "How can I save on my premium?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:300
+#: includes/Templates/LayoutSet.php:299
 msgid "Bundle home and car, pay yearly, or add a safe-driver discount."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:304
+#: includes/Templates/LayoutSet.php:303
 msgid "Still have questions?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:305
+#: includes/Templates/LayoutSet.php:304
 msgid "We are here to help you."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:313
+#: includes/Templates/LayoutSet.php:312
 msgid "Find answers to your questions about our insurance coverage options."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:319
+#: includes/Templates/LayoutSet.php:318
 msgid "Insurance FAQ, Editorial"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:338
+#: includes/Templates/LayoutSet.php:337
 msgid "Platform"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:339
+#: includes/Templates/LayoutSet.php:338
 msgid "Stay connected to your financial data"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:339
+#: includes/Templates/LayoutSet.php:338
 msgid "Bank-grade encryption and industry-standard security keep your data safe and always in sync."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:340
+#: includes/Templates/LayoutSet.php:339
 msgid "What makes your platform different from others?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:340
+#: includes/Templates/LayoutSet.php:339
 msgid "Real-time insights, a clean interface and reports you can tailor to the way your team works."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:341
+#: includes/Templates/LayoutSet.php:340
 msgid "Can I integrate the platform with my existing tools?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:341
+#: includes/Templates/LayoutSet.php:340
 msgid "Yes. Connect your accounting software, payroll and banks in a few clicks."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:342
+#: includes/Templates/LayoutSet.php:341
 msgid "Is there a limit to the number of users or accounts?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:342
+#: includes/Templates/LayoutSet.php:341
 msgid "No. Every plan includes unlimited users and connected accounts."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:348
+#: includes/Templates/LayoutSet.php:347
 msgid "Fintech FAQ with Contact Pill"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:355
+#: includes/Templates/LayoutSet.php:354
 msgid "Contact us"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:367
+#: includes/Templates/LayoutSet.php:366
 msgid "How can I access the team dashboard?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:367
+#: includes/Templates/LayoutSet.php:366
 msgid "Sign in and choose Team from the left menu. Admins see every workspace; members see their own."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:368
+#: includes/Templates/LayoutSet.php:367
 msgid "Where can I find help using the dashboard?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:368
+#: includes/Templates/LayoutSet.php:367
 msgid "Open the Help menu for short guides, or start the two-minute product tour."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:369
+#: includes/Templates/LayoutSet.php:368
 msgid "How do I add team members to the dashboard?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:369
+#: includes/Templates/LayoutSet.php:368
 msgid "Go to Settings, then Team, and invite people by email or with a shareable link."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:370
+#: includes/Templates/LayoutSet.php:369
 msgid "How can I upgrade to a higher plan?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:370
-msgid "Open Billing and pick a plan. New features unlock straight away."
+#: includes/Templates/LayoutSet.php:369
+msgid "Open Billing and pick a plan. New features are available straight away."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:371
+#: includes/Templates/LayoutSet.php:370
 msgid "How can I contact the support team?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:371
+#: includes/Templates/LayoutSet.php:370
 msgid "Chat with us from any page, or email support. We reply within a few hours."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:377
+#: includes/Templates/LayoutSet.php:376
 msgid "CRM Getting Started FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:384
+#: includes/Templates/LayoutSet.php:383
 msgid "Getting Started: Your Essential Questions Answered"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:385
+#: includes/Templates/LayoutSet.php:384
 msgid "Quick answers to help you get started with the CRM effortlessly."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:398
+#: includes/Templates/LayoutSet.php:397
 msgid "Studio"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:399
+#: includes/Templates/LayoutSet.php:398
 msgid "What does a project cost?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:399
+#: includes/Templates/LayoutSet.php:398
 msgid "Most brand and website projects start from a fixed fee agreed after a short discovery call."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:400
+#: includes/Templates/LayoutSet.php:399
 msgid "How long does a project take?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:400
+#: includes/Templates/LayoutSet.php:399
 msgid "Six to ten weeks from kickoff to launch, depending on scope."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:401
+#: includes/Templates/LayoutSet.php:400
 msgid "Do you work with startups?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:401
+#: includes/Templates/LayoutSet.php:400
 msgid "Yes. About half of our clients are early-stage teams preparing to launch or raise."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:402
+#: includes/Templates/LayoutSet.php:401
 msgid "What happens after launch?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:402
+#: includes/Templates/LayoutSet.php:401
 msgid "Thirty days of support are included, with monthly care plans after that."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:408
+#: includes/Templates/LayoutSet.php:407
 msgid "Minimal Studio FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:414
+#: includes/Templates/LayoutSet.php:413
 msgid "Questions, answered."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:425
+#: includes/Templates/LayoutSet.php:424
 msgid "Process"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:426
+#: includes/Templates/LayoutSet.php:425
 msgid "Discovery call"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:426
+#: includes/Templates/LayoutSet.php:425
 msgid "A 30-minute call to understand your goals, audience and timeline. No cost, no commitment."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:427
+#: includes/Templates/LayoutSet.php:426
 msgid "Proposal and plan"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:427
+#: includes/Templates/LayoutSet.php:426
 msgid "Within three days you get a clear scope, a fixed price and a week-by-week plan."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:428
+#: includes/Templates/LayoutSet.php:427
 msgid "Design and build"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:428
+#: includes/Templates/LayoutSet.php:427
 msgid "Weekly check-ins and a live preview link, so you see progress as it happens."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:429
+#: includes/Templates/LayoutSet.php:428
 msgid "Launch and handover"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:429
+#: includes/Templates/LayoutSet.php:428
 msgid "We launch together, train your team and hand over everything you need to grow."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:435
+#: includes/Templates/LayoutSet.php:434
 msgid "Our Process — Numbered Steps"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:441
+#: includes/Templates/LayoutSet.php:440
 msgid "How it works"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:442
+#: includes/Templates/LayoutSet.php:441
 msgid "Four steps from idea to launch"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:453
+#: includes/Templates/LayoutSet.php:452
 msgid "Shop"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:454
+#: includes/Templates/LayoutSet.php:453
 msgid "Which colours are in stock?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:454
+#: includes/Templates/LayoutSet.php:453
 msgid "All twelve seasonal colours are in stock now. Sold-out shades come back every Friday."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:455
+#: includes/Templates/LayoutSet.php:454
 msgid "Can I order a swatch first?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:455
+#: includes/Templates/LayoutSet.php:454
 msgid "Yes. Pick up to five fabric swatches for free, delivered in two days."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:456
+#: includes/Templates/LayoutSet.php:455
 msgid "Is the dye safe for kids?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:456
+#: includes/Templates/LayoutSet.php:455
 msgid "Every colour is certified non-toxic and safe for children and sensitive skin."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:457
+#: includes/Templates/LayoutSet.php:456
 msgid "Do colours fade in the wash?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:457
+#: includes/Templates/LayoutSet.php:456
 msgid "Wash cold and inside out and the colour stays bright for years."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:463
+#: includes/Templates/LayoutSet.php:462
 msgid "Colour Swatch FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:469
+#: includes/Templates/LayoutSet.php:468
 msgid "Good questions, colourful answers"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:470
+#: includes/Templates/LayoutSet.php:469
 msgid "Everything about colours, swatches and care."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:481
+#: includes/Templates/LayoutSet.php:480
 msgid "Trips"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:482
+#: includes/Templates/LayoutSet.php:481
 msgid "When is the best time to go?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:482
+#: includes/Templates/LayoutSet.php:481
 msgid "Spring and early autumn bring warm days, fewer crowds and the best prices on flights and hotels."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:483
+#: includes/Templates/LayoutSet.php:482
 msgid "What is included in the tour?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:483
+#: includes/Templates/LayoutSet.php:482
 msgid "Hotels, breakfast, a local guide and all transfers. Flights can be added at checkout."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:484
+#: includes/Templates/LayoutSet.php:483
 msgid "How big are the groups?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:484
+#: includes/Templates/LayoutSet.php:483
 msgid "Never more than twelve travellers, so every day feels relaxed and personal."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:485
+#: includes/Templates/LayoutSet.php:484
 msgid "Can I change my dates?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:485
+#: includes/Templates/LayoutSet.php:484
 msgid "Free date changes up to 30 days before departure."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:491
+#: includes/Templates/LayoutSet.php:490
 msgid "Travel FAQ — Expanding Panels"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:497
+#: includes/Templates/LayoutSet.php:496
 msgid "Before you pack"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:498
+#: includes/Templates/LayoutSet.php:497
 msgid "Tap a panel to open it."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:509
+#: includes/Templates/LayoutSet.php:508
 msgid "API"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:510
+#: includes/Templates/LayoutSet.php:509
 msgid "How do I get an API key?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:510
+#: includes/Templates/LayoutSet.php:509
 msgid "Open the dashboard, go to Developers and create a key. Test and live keys are kept separate."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:511
+#: includes/Templates/LayoutSet.php:510
 msgid "What are the rate limits?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:511
+#: includes/Templates/LayoutSet.php:510
 msgid "One hundred requests per second on every paid plan, with bursts allowed."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:512
+#: includes/Templates/LayoutSet.php:511
 msgid "Do you have SDKs?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:512
+#: includes/Templates/LayoutSet.php:511
 msgid "Official SDKs for JavaScript, Python, PHP and Go, all open source."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:513
+#: includes/Templates/LayoutSet.php:512
 msgid "Is there a sandbox?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:513
+#: includes/Templates/LayoutSet.php:512
 msgid "Yes. Every account includes a free sandbox with sample data."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:519
+#: includes/Templates/LayoutSet.php:518
 msgid "Developer FAQ, Dark"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:525
+#: includes/Templates/LayoutSet.php:524
 msgid "Developers"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:526
+#: includes/Templates/LayoutSet.php:525
 msgid "Build with confidence"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:527
+#: includes/Templates/LayoutSet.php:526
 msgid "Answers for engineers integrating the API."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:540
+#: includes/Templates/LayoutSet.php:539
 msgid "Subscription"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:541
+#: includes/Templates/LayoutSet.php:540
 msgid "What services do you offer?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:541
+#: includes/Templates/LayoutSet.php:540
 msgid "Design, development and growth marketing, bundled into one monthly subscription with no long contracts."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:542
+#: includes/Templates/LayoutSet.php:541
 msgid "How can I contact customer support?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:542
+#: includes/Templates/LayoutSet.php:541
 msgid "Chat with us from your dashboard or email support. Real people reply within two hours on weekdays."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:543
+#: includes/Templates/LayoutSet.php:542
 msgid "How do I create an account?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:543
+#: includes/Templates/LayoutSet.php:542
 msgid "Click Get started, enter your email and pick a plan. Your workspace is ready in under a minute."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:544
+#: includes/Templates/LayoutSet.php:543
 msgid "How can I reset my password?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:544
+#: includes/Templates/LayoutSet.php:543
 msgid "Use Forgot password on the sign-in page and follow the link we email you."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:545
+#: includes/Templates/LayoutSet.php:544
 msgid "What payment methods do you accept?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:545
+#: includes/Templates/LayoutSet.php:544
 msgid "All major cards, PayPal and bank transfer for annual plans."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:551
+#: includes/Templates/LayoutSet.php:550
 msgid "Glass Cards on Gradient"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:558
+#: includes/Templates/LayoutSet.php:557
 msgid "Everything you want to know"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:559
+#: includes/Templates/LayoutSet.php:558
 msgid "Short answers to the questions we hear most."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:570
+#: includes/Templates/LayoutSet.php:569
 msgid "Course"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:571
+#: includes/Templates/LayoutSet.php:570
 msgid "Who is this course for?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:571
+#: includes/Templates/LayoutSet.php:570
 msgid "Creators who want to turn a hobby into a paid newsletter, from zero subscribers to the first thousand."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:572
+#: includes/Templates/LayoutSet.php:571
 msgid "How long do I get access?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:572
+#: includes/Templates/LayoutSet.php:571
 msgid "Forever. Every future update is included at no extra cost."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:573
+#: includes/Templates/LayoutSet.php:572
 msgid "Is there a community?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:573
+#: includes/Templates/LayoutSet.php:572
 msgid "Yes. A private community with weekly live Q&A calls and feedback on your work."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:574
+#: includes/Templates/LayoutSet.php:573
 msgid "What if it is not for me?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:574
+#: includes/Templates/LayoutSet.php:573
 msgid "Ask for a refund within 30 days. No questions, no forms."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:580
+#: includes/Templates/LayoutSet.php:579
 msgid "Neo-Brutalist FAQ"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:586
+#: includes/Templates/LayoutSet.php:585
 msgid "Got questions? Good."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:587
+#: includes/Templates/LayoutSet.php:586
 msgid "The honest answers about the course, before you join."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:598
+#: includes/Templates/LayoutSet.php:597
 msgid "AI"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:599
+#: includes/Templates/LayoutSet.php:598
 msgid "How does the AI writer work?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:599
+#: includes/Templates/LayoutSet.php:598
 msgid "Describe what you need in a sentence. The assistant drafts it in your brand voice and you edit from there."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:600
+#: includes/Templates/LayoutSet.php:599
 msgid "Is my data used to train models?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:600
+#: includes/Templates/LayoutSet.php:599
 msgid "Never. Your prompts and documents stay private and are deleted when you remove them."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:601
+#: includes/Templates/LayoutSet.php:600
 msgid "Which languages are supported?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:601
+#: includes/Templates/LayoutSet.php:600
 msgid "More than 30 languages, with automatic detection and translation."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:602
+#: includes/Templates/LayoutSet.php:601
 msgid "Can my team share prompts?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:602
+#: includes/Templates/LayoutSet.php:601
 msgid "Yes. Save prompts to a shared library so everyone gets the same quality."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:608
+#: includes/Templates/LayoutSet.php:607
 msgid "AI Product FAQ — Glow"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:614
+#: includes/Templates/LayoutSet.php:613
 msgid "✦ AI assistant"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:615
+#: includes/Templates/LayoutSet.php:614
 msgid "Questions about the AI?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:616
+#: includes/Templates/LayoutSet.php:615
 msgid "How it works, what it costs and how your data is kept safe."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:627
+#: includes/Templates/LayoutSet.php:626
 msgid "Store"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:628
+#: includes/Templates/LayoutSet.php:627
 msgid "How fast is shipping?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:628
+#: includes/Templates/LayoutSet.php:627
 msgid "Orders leave our warehouse within 24 hours and arrive in 2 to 4 working days."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:629
+#: includes/Templates/LayoutSet.php:628
 msgid "Can I return an item?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:629
+#: includes/Templates/LayoutSet.php:628
 msgid "Yes. Free returns within 30 days, straight from your order page."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:630
+#: includes/Templates/LayoutSet.php:629
 msgid "Do you ship worldwide?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:630
+#: includes/Templates/LayoutSet.php:629
 msgid "We ship to more than 60 countries with duties shown at checkout."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:631
+#: includes/Templates/LayoutSet.php:630
 msgid "Is my payment secure?"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:631
+#: includes/Templates/LayoutSet.php:630
 msgid "Every payment is encrypted and processed by a certified payment provider."
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:648
+#: includes/Templates/LayoutSet.php:647
 msgid "Answer Card Grid"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:654
+#: includes/Templates/LayoutSet.php:653
 msgid "Quick answers"
 msgstr ""
 
-#: includes/Templates/LayoutSet.php:655
+#: includes/Templates/LayoutSet.php:654
 msgid "Shopping with us"
 msgstr ""
 
@@ -4299,12 +4260,17 @@ msgstr ""
 msgid "What a project looks like from your side of it."
 msgstr ""
 
-#: includes/Templates/Templates.php:142
+#: includes/Templates/Templates.php:140
 msgid "The Template Library is not connected."
 msgstr ""
 
-#: includes/Templates/Templates.php:273
+#: includes/Templates/Templates.php:160
+#: includes/Templates/Templates.php:288
 msgid "Insufficient Permissions"
+msgstr ""
+
+#: includes/Templates/Templates.php:522
+msgid "The template could not be imported. Please try again."
 msgstr ""
 
 #: build/block.json
@@ -4314,12 +4280,7 @@ msgstr ""
 
 #: build/block.json
 msgctxt "block description"
-msgid "Create responsive, customizable FAQ sections with ready-made templates. Enhance trust with automatic FAQPage JSON-LD schema for SEO and Google rich results."
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "FAQ And Answers"
+msgid "Create responsive, customizable FAQ sections with ready-made templates, using a Gutenberg block or a shortcode."
 msgstr ""
 
 #: build/block.json
@@ -4329,37 +4290,12 @@ msgstr ""
 
 #: build/block.json
 msgctxt "block keyword"
-msgid "Simple FAQ Plugin"
+msgid "questions"
 msgstr ""
 
 #: build/block.json
 msgctxt "block keyword"
-msgid "Responsive Accordion Toggle"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "SEO Friendly FAQ Schema"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "Awesome FAQ"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "gutenberg block"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "simple faq"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "faq schema"
+msgid "answers"
 msgstr ""
 
 #: build/block.json
@@ -4370,44 +4306,4 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "toggle"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "block"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "WordPress FAQ Block"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "expand-collapse"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "JSON-LD Schema Support"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "custom-block"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "responsive-faq"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "easy-to-use"
-msgstr ""
-
-#: build/block.json
-msgctxt "block keyword"
-msgid "rich snippet"
 msgstr ""
