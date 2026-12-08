@@ -81,6 +81,23 @@
 	border-radius: 10px;
 	background: linear-gradient(135deg, rgba(11, 129, 238, 0.08) 0%, rgba(140, 116, 253, 0.12) 100%);
 
+	&__hide {
+		display: block;
+		margin: 10px auto 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #485781;
+		font-size: 12px;
+		text-decoration: underline;
+		cursor: pointer;
+
+		&:hover,
+		&:focus {
+			color: #0B81EE;
+		}
+	}
+
 	&__badge {
 		position: absolute;
 		top: 12px;

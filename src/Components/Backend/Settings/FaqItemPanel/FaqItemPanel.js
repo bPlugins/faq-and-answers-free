@@ -21,7 +21,7 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
                     : (
                         <TextControl
                             __nextHasNoMarginBottom={true}
-                            label='Category'
+                            label={__('Category', 'faq-and-answers')}
                             value={categories}
                             onChange={(v) =>
                                 setAttributes({
@@ -35,7 +35,7 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
                 ['default', 'themeOne','themeThirteen', 'themeNine', 'themeTwo', 'themeThree'].includes(theme)
                     ? null : (<>
                         <InlineMediaUpload
-                            label="Image"
+                            label={__('Image', 'faq-and-answers')}
                             className="m20"
                             value={sampleImage(image)}
 
@@ -50,7 +50,7 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
 
             <TextControl
                 __nextHasNoMarginBottom={true}
-                label='Question'
+                label={__('Question', 'faq-and-answers')}
                 value={question}
                 onChange={(v) => setAttributes({
                     faqData: updateData(faqData, v, index, 'question')
@@ -63,7 +63,7 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
 
             <TextareaControl
                 __nextHasNoMarginBottom={true}
-                label='Answer'
+                label={__('Answer', 'faq-and-answers')}
                 className='mb20'
                 value={answer}
                 onChange={(v) => setAttributes({

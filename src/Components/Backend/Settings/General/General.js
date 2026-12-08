@@ -36,10 +36,10 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           }}
         />
       </PanelBody>
-      <PanelBody title="FAQ Schema Settings" initialOpen={true}>
+      <PanelBody title={__('FAQ Schema Settings', 'faq-and-answers')} initialOpen={true}>
         <ToggleControl
           className='mt-10'
-          label="Enable FAQ Schema"
+          label={__('Enable FAQ Schema', 'faq-and-answers')}
           checked={enableFaqSchema}
           onChange={(value) => setAttributes({ enableFaqSchema: value })}
         />
@@ -75,10 +75,10 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           initialOpen={false}
         >
 
-          <Suspense fallback={<div>Loading Icon ...</div>}>
+          <Suspense fallback={<div>{__('Loading icons…', 'faq-and-answers')}</div>}>
             <IconLibrary
               className='mt20'
-              label='Open'
+              label={__('Open', 'faq-and-answers')}
               value={faqIcon?.open}
               onChange={(v) => setAttributes({
                 faqIcon: updateData(faqIcon, v, 'open')
@@ -86,7 +86,7 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
             />
             <IconLibrary
               className='mt20'
-              label='Close'
+              label={__('Close', 'faq-and-answers')}
               value={faqIcon?.close}
               onChange={(v) => setAttributes({
                 faqIcon: updateData(faqIcon, v, 'close')

@@ -180,9 +180,12 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
   }
 }
 
-/* Gutenberg block editor wrapper z-index override to ensure tooltips overlay the block toolbar */
-.block-editor-block-list__block.is-selected,
-.wp-block-faa-faq-and-answers.is-selected,
-.wp-block.is-selected {
+/*
+ * While the FAQ block is selected, its tooltips overlay the block toolbar.
+ * Only this block: build/index.css loads in every block editor, and a rule for
+ * .wp-block.is-selected would lift every selected block above the editor's own
+ * popovers.
+ */
+.wp-block-faa-faq-and-answers.is-selected {
   z-index: 100000 !important;
 }

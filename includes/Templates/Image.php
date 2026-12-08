@@ -216,6 +216,15 @@ class Image
 		}
 
 		$post_id = wp_insert_attachment($post, $upload['file']);
+
+		// Not saved to the Media Library: remove the downloaded file and keep
+		// the template's original image URL, as for any other failed download.
+		if (!$post_id || is_wp_error($post_id)) {
+			wp_delete_file($upload['file']);
+
+			return $attachment;
+		}
+
 		wp_update_attachment_metadata(
 			$post_id,
 			wp_generate_attachment_metadata($post_id, $upload['file'])

@@ -49,11 +49,36 @@ function afaq_uninstall_site() {
      * Awesome FAQ Pro is installed, because Pro uses the same names. The
      * shared fs_lite_accounts and fs_lite_unique_id options belong to every
      * plugin that uses the SDK and are never touched.
+     *
+     * Pro is looked for next to this plugin's own folder: dirname(__DIR__) is
+     * the plugins folder this plugin is installed in, with no hardcoded path.
      */
-    if (!is_dir(WP_PLUGIN_DIR . '/faq-and-answers-pro')) {
+    if (!is_dir(dirname(__DIR__) . '/faq-and-answers-pro')) {
         foreach (['faq-and-answers-redirect', 'faq-and-answers-opt_in', 'faq-and-answers-info-check', 'faq-and-answers-marketing-allowed'] as $afaq_option) {
             delete_option($afaq_option);
         }
+    }
+
+    /*
+     * Cached Template Library answers (transients named afaq_tpl_<md5>). They
+     * are only a cache of what templates.bplugins.com returned, so they are
+     * always removed, whatever the "Delete plugin data" setting.
+     */
+    $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall.
+        $wpdb->prepare(
+            "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+            $wpdb->esc_like('_transient_afaq_tpl_') . '%',
+            $wpdb->esc_like('_transient_timeout_afaq_tpl_') . '%'
+        )
+    );
+
+    /*
+     * The pre-2.5.7 online-templates switch. It is moved into afaq_options on
+     * the first page load after updating, so it is normally gone already.
+     * Kept while Awesome FAQ Pro is active, which may still carry it over.
+     */
+    if (!afaq_uninstall_pro_is_active()) {
+        delete_option('afaq_remote_templates');
     }
 
     /*
@@ -80,21 +105,19 @@ function afaq_uninstall_site() {
         wp_delete_post($afaq_faq_id, true);
     }
 
-    foreach (['afaq_options', 'afaq_disabled_blocks', 'afaqFavoritesTemplates', 'afaq_remote_templates'] as $afaq_option) {
+    foreach (['afaq_options', 'afaq_disabled_blocks', 'afaqFavoritesTemplates'] as $afaq_option) {
         delete_option($afaq_option);
     }
 
     // Every user's favourite templates on this site (a per-site user option).
     delete_metadata('user', 0, $wpdb->get_blog_prefix() . 'afaq_template_favorites', '', true);
 
-    // Cached Template Library answers (transients named afaq_tpl_<md5>).
-    $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall.
-        $wpdb->prepare(
-            "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-            $wpdb->esc_like('_transient_afaq_tpl_') . '%',
-            $wpdb->esc_like('_transient_timeout_afaq_tpl_') . '%'
-        )
-    );
+    /*
+     * The marker the Template Library puts on images it imported, so the same
+     * image isn't downloaded twice (includes/Templates/Image.php). Only the
+     * marker is removed: the images stay in the Media Library.
+     */
+    delete_post_meta_by_key('_afaq_templates_image_hash');
 }
 
 if (is_multisite()) {

@@ -8,7 +8,9 @@ import { searchIcon } from '../../../../bpl-tools/utils/icons';
 
 /**
  * The library's sidebar: search, the category list with counts, and the
- * template server line with Disconnect.
+ * template server line: Disconnect while online templates are connected, or
+ * the way to connect them (administrators) while only the bundled templates
+ * are listed.
  *
  * There is no plan filter: every template listed can be imported.
  */
@@ -24,7 +26,9 @@ const Sidebar = ({
 	setSearch,
 	sidebarOpen,
 	consent,
+	granted = true,
 	onConsent,
+	onShowConsent,
 	consentBusy
 }) => {
 	const handleSearch = useMemo(() => debounce((sq) => {
@@ -82,14 +86,26 @@ const Sidebar = ({
 				})}
 		</div>
 
-		{consent && <div className='sidebarService'>
+		{consent && granted && <div className='sidebarService'>
 			{sprintf(
 				/* translators: %s: The template server's host name. */
-				__('Templates load from %s.', 'faq-and-answers'),
+				__('Online templates load from %s.', 'faq-and-answers'),
 				consent.host || 'templates.bplugins.com'
 			)}
 
 			{consent.canGrant && <button disabled={consentBusy} onClick={() => onConsent(false)}>{__('Disconnect', 'faq-and-answers')}</button>}
+		</div>}
+
+		{consent && !granted && <div className='sidebarService'>
+			{sprintf(
+				/* translators: %s: The template server's host name. */
+				__('Showing the templates included with the plugin. More are available online from %s.', 'faq-and-answers'),
+				consent.host || 'templates.bplugins.com'
+			)}
+
+			{consent.canGrant ?
+				<button onClick={onShowConsent}>{__('Connect online templates', 'faq-and-answers')}</button> :
+				<span className='afaqConsentNote'>{__('An administrator can connect them.', 'faq-and-answers')}</span>}
 		</div>}
 	</aside>;
 };

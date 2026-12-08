@@ -9,8 +9,12 @@ import Sidebar from './Sidebar';
 import Templates from './Templates';
 
 /**
- * The library's modal: header with the type tabs, then either the Consent
- * screen (not connected yet) or the sidebar and the template gallery.
+ * The library's modal: header with the type tabs, then the sidebar and the
+ * template gallery.
+ *
+ * The gallery is always there: the templates that ship with the plugin need
+ * no connection. The Consent screen opens only when someone asks to connect
+ * the online templates (from the sidebar), and Back returns to the gallery.
  *
  * Same markup and classes as the shared modal, so it looks the same.
  */
@@ -37,6 +41,11 @@ const Modal = (props) => {
 
 	// Mobile: the sidebar collapses into an overlay behind a toggle bar.
 	const [sidebarOpen, setSidebarOpen] = useState(false);
+
+	// The Consent screen, opened from the sidebar's "Connect" button. Once
+	// connected, the library is drawn afresh with this closed again.
+	const [showConsent, setShowConsent] = useState(false);
+	const consentOpen = showConsent && !granted;
 	const closeSidebar = () => setSidebarOpen(false);
 
 	const contentRef = useRef();
@@ -66,6 +75,7 @@ const Modal = (props) => {
 	useEffect(() => {
 		if (!show) {
 			setSidebarOpen(false);
+			setShowConsent(false);
 			return undefined;
 		}
 
@@ -93,7 +103,9 @@ const Modal = (props) => {
 					{logo} {modalTitle}
 				</div>
 
-				{granted && tabs.length > 1 && <div className='modalHeaderTypes'>
+				{/* Hidden, not removed, behind the Consent screen: TabPanel selects its
+				    first tab again when it mounts, which would empty the list. */}
+				{tabs.length > 1 && <div className='modalHeaderTypes' style={consentOpen ? { display: 'none' } : undefined}>
 					<TabPanel
 						className='tabPanel autoTab'
 						activeClass='activeTab'
@@ -114,11 +126,19 @@ const Modal = (props) => {
 				</div>
 			</header>
 
-			{show && !granted && <div className='modalBody'>
-				<Consent {...props} />
+			{show && consentOpen && <div className='modalBody'>
+				<div className='afaqConsentWrap'>
+					<button type='button' className='afaqConsentBack' onClick={() => setShowConsent(false)}>
+						{__('← Back to templates', 'faq-and-answers')}
+					</button>
+
+					<Consent {...props} />
+				</div>
 			</div>}
 
-			{show && granted && <div className='modalBody'>
+			{/* Hidden, not removed, while the Consent screen is open, so Back
+			    returns to the same list without loading it again. */}
+			{show && <div className='modalBody' style={consentOpen ? { display: 'none' } : undefined}>
 				<button
 					className='sidebarToggle'
 					onClick={() => setSidebarOpen((prev) => !prev)}
@@ -128,7 +148,7 @@ const Modal = (props) => {
 					{__('Filters & Categories', 'faq-and-answers')}
 				</button>
 
-				<Sidebar {...props} {...{ sidebarOpen }} />
+				<Sidebar {...props} {...{ sidebarOpen }} onShowConsent={() => setShowConsent(true)} />
 
 				{sidebarOpen && <div className='sidebarBackdrop' onClick={closeSidebar} />}
 

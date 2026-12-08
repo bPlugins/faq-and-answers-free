@@ -67,7 +67,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         </PanelBody>)
       }
       {
-        ['default', 'themeOne','themeThirteen','themeThree','themeNine', 'themeFour'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Card Style' : 'Container Style', 'faq-and-answers')} initialOpen={false}>
+        ['default', 'themeOne','themeThirteen','themeThree','themeNine', 'themeFour'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={theme === 'themeTwo' ? __('Card Style', 'faq-and-answers') : __('Container Style', 'faq-and-answers')} initialOpen={false}>
           <Background
             label={__('Background', 'faq-and-answers')}
             value={container?.background}
@@ -76,14 +76,14 @@ const Style = ({ attributes, setAttributes, device }) => {
             })}
           />
           <BoxControl
-            label='Padding'
+            label={__('Padding', 'faq-and-answers')}
             values={container?.padding?.[device]}
             onChange={(v) => setAttributes({
               Styles: updateData(Styles, v, 'container', 'padding', device)
             })}
           />
           <BorderControl
-            label={theme === 'themeTwo' ? 'Border' : 'Border'}
+            label={__('Border', 'faq-and-answers')}
             value={container?.border}
             onChange={(v) => setAttributes({
               Styles: updateData(Styles, v, 'container', 'border')
@@ -93,7 +93,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       }
 
       {
-        displayHeader === true ? ['default','themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={__(theme === 'themeTwo' ? 'Number Style' : 'Header Style', 'faq-and-answers')} initialOpen={false}>
+        displayHeader === true ? ['default','themeThirteen', 'themeNine', 'themeOne', 'themeThree', 'themeFour', 'themeThree'].includes(theme) ? null : (<PanelBody className='bPlPanelBody' title={theme === 'themeTwo' ? __('Number Style', 'faq-and-answers') : __('Header Style', 'faq-and-answers')} initialOpen={false}>
           {
             ['themeTwo'].includes(theme) ? null : (
               <Background
@@ -110,14 +110,14 @@ const Style = ({ attributes, setAttributes, device }) => {
             displayHeadingTitle === true && <>
               <hr />
               <Typography
-                label={theme === 'themeTwo' ? 'Number Typo' : 'Title Typo'}
+                label={theme === 'themeTwo' ? __('Number Typography', 'faq-and-answers') : __('Title Typography', 'faq-and-answers')}
                 value={title?.typo || {}}
                 onChange={(v) => setAttributes({
                   Styles: updateData(Styles, v, 'heading', 'title', 'typo')
                 })}
               />
               <ColorControl
-                label={theme === 'themeTwo' ? 'Number Color' : 'Title Color'}
+                label={theme === 'themeTwo' ? __('Number Color', 'faq-and-answers') : __('Title Color', 'faq-and-answers')}
                 value={title?.colors?.color}
                 onChange={(v) => setAttributes({
                   Styles: updateData(Styles, v, 'heading', 'title', 'colors', 'color')
@@ -161,14 +161,14 @@ const Style = ({ attributes, setAttributes, device }) => {
                 displayHeadingDescription === true && <>
                   <hr />
                   <Typography
-                    label='subTitle Typography'
+                    label={__('Subtitle Typography', 'faq-and-answers')}
                     value={subTitle?.typo || {}}
                     onChange={(v) => setAttributes({
                       Styles: updateData(Styles, v, 'heading', 'subTitle', 'typo')
                     })}
                   />
                   <ColorControl
-                    label='subTitle Color'
+                    label={__('Subtitle Color', 'faq-and-answers')}
                     value={subTitle?.colors?.color}
                     onChange={(v) => setAttributes({
                       Styles: updateData(Styles, v, 'heading', 'subTitle', 'colors', 'color')
@@ -213,14 +213,14 @@ const Style = ({ attributes, setAttributes, device }) => {
             {
               (<>
                 <Typography
-                  label='button Typography'
+                  label={__('Button Typography', 'faq-and-answers')}
                   value={button?.typo || {}}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'heading', 'button', 'typo')
                   })}
                 />
                 <ColorControl
-                  label='button Color'
+                  label={__('Button Color', 'faq-and-answers')}
                   value={button?.colors?.color}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'heading', 'button', 'colors', 'color')
@@ -234,14 +234,14 @@ const Style = ({ attributes, setAttributes, device }) => {
                   })}
                 />
                 <BoxControl
-                  label='button Padding'
+                  label={__('Button Padding', 'faq-and-answers')}
                   values={button?.padding?.[device]}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'heading', 'button', 'padding', device)
                   })}
                 />
                 <BorderControl
-                  label='button Border'
+                  label={__('Button Border', 'faq-and-answers')}
                   value={button?.border}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'heading', 'button', 'border')
@@ -254,14 +254,14 @@ const Style = ({ attributes, setAttributes, device }) => {
 
               displayFaqTitle === true && (<>
                 <Typography
-                  label='Category Title Typography'
+                  label={__('Category Title Typography', 'faq-and-answers')}
                   value={categoryTitle?.typo || {}}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'content', 'categoryTitle', 'typo')
                   })}
                 />
                 <ColorControl
-                  label='Category Title Color'
+                  label={__('Category Title Color', 'faq-and-answers')}
                   value={categoryTitle?.colors?.color}
                   onChange={(v) => setAttributes({
                     Styles: updateData(Styles, v, 'content', 'categoryTitle', 'colors', 'color')
@@ -276,14 +276,14 @@ const Style = ({ attributes, setAttributes, device }) => {
 
       <PanelBody className='bPlPanelBody' title={__('Question Style', 'faq-and-answers')} initialOpen={false}>
         <Typography
-          label='Typography'
+          label={__('Typography', 'faq-and-answers')}
           value={question?.typo || {}}
           onChange={(v) => setAttributes({
             Styles: updateData(Styles, v, 'content', 'question', 'typo')
           })}
         />
         <ColorControl
-          label='Color'
+          label={__('Color', 'faq-and-answers')}
           value={question?.colors?.color}
           onChange={(v) => setAttributes({
             Styles: updateData(Styles, v, 'content', 'question', 'colors', 'color')
@@ -302,7 +302,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             </>
           )
         }
-        <PanelRow><Label>Padding</Label> <Device /> </PanelRow>
+        <PanelRow><Label>{__('Padding', 'faq-and-answers')}</Label> <Device /> </PanelRow>
         <BoxControl
           values={question?.padding?.[device]}
           onChange={(v) => setAttributes({
@@ -314,14 +314,14 @@ const Style = ({ attributes, setAttributes, device }) => {
 
       <PanelBody className='bPlPanelBody' title={__('Answer Style', 'faq-and-answers')} initialOpen={false}>
         <Typography
-          label='Typography'
+          label={__('Typography', 'faq-and-answers')}
           value={answer?.typo || {}}
           onChange={(v) => setAttributes({
             Styles: updateData(Styles, v, 'content', 'answer', 'typo')
           })}
         />
         <ColorControl
-          label='Color'
+          label={__('Color', 'faq-and-answers')}
           value={answer?.colors?.color}
           onChange={(v) => setAttributes({
             Styles: updateData(Styles, v, 'content', 'answer', 'colors', 'color')
@@ -340,7 +340,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             </>
           )
         }
-        <PanelRow><Label>Padding</Label> <Device /> </PanelRow>
+        <PanelRow><Label>{__('Padding', 'faq-and-answers')}</Label> <Device /> </PanelRow>
         <BoxControl
           values={answer?.padding?.[device]}
           onChange={(v) => setAttributes({
@@ -355,7 +355,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           <>
             <PanelBody className='bPlPanelBody' title={__('Icon Style', 'faq-and-answers')} initialOpen={false}>
 
-              <PanelRow><Label>Size</Label> <Device /> </PanelRow>
+              <PanelRow><Label>{__('Size', 'faq-and-answers')}</Label> <Device /> </PanelRow>
               <UnitControl
                 value={icon?.size?.[device]}
                 onChange={v => setAttributes({
@@ -364,7 +364,7 @@ const Style = ({ attributes, setAttributes, device }) => {
               />
 
               <ColorControl
-                label='Color'
+                label={__('Color', 'faq-and-answers')}
                 value={icon?.colors?.color}
                 onChange={(v) => setAttributes({
                   Styles: updateData(Styles, v, 'content', 'icon', 'colors', 'color')
@@ -379,7 +379,7 @@ const Style = ({ attributes, setAttributes, device }) => {
               />
               {
                 ['themeNine'].includes(theme) ? null : <>
-                  <PanelRow><Label>Padding</Label> <Device /> </PanelRow>
+                  <PanelRow><Label>{__('Padding', 'faq-and-answers')}</Label> <Device /> </PanelRow>
                   <BoxControl
                     values={icon?.padding?.[device]}
                     onChange={(v) => setAttributes({
@@ -390,7 +390,7 @@ const Style = ({ attributes, setAttributes, device }) => {
                 </>
               }
               <BorderControl
-                label='Border'
+                label={__('Border', 'faq-and-answers')}
                 value={icon?.border}
                 onChange={(v) => setAttributes({
                   Styles: updateData(Styles, v, 'content', 'icon', 'border')

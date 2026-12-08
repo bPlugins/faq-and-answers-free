@@ -21,7 +21,7 @@
 		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/faq-and-answers-js.pot",
 		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js faq-and-answers && node build-tools/translator-comments.js faq-and-answers && wp i18n make-pot . languages/faq-and-answers.pot --exclude=\"src\" --merge=languages/faq-and-answers-js.pot && rm -f languages/faq-and-answers-js.pot",
 		"i18n": "npm run i18n-pot",
-		"plugin-zip": "wp-scripts plugin-zip",
+		"plugin-zip": "node build-tools/make-zip.js",
 		"bundle": "npm run clean:cache && npm run lint && npm run build && npm run i18n && npm run plugin-zip",
 		"check:lines": "node build-tools/check-line-limits.js"
 	},

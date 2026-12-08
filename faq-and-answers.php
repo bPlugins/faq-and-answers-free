@@ -84,6 +84,13 @@ if (!afaq_pro_is_active()) {
      * set_basename() does nothing. This plugin deactivates no plugin, itself
      * included: from the next page load afaq_pro_is_active() is true and this
      * plugin stays idle, and it takes over again if Pro is deactivated.
+     *
+     * Why faa_fs() does not use the plugin's afaq_ prefix: the name is not
+     * ours to choose. Copies of Awesome FAQ Pro already installed on users'
+     * sites look for exactly this function name. Renamed, those copies would
+     * load a second copy of the same classes next to this plugin and stop the
+     * site with a fatal error. It is guarded with function_exists(), so it
+     * never collides with another definition.
      */
     if (!class_exists('AFAQ_Pro_Handoff')) {
         class AFAQ_Pro_Handoff

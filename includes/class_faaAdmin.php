@@ -28,6 +28,10 @@ if (!class_exists('AFAQ_Admin')) {
         }
 
         public function afaq_create_post_type(){
+            // "faq_cpt" predates the plugin's afaq_ prefix. It is the post type
+            // every FAQ already saved is stored under, and [afaq id=…] /
+            // [faq id=…] shortcodes on users' pages point at those posts, so
+            // renaming it would orphan every existing FAQ. Kept as it is.
             register_post_type('faq_cpt', [
                 'label' => __('Awesome FAQ', 'faq-and-answers'),
                 'description' => __('FAQ sections for the Awesome FAQ block and shortcode.', 'faq-and-answers'),

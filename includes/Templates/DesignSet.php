@@ -7,10 +7,8 @@
  * spacing to go with it — so dropping one in gives a section that is already
  * designed rather than one that needs designing.
  *
- * Every template here is free, and stays free because of what it is made of:
- * BuiltIn::access() reads the content back, and the only theme values used are
- * the seven that ship without a licence. Which is also why the colours are set
- * the way they are — see the note on the Styles object below.
+ * Uses only the seven themes in this plugin. That is also why the colours are
+ * set the way they are — see the note on the Styles object below.
  *
  * Two things are worth knowing before changing any of these.
  *

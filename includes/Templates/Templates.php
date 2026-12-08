@@ -41,6 +41,19 @@ class Templates {
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
 	/**
+	 * How long a search result from the template server is kept. Shorter than
+	 * CACHE_TTL: every different search is its own cache entry, so these go
+	 * away quickly instead of piling up.
+	 */
+	const SEARCH_CACHE_TTL = 10 * MINUTE_IN_SECONDS;
+
+	/** Most templates one request can ask for. */
+	const MAX_PER_PAGE = 100;
+
+	/** Longest search term passed on to the template server. */
+	const MAX_SEARCH_LENGTH = 100;
+
+	/**
 	 * Whether an administrator has connected the Template Library.
 	 *
 	 * Stored as `template_consent` in the plugin's options array (see
@@ -128,24 +141,16 @@ class Templates {
 	}
 
 	/**
-	 * Refuse while the library is not connected.
-	 *
-	 * Called first by every endpoint that lists templates, so nothing is read
-	 * or requested before an administrator has clicked Connect.
-	 *
-	 * @return void
-	 */
-	private function require_consent() {
-		if (!self::has_consent()) {
-			wp_send_json_error(__('The Template Library is not connected.', 'faq-and-answers'));
-		}
-	}
-
-	/**
-	 * Nonce and capability, checked the same way by every endpoint.
+	 * Nonce and capability, checked the same way by every endpoint, before
+	 * anything else is read or answered.
 	 *
 	 * Ends the request itself when either fails, so a caller that returns from
 	 * this has already passed both.
+	 *
+	 * The connection (has_consent()) is not checked here: the templates that
+	 * ship with the plugin are local and always available. Only the parts that
+	 * reach another server wait for it: remote() and the image download in
+	 * template_import().
 	 *
 	 * @return void
 	 */
@@ -219,7 +224,7 @@ class Templates {
 
 		$body = json_decode(wp_remote_retrieve_body($response));
 
-		set_transient($key, $body, self::CACHE_TTL);
+		set_transient($key, $body, empty($query['keywords']) ? self::CACHE_TTL : self::SEARCH_CACHE_TTL);
 
 		return $this->without_pro($body);
 	}
@@ -301,7 +306,6 @@ class Templates {
 	 * @return void
 	 */
 	public function templates_main() {
-		$this->require_consent();
 		$this->guard();
 
 		$type        = $this->requested_type();
@@ -379,14 +383,16 @@ class Templates {
 	 * @return void
 	 */
 	public function templates() {
-		$this->require_consent();
 		$this->guard();
 
 		$type     = $this->requested_type();
 		$category = sanitize_text_field(wp_unslash($_POST['category'] ?? 'all')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 		$page     = max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		$per_page = max(1, absint(wp_unslash($_POST['perPage'] ?? 12))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		$search   = sanitize_text_field(wp_unslash($_POST['search'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+		// The library asks for 9 at a time; 100 is the most any request gets.
+		$per_page = min(self::MAX_PER_PAGE, max(1, absint(wp_unslash($_POST['perPage'] ?? 12)))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+		// A search longer than any template title is cut, so it cannot make an
+		// endless number of different cache keys.
+		$search   = mb_substr(sanitize_text_field(wp_unslash($_POST['search'] ?? '')), 0, self::MAX_SEARCH_LENGTH); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 
 		$all_builtin = BuiltIn::query($type, $category, $search);
 		$offset      = ($page - 1) * $per_page;
@@ -446,7 +452,6 @@ class Templates {
 	 * @return void
 	 */
 	public function template_counts() {
-		$this->require_consent();
 		$this->guard();
 
 		wp_send_json_success($this->all_counts($this->requested_type()));
@@ -502,19 +507,20 @@ class Templates {
 	 * @return void
 	 */
 	public function template_import() {
-		// Importing can download a template's images from other servers, so it
-		// waits for the connection like the listing endpoints.
-		$this->require_consent();
 		$this->guard();
 
 		try {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks in guard().
 			$content = wp_unslash($_POST['original_content'] ?? '');
 
-			// Sideloading copies the template's images into the media library, so
-			// it is limited to users who may upload. Everyone else gets the
-			// markup with its original image URLs, which still renders.
-			$data = current_user_can('upload_files') ? Image::instance()->maybe_import_images($content) : $content;
+			/*
+			 * Sideloading downloads the template's images from the template
+			 * servers into the media library, so it needs the connection and a
+			 * user who may upload. Otherwise the markup is returned with its
+			 * image URLs as they are. The bundled templates use the plugin's own
+			 * images, so they import the same either way.
+			 */
+			$data = self::has_consent() && current_user_can('upload_files') ? Image::instance()->maybe_import_images($content) : $content;
 
 			wp_send_json_success($data);
 		} catch (\Throwable $th) {

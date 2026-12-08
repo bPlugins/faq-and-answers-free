@@ -27,10 +27,10 @@ Get started with the essential tools for creating WordPress FAQ sections.
 
 - **7 FAQ Themes:** Accordion designs included in the free plugin.
 - **Responsive:** Adapts to phone, tablet and desktop screens.
-- **Two Column & Horizontal FAQ:** Flexible layout choices beyond the standard accordion.
+- **Multi-Column & Vertical Tabs:** Layout choices beyond the standard accordion.
 - **Gutenberg Block Support:** Add and customize FAQs visually in the block editor.
 - **Shortcode Support:** Place FAQ sections in any page, post, or widget.
-- **FAQ Schema:** FAQPage JSON-LD structured data for search engines.
+- **FAQ Schema:** Adds schema.org FAQPage markup (JSON-LD) for your questions and answers. It can be turned off in each block.
 - **Animations:** Open/close transitions.
 - **No Coding Needed:** Everything is set up visually, and the plugin shows no ads on your site.
 
@@ -99,6 +99,9 @@ No. The plugin shows no ads on your site. Its admin dashboard has links to the s
 = How many FAQ areas can I create? =
 There is no limit – you can create unlimited questions, answers, and FAQ sections.
 
+= Will the FAQ schema show my FAQs as rich results in Google? =
+No. Google stopped showing FAQ rich results in Search in May 2026. The plugin still adds schema.org FAQPage markup, which describes your questions and answers to search engines and other tools that read structured data. You can turn it off in the block's FAQ Schema Settings.
+
 = Can I add FAQs to WooCommerce product pages? =
 Yes, with the Pro version you can show FAQ sections on product pages, either in a dedicated product tab or below the product summary, and even auto-generate the FAQs with AI.
 
@@ -130,7 +133,7 @@ To build the plugin yourself:
 This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
 = bPlugins Template Library (templates.bplugins.com, forum.bplugins.com, csb.bplugins.com) =
-Loads ready-made FAQ layouts into the "FAQ Template Library" in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. Other users see that only an administrator can connect. An administrator can disconnect it again from the bottom of the library's sidebar.
+Adds online FAQ layouts to the "FAQ Template Library" in the block editor. The templates included with the plugin are always available and load from your own site. The online templates are off by default: nothing is requested from the server until an administrator clicks **Connect online templates** at the bottom of the library's sidebar and confirms with **Connect**. Other users see that an administrator can connect them. An administrator can disconnect again from the same place.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
 * **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, from the image addresses the template server lists, so the server that hosts each image receives the viewer's IP address and browser details. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left as they are and never downloaded.
@@ -187,6 +190,12 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 * **Bootstrap Icons 1.11** by The Bootstrap Authors – https://icons.getbootstrap.com – licensed under the [MIT License](https://github.com/twbs/icons/blob/main/LICENSE).
 * **Lucide** (a selection of 260 icons) by Lucide Contributors – https://lucide.dev – licensed under the [ISC License](https://github.com/lucide-icons/lucide/blob/main/LICENSE); icons derived from Feather are © Cole Bemis under the MIT License.
 
+The compiled JavaScript in /build also includes these libraries:
+
+* **React Router** © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md).
+* **Immer** © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
+* **dnd kit** © Claudéric Demers – https://dndkit.com – [MIT License](https://github.com/clauderic/dnd-kit/blob/master/LICENSE).
+
 == Screenshots ==
 
 1. FAQ Admin Dashboard
@@ -208,7 +217,9 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 * Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
 * Fix: FAQ schema now includes every question instead of the first four.
 * Fix: The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.
-* Fix: The Template Library opens on a Connect screen and contacts templates.bplugins.com only after an administrator clicks Connect. Sites that had switched on online templates stay connected. Disconnect from the library's sidebar.
+* Fix: The templates included with the plugin are always available in the Template Library.
+* Fix: FAQs made with the old FAQ editor are filtered for safe HTML before they are shown.
+* Improve: Favorite templates are saved for each user.
 * Fix: Google Fonts are off by default. A new Settings page (Awesome FAQ > Demo & Help > Settings) has a "Load Google Fonts" switch; while it is off, a chosen font is applied without loading anything from Google.
 * New: Settings page option to delete all FAQs and plugin settings when the plugin is deleted (off by default).
 * Improve: Updated the shared bpl-tools components to version 2.0.1. The plugin ships one translation template (languages/faq-and-answers.pot); translations come from translate.wordpress.org.
@@ -217,7 +228,10 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 * Improve: The plugin dashboard no longer loads fonts from Google Fonts; it uses the WordPress admin font.
 * Improve: No stylesheet is printed on other admin pages for the plugin's menu items.
 * Improve: Removed the bundled usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.
-* Fix: All text uses the plugin's own text domain (faq-and-answers), so every string can be translated.
+* Fix: The plugin's text uses its own text domain (faq-and-answers), and the block settings, the dashboard's how-to steps and the icon picker can now be translated.
+* Improve: The block's editor styles apply only to the FAQ block; other blocks in the editor are no longer changed.
+* Improve: The "Get more with Awesome FAQ Pro" card in the block settings can be hidden.
+* Improve: Removed the Black Friday deal page, the promo banner and the All Product FAQs preview menu item.
 
 
 = 2.5.6 - 2026-12-02 =
@@ -310,7 +324,6 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 = 1.0 =
 * Initial Release
-
 
 
 == Upgrade Notice ==

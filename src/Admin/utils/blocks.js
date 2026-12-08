@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { askAiIcon, bentoIcon, faqFormIcon, faqIcon, imageFaqIcon, interactiveFaqIcon, nestedFaqIcon, tabbedFaqIcon, postFaqIcon, sidebarTabIcon } from './blockIcons';
 
 const docsURL = 'https://bblockswp.com/docs/faq-and-answers';
@@ -32,55 +33,55 @@ export default freeBlocks;
 export const proBlocks = [
 	{
 		name: 'post-faq',
-		title: 'Post FAQ',
+		title: __('Post FAQ', 'faq-and-answers'),
 		icon: postFaqIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/'
 	},
 	{
 		name: 'sidebar-tab-faq',
-		title: 'Sidebar Post Tab',
+		title: __('Sidebar Post Tab', 'faq-and-answers'),
 		icon: sidebarTabIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/'
 	},
 	{
 		name: 'faq-form',
-		title: 'FAQ Form',
+		title: __('FAQ Form', 'faq-and-answers'),
 		icon: faqFormIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/'
 	},
 	{
 		name: 'nested-faq',
-		title: 'Nested FAQ',
+		title: __('Nested FAQ', 'faq-and-answers'),
 		icon: nestedFaqIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/'
 	},
 	{
 		name: 'bento-faq',
-		title: 'Bento FAQ',
+		title: __('Bento FAQ', 'faq-and-answers'),
 		icon: bentoIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/'
 	},
 	{
 		name: 'image-faq',
-		title: 'Image FAQ',
+		title: __('Image FAQ', 'faq-and-answers'),
 		icon: imageFaqIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/'
 	},
 	{
 		name: 'interactive-faq',
-		title: 'Interactive FAQ',
+		title: __('Interactive FAQ', 'faq-and-answers'),
 		icon: interactiveFaqIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/'
 	},
 	{
 		name: 'tabbed-faq',
-		title: 'Tabbed FAQ',
+		title: __('Tabbed FAQ', 'faq-and-answers'),
 		icon: tabbedFaqIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/'
 	},
 	{
 		name: 'ask-ai',
-		title: 'Ask AI',
+		title: __('Ask AI', 'faq-and-answers'),
 		icon: askAiIcon,
 		demo: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/'
 	}

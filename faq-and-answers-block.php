@@ -118,6 +118,7 @@ if (!class_exists('AFAQ_Block')) {
             add_action('init', [$this, 'onInit']);
             add_action('after_setup_theme', [$this, 'setupThemeSupports']);
             add_action('enqueue_block_editor_assets', [$this, 'editorGoogleFonts']);
+            add_action('enqueue_block_editor_assets', [$this, 'iconLibraryTranslations']);
             add_filter('block_categories_all', [$this, 'registerBlockCategory'], 10, 1);
         }
 
@@ -150,6 +151,13 @@ if (!class_exists('AFAQ_Block')) {
 
             // The Awesome FAQ block — compiled to /build. It can be switched
             // off from the plugin dashboard (Blocks).
+            //
+            // Its name, faa/faq-and-answers, predates the plugin's afaq_ prefix.
+            // The name is written into every post that contains the block, so
+            // renaming it would turn those blocks into "unsupported block"
+            // errors. WordPress derives the script handles from it
+            // (faa-faq-and-answers-editor-script, -view-script), which is why
+            // they carry faa- as well.
             if (!in_array('faq-and-answers', $disabled_blocks, true)) {
                 register_block_type(__DIR__ . '/build');
 
@@ -172,8 +180,58 @@ if (!class_exists('AFAQ_Block')) {
                 );
             }
 
+            // Only the editor script has translatable text. view.js has none, so
+            // no translations are set for it: that would make every page with
+            // the block load wp-i18n for nothing.
             wp_set_script_translations('faa-faq-and-answers-editor-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
-            wp_set_script_translations('faa-faq-and-answers-view-script', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+        }
+
+        /**
+         * Translations for the Icon Library, which build/index.js loads on demand.
+         *
+         * The icon picker is a separate webpack chunk, build/icon-library.js,
+         * that the editor script fetches itself the first time it is opened.
+         * WordPress loads translations per enqueued script, keyed by the md5 of
+         * the script's path, so the chunk's own translation file
+         * (faq-and-answers-<locale>-<md5 of build/icon-library.js>.json) is
+         * never loaded on its own. This adds it to the same text domain, before
+         * the editor script runs. Nothing is printed when there is no file
+         * (English, or no translation yet).
+         *
+         * @return void
+         */
+        public function iconLibraryTranslations()
+        {
+            if (!wp_script_is('faa-faq-and-answers-editor-script', 'registered')) {
+                return;
+            }
+
+            $domain   = 'faq-and-answers';
+            $filename = $domain . '-' . determine_locale() . '-' . md5('build/icon-library.js') . '.json';
+            $json     = false;
+
+            foreach ([WP_LANG_DIR . '/plugins/', AFAQ_DIR_PATH . 'languages/'] as $dir) {
+                $json = load_script_translations($dir . $filename, 'faa-faq-and-answers-editor-script', $domain);
+
+                if ($json) {
+                    break;
+                }
+            }
+
+            if (!$json || null === json_decode($json)) {
+                return;
+            }
+
+            // The same code WordPress prints for a script's own translations.
+            wp_add_inline_script(
+                'faa-faq-and-answers-editor-script',
+                sprintf(
+                    '( function( domain, translations ) { var localeData = translations.locale_data[ domain ] || translations.locale_data.messages; localeData[""].domain = domain; wp.i18n.setLocaleData( localeData, domain ); } )( %s, %s );',
+                    wp_json_encode($domain),
+                    $json
+                ),
+                'before'
+            );
         }
 
         /**

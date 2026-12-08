@@ -75,7 +75,7 @@ export const dashboardInfo = (info) => {
 		nonce,
 		action,
 		startButton: {
-			label: "Start Now",
+			label: __('Start Now', 'faq-and-answers'),
 			url: `${baseAdminUrl}post-new.php?post_type=faq_cpt`,
 		},
 	};
@@ -97,53 +97,53 @@ export const welcomeInfo = (adminUrl) => {
 					steps: [
 						{
 							num: 1,
-							title: 'Add the FAQ Block',
-							body: 'Open the block editor. Click <strong>+</strong> or type <strong>/Awesome FAQ</strong>.',
-							link: { url: `${baseAdminUrl}post-new.php`, label: 'Open Editor' }
+							title: __('Add the FAQ Block', 'faq-and-answers'),
+							body: __('Open the block editor. Click <strong>+</strong> or type <strong>/Awesome FAQ</strong>.', 'faq-and-answers'),
+							link: { url: `${baseAdminUrl}post-new.php`, label: __('Open Editor', 'faq-and-answers') }
 						},
 						{
 							num: 2,
-							title: 'Add FAQs',
-							body: 'Add questions and answers directly inside the block settings or import existing items.'
+							title: __('Add FAQs', 'faq-and-answers'),
+							body: __('Add questions and answers directly inside the block settings or import existing items.', 'faq-and-answers')
 						},
 						{
 							num: 3,
-							title: 'Style Accordions',
-							body: 'Adjust layouts, colors, custom icons, and typography under block settings in the sidebar.'
+							title: __('Style Accordions', 'faq-and-answers'),
+							body: __('Adjust layouts, colors, custom icons, and typography under block settings in the sidebar.', 'faq-and-answers')
 						},
 						{
 							num: 4,
-							title: 'Publish',
-							body: 'Hit the <strong>Publish</strong> button when your FAQ section is ready.'
+							title: __('Publish', 'faq-and-answers'),
+							body: __('Hit the <strong>Publish</strong> button when your FAQ section is ready.', 'faq-and-answers')
 						}
 					]
 				},
 				{
 					key: 'shortcode',
-					label: 'Shortcode',
+					label: __('Shortcode', 'faq-and-answers'),
 					icon: shortcodeTabIcon,
 					steps: [
 						{
 							num: 1,
-							title: 'Create a FAQ CPT',
-							body: 'Go to <strong>Awesome FAQ -> Add New</strong> to create and save a new FAQ post.',
-							link: { url: `${baseAdminUrl}post-new.php?post_type=faq_cpt`, label: 'Add FAQ CPT' }
+							title: __('Create a FAQ CPT', 'faq-and-answers'),
+							body: __('Go to <strong>Awesome FAQ -> Add New</strong> to create and save a new FAQ post.', 'faq-and-answers'),
+							link: { url: `${baseAdminUrl}post-new.php?post_type=faq_cpt`, label: __('Add FAQ CPT', 'faq-and-answers') }
 						},
 						{
 							num: 2,
-							title: 'Copy Shortcode',
-							body: 'Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[afaq id="123"]</code>.',
-							link: { url: `${baseAdminUrl}edit.php?post_type=faq_cpt`, label: 'View Shortcodes' }
+							title: __('Copy Shortcode', 'faq-and-answers'),
+							body: __('Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[afaq id="123"]</code>.', 'faq-and-answers'),
+							link: { url: `${baseAdminUrl}edit.php?post_type=faq_cpt`, label: __('View Shortcodes', 'faq-and-answers') }
 						},
 						{
 							num: 3,
-							title: 'Paste Shortcode',
-							body: 'Paste your copied shortcode into any page, post, or widget text area.'
+							title: __('Paste Shortcode', 'faq-and-answers'),
+							body: __('Paste your copied shortcode into any page, post, or widget text area.', 'faq-and-answers')
 						},
 						{
 							num: 4,
-							title: 'Save Page',
-							body: 'Save or update the page to see the interactive accordion FAQ load on the frontend.'
+							title: __('Save Page', 'faq-and-answers'),
+							body: __('Save or update the page to see the interactive accordion FAQ load on the frontend.', 'faq-and-answers')
 						}
 					]
 				},
@@ -154,23 +154,23 @@ export const welcomeInfo = (adminUrl) => {
 					steps: [
 						{
 							num: 1,
-							title: 'Copy Shortcode',
-							body: 'Create and configure your FAQ, then copy the shortcode <code>[afaq id="123"]</code> from the list.'
+							title: __('Copy Shortcode', 'faq-and-answers'),
+							body: __('Create and configure your FAQ, then copy the shortcode <code>[afaq id="123"]</code> from the list.', 'faq-and-answers')
 						},
 						{
 							num: 2,
-							title: 'Open Elementor',
-							body: 'Open any page or post with the Elementor Editor.'
+							title: __('Open Elementor', 'faq-and-answers'),
+							body: __('Open any page or post with the Elementor Editor.', 'faq-and-answers')
 						},
 						{
 							num: 3,
-							title: 'Add Shortcode Widget',
-							body: 'Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.'
+							title: __('Add Shortcode Widget', 'faq-and-answers'),
+							body: __('Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.', 'faq-and-answers')
 						},
 						{
 							num: 4,
-							title: 'Paste and Save',
-							body: 'Paste your timeline shortcode into the widget settings and save the page.'
+							title: __('Paste and Save', 'faq-and-answers'),
+							body: __('Paste your FAQ shortcode into the widget settings and save the page.', 'faq-and-answers')
 						}
 					]
 				}
@@ -178,6 +178,27 @@ export const welcomeInfo = (adminUrl) => {
 		},
 
 		changelogs: [
+			{
+				version: "2.5.7 – 2026-12-08",
+				type: 'fix',
+				list: [
+					"<strong>Fix:</strong> Every feature included in this plugin now works without a license.",
+					"<strong>Fix:</strong> The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.",
+					"<strong>Fix:</strong> FAQ schema now includes every question instead of the first four.",
+					"<strong>Fix:</strong> The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.",
+					"<strong>Fix:</strong> The templates included with the plugin are always available in the Template Library. Online templates from templates.bplugins.com load only after an administrator connects them; sites that had switched on online templates stay connected.",
+					"<strong>Fix:</strong> Google Fonts are off by default. Turn them on with the \"Load Google Fonts\" switch in Settings.",
+					"<strong>Fix:</strong> FAQs made with the old FAQ editor are filtered for safe HTML before they are shown.",
+					"<strong>New:</strong> Settings option to delete all FAQs and plugin settings when the plugin is deleted (off by default).",
+					"<strong>Improve:</strong> Sample images and template thumbnails are bundled with the plugin instead of loaded from a remote site.",
+					"<strong>Improve:</strong> Favorite templates are saved for each user.",
+					"<strong>Improve:</strong> Removed the usage-tracking opt-in SDK. The plugin no longer shows an opt-in screen or redirects after activation, and sends no usage data.",
+					"<strong>Improve:</strong> Removed the Black Friday deal page, the promo banner and the All Product FAQs preview menu item.",
+					"<strong>Improve:</strong> The block's editor styles apply only to the FAQ block; other blocks in the editor are no longer changed.",
+					"<strong>Improve:</strong> The \"Get more with Awesome FAQ Pro\" card in the block settings can be hidden.",
+					"<strong>Improve:</strong> The block settings, the dashboard's how-to steps and the icon picker can now be translated, and the dashboard uses the WordPress admin font instead of Google Fonts."
+				]
+			},
 			{
 				version: "2.5.5 – 2026-11-25",
 				type: 'New',
@@ -465,132 +486,132 @@ export const demoInfo = {
 	demos: [
 		{
 			icon: listIcon,
-			title: 'Default',
+			title: __('Default', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-default/',
 		},
 		{
 			icon: bubbleIcon,
-			title: 'Theme One',
+			title: __('Theme One', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-one/',
 		},
 		{
 			icon: accordionIcon,
-			title: 'Theme Two',
+			title: __('Theme Two', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-two/',
 		},
 		{
 			icon: accordionListIcon,
-			title: 'Theme Three',
+			title: __('Theme Three', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-three/',
 		},
 		{
 			icon: helpIcon,
-			title: 'Theme Four',
+			title: __('Theme Four', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-four/',
 		},
 		{
 			icon: gridIcon,
-			title: 'Multi-Column Theme',
+			title: __('Multi-Column Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-multi-column-theme/',
 		},
 		{
 			icon: columnsIcon,
-			title: 'Vertical Tabs Theme',
+			title: __('Vertical Tabs Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-vertical/',
 		},
 		{
 			icon: folderIcon,
-			title: 'Category wise Theme',
+			title: __('Category wise Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-five/',
 		},
 		{
 			icon: searchIcon,
-			title: 'Minimalist Search Theme',
+			title: __('Minimalist Search Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-six/',
 		},
 		{
 			icon: layoutIcon,
-			title: 'Hero Category & Search Theme',
+			title: __('Hero Category & Search Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-seven/',
 		},
 		{
 			icon: splitIcon,
-			title: 'Side-by-Side Preview Theme',
+			title: __('Side-by-Side Preview Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-side-by-side-preview-theme/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'Badge List Theme',
+			title: __('Badge List Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-badge-list-theme/',
 		},
 		{
 			icon: columnsIcon,
-			title: 'WooCommerce FAQ Tabs Theme ',
+			title: __('WooCommerce FAQ Tabs Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/product/pro-gaming-microphone/',
 		},
 		{
 			icon: accordionIcon,
-			title: 'WooCommerce FAQ Tabs Open Style',
+			title: __('WooCommerce FAQ Tabs Open Style', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/product/wireless-gaming-headset-with-premium-rgb-audio-design/',
 		},
 		{
 			icon: accordionIcon,
-			title: 'Nested FAQ',
+			title: __('Nested FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/',
 		},
 		{
 			icon: layoutIcon,
-			title: 'Bento FAQ',
+			title: __('Bento FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'Ask AI FAQ',
+			title: __('Ask AI FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/',
 		},
 		{
 			icon: splitIcon,
-			title: 'Sidebar FAQ',
+			title: __('Sidebar FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'Post FAQ',
+			title: __('Post FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'FAQ Form',
+			title: __('FAQ Form', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'Sidebar Post Tab- Two',
+			title: __('Sidebar Post Tab- Two', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab-two/',
 		},
 		{
 			icon: checklistIcon,
-			title: 'Image FAQ',
+			title: __('Image FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/',
 		},
 		{
 			icon: gridIcon,
-			title: 'Image FAQ - Two',
+			title: __('Image FAQ - Two', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq-two/',
 		},
 		{
 			icon: gridIcon,
-			title: 'Interactive FAQ',
+			title: __('Interactive FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/',
 		},
 		{
 			icon: gridIcon,
-			title: 'Tabbed FAQ',
+			title: __('Tabbed FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/',
 		},
 		{
 			icon: gridIcon,
-			title: 'Tabbed FAQ One',
+			title: __('Tabbed FAQ One', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq-one/',
 		}
 	]
@@ -605,7 +626,7 @@ export const pricingInfo = {
 		null
 	],
 	button: {
-		label: 'Buy Now ➜'
+		label: __('Buy Now ➜', 'faq-and-answers')
 	},
 	featured: {
 		selected: 3, // choose from licenses item

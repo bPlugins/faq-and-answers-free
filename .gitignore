@@ -3,3 +3,4 @@ plugin-slug.zip
 closure-issu/
 *.zip
 *.log
+.DS_Store
