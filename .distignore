@@ -17,3 +17,5 @@ plugin-slug.zip
 .DS_Store
 .bpl-tools-ref
 languages/faq-and-answers-js.pot
+*.zip
+*.log

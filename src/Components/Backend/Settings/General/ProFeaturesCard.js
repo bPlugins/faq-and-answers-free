@@ -15,7 +15,7 @@ const ProFeaturesCard = ({ pricingUrl }) => (
   <div className="faa-pro-features-card">
     <span className="faa-pro-features-card__badge">{__("PRO", "faq-and-answers")}</span>
     <h4 className="faa-pro-features-card__title">
-      {__("Unlock Awesome FAQ Pro", "faq-and-answers")}
+      {__("Get more with Awesome FAQ Pro", "faq-and-answers")}
     </h4>
     <ul className="faa-pro-features-card__list">
       {proFeatures.map((feature) => (

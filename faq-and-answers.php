@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Awesome FAQ – answer questions before customers ask
- * Description: Create responsive, customizable FAQ sections with ready-made templates.Perfect for boosting clarity, trust, and user experience on any page. 
+ * Description: Create responsive, customizable FAQ sections with ready-made templates, using a Gutenberg block or a shortcode.
  * Version: 2.5.7
  * Requires at least: 6.5
  * Requires PHP: 7.4

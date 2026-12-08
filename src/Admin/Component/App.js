@@ -5,7 +5,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Blocks from "../../../../bpl-tools/Admin/Blocks";
+import BlocksPage from "./BlocksPage";
 import Welcome from "../../../../bpl-tools/Admin/Welcome";
 import Demos from "../../../../bpl-tools/Admin/Demos";
 import Pricing from "../../../../bpl-tools/Admin/Pricing";
@@ -40,7 +40,7 @@ const App = (props) => {
 
           <Route path="welcome" element={<Welcome {...props} {...welcomeInfo(adminUrl)} blocksProps={blocksProps} />} />
 
-          <Route path="blocks" element={<Blocks {...blocksProps} />} />
+          <Route path="blocks" element={<BlocksPage {...blocksProps} />} />
 
           <Route
             path="demos"

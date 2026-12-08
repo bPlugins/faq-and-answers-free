@@ -37,9 +37,10 @@ $afaq-admin-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-
 
 .bPlDashboardWelcomeOverview {
 	.banner {
-		aspect-ratio: 9 / 12; 
-		max-height: 400px;
-		background: #f8fafc;
+		// Same ratio as assets/dashboard-thumbnail.svg (viewBox 900 x 600),
+		// so the image fills the frame edge to edge with nothing cropped.
+		aspect-ratio: 3 / 2;
+		background: #0B1340;
 		border-radius: 6px;
 		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 
@@ -48,9 +49,51 @@ $afaq-admin-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-
 		}
 
 		img {
-			object-fit: contain;
 			width: 100%;
-			height: 159% !important;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+	}
+}
+
+// Blocks page: the blocks of Awesome FAQ Pro, listed for information under the
+// block manager (Component/ProBlocks.js). The cards reuse .dashboardBlocks and
+// .block from the shared block manager; only the spacing and the plain heading
+// and links are set here.
+.afaqProBlocks {
+	margin-top: 24px !important;
+
+	.afaqProBlocksHead {
+		padding: 20px 30px;
+		border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, 140, 116, 253), 0.2);
+
+		h2 {
+			margin: 0 0 6px;
+			font-size: 20px;
+			font-weight: 600;
+			color: var(--bpl-dashboard-title-color, #070127);
+		}
+
+		p {
+			margin: 0;
+			font-size: 14px;
+			color: var(--bpl-dashboard-content-color, #1b2e4b);
+		}
+	}
+
+	.dashboardBlocks {
+		padding: 24px 30px;
+	}
+
+	.afaqProBlocksFoot {
+		margin: 0;
+		padding: 0 30px 24px;
+		font-size: 14px;
+
+		a {
+			color: var(--bpl-dashboard-primary-color, #0B81EE);
+			text-decoration: underline;
 		}
 	}
 }

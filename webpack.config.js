@@ -6,6 +6,8 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const MaxLineLengthPlugin = require('./build-tools/max-line-length-plugin');
 const StripRemoteFontImportsPlugin = require('./build-tools/strip-remote-font-imports-plugin');
+const StripProLabelCssPlugin = require('./build-tools/strip-pro-label-css-plugin');
+const AssetPhpAbspathGuardPlugin = require('./build-tools/asset-php-abspath-guard-plugin');
 
 /**
  * Minified output, but wrapped instead of one endless line.
@@ -82,7 +84,11 @@ module.exports = {
 		 */
 		new MaxLineLengthPlugin({ limit: 100000 }),
 		// No Google Fonts request from the admin dashboard; see the plugin file.
-		new StripRemoteFontImportsPlugin()
+		new StripRemoteFontImportsPlugin(),
+		// No Pro badge styles in the free plugin; see the plugin file.
+		new StripProLabelCssPlugin(),
+		// ABSPATH guard in build/*.asset.php; see the plugin file.
+		new AssetPhpAbspathGuardPlugin()
 	],
 	module: {
 		...defaultConfig.module,

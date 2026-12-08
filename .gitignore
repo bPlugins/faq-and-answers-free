@@ -1,5 +1,5 @@
 node_modules
 plugin-slug.zip
-closure-issu 
-
- 
+closure-issu/
+*.zip
+*.log

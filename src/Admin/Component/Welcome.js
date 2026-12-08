@@ -1,7 +1,7 @@
 import Overview from "../../../../bpl-tools/Admin/Overview";
 import Changelog from "../../../../bpl-tools/Admin/Changelog";
 import ProAds from "../../../../bpl-tools/Admin/ProAds";
-import Card from "../../../../bpl-tools/Admin/Blocks/Card";
+import Card from "./BlockManager/Card";
 import blocks from "../utils/blocks";
 
 const Welcome = (props) => {

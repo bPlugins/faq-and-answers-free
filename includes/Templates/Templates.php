@@ -90,7 +90,7 @@ class Templates {
 		$asset = include $asset_path;
 
 		wp_enqueue_script(
-			'faa-template-library',
+			'afaq-template-library',
 			AFAQ_DIR_URL . 'build/template-library.js',
 			// wp-util is added by hand: the library talks to these endpoints
 			// through wp.ajax, and @wordpress/scripts only detects @wordpress/*
@@ -103,7 +103,7 @@ class Templates {
 
 		if (file_exists(AFAQ_DIR_PATH . 'build/template-library.css')) {
 			wp_enqueue_style(
-				'faa-template-library',
+				'afaq-template-library',
 				AFAQ_DIR_URL . 'build/template-library.css',
 				[],
 				$asset['version']
@@ -113,7 +113,7 @@ class Templates {
 		// One object on `window` rather than a top-level `const`: a property
 		// assignment cannot collide with another script's declaration.
 		wp_add_inline_script(
-			'faa-template-library',
+			'afaq-template-library',
 			'window.afaqTemplateLibrary = ' . wp_json_encode(
 				[
 					'nonce'   => wp_create_nonce(self::NONCE),
@@ -126,7 +126,7 @@ class Templates {
 			'before'
 		);
 
-		wp_set_script_translations('faa-template-library', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
+		wp_set_script_translations('afaq-template-library', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
 	}
 
 	/**

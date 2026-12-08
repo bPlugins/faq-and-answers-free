@@ -43,8 +43,8 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           checked={enableFaqSchema}
           onChange={(value) => setAttributes({ enableFaqSchema: value })}
         />
-        <Notice status='premium' isIcon={true} className='mt10'>
-          {__('Max FAQ Items for Schema setting is available in the Premium version.', 'faq-and-answers')}
+        <Notice status='info' isIcon={true} className='mt10'>
+          {__('A limit on the FAQ items in the schema is available in Awesome FAQ Pro, a separate plugin.', 'faq-and-answers')}
         </Notice>
       </PanelBody>
 

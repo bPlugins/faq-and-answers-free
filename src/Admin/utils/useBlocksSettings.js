@@ -1,15 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import useWPAjax from '../../../../bpl-tools/hooks/useWPAjax';
 
 /**
  * Reads and writes the list of disabled blocks through the
  * `afaq_get_blocks` ajax endpoint (see includes/class_faaAjax.php).
+ *
+ * The list is read once when the dashboard opens. A save reports "success"
+ * or "error" only after the server has answered.
  */
 const useBlocksSettings = (action, nonce) => {
-	const [internalStatus, setInternalStatus] = useState(null);
+	const [internalStatus, setInternalStatus] = useState('');
+	const saving = useRef(false);
 
-	const { data, saveData, refetch, isLoading } = useWPAjax(action, { _wpnonce: nonce }, true);
+	// Not fetched on mount by useWPAjax: the effect below does it once, when
+	// the action and nonce are known.
+	const { data, saveData, refetch, isLoading, isError } = useWPAjax(action, { _wpnonce: nonce }, false) || {};
 
 	useEffect(() => {
 		if (nonce && action) {
@@ -18,26 +24,22 @@ const useBlocksSettings = (action, nonce) => {
 	}, [nonce, action]);
 
 	useEffect(() => {
-		if (!isLoading && data) {
-			setInternalStatus('');
+		if (!saving.current || isLoading) {
+			return;
 		}
-	}, [data, isLoading]);
 
-	const saveToBackend = async (updatedBlocksName) => {
-		try {
-			setInternalStatus('loading');
+		saving.current = false;
+		setInternalStatus(isError ? 'error' : 'success');
+	}, [isLoading, isError]);
 
-			const response = await saveData({
-				_wpnonce: nonce,
-				data: JSON.stringify(updatedBlocksName)
-			});
+	const saveToBackend = (updatedBlocksName) => {
+		saving.current = true;
+		setInternalStatus('loading');
 
-			setInternalStatus('success');
-
-			return response;
-		} catch (error) {
-			setInternalStatus('error');
-		}
+		saveData({
+			_wpnonce: nonce,
+			data: JSON.stringify(updatedBlocksName)
+		});
 	};
 
 	return {

@@ -7,6 +7,26 @@ if (!defined('ABSPATH')) {
 
 class Image
 {
+	/**
+	 * The only hosts template images are downloaded from.
+	 *
+	 * The markup handed to maybe_import_images() comes from the browser, so
+	 * whatever URLs it holds are the sender's choice. Downloading is limited
+	 * to the bPlugins servers the Template Library's images are published on;
+	 * a URL on any other host is left in the markup as it is and never fetched.
+	 * Matched against the whole host name, never as a substring.
+	 */
+	const ALLOWED_HOSTS = array(
+		'templates.bplugins.com',
+		'forum.bplugins.com',
+		'csb.bplugins.com',
+	);
+
+	/**
+	 * Largest image that is downloaded, in bytes.
+	 */
+	const MAX_BYTES = 10485760; // 10 MB.
+
 	private $already_imported_ids = array();
 
 	private static $instance = null;
@@ -109,20 +129,32 @@ class Image
 			return $saved_image['attachment'];
 		}
 
-		$filename = basename($attachment['url']);
-
-		if (isset($attachment['engine']) && 'unsplash' === $attachment['engine']) {
-			$filename = 'unsplash-photo-' . $attachment['id'] . '.jpg';
+		// Checked here as well as in maybe_import_images(), so import() cannot
+		// be used to fetch from another host by calling it directly.
+		if (!$this->is_valid_image($attachment['url'])) {
+			return $attachment;
 		}
 
-		$file_content = wp_remote_retrieve_body(
-			wp_safe_remote_get(
-				$attachment['url'],
-				array(
-					'timeout' => '60',
-				)
+		$filename = basename((string) wp_parse_url($attachment['url'], PHP_URL_PATH));
+
+		// Always over https, even when the template markup says http://. The
+		// hash below still uses the URL as written, so an image imported
+		// before keeps being found.
+		$response = wp_safe_remote_get(
+			set_url_scheme($attachment['url'], 'https'),
+			array(
+				'timeout' => 60,
+				// No redirects: a redirect could lead off the allowed hosts.
+				'redirection' => 0,
+				'limit_response_size' => self::MAX_BYTES,
 			)
 		);
+
+		if (200 !== (int) wp_remote_retrieve_response_code($response)) {
+			return $attachment;
+		}
+
+		$file_content = wp_remote_retrieve_body($response);
 
 		if (empty($file_content)) {
 			return $attachment;
@@ -196,8 +228,43 @@ class Image
 		return self::$instance;
 	}
 
+	/**
+	 * Whether a URL is a template image this plugin may download.
+	 *
+	 * True only for an http(s) URL with no port, user or password, on one of
+	 * ALLOWED_HOSTS, whose path ends in an image extension. Everything else
+	 * is left untouched in the imported markup.
+	 *
+	 * @param string $link URL found in the template markup.
+	 * @return bool
+	 */
 	public function is_valid_image($link = '')
 	{
-		return preg_match('/^((https?:\/\/)|(www\.))([a-z0-9-].?)+(:[0-9]+)?\/[\w\-]+\.(jpg|png|gif|jpeg)\/?$/i', $link);
+		if (!is_string($link) || '' === $link) {
+			return false;
+		}
+
+		$parts = wp_parse_url($link);
+
+		if (empty($parts['scheme']) || empty($parts['host']) || empty($parts['path'])) {
+			return false;
+		}
+
+		if (!in_array(strtolower($parts['scheme']), array('http', 'https'), true)) {
+			return false;
+		}
+
+		// A port or credentials are never part of a template image URL.
+		if (isset($parts['port']) || isset($parts['user']) || isset($parts['pass'])) {
+			return false;
+		}
+
+		if (!in_array(strtolower($parts['host']), self::ALLOWED_HOSTS, true)) {
+			return false;
+		}
+
+		$extension = strtolower(pathinfo($parts['path'], PATHINFO_EXTENSION));
+
+		return in_array($extension, array('jpg', 'jpeg', 'png', 'gif', 'webp'), true);
 	}
 }

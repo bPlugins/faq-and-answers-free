@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
  * reused as the starting point for the next one.
  *
  * The content is copied as it is. faqId and faqTitle need no fixing: the
- * [faq] shortcode sets both from the post being shown every time it renders,
+ * [afaq] shortcode sets both from the post being shown every time it renders,
  * so analytics for the copy are filed under the copy.
  */
 if (!class_exists('AFAQ_Duplicate')) {

@@ -4,15 +4,18 @@ const docsURL = 'https://bblockswp.com/docs/faq-and-answers';
 const demoURL = 'https://bblockswp.com/demo/awesome-faq/';
 
 /**
- * The block list on the dashboard.
+ * The blocks on the dashboard.
  *
- * Only Awesome FAQ is part of this plugin, and its `name` must match the key
- * used in the afaq_disabled_blocks option. The entries marked `isPremium` are
- * blocks of the separate Awesome FAQ Pro plugin: the dashboard shows them with
- * a Pro badge and a link to the Pricing page. This plugin does not contain or
- * register them.
+ * `default` (freeBlocks) holds the blocks this plugin contains and registers;
+ * they get the on/off switches. The `name` must match the key used in the
+ * afaq_disabled_blocks option.
+ *
+ * `proBlocks` lists the blocks of the separate Awesome FAQ Pro plugin. This
+ * plugin does not contain or register them, and nothing in it is locked: the
+ * Blocks page shows them as information only, with a demo link and a link to
+ * the Pricing page, and no switch, lock or badge (Component/ProBlocks.js).
  */
-export default [
+const freeBlocks = [
 	{
 		name: 'faq-and-answers',
 		title: 'Awesome FAQ',
@@ -21,86 +24,64 @@ export default [
 		docs: docsURL,
 		required: true,
 		status: 'published'
-	},
+	}
+];
+
+export default freeBlocks;
+
+export const proBlocks = [
 	{
 		name: 'post-faq',
 		title: 'Post FAQ',
 		icon: postFaqIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/'
 	},
 	{
 		name: 'sidebar-tab-faq',
 		title: 'Sidebar Post Tab',
 		icon: sidebarTabIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/'
 	},
 	{
 		name: 'faq-form',
 		title: 'FAQ Form',
 		icon: faqFormIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/'
 	},
 	{
 		name: 'nested-faq',
 		title: 'Nested FAQ',
 		icon: nestedFaqIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/'
 	},
 	{
 		name: 'bento-faq',
 		title: 'Bento FAQ',
 		icon: bentoIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/'
 	},
 	{
 		name: 'image-faq',
 		title: 'Image FAQ',
 		icon: imageFaqIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/'
 	},
 	{
 		name: 'interactive-faq',
 		title: 'Interactive FAQ',
 		icon: interactiveFaqIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/'
 	},
 	{
 		name: 'tabbed-faq',
 		title: 'Tabbed FAQ',
 		icon: tabbedFaqIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/'
 	},
 	{
 		name: 'ask-ai',
 		title: 'Ask AI',
 		icon: askAiIcon,
-		isPremium: true,
-		demo: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/',
-		badge: 'New',
-		status: 'published'
+		demo: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/'
 	}
 ];

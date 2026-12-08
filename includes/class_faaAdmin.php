@@ -7,71 +7,12 @@ if (!class_exists('AFAQ_Admin')) {
         public function __construct() {
             add_action('init', [$this, 'afaq_create_post_type']);
             add_action('admin_menu', [$this, 'faa_sub_Menu']);
-            add_action('admin_menu', [$this, 'faa_add_new_menu_icon'], 999);
 
             if (defined('AFAQ_FILE')) {
                 add_filter('plugin_action_links_' . plugin_basename(AFAQ_FILE), [$this, 'faa_plugin_action_links']);
             }
             add_filter('manage_faq_cpt_posts_columns', [$this, 'sc_setCustomColumn_edit']);
             add_action('manage_faq_cpt_posts_custom_column', [$this, 'sc_manageCustomColumn'], 10, 2);
-            add_filter('allowed_block_types_all', [$this, 'afaq_allowed_block_types'], 10, 2);
-        }
-
-        /**
-         * The blocks offered inside the FAQ CPT editor.
-         *
-         * The Awesome FAQ block plus the common core blocks, so an FAQ can be
-         * given headings, text, images, video, columns and groups around it.
-         * The [faq id=…] shortcode renders every block in the post, so all of
-         * these show up wherever the shortcode is placed.
-         *
-         * The list is the same for everybody. Other plugins can add their own
-         * blocks through the `afaq_cpt_allowed_blocks` filter.
-         */
-        public function afaq_allowed_block_types($allowed_blocks, $editor_context)
-        {
-            if (empty($editor_context->post) || 'faq_cpt' !== $editor_context->post->post_type) {
-                return $allowed_blocks;
-            }
-
-            $blocks = [
-                'faa/faq-and-answers',
-            ];
-
-            $blocks = array_merge($blocks, [
-                'core/paragraph',
-                'core/heading',
-                'core/list',
-                'core/list-item',
-                'core/image',
-                'core/gallery',
-                'core/video',
-                'core/embed',
-                'core/audio',
-                'core/file',
-                'core/table',
-                'core/quote',
-                'core/code',
-                'core/buttons',
-                'core/button',
-                'core/columns',
-                'core/column',
-                'core/group',
-                'core/separator',
-                'core/spacer',
-                'core/html',
-                'core/shortcode',
-            ]);
-
-            /**
-             * Filters the blocks allowed in the FAQ CPT editor.
-             *
-             * @param string[] $blocks         Block names.
-             * @param object   $editor_context The current block editor context.
-             */
-            $blocks = apply_filters('afaq_cpt_allowed_blocks', $blocks, $editor_context);
-
-            return is_array($blocks) ? array_values(array_unique($blocks)) : $allowed_blocks;
         }
 
         public function afaq_create_post_type(){
@@ -97,8 +38,9 @@ if (!class_exists('AFAQ_Admin')) {
                 'menu_icon' => 'dashicons-feedback',
                 'supports' => array('title', 'editor', 'revisions'),
                 // A new FAQ starts with the FAQ block already in place. Not
-                // locked: other blocks can be added around it, moved or removed,
-                // and the [faq id=…] shortcode renders all of them.
+                // locked, and no block is filtered out: any block can be added
+                // around it, moved or removed, and the [afaq id=…] shortcode
+                // renders all of them.
                 'template' => [['faa/faq-and-answers']],
 
             ]);
@@ -108,10 +50,9 @@ if (!class_exists('AFAQ_Admin')) {
             add_submenu_page(
                 'edit.php?post_type=faq_cpt',
                 __('Demo & Help', 'faq-and-answers'),
-                // Tinted so it stands out from the plain items above it — this is
-                // where somebody goes when they are stuck, and a row of identical
-                // grey links is no help at that moment.
-                '<span style="color:#e07c24;font-weight:600">' . esc_html__('Demo & Help', 'faq-and-answers') . '</span>',
+                // Plain text, like the other menu items: no markup, no styles,
+                // and nothing loaded on admin screens that are not this plugin's.
+                __('Demo & Help', 'faq-and-answers'),
                 'manage_options',
                 'faq_Dashboard',
                 [$this, 'faq_Dashboard_page']
@@ -119,50 +60,14 @@ if (!class_exists('AFAQ_Admin')) {
         }
 
         /**
-         * A small icon in front of the "Add New FAQ" item in the submenu.
+         * One "Dashboard" link on the Plugins screen.
          *
-         * Written onto the $submenu global rather than into the post type's
-         * add_new label: that label is also what the button at the top of the
-         * FAQ list is drawn from, and markup put there would show up as an
-         * icon inside the button too.
-         *
-         * Matched on the item's own slug rather than on index 10, which is
-         * where WordPress happens to put "Add New" today.
-         */
-        public function faa_add_new_menu_icon() {
-            global $submenu;
-
-            $parent = 'edit.php?post_type=faq_cpt';
-
-            if (empty($submenu[$parent])) {
-                return;
-            }
-
-            foreach ($submenu[$parent] as $index => $item) {
-                if (!isset($item[0], $item[2]) || 'post-new.php?post_type=faq_cpt' !== $item[2]) {
-                    continue;
-                }
-
-                // admin_menu can run more than once in some setups, and a
-                // second pass would put a second glyph in front of the first.
-                if (false !== strpos($item[0], 'afaq-menu-icon')) {
-                    break;
-                }
-
-                // Decorative, so hidden from screen readers — the item already
-                // reads as "Add New FAQ" without it.
-                $submenu[$parent][$index][0] = '<span class="afaq-menu-icon" aria-hidden="true" style="display:inline-block;margin-right:6px;opacity:.85">&#8627;</span>' . $item[0]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Decorates this plugin's own menu item.
-
-                break;
-            }
-        }
-
-        /**
-         * "Go Pro!" and "Dashboard!" on the Plugins screen.
+         * A single extra link in the normal link colour, so it reads like the
+         * other row actions and not like an error notice. Pricing and the Pro
+         * features are one click away inside the dashboard.
          *
          * Appended rather than unshifted, so Deactivate stays where WordPress
-         * puts it and the two additions read as extras rather than displacing
-         * the action people came to that row for.
+         * puts it.
          *
          * @param array $links Existing row action links.
          * @return array
@@ -172,18 +77,10 @@ if (!class_exists('AFAQ_Admin')) {
                 $links = [];
             }
 
-            $dashboard = admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard');
-
-            $links['afaq_pro'] = sprintf(
-                '<a href="%1$s" style="color:#d54e21;font-weight:600;">%2$s</a>',
-                esc_url($dashboard . '#/pricing'),
-                esc_html__('Go Pro!', 'faq-and-answers')
-            );
-
             $links['afaq_dashboard'] = sprintf(
-                '<a href="%1$s" style="color:#d54e21;font-weight:600;">%2$s</a>',
-                esc_url($dashboard),
-                esc_html__('Dashboard!', 'faq-and-answers')
+                '<a href="%1$s">%2$s</a>',
+                esc_url(admin_url('edit.php?post_type=faq_cpt&page=faq_Dashboard')),
+                esc_html__('Dashboard', 'faq-and-answers')
             );
 
             return $links;
@@ -197,6 +94,7 @@ if (!class_exists('AFAQ_Admin')) {
                 'nonce' => wp_create_nonce('afaq_admin_nonce'),
                 'action' => 'afaq_get_blocks',
                 'logo' => AFAQ_DIR_URL . 'assets/images/promo-icon.svg',
+                'thumbnail' => AFAQ_DIR_URL . 'assets/dashboard-thumbnail.svg',
                 // Settings page: Google Fonts and data deletion on uninstall.
                 'googleFonts' => AFAQ_Options::googleFonts(),
                 'deleteDataOnUninstall' => AFAQ_Options::get('delete_data'),
@@ -210,10 +108,14 @@ if (!class_exists('AFAQ_Admin')) {
             $column['date'] = __('Date', 'faq-and-answers');
             return $column;
         }
+        /**
+         * The Shortcode column. Clicking the field copies it: the click is
+         * bound in src/shortcode/shortcode.js, so there is no onclick here.
+         */
         public function sc_manageCustomColumn($column_name, $post_id) {
             if ($column_name == 'shortcode') {
                 echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_id) . '">
-						<input value="[afaq id=' . esc_attr($post_id) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_id) . '\')" readonly>
+						<input value="[afaq id=' . esc_attr($post_id) . ']" readonly>
 						<span class="tooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
 					  </div>';
             }

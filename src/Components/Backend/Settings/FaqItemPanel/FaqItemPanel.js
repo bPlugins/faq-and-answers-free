@@ -57,8 +57,8 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
                 })}
 
             />
-            <Notice status='premium' isIcon={true} className='mb20 mt10'>
-                {__('Classic Editor For Answer setting is available in the Premium version.', 'faq-and-answers')}
+            <Notice status='info' isIcon={true} className='mb20 mt10'>
+                {__('A Classic Editor for answers is available in Awesome FAQ Pro, a separate plugin.', 'faq-and-answers')}
             </Notice>
 
             <TextareaControl
