@@ -212,7 +212,7 @@ The compiled JavaScript in /build also includes these libraries:
 
 == Changelog == 
 
-= 2.5.7 - 2026-12-08 =
+= 2.5.7 - 2026-12-09 =
 * Fix: Every feature included in this plugin now works without a license.
 * Fix: The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.
 * Fix: FAQ schema now includes every question instead of the first four.

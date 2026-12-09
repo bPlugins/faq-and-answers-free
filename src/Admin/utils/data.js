@@ -179,7 +179,7 @@ export const welcomeInfo = (adminUrl) => {
 
 		changelogs: [
 			{
-				version: "2.5.7 – 2026-12-08",
+				version: "2.5.7 – 2026-12-09",
 				type: 'fix',
 				list: [
 					"<strong>Fix:</strong> Every feature included in this plugin now works without a license.",
