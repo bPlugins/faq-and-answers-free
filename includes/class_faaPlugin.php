@@ -57,18 +57,54 @@ class AFAQ_Plugin
         global $typenow;
 
         if ('faq_cpt' === $typenow) {
-            $shortcodeAsset = include AFAQ_DIR_PATH . 'build/shortcode.asset.php';
+            $shortcodeAsset = self::asset('shortcode');
             wp_enqueue_script('afaq-shortcode', AFAQ_DIR_URL . 'build/shortcode.js', $shortcodeAsset['dependencies'], AFAQ_VERSION, true);
             wp_set_script_translations('afaq-shortcode', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
             wp_enqueue_style('afaq-shortcode-style', AFAQ_DIR_URL . 'build/shortcode.css', [], AFAQ_VERSION);
         }
         if ('faq_cpt_page_' . AFAQ_Admin::DASHBOARD_SLUG === $screen) {
-            $asset = include AFAQ_DIR_PATH . 'build/admin-dashboard.asset.php';
+            $asset = self::asset('admin-dashboard');
             wp_enqueue_script('afaq-admin-dashboard', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
             wp_enqueue_style('afaq-admin-dashboard-style', AFAQ_DIR_URL . 'build/admin-dashboard.css', false, AFAQ_VERSION);
             wp_set_script_translations('afaq-admin-dashboard', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
         }
 
+    }
+
+    /**
+     * The dependency list and version webpack wrote for a script in /build
+     * (build/<name>.asset.php).
+     *
+     * Always an array with both keys. A missing, empty or half-written file
+     * (for example while a build is running) gives an empty dependency list
+     * instead of a PHP warning or a fatal array_merge(null) that takes the
+     * whole admin page down.
+     *
+     * @param string $name Script name in /build, e.g. "admin-dashboard".
+     * @return array{dependencies: string[], version: string|false}
+     */
+    public static function asset($name)
+    {
+        $path  = AFAQ_DIR_PATH . 'build/' . $name . '.asset.php';
+        $asset = null;
+
+        if (file_exists($path)) {
+            try {
+                $asset = include $path;
+            } catch (\Throwable $e) {
+                // A half-written file does not parse; treated as missing.
+                $asset = null;
+            }
+        }
+
+        if (!is_array($asset)) {
+            $asset = [];
+        }
+
+        return [
+            'dependencies' => isset($asset['dependencies']) && is_array($asset['dependencies']) ? $asset['dependencies'] : [],
+            'version'      => isset($asset['version']) ? $asset['version'] : AFAQ_VERSION,
+        ];
     }
 
     /**

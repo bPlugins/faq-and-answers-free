@@ -37,7 +37,7 @@ export const dashboardInfo = (info) => {
 		action = ''
 	} = info;
 
-	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '/wp-admin/';
+	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '';
 
 
 	return {
@@ -83,9 +83,10 @@ export const dashboardInfo = (info) => {
 
 
 export const welcomeInfo = (adminUrl) => {
-	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '/wp-admin/';
+	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '';
 	return {
-		keywords: ['Accordion', 'Tabs', 'Gutenberg Block', 'Shortcode', 'AI Generator', 'WooCommerce FAQ'],
+		// Only features of this free plugin: the chips sit next to the "Free Plan" badge.
+		keywords: ['Accordion', 'Tabs', 'Multi-Column', 'Gutenberg Block', 'Shortcode', 'FAQ Schema'],
 		keywordsLabel: 'Features',
 
 		gettingStarted: {
@@ -186,12 +187,20 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> The \"Our Plugins\" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself.",
 					"<strong>Fix:</strong> The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.",
 					"<strong>Fix:</strong> The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.",
+					"<strong>Fix:</strong> The \"Upgrade to Pro\" link in the block settings opens the right page when WordPress is installed in a subdirectory, and for Editors and Authors.",
+					"<strong>Fix:</strong> The Feature Comparison, Pricing and Welcome pages list multi-column layouts, colour/icon/typography controls and FAQ Schema as free features, and no longer show Pro features as free.",
+					"<strong>Fix:</strong> The Template Library accepts only its own categories, page sizes and page numbers, keyword searches are no longer cached, and a saved Favorites list keeps at most 500 templates per type, so requests cannot fill the database.",
+					"<strong>Fix:</strong> The editor, the FAQ list and the dashboard no longer stop with a PHP error when a file in build/ is missing or only partly written.",
 					"<strong>Fix:</strong> Images imported with a template are checked by their real file type, not only by their file name, before they are added to the Media Library.",
 					"<strong>Fix:</strong> Template Library thumbnails of online templates are shown only from bPlugins' own template hosts.",
 					"<strong>Fix:</strong> When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.",
+					"<strong>Fix:</strong> When the plugin is deleted with \"Delete plugin data\" on, the FAQs and settings are kept while Awesome FAQ Pro is installed, also when Pro is switched off, because Pro uses the same FAQs.",
 					"<strong>Improve:</strong> The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a \"PRO\" or \"Pro only\" label.",
 					"<strong>Improve:</strong> The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.",
-					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 2.3.0."
+					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 2.3.0.",
+					"<strong>Update:</strong> React Router 7.18.7 and Immer 10.2.0, the newest releases of the versions the plugin uses. React Router again uses its own cookie 1.x library in the build.",
+					"<strong>Improve:</strong> In the block editor, the shared spacing classes (.mt10, .gap0 …) apply only inside this plugin's own settings panels, and the shortcode box uses afaq-prefixed classes, so they cannot restyle other plugins' elements.",
+					"<strong>Improve:</strong> Removed leftover names and a dependency the plugin did not use; the release scripts also run on Windows."
 				]
 			},
 			{
@@ -272,7 +281,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>New:</strong> FAQ Sidebar Tab Block (Pro) - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.",
 					"<strong>New:</strong> FAQ Post (Pro) - Display FAQs from WordPress posts or custom post types.",
 					"<strong>New:</strong> FAQ Image Block (Pro) - Display FAQs with images and media.",
-					"<strong>New:</strong> Add fifteen Ready Pages Template library"
+					"<strong>New:</strong> Template Library with ready-made FAQ pages."
 				]
 			},
 			{
@@ -307,7 +316,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
 					"<strong>New:</strong> AI-powered answer generation for FAQs (Pro).",
 					"<strong>New:</strong> Analytics dashboard to track user interactions and popular questions (Pro).",
-					"<strong>New:</strong> Advanced Classic Editor Support.",
+					"<strong>New:</strong> Advanced Classic Editor Support (Pro).",
 					"<strong>New:</strong> One premium theme (Pro)."
 				]
 			},
@@ -390,7 +399,6 @@ export const welcomeInfo = (adminUrl) => {
 		proFeatures: [
 			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
 			__('100+ Ready Pages Template library', 'faq-and-answers'),
-			__('FAQ Schema (FAQPage JSON-LD) – structured data for search engines.', 'faq-and-answers'),
 			__('Analytics dashboard to track user interactions and popular questions.', 'faq-and-answers'),
 			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
 			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
@@ -679,10 +687,18 @@ export const pricingInfo = {
 		selected: 3, // choose from licenses item
 	}
 };
+/**
+ * Features of this free plugin. Pro lists them too, so the Feature Comparison
+ * shows them as included in both plans. Multi-column (Column setting), the
+ * colour/icon/typography panels and FAQ Schema are free, so they belong here.
+ */
 const freeFeatures = [
-	{ title: '6 Free Modern FAQ Themes' },
+	{ title: '7 FAQ Themes' },
 	{ title: 'Fully Responsive FAQ Layouts' },
 	{ title: 'Two-Column &amp; Horizontal FAQs' },
+	{ title: 'Multi-Column FAQ Layouts' },
+	{ title: 'Color, Icon &amp; Typography Controls' },
+	{ title: 'FAQ Schema for Search Engines' },
 	{ title: 'Gutenberg Block Support' },
 	{ title: 'ShortCode to use FAQ Anywhere' },
 	{ title: 'Smooth FAQ Animations' },
@@ -721,10 +737,7 @@ export const productInfo = {
 				{ title: 'More Premium FAQ Templates' },
 				{ title: 'FAQ Categories &amp; Filters' },
 				{ title: 'Built-In FAQ Search' },
-				{ title: 'Multi-Column FAQ Layouts' },
-				{ title: 'Color, Icon &amp; Typography Controls' },
 				{ title: 'Extra Layouts &amp; Animations' },
-				{ title: 'FAQ Schema for Search Engines' },
 				{ title: 'FAQ Analytics &amp; User Interaction Tracking Dashboard' },
 				{ title: 'WooCommerce Product FAQ Integration' },
 				{ title: 'AI-Powered WooCommerce FAQ Generator' },

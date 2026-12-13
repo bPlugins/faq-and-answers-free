@@ -41,14 +41,13 @@ class Templates {
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
 	/**
-	 * How long a search result from the template server is kept. Shorter than
-	 * CACHE_TTL: every different search is its own cache entry, so these go
-	 * away quickly instead of piling up.
+	 * Page sizes the Template Library asks for: 9 cards a page, and 100 when
+	 * the Favorites tab loads. Any other size is answered with the first.
 	 */
-	const SEARCH_CACHE_TTL = 10 * MINUTE_IN_SECONDS;
+	const PER_PAGE_SIZES = [9, 100];
 
-	/** Most templates one request can ask for. */
-	const MAX_PER_PAGE = 100;
+	/** Most favourites kept per template type (patterns, pages). */
+	const MAX_FAVORITES = 500;
 
 	/** Longest search term passed on to the template server. */
 	const MAX_SEARCH_LENGTH = 100;
@@ -98,7 +97,9 @@ class Templates {
 			return;
 		}
 
-		$asset = include $asset_path;
+		// Always an array with dependencies and version, also while a build is
+		// rewriting the file (see AFAQ_Plugin::asset()).
+		$asset = \AFAQ_Plugin::asset('template-library');
 
 		wp_enqueue_script(
 			'afaq-template-library',
@@ -196,7 +197,13 @@ class Templates {
 		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
 		$key = 'afaq_tpl_' . md5($url);
 
-		$cached = get_transient($key);
+		// A keyword search is never cached: every different word would leave
+		// one more transient behind. Everything else that reaches here has
+		// fixed or allow-listed arguments (see templates()), so the number of
+		// afaq_tpl_ keys stays small.
+		$cache = empty($query['keywords']);
+
+		$cached = $cache ? get_transient($key) : false;
 
 		if (false !== $cached) {
 			return $this->without_pro($cached);
@@ -217,14 +224,18 @@ class Templates {
 		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
 			// Remembered briefly so a server that is down is not asked again on
 			// every keystroke, but not so long that a fix goes unnoticed.
-			set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			if ($cache) {
+				set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			}
 
 			return null;
 		}
 
 		$body = json_decode(wp_remote_retrieve_body($response));
 
-		set_transient($key, $body, empty($query['keywords']) ? self::CACHE_TTL : self::SEARCH_CACHE_TTL);
+		if ($cache) {
+			set_transient($key, $body, self::CACHE_TTL);
+		}
 
 		return $this->without_pro($body);
 	}
@@ -388,11 +399,42 @@ class Templates {
 		$type     = $this->requested_type();
 		$category = sanitize_text_field(wp_unslash($_POST['category'] ?? 'all')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 		$page     = max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		// The library asks for 9 at a time; 100 is the most any request gets.
-		$per_page = min(self::MAX_PER_PAGE, max(1, absint(wp_unslash($_POST['perPage'] ?? 12)))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		// A search longer than any template title is cut, so it cannot make an
-		// endless number of different cache keys.
+		$per_page = absint(wp_unslash($_POST['perPage'] ?? self::PER_PAGE_SIZES[0])); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+		// A search longer than any template title is cut.
 		$search   = mb_substr(sanitize_text_field(wp_unslash($_POST['search'] ?? '')), 0, self::MAX_SEARCH_LENGTH); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+
+		/*
+		 * The page size, category and page number end up in the cache key of
+		 * the remote request, so each is held to what the library really
+		 * sends. Without this, anyone who may edit posts could leave behind any
+		 * number of afaq_tpl_ transients, each after a request to the template
+		 * server, just by changing these values.
+		 */
+
+		// Only the sizes the library asks for: 9 per page, 100 for Favorites.
+		if (!in_array($per_page, self::PER_PAGE_SIZES, true)) {
+			$per_page = self::PER_PAGE_SIZES[0];
+		}
+
+		// "all", a built-in category, or a category the template server lists
+		// for this plugin (that list is fetched under one fixed cache key).
+		$known_categories = array_merge(
+			['', 'all'],
+			'patterns' === $type ? wp_list_pluck(BuiltIn::categories(), 'name') : [],
+			$this->remote_category_slugs($type)
+		);
+
+		if (!in_array($category, $known_categories, true)) {
+			wp_send_json_success((object) ['patterns' => [], 'count' => 0]);
+		}
+
+		// Nothing past the last page: answered without asking the server.
+		$total     = $this->total_for($type, $category);
+		$last_page = max(1, (int) ceil($total / $per_page));
+
+		if ($page > $last_page) {
+			wp_send_json_success((object) ['patterns' => [], 'count' => $total]);
+		}
 
 		$all_builtin = BuiltIn::query($type, $category, $search);
 		$offset      = ($page - 1) * $per_page;
@@ -422,7 +464,9 @@ class Templates {
 			$patterns = array_merge($patterns, $body->patterns);
 		}
 
-		$total = '' !== $search ? count($all_builtin) : $this->total_for($type, $category);
+		if ('' !== $search) {
+			$total = count($all_builtin);
+		}
 
 		// `count` is how many there are altogether, not how many are in this
 		// page — the library divides it by the page size to decide whether to
@@ -616,6 +660,10 @@ class Templates {
 	 * @return int[]
 	 */
 	private static function ids($ids) {
-		return array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
+		$ids = array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
+
+		// The list is saved from the request, so its size has a limit:
+		// far more favourites than the library holds templates.
+		return array_slice($ids, 0, self::MAX_FAVORITES);
 	}
 }

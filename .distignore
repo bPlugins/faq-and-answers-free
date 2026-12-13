@@ -6,10 +6,12 @@
 .eslintrc.js
 .phpcs.xml
 node_modules
-closure-issu
+# Team working folders (exact names; make-zip matches whole folder names).
 docs
+marketing
 markting
 video-f
+closure-issue
 todo.txt
 readme.md
 package-lock.json

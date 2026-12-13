@@ -40,7 +40,7 @@ Get started with the essential tools for creating WordPress FAQ sections.
 
 - **More blocks:** Ask AI, Bento FAQ, Nested FAQ, FAQ Form, Image FAQ, Post FAQ, Sidebar Tab FAQ, Tabbed FAQ and Interactive FAQ.
 - **100+ ready-made templates:** accordion, grid and interactive layouts.
-- **Category filters, live search and multi-column grids.**
+- **Category filters and live search.**
 - **AI FAQ builder:** draft FAQs in the block editor or for WooCommerce products with OpenAI, Anthropic or the WordPress 7.0 Connectors API.
 - **WooCommerce product FAQs:** in a product tab or below the product summary.
 - **Analytics and Ask AI dashboard:** views, clicks, questions asked and visitor feedback.
@@ -94,7 +94,7 @@ Love the plugin? Want new features? Need support? **[Send your feedback](https:/
 Yes. You don't need any coding knowledge to use the plugin – everything is configured visually.
 
 = Does the plugin contain any ads? =
-No. The plugin shows no ads on your site. Its admin dashboard has links to the separate Awesome FAQ Pro plugin.
+No. The plugin shows no ads on your site. Its admin dashboard and the block settings sidebar have links to the separate Awesome FAQ Pro plugin; the sidebar card can be hidden.
 
 = How many FAQ areas can I create? =
 There is no limit – you can create unlimited questions, answers, and FAQ sections.
@@ -168,15 +168,15 @@ The sample images in assets/images/samples (faq-sample-1.webp to faq-sample-4.we
 
 The block editor's icon picker includes three icon sets, bundled in build/bpl-icons-fontawesome.js, build/bpl-icons-bootstrap.js and build/bpl-icons-lucid.js. They load only when the icon picker is opened.
 
-* **Font Awesome Free 6** (solid, regular and brand icons) by Fonticons, Inc. – https://fontawesome.com – icons licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The icons are used as SVG, unchanged. No Font Awesome Pro icons are included.
-* **Bootstrap Icons 1.11** by The Bootstrap Authors – https://icons.getbootstrap.com – licensed under the [MIT License](https://github.com/twbs/icons/blob/main/LICENSE).
+* **Font Awesome Free 6.5.2** (solid, regular and brand icons) by Fonticons, Inc. – https://fontawesome.com – icons licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The icons are used as SVG, unchanged. No Font Awesome Pro icons are included.
+* **Bootstrap Icons 1.11.x** by The Bootstrap Authors – https://icons.getbootstrap.com – licensed under the [MIT License](https://github.com/twbs/icons/blob/main/LICENSE).
 * **Lucide** (a selection of 260 icons) by Lucide Contributors – https://lucide.dev – licensed under the [ISC License](https://github.com/lucide-icons/lucide/blob/main/LICENSE); icons derived from Feather are © Cole Bemis under the MIT License.
 
 The compiled JavaScript in /build also includes these libraries:
 
-* **React Router** 7.9.4 © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md). It brings two small libraries of its own: **cookie** 0.4.2 © Roman Shtylman and Douglas Christopher Wilson – https://github.com/jshttp/cookie – MIT License, and **set-cookie-parser** 2.7.2 © Nathan Friedly – https://github.com/nfriedly/set-cookie-parser – MIT License.
+* **React Router** 7.18.7 © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md). It brings two small libraries of its own: **cookie** 1.1.1 © Roman Shtylman and Douglas Christopher Wilson – https://github.com/jshttp/cookie – MIT License, and **set-cookie-parser** 2.7.3 © Nathan Friedly – https://github.com/nfriedly/set-cookie-parser – MIT License.
 * **React DOM** 18.3.1, only its few-line `react-dom/client` entry, which calls the React DOM that WordPress itself loads – https://react.dev – © Facebook, Inc. and its affiliates – [MIT License](https://github.com/facebook/react/blob/main/LICENSE).
-* **Immer** 10.1.1 © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
+* **Immer** 10.2.0 © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
 * **dnd kit** (@dnd-kit/core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0, accessibility 3.1.1) © Claudéric Demers – https://dndkit.com – [MIT License](https://github.com/clauderic/dnd-kit/blob/master/LICENSE).
 
 == Screenshots ==
@@ -187,11 +187,11 @@ The compiled JavaScript in /build also includes these libraries:
 4. Theme 2
 5. Theme 3
 6. Theme 4
-7. Theme 5
-8. Theme 6
-9. Theme 7
+7. Theme 5 – FAQs grouped by category (Awesome FAQ Pro, a separate plugin)
+8. Theme 6 – FAQ with a search box (Awesome FAQ Pro, a separate plugin)
+9. Theme 7 – hero with categories and search (Awesome FAQ Pro, a separate plugin)
 10. Gutenberg Block Support
-11. Gutenberg Block Settings
+11. Gutenberg Block Settings (the FAQ Search-bar and FAQ Filter options are part of Awesome FAQ Pro, a separate plugin)
 
 == Changelog == 
 
@@ -202,14 +202,22 @@ Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not 
 * Fix: The "Our Plugins" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself. Its list and icons ship with the plugin, so it requests nothing from WordPress.org.
 * Fix: The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.
 * Fix: The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.
+* Fix: The "Upgrade to Pro" link in the block settings opens the right page when WordPress is installed in a subdirectory, and for Editors and Authors.
+* Fix: The Feature Comparison, Pricing and Welcome pages list multi-column layouts, colour/icon/typography controls and FAQ Schema as free features, and no longer show Pro features as free.
+* Fix: The Template Library accepts only its own categories, page sizes and page numbers, keyword searches are no longer cached, and a saved Favorites list keeps at most 500 templates per type, so requests cannot fill the database.
+* Fix: The editor, the FAQ list and the dashboard no longer stop with a PHP error when a file in build/ is missing or only partly written.
 * Fix: Images imported with a template are checked by their real file type, not only by their file name, before they are added to the Media Library.
 * Fix: Template Library thumbnails of online templates are shown only from bPlugins' own template hosts (see External services).
 * Fix: When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.
+* Fix: When the plugin is deleted with "Delete plugin data" on, the FAQs and settings are kept while Awesome FAQ Pro is installed, also when Pro is switched off, because Pro uses the same FAQs.
 * Improve: The plugin's own functions and classes are declared directly instead of being wrapped in function_exists()/class_exists() checks.
 * Improve: The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a "PRO" or "Pro only" label.
 * Improve: The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.
 * Improve: Updated the shared bpl-tools components to version 2.3.0.
 * Improve: The readme names the exact version of every library bundled in /build, and the build uses those versions from the plugin's own package-lock.json.
+* Update: React Router 7.18.7 and Immer 10.2.0, the newest releases of the versions the plugin uses. React Router again uses its own cookie 1.x library in the build.
+* Improve: In the block editor, the shared spacing classes (.mt10, .gap0 …) apply only inside this plugin's own settings panels, and the shortcode box uses afaq-prefixed classes, so they cannot restyle other plugins' elements.
+* Improve: Removed leftover names and a dependency the plugin did not use; the release scripts also run on Windows.
 * Improve: The readme names the release tag this version is built from (see Source Code).
 
 = 2.5.7 - 2026-12-09 =
@@ -266,7 +274,7 @@ Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not 
 * Fix: javascript line length
 
 = 2.5.0 - 2026-09-20  =
-* New: Add 50+ Ready Pages Template library 
+* New: Template Library with ready-made FAQ pages.
 * New: Image FAQ (Pro) - Image based question answer display 
 * New: FAQ Form Block (Pro) - Allow visitors to submit questions directly from the front end with custom form fields and submission management.
 * New: FAQ Sidebar Tab Block (Pro) - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.
@@ -291,7 +299,7 @@ Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not 
 = 2.2.0 - 2026-04-25 =
 * New: AI-powered answer generation for FAQs (Pro).
 * New: Analytics dashboard to track user interactions and popular questions (Pro).
-* New: Advanced Classic Editor Support.
+* New: Advanced Classic Editor Support (Pro).
 * New: One premium theme (Pro).
 
 = 2.1.0 - 2026-04-04 = 

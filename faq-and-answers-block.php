@@ -163,9 +163,19 @@ class AFAQ_Block
             // The editor resolves the bundled sample drawings itself (the
             // front end gets them resolved by render.php), so it needs to
             // know where they are.
+            //
+            // pricingUrl is the settings card's "Upgrade to Pro" link. It
+            // comes from admin_url() here, so it is right when WordPress
+            // sits in a subdirectory. Only administrators can open the
+            // dashboard, so Editors and Authors get the public pricing page.
             wp_add_inline_script(
                 'faa-faq-and-answers-editor-script',
-                'window.afaqBlock = ' . wp_json_encode(['samplesUrl' => self::samplesUrl()]) . ';',
+                'window.afaqBlock = ' . wp_json_encode([
+                    'samplesUrl' => self::samplesUrl(),
+                    'pricingUrl' => current_user_can('manage_options')
+                        ? AFAQ_Admin::dashboard_url('pricing')
+                        : 'https://bplugins.com/products/faq-and-answers/pricing/',
+                ]) . ';',
                 'before'
             );
 

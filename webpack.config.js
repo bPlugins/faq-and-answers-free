@@ -94,16 +94,30 @@ module.exports = {
 		new AssetPhpAbspathGuardPlugin()
 	],
 	/*
-	 * Libraries come from this plugin's own node_modules first, also when a
-	 * bpl-tools file imports them (@dnd-kit/*, immer). Their exact versions are
-	 * pinned in package.json / package-lock.json and named in readme.txt
-	 * (Credits), so `npm ci` here rebuilds the same /build without installing
-	 * anything in bpl-tools, whose package.json pins no version. Packages this
-	 * plugin does not have still resolve the usual way, upwards from the file.
+	 * The libraries bpl-tools files import (@dnd-kit/*, immer) always come
+	 * from this plugin's own node_modules, also when bpl-tools has a
+	 * node_modules of its own. Their exact versions are pinned in package.json /
+	 * package-lock.json and named in readme.txt (Credits), so `npm ci` here
+	 * rebuilds the same /build without installing anything in bpl-tools, whose
+	 * package.json pins no version.
+	 *
+	 * Only these names are pinned (alias). Every other package resolves the
+	 * usual way, upwards from the importing file, so a library keeps its own
+	 * nested dependency: React Router gets its cookie 1.x from
+	 * node_modules/react-router/node_modules, not the old cookie 0.4.2 the
+	 * build tools install at the top level. The plugin's node_modules is also
+	 * the last fallback, for a bpl-tools import when bpl-tools has none.
 	 */
 	resolve: {
 		...defaultConfig.resolve,
-		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+		alias: {
+			...(defaultConfig.resolve?.alias || {}),
+			...Object.fromEntries(
+				['immer', '@dnd-kit/core', '@dnd-kit/sortable', '@dnd-kit/utilities', '@dnd-kit/modifiers', '@dnd-kit/accessibility']
+					.map(name => [name, path.resolve(__dirname, 'node_modules', name)])
+			),
+		},
+		modules: ['node_modules', path.resolve(__dirname, 'node_modules')],
 	},
 	module: {
 		...defaultConfig.module,

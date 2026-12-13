@@ -63,14 +63,14 @@ const FrontShortCode = ({ shortCode }) => {
 
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
+    <div className="afaqFrontShortCode">
+      <div className="afaqFrontShortCodeInner">
+        <div className="afaqFrontShortCodeInputWrapper">
           <span ref={tooltip} className="tooltip">
             {__("Copy To Clipboard", "faq-and-answers")}
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="afaqFrontShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -79,7 +79,7 @@ const FrontShortCode = ({ shortCode }) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="afaqFrontShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -99,7 +99,7 @@ const FrontShortCode = ({ shortCode }) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
+        <div className="afaqFrontShortCodeHeader">
           <span>{__("Copy the shortcode and use it anywhere.", "faq-and-answers")}</span>
         </div>
       </div>

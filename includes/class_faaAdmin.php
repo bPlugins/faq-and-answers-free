@@ -138,7 +138,7 @@ class AFAQ_Admin {
 
     public function faq_Dashboard_page() {
         ?>
-        <div id='vgbDashboard' data-info='<?php echo esc_attr(wp_json_encode([
+        <div id='afaqDashboard' data-info='<?php echo esc_attr(wp_json_encode([
             'version' => AFAQ_VERSION,
             'adminUrl' => admin_url(),
             'nonce' => wp_create_nonce('afaq_admin_nonce'),
