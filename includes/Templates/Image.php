@@ -197,9 +197,13 @@ class Image
 			return $attachment;
 		}
 
-		$info = wp_check_filetype($upload['file']);
+		// wp_check_filetype_and_ext() reads the file's real type and checks
+		// that its extension matches it and is allowed on this site. A file
+		// whose name WordPress would have to correct (proper_filename) is
+		// refused rather than saved under the wrong extension.
+		$info = wp_check_filetype_and_ext($upload['file'], wp_basename($upload['file']));
 
-		if (empty($info['type']) || 0 !== strpos($info['type'], 'image/')) {
+		if (empty($info['type']) || empty($info['ext']) || !empty($info['proper_filename']) || 0 !== strpos($info['type'], 'image/')) {
 			wp_delete_file($upload['file']);
 
 			return $attachment;

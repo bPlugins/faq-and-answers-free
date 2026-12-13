@@ -50,10 +50,10 @@ function afaq_uninstall_site() {
      * shared fs_lite_accounts and fs_lite_unique_id options belong to every
      * plugin that uses the SDK and are never touched.
      *
-     * Pro is looked for next to this plugin's own folder: dirname(__DIR__) is
-     * the plugins folder this plugin is installed in, with no hardcoded path.
+     * Pro is looked for in the plugins folder WordPress itself reports
+     * (WP_PLUGIN_DIR), so a moved wp-content folder is followed too.
      */
-    if (!is_dir(dirname(__DIR__) . '/faq-and-answers-pro')) {
+    if (!is_dir(WP_PLUGIN_DIR . '/faq-and-answers-pro')) {
         foreach (['faq-and-answers-redirect', 'faq-and-answers-opt_in', 'faq-and-answers-info-check', 'faq-and-answers-marketing-allowed'] as $afaq_option) {
             delete_option($afaq_option);
         }

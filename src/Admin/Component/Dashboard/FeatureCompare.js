@@ -6,6 +6,10 @@
  * data, with plain wording: it says what Awesome FAQ Pro adds, never that
  * something here is locked (WordPress.org guideline 9). Styles come from the
  * shared component.
+ *
+ * It takes the plan data as the `product` prop (productInfo in
+ * ../../utils/data.js) and requests nothing: no call to api.bplugins.com, the
+ * same as bpl-tools/Admin/FeatureCompare/Base.
  */
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -19,8 +23,10 @@ import '../../../../../bpl-tools/Admin/FeatureCompare/style.scss';
 import { checkCircleIcon, closeIcon, searchIcon } from '../../../../../bpl-tools/Admin/utils/icons';
 
 /**
- * Free vs Pro feature comparison table — fetches live plan data, renders plan price
- * cards, a searchable feature breakdown table, and a Pro CTA banner.
+ * Free vs Pro feature comparison table for plan data the plugin already has:
+ * plan price cards, a searchable feature breakdown table, and a Pro CTA banner.
+ *
+ * @param {object}	props.product				- {id, plans: [{id, name, title, description, pricing, features: [{title}]}]}
  *
  * @param {string[]} props.plans				- Plan names to compare, e.g. ['free', 'pro']
  * @param {object}	props.freemius				- {product_id} — spread from dashboardInfo via props. Buy buttons open the Freemius hosted checkout in a new tab
@@ -28,26 +34,12 @@ import { checkCircleIcon, closeIcon, searchIcon } from '../../../../../bpl-tools
  * @param {object}	[props.ctaBanner]			- Override CTA banner: {title?, description?, ctaLabel?}
  * @param {object}	[props.planDescriptions]	- Override plan taglines: {free?, pro?}
  */
-const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: heroProp, ctaBanner: ctaBannerProp, planDescriptions }) => {
+const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: heroProp, ctaBanner: ctaBannerProp, planDescriptions, product = {} }) => {
 	const { product_id } = freemius || {};
 
-	const [product, setProduct] = useState({});
-	const [isLoading, setIsLoading] = useState(false);
 	const [cycles, setCycles] = useState([]);
 	const [cycle, setCycle] = useState('');
 	const [query, setQuery] = useState('');
-
-	useEffect(() => {
-		if (!product_id) return;
-		let mounted = true;
-		setIsLoading(true);
-		fetch(`https://api.bplugins.com/wp-json/bpl/v1/products/${product_id}`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
-			.then(r => r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`))
-			.then(data => { if (mounted) setProduct(data); })
-			.catch(() => { if (mounted) setProduct({}); })
-			.finally(() => { if (mounted) setIsLoading(false); });
-		return () => { mounted = false; };
-	}, [product_id]);
 
 	useEffect(() => {
 		if (!product?.id) return;
@@ -67,13 +59,6 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 			setCycle('');
 		}
 	}, [product]);
-
-	if (isLoading) {
-		return <div className='bPlDashboardFeatureCompare bPlDashboardFeatureCompareLoading'>
-			<div className='fcSpinner' />
-			<p>{__('Loading feature comparison…', 'faq-and-answers')}</p>
-		</div>;
-	}
 
 	if (!product?.id) return null;
 
@@ -178,7 +163,7 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 				const freeDesc = planDescriptions?.free ?? __('Free forever — all the essentials to get started.', 'faq-and-answers');
 				const proDesc = planDescriptions?.pro ?? __('Everything in Free, plus advanced features and priority support.', 'faq-and-answers');
 
-				return <div key={plan.id} className={`fcPlan is${plan.name.charAt(0).toUpperCase() + plan.name.slice(1)}`}>
+				return <div key={plan.id} className={`fcPlan fcPlan${plan.name.charAt(0).toUpperCase() + plan.name.slice(1)}`}>
 					<div className='fcPlanHead'>
 						<div className='fcPlanTag'>{plan.title}</div>
 						<h3>{plan.title}</h3>
@@ -251,9 +236,9 @@ const FeatureCompare = ({ plans: planNames = ['free', 'pro'], freemius, hero: he
 								const isProOnly = proPlan && feature.plans.length === 1 && feature.plans[0] === proPlan.id;
 								return <tr key={i} className={isProOnly ? 'isProOnly' : ''}>
 									<td>
-										{/* Feature names come from api.bplugins.com: rendered as React elements, never as raw HTML */}
+										{/* Feature names come from productInfo: rendered as React elements, never as raw HTML */}
 										<SafeHTML html={feature.title} />
-										{isProOnly && <span className='fcRowTag'>{__('Pro only', 'faq-and-answers')}</span>}
+										{/* No "Pro only" tag: the Free and Pro columns already say which plugin has it. */}
 									</td>
 									{visiblePlans.map(plan => {
 										const has = feature.plans?.includes(plan.id);

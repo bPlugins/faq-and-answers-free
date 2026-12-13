@@ -2,6 +2,7 @@
 .distignore
 .git
 .gitignore
+.github
 .eslintrc.js
 .phpcs.xml
 node_modules

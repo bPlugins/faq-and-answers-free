@@ -98,22 +98,8 @@
 		}
 	}
 
-	&__badge {
-		position: absolute;
-		top: 12px;
-		right: 12px;
-		padding: 2px 8px;
-		border-radius: 20px;
-		background: linear-gradient(135deg, #0B81EE 0%, #8C74FD 100%);
-		color: #fff;
-		font-size: 10px;
-		font-weight: 700;
-		letter-spacing: 0.5px;
-	}
-
 	&__title {
 		margin: 0 0 12px;
-		padding-right: 44px;
 		color: #070127;
 		font-size: 14px;
 		font-weight: 700;

@@ -413,6 +413,12 @@ class Templates {
 		);
 
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
+			foreach ($body->patterns as $remote_pattern) {
+				if (is_object($remote_pattern) && isset($remote_pattern->thumbnail)) {
+					$remote_pattern->thumbnail = self::allowed_thumbnail($remote_pattern->thumbnail);
+				}
+			}
+
 			$patterns = array_merge($patterns, $body->patterns);
 		}
 
@@ -427,6 +433,30 @@ class Templates {
 				'count'    => $total,
 			]
 		);
+	}
+
+	/**
+	 * An online template's thumbnail address, kept only when it is on one of
+	 * the bPlugins hosts the template images are published on
+	 * (Image::ALLOWED_HOSTS). Any other address becomes '', and the library
+	 * shows its placeholder instead, so the browser never loads a thumbnail
+	 * from a server the readme does not name.
+	 *
+	 * @param mixed $url Thumbnail address from the template server.
+	 * @return string
+	 */
+	private static function allowed_thumbnail($url) {
+		if (!is_string($url) || '' === $url) {
+			return '';
+		}
+
+		$parts = wp_parse_url($url);
+
+		if (empty($parts['host']) || empty($parts['scheme']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+			return '';
+		}
+
+		return in_array(strtolower($parts['host']), Image::ALLOWED_HOSTS, true) ? $url : '';
 	}
 
 	/**

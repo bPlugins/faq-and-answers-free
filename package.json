@@ -1,6 +1,6 @@
 {
 	"name": "faq-and-answers",
-	"version": "2.5.7",
+	"version": "2.5.8",
 	"description": "Awesome FAQ: a Gutenberg block for responsive FAQ sections with accordion themes, FAQ schema and shortcode support.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -26,9 +26,14 @@
 		"check:lines": "node build-tools/check-line-limits.js"
 	},
 	"dependencies": {
+		"@dnd-kit/accessibility": "3.1.1",
+		"@dnd-kit/core": "6.3.1",
+		"@dnd-kit/modifiers": "9.0.0",
+		"@dnd-kit/sortable": "10.0.0",
+		"@dnd-kit/utilities": "3.2.2",
 		"bundle": "^2.1.0",
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.9.4"
+		"immer": "10.1.1",
+		"react-router-dom": "7.9.4"
 	},
 	"devDependencies": {
 		"@wordpress/babel-plugin-makepot": "^7.3.0",

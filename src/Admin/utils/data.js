@@ -132,7 +132,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 2,
 							title: __('Copy Shortcode', 'faq-and-answers'),
-							body: __('Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[afaq id="123"]</code>.', 'faq-and-answers'),
+							body: __('Go to the <strong>Awesome FAQ</strong> list page and copy the generated shortcode e.g., <code>[faq id="123"]</code>.', 'faq-and-answers'),
 							link: { url: `${baseAdminUrl}edit.php?post_type=faq_cpt`, label: __('View Shortcodes', 'faq-and-answers') }
 						},
 						{
@@ -155,7 +155,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 1,
 							title: __('Copy Shortcode', 'faq-and-answers'),
-							body: __('Create and configure your FAQ, then copy the shortcode <code>[afaq id="123"]</code> from the list.', 'faq-and-answers')
+							body: __('Create and configure your FAQ, then copy the shortcode <code>[faq id="123"]</code> from the list.', 'faq-and-answers')
 						},
 						{
 							num: 2,
@@ -178,6 +178,22 @@ export const welcomeInfo = (adminUrl) => {
 		},
 
 		changelogs: [
+			{
+				version: "2.5.8 – 2026-12-13",
+				type: 'fix',
+				list: [
+					"<strong>Fix:</strong> The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.",
+					"<strong>Fix:</strong> The \"Our Plugins\" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself.",
+					"<strong>Fix:</strong> The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.",
+					"<strong>Fix:</strong> The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.",
+					"<strong>Fix:</strong> Images imported with a template are checked by their real file type, not only by their file name, before they are added to the Media Library.",
+					"<strong>Fix:</strong> Template Library thumbnails of online templates are shown only from bPlugins' own template hosts.",
+					"<strong>Fix:</strong> When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.",
+					"<strong>Improve:</strong> The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a \"PRO\" or \"Pro only\" label.",
+					"<strong>Improve:</strong> The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.",
+					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 2.3.0."
+				]
+			},
 			{
 				version: "2.5.7 – 2026-12-09",
 				type: 'fix',
@@ -203,11 +219,12 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.5.5 – 2026-11-25",
 				type: 'New',
 				list: [
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
 					"<strong>New:</strong> Global Product FAQs (Pro) - write a product FAQ once under Awesome FAQ › All Product FAQs and show it on all WooCommerce products, a category, a tag or selected products.",
 					"<strong>New:</strong> Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns, three designs and FAQPage schema.",
 					"<strong>New:</strong> Interactive FAQ block (Pro) - fourteen interactive FAQ section patterns, available from the block toolbar, the Pattern switch and the Template Library.",
 					"<strong>New:</strong> Ask AI block themes (Pro) - Classic, Spotlight and Nebula designs, plus new Ask AI templates in the Template Library.",
-					"<strong>New:</strong> Video Tutorial link in the Ask AI dashboard sidebar.",
+					"<strong>New:</strong> Video Tutorial link in the Ask AI dashboard sidebar (Pro).",
 					"<strong>New:</strong> All Product FAQs menu item on the free version, with a preview of the Pro feature.",
 					"<strong>Improve:</strong> More ready-made templates and patterns in the Template Library."
 				]
@@ -233,8 +250,9 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.5.2 – 2026-09-26",
 				type: 'fix',
 				list: [
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
 					"<strong>Fix:</strong> javascript line length and improve plugin performance.",
-					"<strong>Fix:</strong> Fixed AI function is invoked indirectly"
+					"<strong>Fix:</strong> Fixed AI function is invoked indirectly (Pro)"
 				]
 			},
 			{
@@ -249,10 +267,11 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.5.0 – 2026-09-20",
 				type: 'new',
 				list: [
-					"<strong>New:</strong> FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.",
-					"<strong>New:</strong> FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.",
-					"<strong>New:</strong> FAQ Post - Display FAQs from WordPress posts or custom post types.",
-					"<strong>New:</strong> FAQ Image Block - Display FAQs with images and media.",
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
+					"<strong>New:</strong> FAQ Form Block (Pro) - Allow visitors to submit questions directly from the front end with custom form fields and submission management.",
+					"<strong>New:</strong> FAQ Sidebar Tab Block (Pro) - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.",
+					"<strong>New:</strong> FAQ Post (Pro) - Display FAQs from WordPress posts or custom post types.",
+					"<strong>New:</strong> FAQ Image Block (Pro) - Display FAQs with images and media.",
 					"<strong>New:</strong> Add fifteen Ready Pages Template library"
 				]
 			},
@@ -260,10 +279,11 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.4.0 – 2026-08-19",
 				type: 'new',
 				list: [
-					"<strong>New:</strong> Bento Grid Style - A modern, unique layout for displaying FAQs.",
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
+					"<strong>New:</strong> Bento Grid Style (Pro) - A modern, unique layout for displaying FAQs.",
 					"<strong>New:</strong> Multi-Column Grid Layout - Display multiple FAQs side-by-side.",
 					"<strong>New:</strong> Two Column Layout - Arrange FAQs in two columns for better readability.",
-					"<strong>New:</strong> AI Block Builder - AI-powered FAQ generation directly within Gutenberg with instant layout previews.",
+					"<strong>New:</strong> AI Block Builder (Pro) - AI-powered FAQ generation directly within Gutenberg with instant layout previews.",
 					"<strong>Fix:</strong> Resolved the issue where blocks were not appearing in the Block Editor.",
 					"<strong>Improve:</strong> Optimized block rendering for faster load times."
 				]
@@ -272,21 +292,23 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.3.0 – 2026-06-21",
 				type: 'new',
 				list: [
-					"<strong>New:</strong> WooCommerce Product FAQ Integration with flexible placement (Product Tab vs. Below Summary)",
-					"<strong>New:</strong> AI-Powered WooCommerce FAQ Builder (using OpenAI, Anthropic, or native WordPress 7.0 Connectors API).",
-					"<strong>New:</strong> WooCommerce Settings Panel for global AI provider selection, API key configuration, and default display options.",
-					"<strong>New:</strong> AI-Powered Gutenberg FAQ Builder allowing users to generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts.",
-					"<strong>Improve:</strong> Auto-retries and exponential backoffs for AI client requests to ensure stable connections.",
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
+					"<strong>New:</strong> WooCommerce Product FAQ Integration (Pro) with flexible placement (Product Tab vs. Below Summary)",
+					"<strong>New:</strong> AI-Powered WooCommerce FAQ Builder (Pro, using OpenAI, Anthropic, or native WordPress 7.0 Connectors API).",
+					"<strong>New:</strong> WooCommerce Settings Panel (Pro) for global AI provider selection, API key configuration, and default display options.",
+					"<strong>New:</strong> AI-Powered Gutenberg FAQ Builder (Pro) allowing users to generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts.",
+					"<strong>Improve:</strong> Auto-retries and exponential backoffs for AI client requests to ensure stable connections (Pro).",
 				]
 			},
 			{
 				version: "2.2.0 – 2026-04-25",
 				type: 'new',
 				list: [
-					"<strong>New:</strong> AI-powered answer generation for FAQs.",
-					"<strong>New:</strong> Analytics dashboard to track user interactions and popular questions.",
+					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
+					"<strong>New:</strong> AI-powered answer generation for FAQs (Pro).",
+					"<strong>New:</strong> Analytics dashboard to track user interactions and popular questions (Pro).",
 					"<strong>New:</strong> Advanced Classic Editor Support.",
-					"<strong>New:</strong> Add One Premium Theme."
+					"<strong>New:</strong> One premium theme (Pro)."
 				]
 			},
 			{
@@ -480,6 +502,12 @@ const checklistIcon = (
 	</svg>
 );
 
+/**
+ * Demos page. The first seven are the themes this plugin contains (themeOptions
+ * in src/utils/options.js). The ones marked `pro: true` show themes and blocks
+ * of the separate Awesome FAQ Pro plugin; the Demos page lists them under their
+ * own heading, so none of them reads as part of this plugin.
+ */
 export const demoInfo = {
 	allInOneLabel: 'See All Demos',
 	allInOneLink: 'https://demo.bplugins.com/demo/all-demos-in-one-place/',
@@ -523,96 +551,115 @@ export const demoInfo = {
 			icon: folderIcon,
 			title: __('Category wise Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-five/',
+			pro: true,
 		},
 		{
 			icon: searchIcon,
 			title: __('Minimalist Search Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-six/',
+			pro: true,
 		},
 		{
 			icon: layoutIcon,
 			title: __('Hero Category & Search Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-theme-seven/',
+			pro: true,
 		},
 		{
 			icon: splitIcon,
 			title: __('Side-by-Side Preview Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-side-by-side-preview-theme/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('Badge List Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-badge-list-theme/',
+			pro: true,
 		},
 		{
 			icon: columnsIcon,
 			title: __('WooCommerce FAQ Tabs Theme', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/product/pro-gaming-microphone/',
+			pro: true,
 		},
 		{
 			icon: accordionIcon,
 			title: __('WooCommerce FAQ Tabs Open Style', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/product/wireless-gaming-headset-with-premium-rgb-audio-design/',
+			pro: true,
 		},
 		{
 			icon: accordionIcon,
 			title: __('Nested FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-nested-faq/',
+			pro: true,
 		},
 		{
 			icon: layoutIcon,
 			title: __('Bento FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-bento-faq/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('Ask AI FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-ask-ai/',
+			pro: true,
 		},
 		{
 			icon: splitIcon,
 			title: __('Sidebar FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('Post FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-post-faq/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('FAQ Form', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-form-faq/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('Sidebar Post Tab- Two', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-sidebar-post-tab-two/',
+			pro: true,
 		},
 		{
 			icon: checklistIcon,
 			title: __('Image FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq/',
+			pro: true,
 		},
 		{
 			icon: gridIcon,
 			title: __('Image FAQ - Two', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-image-faq-two/',
+			pro: true,
 		},
 		{
 			icon: gridIcon,
 			title: __('Interactive FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-interactive-faq/',
+			pro: true,
 		},
 		{
 			icon: gridIcon,
 			title: __('Tabbed FAQ', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq/',
+			pro: true,
 		},
 		{
 			icon: gridIcon,
 			title: __('Tabbed FAQ One', 'faq-and-answers'),
 			url: 'https://demo.bplugins.com/demo/faq-and-answers-tabbed-faq-one/',
+			pro: true,
 		}
 	]
 };
@@ -632,6 +679,79 @@ export const pricingInfo = {
 		selected: 3, // choose from licenses item
 	}
 };
+const freeFeatures = [
+	{ title: '6 Free Modern FAQ Themes' },
+	{ title: 'Fully Responsive FAQ Layouts' },
+	{ title: 'Two-Column &amp; Horizontal FAQs' },
+	{ title: 'Gutenberg Block Support' },
+	{ title: 'ShortCode to use FAQ Anywhere' },
+	{ title: 'Smooth FAQ Animations' },
+	{ title: 'Fast &amp; Lightweight Performance' },
+];
+
+/**
+ * Plan data for the Pricing and Feature Comparison pages, bundled so the
+ * dashboard requests nothing from api.bplugins.com. A copy of
+ * https://api.bplugins.com/wp-json/bpl/v1/products/21319 (12 Dec 2026) with only
+ * what the pages read. Refresh it when the plans or prices change; the checkout
+ * always shows the real price.
+ */
+export const productInfo = {
+	id: '21319',
+	plans: [
+		{
+			id: '35583',
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: freeFeatures,
+		},
+		{
+			id: '35584',
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, lifetime: 29 },
+				{ licenses: 3, lifetime: 69 },
+				{ licenses: null, lifetime: 199 },
+			],
+			features: [
+				...freeFeatures,
+				{ title: 'More Premium FAQ Templates' },
+				{ title: 'FAQ Categories &amp; Filters' },
+				{ title: 'Built-In FAQ Search' },
+				{ title: 'Multi-Column FAQ Layouts' },
+				{ title: 'Color, Icon &amp; Typography Controls' },
+				{ title: 'Extra Layouts &amp; Animations' },
+				{ title: 'FAQ Schema for Search Engines' },
+				{ title: 'FAQ Analytics &amp; User Interaction Tracking Dashboard' },
+				{ title: 'WooCommerce Product FAQ Integration' },
+				{ title: 'AI-Powered WooCommerce FAQ Generator' },
+				{ title: 'AI Generate FAQ Builder - Generate Q&amp;A and Designs for Suppo' },
+				{ title: 'Bento FAQ – Modern bento layouts with interactive FAQ.' },
+				{ title: 'Nested FAQ – Multi-level FAQ structure with parent-child questio' },
+				{ title: 'Ask AI – AI answers from FAQ content with citations and visitor ' },
+				{ title: 'Ask AI Dashboard – Manage AI settings, prompts, token usage, and' },
+			],
+		},
+	],
+};
+
+/**
+ * Our Plugins shows only the bPlugins plugins that are open on WordPress.org,
+ * so every "View & Install" link leads to a plugin WordPress can install.
+ */
+export const ourPluginSlugs = [
+	'3d-viewer',
+	'html5-video-player',
+	'pdf-poster',
+	'document-emberdder',
+	'advance-custom-html',
+	'b-carousel-block',
+	'embed-lottie-player',
+];
+
 /**
  * The Settings page (bpl-tools Admin/Settings). Its Danger Zone toggle saves
  * through this action; see AFAQ_Options::saveUninstallOption().

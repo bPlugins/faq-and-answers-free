@@ -93,6 +93,18 @@ module.exports = {
 		// ABSPATH guard in build/*.asset.php; see the plugin file.
 		new AssetPhpAbspathGuardPlugin()
 	],
+	/*
+	 * Libraries come from this plugin's own node_modules first, also when a
+	 * bpl-tools file imports them (@dnd-kit/*, immer). Their exact versions are
+	 * pinned in package.json / package-lock.json and named in readme.txt
+	 * (Credits), so `npm ci` here rebuilds the same /build without installing
+	 * anything in bpl-tools, whose package.json pins no version. Packages this
+	 * plugin does not have still resolve the usual way, upwards from the file.
+	 */
+	resolve: {
+		...defaultConfig.resolve,
+		modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'],
+	},
 	module: {
 		...defaultConfig.module,
 		rules: [

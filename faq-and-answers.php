@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Awesome FAQ – answer questions before customers ask
  * Description: Create responsive, customizable FAQ sections with ready-made templates, using a Gutenberg block or a shortcode.
- * Version: 2.5.7
+ * Version: 2.5.8
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -15,44 +15,57 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+ 
+/**
+ * Whether the separate Awesome FAQ Pro plugin is active on this site.
+ *
+ * Pro normally loads first (its folder name sorts before this one) and
+ * then defines faa_fs(). The active plugin list is checked as well, so
+ * the result does not depend on load order.
+ *
+ * @return bool
+ */
+function afaq_pro_is_active()
+{
+    if (function_exists('faa_fs')) {
+        return true;
+    }
 
-if (!function_exists('afaq_pro_is_active')) {
-    /**
-     * Whether the separate Awesome FAQ Pro plugin is active on this site.
-     *
-     * Pro normally loads first (its folder name sorts before this one) and
-     * then defines faa_fs(). The active plugin list is checked as well, so
-     * the result does not depend on load order.
-     *
-     * @return bool
-     */
-    function afaq_pro_is_active()
-    {
-        if (function_exists('faa_fs')) {
+    $active = (array) get_option('active_plugins', []);
+
+    if (is_multisite()) {
+        $active = array_merge($active, array_keys((array) get_site_option('active_sitewide_plugins', [])));
+    }
+
+    foreach ($active as $plugin) {
+        if (is_string($plugin) && 0 === strpos($plugin, 'faq-and-answers-pro/')) {
             return true;
         }
+    }
 
-        $active = (array) get_option('active_plugins', []);
+    return false;
+}
 
-        if (is_multisite()) {
-            $active = array_merge($active, array_keys((array) get_site_option('active_sitewide_plugins', [])));
-        }
 
-        foreach ($active as $plugin) {
-            if (is_string($plugin) && 0 === strpos($plugin, 'faq-and-answers-pro/')) {
-                return true;
-            }
-        }
+function afaq_pro_afaq_shortcode_alias()
+{
+    global $shortcode_tags;
 
-        return false;
+    if (!shortcode_exists('afaq') && isset($shortcode_tags['faq'])) {
+        add_shortcode('afaq', $shortcode_tags['faq']);
     }
 }
 
 /*
  * When Awesome FAQ Pro is active this plugin stays out of the way: it loads
- * nothing and deactivates nothing. The FAQs, blocks and settings are the same
- * in both, so nothing is lost while Pro runs them.
+ * nothing and deactivates nothing, and only keeps the [afaq] shortcode of
+ * 2.5.7 working (see above). The FAQs, blocks and settings are the same in
+ * both, so nothing is lost while Pro runs them.
  */
+if (afaq_pro_is_active()) {
+    add_action('init', 'afaq_pro_afaq_shortcode_alias', 20);
+}
+
 if (!afaq_pro_is_active()) {
     /*
      * Read from the plugin header rather than repeated as a literal here.
@@ -62,7 +75,7 @@ if (!afaq_pro_is_active()) {
     /*
      * The plugin version, so browsers fetch new files after an update.
      */
-    define('AFAQ_VERSION', !empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.7');
+    define('AFAQ_VERSION', !empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.8');
 
     unset($afaq_header);
     define('AFAQ_DIR_URL', plugin_dir_url(__FILE__));
@@ -92,32 +105,30 @@ if (!afaq_pro_is_active()) {
      * site with a fatal error. It is guarded with function_exists(), so it
      * never collides with another definition.
      */
-    if (!class_exists('AFAQ_Pro_Handoff')) {
-        class AFAQ_Pro_Handoff
+    class AFAQ_Pro_Handoff
+    {
+        /** @var AFAQ_Pro_Handoff|null */
+        private static $instance = null;
+
+        public static function instance()
         {
-            /** @var AFAQ_Pro_Handoff|null */
-            private static $instance = null;
-
-            public static function instance()
-            {
-                if (null === self::$instance) {
-                    self::$instance = new self();
-                }
-
-                return self::$instance;
+            if (null === self::$instance) {
+                self::$instance = new self();
             }
 
-            /**
-             * Called by Awesome FAQ Pro when it loads while this plugin is
-             * active. Intentionally does nothing; see the comment above.
-             *
-             * @param bool   $is_premium Unused; passed by Pro.
-             * @param string $file       Unused; Pro's main plugin file.
-             * @return void
-             */
-            public function set_basename($is_premium, $file) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature Pro calls.
-            {
-            }
+            return self::$instance;
+        }
+
+        /**
+         * Called by Awesome FAQ Pro when it loads while this plugin is
+         * active. Intentionally does nothing; see the comment above.
+         *
+         * @param bool   $is_premium Unused; passed by Pro.
+         * @param string $file       Unused; Pro's main plugin file.
+         * @return void
+         */
+        public function set_basename($is_premium, $file) // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature Pro calls.
+        {
         }
     }
 

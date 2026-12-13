@@ -1,8 +1,8 @@
 === Awesome FAQ – answer questions before customers ask ===
 Contributors: bplugins, abuhayat, prosanta10
 Tags: faq block, accordion, faq schema, responsive faq, block
-Tested up to: 7.1
-Stable tag: 2.5.7
+Tested up to: 7.2
+Stable tag: 2.5.8
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -117,16 +117,14 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 == Source Code ==
 
-The JavaScript and CSS files in the /build folder are compiled. Their human-readable source code and the whole build setup (`src`, `package.json`, `webpack.config.js`, `babel.config.js` and the build scripts in `build-tools`) are not included in this package; they are publicly available here:
+The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* Plugin source: https://github.com/bPlugins/faq-and-answers-free
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1)
+* **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.8`
+* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0` (commit ea94a1f)
 
-To build the plugin yourself:
-
-1. Clone both repositories into the same folder (for example wp-content/plugins), so that the folders `faq-and-answers-free` and `bpl-tools` sit side by side, and check out the bpl-tools version named above (`git -C bpl-tools checkout v2.0.1`).
-2. In the `faq-and-answers-free` folder, run `npm install`.
-3. Run `npm run build`. The compiled files are written to /build.
+To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
+`wp-content/plugins/bpl-tools`), check out the tags above, then run `npm ci` and
+`npm run build` in the plugin folder.
 
 == External services ==
 
@@ -136,7 +134,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Adds online FAQ layouts to the "FAQ Template Library" in the block editor. The templates included with the plugin are always available and load from your own site. The online templates are off by default: nothing is requested from the server until an administrator clicks **Connect online templates** at the bottom of the library's sidebar and confirms with **Connect**. Other users see that an administrator can connect them. An administrator can disconnect again from the same place.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, from the image addresses the template server lists, so the server that hosts each image receives the viewer's IP address and browser details. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left as they are and never downloaded.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com, which receive the viewer's IP address and browser details; a thumbnail on any other host is not shown. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left as they are and never downloaded.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -148,14 +146,6 @@ Off by default. Fonts load from Google only after an administrator turns on **Lo
 * **Terms of service:** https://developers.google.com/fonts/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
-= bPlugins product API (api.bplugins.com) =
-Loads the current plans and prices of Awesome FAQ Pro for the plugin's own **Pricing** and **Feature Comparison** pages.
-
-* **When:** Only when an administrator opens one of those pages.
-* **Data sent:** The product ID. Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
-
 = Freemius checkout (checkout.freemius.com) =
 Processes the purchase when you buy Awesome FAQ Pro. The buy buttons on the **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
@@ -163,14 +153,6 @@ Processes the purchase when you buy Awesome FAQ Pro. The buy buttons on the **Pr
 * **Data sent:** The plan, number of sites, and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
-
-= WordPress.org Plugin Directory API (api.wordpress.org) =
-Lists other free bPlugins plugins on the plugin dashboard's **Our Plugins** page, with their names, descriptions, icons and ratings from WordPress.org.
-
-* **When:** Only when an administrator opens the Our Plugins page.
-* **Data sent:** A query for plugins by the author "bplugins". Your browser makes the request, so WordPress.org also receives your IP address and browser details.
-* **Terms of service:** https://wordpress.org/about/
-* **Privacy policy:** https://wordpress.org/about/privacy/
 
 = bPlugins demo site (demo.bplugins.com) =
 The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes, and the **Live Preview** link of each template in the editor's FAQ Template Library opens that template's demo page (demo.bplugins.com/demo/faq-and-answers-…). Nothing from the demo site is loaded or embedded in your dashboard or editor; it is only linked.
@@ -192,9 +174,10 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 The compiled JavaScript in /build also includes these libraries:
 
-* **React Router** © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md).
-* **Immer** © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
-* **dnd kit** © Claudéric Demers – https://dndkit.com – [MIT License](https://github.com/clauderic/dnd-kit/blob/master/LICENSE).
+* **React Router** 7.9.4 © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md). It brings two small libraries of its own: **cookie** 0.4.2 © Roman Shtylman and Douglas Christopher Wilson – https://github.com/jshttp/cookie – MIT License, and **set-cookie-parser** 2.7.2 © Nathan Friedly – https://github.com/nfriedly/set-cookie-parser – MIT License.
+* **React DOM** 18.3.1, only its few-line `react-dom/client` entry, which calls the React DOM that WordPress itself loads – https://react.dev – © Facebook, Inc. and its affiliates – [MIT License](https://github.com/facebook/react/blob/main/LICENSE).
+* **Immer** 10.1.1 © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
+* **dnd kit** (@dnd-kit/core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0, accessibility 3.1.1) © Claudéric Demers – https://dndkit.com – [MIT License](https://github.com/clauderic/dnd-kit/blob/master/LICENSE).
 
 == Screenshots ==
 
@@ -211,6 +194,23 @@ The compiled JavaScript in /build also includes these libraries:
 11. Gutenberg Block Settings
 
 == Changelog == 
+
+Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.
+
+= 2.5.8 - 2026-12-13 =
+* Fix: The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.
+* Fix: The "Our Plugins" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself. Its list and icons ship with the plugin, so it requests nothing from WordPress.org.
+* Fix: The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.
+* Fix: The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.
+* Fix: Images imported with a template are checked by their real file type, not only by their file name, before they are added to the Media Library.
+* Fix: Template Library thumbnails of online templates are shown only from bPlugins' own template hosts (see External services).
+* Fix: When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.
+* Improve: The plugin's own functions and classes are declared directly instead of being wrapped in function_exists()/class_exists() checks.
+* Improve: The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a "PRO" or "Pro only" label.
+* Improve: The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.
+* Improve: Updated the shared bpl-tools components to version 2.3.0.
+* Improve: The readme names the exact version of every library bundled in /build, and the build uses those versions from the plugin's own package-lock.json.
+* Improve: The readme names the release tag this version is built from (see Source Code).
 
 = 2.5.7 - 2026-12-09 =
 * Fix: Every feature included in this plugin now works without a license.
@@ -244,7 +244,7 @@ The compiled JavaScript in /build also includes these libraries:
 * New: Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns, three designs and FAQPage schema.
 * New: Interactive FAQ block (Pro) - fourteen interactive FAQ section patterns, available from the block toolbar, the Pattern switch and the Template Library.
 * New: Ask AI block themes (Pro) - Classic, Spotlight and Nebula designs, plus new Ask AI templates in the Template Library.
-* New: Video Tutorial link in the Ask AI dashboard sidebar.
+* New: Video Tutorial link in the Ask AI dashboard sidebar (Pro).
 * New: All Product FAQs menu item on the free version, with a preview of the Pro feature.
 * Improve: More ready-made templates and patterns in the Template Library.
 
@@ -259,7 +259,7 @@ The compiled JavaScript in /build also includes these libraries:
 
 = 2.5.2 - 2026-09-26  =
 * Fix: javascript line length and improve plugin performance.
-* Fix: Fixed AI function is invoked indirectly
+* Fix: Fixed AI function is invoked indirectly (Pro)
 
 = 2.5.1 - 2026-09-22  =
 * Fix: Shortcode attributes issue
@@ -267,31 +267,32 @@ The compiled JavaScript in /build also includes these libraries:
 
 = 2.5.0 - 2026-09-20  =
 * New: Add 50+ Ready Pages Template library 
-* New: Image FAQ - Image based question answer display 
-* New: FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.
-* New: FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.
-* New: FAQ Post - Display FAQs from WordPress posts or custom post types.
+* New: Image FAQ (Pro) - Image based question answer display 
+* New: FAQ Form Block (Pro) - Allow visitors to submit questions directly from the front end with custom form fields and submission management.
+* New: FAQ Sidebar Tab Block (Pro) - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.
+* New: FAQ Post (Pro) - Display FAQs from WordPress posts or custom post types.
 
 = 2.4.0 - 2026-08-19  =
-* New: Ask AI Block - Interactive AI answer assistant that answers visitor questions instantly using your FAQ content, complete with source citations and user feedback.
-* New: Bento FAQ Block - Modern asymmetric bento grid layout for FAQ cards with interactive focused modal previews, custom card sizing, and scroll animations.
-* New: Nested FAQ Block - Multi-level accordion structure allowing sub-questions and multi-tier Q&A hierarchy with separate parent/child design controls.
-* New: Ask AI Dashboard - Centralized admin dashboard for managing AI provider settings, custom system prompts, real-time query logs, token usage, and visitor feedback analytics.
-* Improve: Advanced IP rate limiting, abuse protection, and custom fallback support link options for Ask AI interactions.
+* New: Ask AI Block (Pro) - Interactive AI answer assistant that answers visitor questions instantly using your FAQ content, complete with source citations and user feedback.
+* New: Bento FAQ Block (Pro) - Modern asymmetric bento grid layout for FAQ cards with interactive focused modal previews, custom card sizing, and scroll animations.
+* New: Nested FAQ Block (Pro) - Multi-level accordion structure allowing sub-questions and multi-tier Q&A hierarchy with separate parent/child design controls.
+* New: Ask AI Dashboard (Pro) - Centralized admin dashboard for managing AI provider settings, custom system prompts, real-time query logs, token usage, and visitor feedback analytics.
+* Improve: Advanced IP rate limiting, abuse protection, and custom fallback support link options for Ask AI interactions (Pro).
 
 
 = 2.3.0 - 2026-06-21 = 
-* New: WooCommerce Product FAQ Integration with flexible placement (Product Tab vs. Below Summary).
-* New: AI-Powered WooCommerce Product FAQ Generator supporting OpenAI (GPT-4o), Anthropic (Claude Sonnet), and native WordPress 7.0 Connectors.
-* New: WooCommerce Settings Panel for global AI provider selection, API key configuration, and default display options.
-* New: AI-Powered Gutenberg FAQ Builder allowing users to generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts.
-* Improve: Auto-retries and exponential backoffs for AI client requests to ensure stable connections. 
+* New: WooCommerce Product FAQ Integration (Pro) with flexible placement (Product Tab vs. Below Summary).
+* New: AI-Powered WooCommerce Product FAQ Generator (Pro) supporting OpenAI (GPT-4o), Anthropic (Claude Sonnet), and native WordPress 7.0 Connectors.
+* New: WooCommerce Settings Panel (Pro) for global AI provider selection, API key configuration, and default display options.
+* New: AI-Powered Gutenberg FAQ Builder (Pro) allowing users to generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts.
+* Improve: Auto-retries and exponential backoffs for AI client requests to ensure stable connections (Pro). 
 
  
 = 2.2.0 - 2026-04-25 =
-* New: AI-powered answer generation for FAQs.
-* New: Analytics dashboard to track user interactions and popular questions.
-* New: Advanced Classic Editor Support and New One Premium Theme.
+* New: AI-powered answer generation for FAQs (Pro).
+* New: Analytics dashboard to track user interactions and popular questions (Pro).
+* New: Advanced Classic Editor Support.
+* New: One premium theme (Pro).
 
 = 2.1.0 - 2026-04-04 = 
 * Add new two theme.
@@ -327,6 +328,9 @@ The compiled JavaScript in /build also includes these libraries:
 
 
 == Upgrade Notice ==
+
+= 2.5.8 =
+The plugin dashboard no longer contacts api.bplugins.com or WordPress.org, and no longer installs or activates plugins. Template image imports are checked more strictly.
 
 = 2.5.7 =
 All features in this plugin now work without a license, and the FAQ post type accepts any core block. Online templates are now opt-in.

@@ -1,8 +1,12 @@
 import { __ } from '@wordpress/i18n';
 import { askAiIcon, bentoIcon, faqFormIcon, faqIcon, imageFaqIcon, interactiveFaqIcon, nestedFaqIcon, tabbedFaqIcon, postFaqIcon, sidebarTabIcon } from './blockIcons';
 
-const docsURL = 'https://bblockswp.com/docs/faq-and-answers';
-const demoURL = 'https://bblockswp.com/demo/awesome-faq/';
+// bblockswp.com/docs/faq-and-answers and bblockswp.com/demo/awesome-faq/ are
+// gone (404). The plugin's WordPress.org page holds its installation steps and
+// FAQ; the demo is the default theme on demo.bplugins.com (see readme.txt,
+// External services), like every other demo link on the dashboard.
+const docsURL = 'https://wordpress.org/plugins/faq-and-answers/#installation';
+const demoURL = 'https://demo.bplugins.com/demo/faq-and-answers-default/';
 
 /**
  * The blocks on the dashboard.
