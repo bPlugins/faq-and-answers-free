@@ -37,16 +37,22 @@ class AFAQ_Admin {
             'labels' => [
                 'name' => __('Awesome FAQ', 'faq-and-answers'),
                 'singular_name' => __('FAQ', 'faq-and-answers'),
-                'add_new' => __('Add New ', 'faq-and-answers'),
+                'add_new' => __('Add New', 'faq-and-answers'),
                 'add_new_item' => __('Add New FAQ', 'faq-and-answers'),
                 'edit_item' => __('Edit FAQ', 'faq-and-answers'),
                 'new_item' => __('New FAQ', 'faq-and-answers'),
                 'view_item' => __('View FAQ', 'faq-and-answers'),
                 'search_items' => __('Search FAQ', 'faq-and-answers'),
-                'not_found' => __('Sorry, we couldn\'t find the ShortCode you are looking for.', 'faq-and-answers')
+                'not_found' => __('No FAQs found.', 'faq-and-answers')
             ],
             'public' => true,
             "publicly_queryable" => false,
+            // FAQ posts have no page of their own (publicly_queryable is
+            // false), so a site search result for one led to a "not found"
+            // page. They are shown through the block and the [faq id=…]
+            // shortcode, which do not use search; the FAQ list in the admin
+            // still searches them.
+            'exclude_from_search' => true,
             'show_ui' => true,
             'show_in_menu' => true,
             'show_in_rest' => true,

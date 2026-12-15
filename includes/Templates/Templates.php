@@ -584,8 +584,12 @@ class Templates {
 		$this->guard();
 
 		try {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks in guard().
-			$content = wp_unslash($_POST['original_content'] ?? '');
+			// Block markup: sanitize_template_content() runs every block's HTML and
+			// every markup attribute through wp_kses() (post tags + SVG icons).
+			// Plain wp_kses_post() on the whole string would strip the icons
+			// stored in block attributes and re-encode their text.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce first; sanitized by sanitize_template_content().
+			$content = self::sanitize_template_content(wp_unslash($_POST['original_content'] ?? ''));
 
 			/*
 			 * Sideloading downloads the template's images from the template
@@ -624,8 +628,10 @@ class Templates {
 		$empty   = ['patterns' => [], 'pages' => []];
 
 		if (isset($_POST['favorites'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- a JSON string, and every decoded value is hard-cast through absint() below.
-			$raw = json_decode(wp_unslash($_POST['favorites']), true);
+			// The JSON string is sanitized before it is decoded (it holds only
+			// template ids), and every decoded value is cast through absint() below.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+			$raw = json_decode(sanitize_text_field(wp_unslash($_POST['favorites'])), true);
 			$raw = is_array($raw) ? $raw : [];
 
 			update_user_option(
@@ -651,6 +657,137 @@ class Templates {
 				'pages'    => self::ids($favorites['pages'] ?? []),
 			]
 		);
+	}
+
+	/**
+	 * Sanitize template block markup sent back by the template library.
+	 *
+	 * Each block is sanitized on its own: its HTML through wp_kses() with the
+	 * post tags plus SVG icons, and every attribute string that holds markup
+	 * (an icon, an answer with <strong> or <br>) the same way. Plain-text
+	 * attributes have no tags to strip and are kept as they are, so a heading
+	 * like "Care & Hanging" is not turned into "Care &amp; Hanging".
+	 * serialize_blocks() then writes the block comments again, encoding the
+	 * attributes the way core does.
+	 *
+	 * @param string $content Serialized block markup.
+	 * @return string
+	 */
+	private static function sanitize_template_content($content) {
+		if (!is_string($content) || '' === $content) {
+			return '';
+		}
+
+		return serialize_blocks(self::sanitize_blocks(parse_blocks($content)));
+	}
+
+	/**
+	 * @param array[] $blocks Parsed blocks.
+	 * @return array[]
+	 */
+	private static function sanitize_blocks($blocks) {
+		$allowed = self::allowed_template_html();
+
+		foreach ($blocks as $i => $block) {
+			$blocks[$i]['blockName']    = is_string($block['blockName']) && preg_match('#^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$#', $block['blockName']) ? $block['blockName'] : null;
+			$blocks[$i]['attrs']        = self::sanitize_attribute(is_array($block['attrs']) ? $block['attrs'] : [], $allowed);
+			$blocks[$i]['innerHTML']    = self::kses_template_html((string) $block['innerHTML'], $allowed);
+			$blocks[$i]['innerBlocks']  = self::sanitize_blocks(is_array($block['innerBlocks']) ? $block['innerBlocks'] : []);
+			$blocks[$i]['innerContent'] = array_map(
+				function ($chunk) use ($allowed) {
+					return is_string($chunk) ? self::kses_template_html($chunk, $allowed) : null;
+				},
+				is_array($block['innerContent']) ? $block['innerContent'] : []
+			);
+		}
+
+		return $blocks;
+	}
+
+	/**
+	 * @param mixed $value      A block attribute value.
+	 * @param array $allowed    Allowed HTML.
+	 * @return mixed
+	 */
+	private static function sanitize_attribute($value, $allowed) {
+		if (is_array($value)) {
+			$clean = [];
+
+			foreach ($value as $key => $item) {
+				$clean[is_int($key) ? $key : sanitize_text_field($key)] = self::sanitize_attribute($item, $allowed);
+			}
+
+			return $clean;
+		}
+
+		if (is_string($value)) {
+			return false === strpos($value, '<') ? $value : self::kses_template_html($value, $allowed);
+		}
+
+		return is_bool($value) || is_int($value) || is_float($value) || null === $value ? $value : '';
+	}
+
+	/**
+	 * wp_kses(), then the SVG attribute names it lower-cases put back.
+	 *
+	 * The block reads its icons as XML (safeSVG()), where attribute names
+	 * are case-sensitive: "viewbox" is not "viewBox", and an icon without its
+	 * viewBox is drawn at the wrong size.
+	 *
+	 * @param string $html    Markup.
+	 * @param array  $allowed Allowed HTML.
+	 * @return string
+	 */
+	private static function kses_template_html($html, $allowed) {
+		$clean = wp_kses($html, $allowed);
+
+		if (false === stripos($clean, '<svg')) {
+			return $clean;
+		}
+
+		return preg_replace_callback(
+			'#<svg\b[^>]*>#i',
+			function ($tag) {
+				return str_replace([' viewbox=', ' preserveaspectratio='], [' viewBox=', ' preserveAspectRatio='], $tag[0]);
+			},
+			$clean
+		);
+	}
+
+	/**
+	 * Post HTML plus the SVG tags the FAQ icons use.
+	 *
+	 * @return array
+	 */
+	private static function allowed_template_html() {
+		static $allowed = null;
+
+		if (null !== $allowed) {
+			return $allowed;
+		}
+
+		$svg_attrs = array_fill_keys(
+			['class', 'aria-hidden', 'role', 'focusable', 'fill', 'fill-rule', 'clip-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-opacity', 'opacity', 'transform', 'style'],
+			true
+		);
+
+		$allowed = array_merge(
+			wp_kses_allowed_html('post'),
+			[
+				'svg'      => $svg_attrs + array_fill_keys(['xmlns', 'viewbox', 'width', 'height', 'preserveaspectratio'], true),
+				'g'        => $svg_attrs,
+				'title'    => [],
+				'path'     => $svg_attrs + ['d' => true],
+				'circle'   => $svg_attrs + array_fill_keys(['cx', 'cy', 'r'], true),
+				'ellipse'  => $svg_attrs + array_fill_keys(['cx', 'cy', 'rx', 'ry'], true),
+				'line'     => $svg_attrs + array_fill_keys(['x1', 'y1', 'x2', 'y2'], true),
+				'polyline' => $svg_attrs + ['points' => true],
+				'polygon'  => $svg_attrs + ['points' => true],
+				'rect'     => $svg_attrs + array_fill_keys(['x', 'y', 'width', 'height', 'rx', 'ry'], true),
+			]
+		);
+
+		return $allowed;
 	}
 
 	/**

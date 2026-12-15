@@ -146,10 +146,16 @@ class AFAQ_Block
     }
     public function onInit()
     {
-        $disabled_blocks = (array) get_option('afaq_disabled_blocks', []);
-
-        // The Awesome FAQ block — compiled to /build. It can be switched
-        // off from the plugin dashboard (Blocks).
+        // The Awesome FAQ block — compiled to /build. It is the plugin's only
+        // block and it is always registered: the dashboard lists it as
+        // required, always On, with no switch (src/Admin/utils/blocks.js).
+        //
+        // Up to 2.5.8 it was skipped when 'faq-and-answers' was in the
+        // afaq_disabled_blocks option, which an older version could have
+        // saved. On such a site the dashboard said On while every FAQ block
+        // showed as unsupported. The option is no longer read here, and it
+        // is left as it is, so Awesome FAQ Pro, which reads the same option,
+        // still finds the value it saved.
         //
         // Its name, faa/faq-and-answers, predates the plugin's afaq_ prefix.
         // The name is written into every post that contains the block, so
@@ -157,7 +163,11 @@ class AFAQ_Block
         // errors. WordPress derives the script handles from it
         // (faa-faq-and-answers-editor-script, -view-script), which is why
         // they carry faa- as well.
-        if (!in_array('faq-and-answers', $disabled_blocks, true)) {
+        // Registered only when build/block.json is there: without it
+        // register_block_type() reads the folder path as a block name and
+        // WordPress logs a notice (an incomplete upload, or a build in
+        // progress that has just emptied build/).
+        if (file_exists(__DIR__ . '/build/block.json')) {
             register_block_type(__DIR__ . '/build');
 
             // The editor resolves the bundled sample drawings itself (the

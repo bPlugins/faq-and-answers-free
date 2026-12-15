@@ -2,16 +2,16 @@
 Contributors: bplugins, abuhayat, prosanta10
 Tags: faq block, accordion, faq schema, responsive faq, block
 Tested up to: 7.2
-Stable tag: 2.5.8
+Stable tag: 2.5.9
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Build responsive FAQ sections with accordion themes, FAQ Patterns, Gutenberg block and shortcode support – no coding needed.
  
-== Description ==   
+== Description ==  
 
 **Answer your visitors' questions before they hit the contact form – FAQ sections with built-in FAQ schema, no code required.**
 
@@ -31,6 +31,7 @@ Get started with the essential tools for creating WordPress FAQ sections.
 - **Gutenberg Block Support:** Add and customize FAQs visually in the block editor.
 - **Shortcode Support:** Place FAQ sections in any page, post, or widget.
 - **FAQ Schema:** Adds schema.org FAQPage markup (JSON-LD) for your questions and answers. It can be turned off in each block.
+- **FAQ Template Library:** 30 ready-made FAQ sections included. More online templates load after an administrator connects the library.
 - **Animations:** Open/close transitions.
 - **No Coding Needed:** Everything is set up visually, and the plugin shows no ads on your site.
 
@@ -39,7 +40,7 @@ Get started with the essential tools for creating WordPress FAQ sections.
 [**Awesome FAQ Pro**](https://bplugins.com/products/faq-and-answers/pricing/) is a separate plugin that adds:
 
 - **More blocks:** Ask AI, Bento FAQ, Nested FAQ, FAQ Form, Image FAQ, Post FAQ, Sidebar Tab FAQ, Tabbed FAQ and Interactive FAQ.
-- **100+ ready-made templates:** accordion, grid and interactive layouts.
+- **70+ more ready-made templates:** accordion, grid and interactive layouts, in addition to the 30 included in this plugin.
 - **Category filters and live search.**
 - **AI FAQ builder:** draft FAQs in the block editor or for WooCommerce products with OpenAI, Anthropic or the WordPress 7.0 Connectors API.
 - **WooCommerce product FAQs:** in a product tab or below the product summary.
@@ -48,11 +49,9 @@ Get started with the essential tools for creating WordPress FAQ sections.
 
 ## Happy User of Awesome FAQ? ##
 
-- Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabgK/)
-- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
+- Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabg )
 - Or rate [Awesome FAQ](https://wordpress.org/support/plugin/faq-and-answers/reviews/#new-post) on WordPress
-
-
+- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
 ### How to Use Awesome FAQ – Quick Start
 
 **Using the Gutenberg Block:**
@@ -119,7 +118,7 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.8`
+* **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.9`
 * **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0` (commit ea94a1f)
 
 To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
@@ -134,7 +133,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Adds online FAQ layouts to the "FAQ Template Library" in the block editor. The templates included with the plugin are always available and load from your own site. The online templates are off by default: nothing is requested from the server until an administrator clicks **Connect online templates** at the bottom of the library's sidebar and confirms with **Connect**. Other users see that an administrator can connect them. An administrator can disconnect again from the same place.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com, which receive the viewer's IP address and browser details; a thumbnail on any other host is not shown. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left as they are and never downloaded.
+* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com, which receive the viewer's IP address and browser details; a thumbnail on any other host is not shown. A template without such a thumbnail shows a placeholder: the library never renders a live preview of an online template, so browsing it loads nothing from any other host. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left in the inserted content as they are and never downloaded by your site.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -181,21 +180,34 @@ The compiled JavaScript in /build also includes these libraries:
 
 == Screenshots ==
 
-1. FAQ Admin Dashboard
-2. Add New FAQ (ShortCode)
-3. Default FAQ
-4. Theme 2
-5. Theme 3
-6. Theme 4
-7. Theme 5 – FAQs grouped by category (Awesome FAQ Pro, a separate plugin)
-8. Theme 6 – FAQ with a search box (Awesome FAQ Pro, a separate plugin)
-9. Theme 7 – hero with categories and search (Awesome FAQ Pro, a separate plugin)
-10. Gutenberg Block Support
-11. Gutenberg Block Settings (the FAQ Search-bar and FAQ Filter options are part of Awesome FAQ Pro, a separate plugin)
+1. FAQ Block for the Block Editor: Add the Awesome FAQ block to any post or page, type your questions and answers, and switch between the seven free themes from the block toolbar.
+2. Seven Free FAQ Themes: Default, Theme One, Theme Two, Theme Three, Theme Four, Multi-Column and Vertical Tabs are all included in the free plugin.
+3. Classic Accordion FAQ: A clean accordion: visitors click a question to open or close its answer. Colors, typography, spacing and icons are yours to change.
+4. Answers with Images: Theme Four shows an image next to each answer. Theme Two numbers every question.
+5. Multi-Column FAQ: Show every question and answer at once in a two-column card grid, ideal for short answers.
+6. Vertical Tabs FAQ: Questions sit on vertical tabs side by side and the answer opens next to them.
+7. FAQ Template Library: Open the FAQ Template Library from the editor toolbar, browse 30 ready-made FAQ sections by category and import one in a click.
+8. Style Every Part: Set typography, colors, background and padding for questions, answers and icons from the block sidebar, with a live preview.
+9. FAQ Posts and Shortcodes: Build an FAQ under Awesome FAQ and paste its [faq id] shortcode into any page, widget or page builder.
 
 == Changelog == 
 
-Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.
+= 2.5.9 - 2026-12-15 =
+* Fix: A template imported from the Template Library is sanitized on the server before it is inserted: its HTML and block settings are filtered, while its text, layout and SVG icons stay the same.
+* Fix: Template Library favorites and the Blocks page settings are sanitized before they are read.
+* Fix: Importing template images no longer loads a WordPress admin file itself.
+* Fix: The "Get more with Awesome FAQ Pro" card lists only what Awesome FAQ Pro adds; FAQ Schema is part of this free plugin.
+* Fix: The Template Library and its 30 templates are listed as part of this free plugin; the Welcome, Pricing and Feature Comparison pages show the 70+ templates of Awesome FAQ Pro as more templates, not as the library itself.
+* Fix: The plugin's CSS animations have their own names (afaq…), so they can no longer clash with a theme's or another plugin's animation of the same name. An unused "slideIn" animation was removed.
+* Fix: No PHP notice is logged when build/block.json is missing (an incomplete upload); the block is simply not registered until the file is back.
+* Fix: An online template without a thumbnail on the bPlugins template hosts shows a placeholder in the Template Library instead of a live preview, so browsing the library never loads images from any other host.
+* Fix: The Awesome FAQ block is always available. A site where an older version had saved it as switched off showed it as On on the Blocks page while every FAQ block was unsupported.
+* Fix: FAQ posts no longer appear in the site's search results, where their links led to a "not found" page. FAQs shown with the block or the shortcode are not affected.
+* Fix: The Feature Comparison and Pricing pages show the full feature names, and the names can be translated.
+* Fix: The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).
+* Fix: The picture on the Welcome page shows only features of this free plugin (themes, templates, FAQ Schema, block and shortcode); it no longer shows AI, WooCommerce, Analytics or Classic Editor, which are part of Awesome FAQ Pro.
+* Fix: The FAQ list says "No FAQs found." when it is empty, instead of a message about a shortcode, and the "Add New" label no longer ends with a space.
+* Fix: The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.
 
 = 2.5.8 - 2026-12-13 =
 * Fix: The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.
@@ -249,7 +261,7 @@ Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not 
 
 = 2.5.5 - 2026-11-25 =
 * New: Global Product FAQs (Pro) - write a product FAQ once under Awesome FAQ › All Product FAQs and show it on all WooCommerce products, a category, a tag or selected products.
-* New: Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns, three designs and FAQPage schema.
+* New: Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns and three designs.
 * New: Interactive FAQ block (Pro) - fourteen interactive FAQ section patterns, available from the block toolbar, the Pattern switch and the Template Library.
 * New: Ask AI block themes (Pro) - Classic, Spotlight and Nebula designs, plus new Ask AI templates in the Template Library.
 * New: Video Tutorial link in the Ask AI dashboard sidebar (Pro).
@@ -336,6 +348,9 @@ Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not 
 
 
 == Upgrade Notice ==
+
+= 2.5.9 =
+Templates from the Template Library are sanitized before they are inserted, and saved settings are sanitized before they are read.
 
 = 2.5.8 =
 The plugin dashboard no longer contacts api.bplugins.com or WordPress.org, and no longer installs or activates plugins. Template image imports are checked more strictly.

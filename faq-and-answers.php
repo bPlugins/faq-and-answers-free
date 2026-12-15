@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Awesome FAQ – answer questions before customers ask
  * Description: Create responsive, customizable FAQ sections with ready-made templates, using a Gutenberg block or a shortcode.
- * Version: 2.5.8
+ * Version: 2.5.9
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
  *
  * Pro normally loads first (its folder name sorts before this one) and
  * then defines faa_fs(). The active plugin list is checked as well, so
- * the result does not depend on load order.
+ * the result does not depend on load order. 
  *
  * @return bool
  */
@@ -75,7 +75,7 @@ if (!afaq_pro_is_active()) {
     /*
      * The plugin version, so browsers fetch new files after an update.
      */
-    define('AFAQ_VERSION', !empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.8');
+    define('AFAQ_VERSION', !empty($afaq_header['Version']) ? $afaq_header['Version'] : '2.5.9');
 
     unset($afaq_header);
     define('AFAQ_DIR_URL', plugin_dir_url(__FILE__));
@@ -83,7 +83,6 @@ if (!afaq_pro_is_active()) {
 
     // The entry file itself, for plugin_basename().
     define('AFAQ_FILE', __FILE__);
-    define('AFAQ_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
     /*
      * Compatibility with Awesome FAQ Pro.

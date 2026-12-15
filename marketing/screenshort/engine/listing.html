@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Awesome FAQ screenshot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+  :root { --c1:#ff7a45; --c2:#e8572e; --c3:#c94a2c; --ink:#1d2433; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1200px; overflow: hidden; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(120% 90% at 0% 0%, var(--c1) 0%, transparent 60%),
+                radial-gradient(110% 90% at 100% 100%, var(--c3) 0%, transparent 62%),
+                linear-gradient(135deg, var(--c1), var(--c2) 55%, var(--c3));
+    color: #fff; position: relative;
+  }
+  /* Film grain, like the reference backgrounds. */
+  .grain { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  /* Soft cloud shapes behind the card. */
+  .cloud { position: absolute; border-radius: 50%; background: #fff; opacity: .09; filter: blur(2px); }
+  .cloud.a { width: 520px; height: 300px; left: -120px; top: 250px; box-shadow: 220px -70px 0 -30px #fff, 140px 40px 0 10px #fff; }
+  .cloud.b { width: 460px; height: 270px; right: -150px; top: 520px; box-shadow: -200px 60px 0 -40px #fff, -120px -50px 0 0 #fff; }
+  .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; left: 350px; top: -520px; background: radial-gradient(closest-side, rgba(255,255,255,.22), transparent); }
+
+  header { position: absolute; left: 0; right: 0; top: 64px; text-align: center; z-index: 3; padding: 0 90px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: .02em;
+    padding: 8px 18px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); margin-bottom: 18px; }
+  .kicker img { width: 30px; height: 30px; border-radius: 8px; background: #fff; padding: 3px; }
+  .kicker .pro { background: #fff; color: var(--c3); font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; }
+  .kicker .new { background: #ffd43b; color: #3b2b00; font-weight: 800; font-size: 15px; padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; }
+  h1 { font-size: 70px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 24px rgba(0,0,0,.12); }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chips span { font-size: 19px; font-weight: 600; padding: 9px 18px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .chips span b { color: var(--c3); font-weight: 800; margin-right: 6px; }
+
+  /* The UI card: white screen inside a frosted glass border. */
+  .frame { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); padding: 14px; border-radius: 34px;
+    background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(8px);
+    box-shadow: 0 40px 90px rgba(20,10,40,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+  .screen { position: relative; overflow: hidden; border-radius: 22px; background: #fff; }
+  .screen > img { position: absolute; display: block; max-width: none; }
+
+  /* Optional detail card floating over the screen. */
+  .float { position: absolute; z-index: 4; padding: 10px; border-radius: 26px; background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 30px 70px rgba(20,10,40,.35); }
+  .float .screen { border-radius: 18px; }
+  .float .cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: -22px; white-space: nowrap; font-size: 18px; font-weight: 800;
+    color: var(--ink); background: #ffd43b; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+
+  /* Tiles: several designs side by side, each in its own small glass card. */
+  .tiles { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); display: grid; gap: 26px; }
+  .tile { padding: 9px; border-radius: 24px; background: rgba(255,255,255,.3); border: 1px solid rgba(255,255,255,.6); box-shadow: 0 24px 60px rgba(20,10,40,.25); position: relative; }
+  .tile .screen { border-radius: 16px; }
+  .tile .label { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); white-space: nowrap; font-size: 17px; font-weight: 800; color: var(--ink);
+    background: #fff; padding: 7px 16px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,.14); }
+  .tile .label.pro::after { content: 'PRO'; margin-left: 8px; font-size: 12px; color: #fff; background: var(--c3); padding: 2px 7px; border-radius: 999px; vertical-align: 2px; }
+
+  /* Callout marker pointing at an area of the screen. */
+  .mark { position: absolute; z-index: 3; border: 4px solid #ffd43b; border-radius: 16px; box-shadow: 0 0 0 6px rgba(255,212,59,.28); }
+  .mark .tag { position: absolute; white-space: nowrap; font-size: 18px; font-weight: 800; color: #3b2b00; background: #ffd43b; padding: 8px 16px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="cloud a"></div><div class="cloud b"></div><div class="grain"></div>
+<header>
+  <div class="kicker" id="kicker"><img id="logo" alt=""><span>Awesome FAQ</span></div>
+  <h1 id="title"></h1>
+  <div class="chips" id="chips"></div>
+</header>
+<script>
+/*
+ * Config arrives in the URL hash as JSON:
+ * { title, chips:[..], badge:'pro'|'new'|'', bg:[c1,c2,c3], logo,
+ *   shot:{ src, iw, ih, crop:[x,y,w,h] },              // crop in source pixels
+ *   frame:{ top, width, maxH },                        // card placement on the 1600x1200 canvas
+ *   float:{ src, iw, ih, crop, left, top, width, cap },// optional floating detail card
+ *   mark:{ crop:[x,y,w,h], tag, tagPos:'br'|'bl'|'tr'|'tl' } } // optional highlight, in source pixels
+ */
+const cfg = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+const root = document.documentElement.style;
+(cfg.bg || []).forEach((c, i) => root.setProperty('--c' + (i + 1), c));
+
+document.getElementById('title').innerHTML = cfg.title || '';
+document.getElementById('logo').src = cfg.logo || '';
+const kick = document.getElementById('kicker');
+if (cfg.badge) { const b = document.createElement('span'); b.className = cfg.badge; b.textContent = cfg.badge.toUpperCase(); kick.appendChild(b); }
+const chips = document.getElementById('chips');
+(cfg.chips || []).forEach((c) => { const s = document.createElement('span'); s.innerHTML = c; chips.appendChild(s); });
+
+// A card showing `crop` of an image, `width` px wide on the canvas.
+function card(shot, width, maxH) {
+  const [cx, cy, cw, ch0] = shot.crop || [0, 0, shot.iw, shot.ih];
+  let ch = ch0;
+  let scale = width / cw;
+  if (maxH && ch * scale > maxH) ch = maxH / scale; // trim the bottom rather than shrink
+  const screen = document.createElement('div');
+  screen.className = 'screen';
+  screen.style.width = width + 'px';
+  screen.style.height = Math.round(ch * scale) + 'px';
+  const img = document.createElement('img');
+  img.src = shot.src;
+  img.style.width = shot.iw * scale + 'px';
+  img.style.left = -cx * scale + 'px';
+  img.style.top = -cy * scale + 'px';
+  screen.appendChild(img);
+  return { screen, scale, cx, cy };
+}
+
+// Spare room below the content? Move it down so it sits centred under the header.
+function centre(el) {
+  const r = el.getBoundingClientRect();
+  const room = 1200 - 40 - r.bottom;
+  if (room > 20) el.style.top = parseFloat(el.style.top) + Math.floor(room / 2) + 'px';
+}
+
+const f = cfg.frame || {};
+const header = document.querySelector('header');
+const frameTop = f.top || Math.ceil(header.getBoundingClientRect().bottom + 44);
+const maxH = f.maxH || (1200 - frameTop - 70);
+
+// Tiles mode: a grid of designs instead of one big screen.
+if (cfg.tiles) {
+  const cols = cfg.cols || 3;
+  const tw = cfg.tileW || Math.floor((1440 - (cols - 1) * 26) / cols) - 18;
+  const grid = document.createElement('div');
+  grid.className = 'tiles';
+  grid.style.top = frameTop + "px";
+  grid.style.gridTemplateColumns = `repeat(${cols}, ${tw + 18}px)`;
+  grid.style.rowGap = (cfg.rowGap || 44) + 'px';
+  cfg.tiles.forEach((t) => {
+    const c = card(t, tw, t.maxH || cfg.tileH);
+    const el = document.createElement('div');
+    el.className = 'tile';
+    el.appendChild(c.screen);
+    if (t.label) { const l = document.createElement('div'); l.className = 'label' + (t.pro ? ' pro' : ''); l.textContent = t.label; el.appendChild(l); }
+    grid.appendChild(el);
+  });
+  document.body.appendChild(grid);
+  centre(grid);
+} else {
+
+const main = card(cfg.shot, f.width || 1320, maxH - 28);
+const frame = document.createElement('div');
+frame.className = 'frame';
+frame.style.top = frameTop + "px";
+frame.appendChild(main.screen);
+document.body.appendChild(frame);
+if (!cfg.float) centre(frame); // a floating card is placed against the frame's own position
+
+if (cfg.mark) {
+  const [mx, my, mw, mh] = cfg.mark.crop;
+  const m = document.createElement('div');
+  m.className = 'mark';
+  // Placed on the frame (inside its 14px glass padding), so the screen keeps its clipping.
+  m.style.left = 14 + (mx - main.cx) * main.scale - 6 + 'px';
+  m.style.top = 14 + (my - main.cy) * main.scale - 6 + 'px';
+  m.style.width = mw * main.scale + 12 + 'px';
+  m.style.height = mh * main.scale + 12 + 'px';
+  if (cfg.mark.tag) {
+    const t = document.createElement('div');
+    t.className = 'tag';
+    t.textContent = cfg.mark.tag;
+    const pos = cfg.mark.tagPos || 'br';
+    t.style[pos[0] === 'b' ? 'bottom' : 'top'] = '-24px';
+    t.style[pos[1] === 'r' ? 'right' : 'left'] = '18px';
+    m.appendChild(t);
+  }
+  frame.appendChild(m);
+}
+
+if (cfg.float) {
+  const fl = cfg.float;
+  const c = card(fl, fl.width || 420, fl.maxH);
+  const box = document.createElement('div');
+  box.className = 'float';
+  box.style.left = fl.left + 'px';
+  box.style.top = fl.top + 'px';
+  box.appendChild(c.screen);
+  if (fl.cap) { const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = fl.cap; box.appendChild(cap); }
+  document.body.appendChild(box);
+}
+} // end single-screen mode
+</script>
+</body>
+</html>

@@ -39,10 +39,10 @@ class AFAQ_Ajax
             wp_send_json_success((array) get_option('afaq_disabled_blocks', []));
         }
 
-        // Decoded first, then every item is cleaned: sanitize_text_field()
-        // on the JSON string itself could change it before it is read.
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, each decoded item is sanitized below.
-        $data = json_decode(wp_unslash($_POST['data']), true);
+        // The JSON string is sanitized before it is decoded (it holds only
+        // block names such as "faq-and-answers/faq-form"), and every decoded
+        // item is sanitized again below.
+        $data = json_decode(sanitize_text_field(wp_unslash($_POST['data'])), true);
 
         if (!is_array($data)) {
             $data = [];

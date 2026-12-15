@@ -2165,7 +2165,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:368
-msgid "100+ Ready Pages Template library"
+msgid "70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin."
 msgstr ""
 
 #: build/index.js:1
@@ -2230,7 +2230,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:371
-msgid "Tabbed FAQ Block - FAQs grouped under tabs with one to five columns, three designs and FAQPage schema."
+msgid "Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs."
 msgstr ""
 
 #: build/index.js:1
@@ -2885,7 +2885,7 @@ msgid "FAQ"
 msgstr ""
 
 #: includes/class_faaAdmin.php:40
-msgid "Add New "
+msgid "Add New"
 msgstr ""
 
 #: includes/class_faaAdmin.php:41
@@ -2909,7 +2909,7 @@ msgid "Search FAQ"
 msgstr ""
 
 #: includes/class_faaAdmin.php:46
-msgid "Sorry, we couldn't find the ShortCode you are looking for."
+msgid "No FAQs found."
 msgstr ""
 
 #: includes/class_faaAdmin.php:67
@@ -3126,11 +3126,11 @@ msgid "Search engines"
 msgstr ""
 
 #: includes/Templates/CoreSet.php:124
-msgid "Google is not showing my FAQ rich result"
+msgid "Why does Google not show FAQ rich results?"
 msgstr ""
 
 #: includes/Templates/CoreSet.php:125
-msgid "The markup is only half of it. Keep FAQ schema on one block per page, make sure the questions are visible without clicking, and give Search Console a few weeks — rich results are never guaranteed."
+msgid "Google stopped showing FAQ rich results in May 2026. The FAQ schema still describes your questions to search engines and other tools; keep it on one block per page."
 msgstr ""
 
 #: includes/Templates/CoreSet.php:129
@@ -4797,4 +4797,96 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "toggle"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "7 FAQ Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fully Responsive FAQ Layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Two-Column & Horizontal FAQs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Multi-Column FAQ Layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Color, Icon & Typography Controls"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "FAQ Schema for Search Engines"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "FAQ Template Library with 30 Templates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg Block Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "ShortCode to use FAQ Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Smooth FAQ Animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fast & Lightweight Performance"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "70+ More Premium FAQ Templates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "FAQ Categories & Filters"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Built-In FAQ Search"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Extra Layouts & Animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "FAQ Analytics & User Interaction Tracking Dashboard"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "WooCommerce Product FAQ Integration"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "AI-Powered WooCommerce FAQ Generator"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback"
 msgstr ""

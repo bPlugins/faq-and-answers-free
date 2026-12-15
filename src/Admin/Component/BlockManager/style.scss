@@ -17,7 +17,7 @@
 	font-size: 14px;
 	font-weight: 500;
 	z-index: 1000;
-	animation: toastSlideInUp .3s ease-out;
+	animation: afaqToastSlideInUp .3s ease-out;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
 
 	&.loading {
@@ -67,7 +67,7 @@
 	}
 }
 
-@keyframes toastSlideInUp {
+@keyframes afaqToastSlideInUp {
 	from {
 		opacity: 0;
 		transform: translateY(20px);

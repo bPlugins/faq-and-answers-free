@@ -8,6 +8,7 @@ const MaxLineLengthPlugin = require('./build-tools/max-line-length-plugin');
 const StripRemoteFontImportsPlugin = require('./build-tools/strip-remote-font-imports-plugin');
 const StripProLabelCssPlugin = require('./build-tools/strip-pro-label-css-plugin');
 const ScopeEditorCssPlugin = require('./build-tools/scope-editor-css-plugin');
+const PrefixKeyframesPlugin = require('./build-tools/prefix-keyframes-plugin');
 const AssetPhpAbspathGuardPlugin = require('./build-tools/asset-php-abspath-guard-plugin');
 
 /**
@@ -90,6 +91,8 @@ module.exports = {
 		new StripProLabelCssPlugin(),
 		// Editor CSS only for this block, not every block; see the plugin file.
 		new ScopeEditorCssPlugin(),
+		// Own names for the bpl-tools @keyframes; see the plugin file.
+		new PrefixKeyframesPlugin(),
 		// ABSPATH guard in build/*.asset.php; see the plugin file.
 		new AssetPhpAbspathGuardPlugin()
 	],

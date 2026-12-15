@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"X-Generator: babel-plugin-makepot\n"
+
+#: src/Admin/utils/data.js:101
+msgid "Add the FAQ Block"
+msgstr ""
+
+#: src/Admin/utils/data.js:102
+msgid ""
+"Open the block editor. Click <strong>+</strong> or type <strong>/Awesome "
+"FAQ</strong>."
+msgstr ""
+
+#: src/Admin/utils/data.js:103
+msgid "Open Editor"
+msgstr ""
+
+#: src/Admin/utils/data.js:107
+msgid "Add FAQs"
+msgstr ""
+
+#: src/Admin/utils/data.js:108
+msgid ""
+"Add questions and answers directly inside the block settings or import "
+"existing items."
+msgstr ""
+
+#: src/Admin/utils/data.js:112
+msgid "Style Accordions"
+msgstr ""
+
+#: src/Admin/utils/data.js:113
+msgid ""
+"Adjust layouts, colors, custom icons, and typography under block settings "
+"in the sidebar."
+msgstr ""
+
+#: src/Admin/utils/data.js:117
+msgid "Publish"
+msgstr ""
+
+#: src/Admin/utils/data.js:118
+msgid "Hit the <strong>Publish</strong> button when your FAQ section is ready."
+msgstr ""
+
+#: src/Admin/utils/data.js:124
+msgid "Shortcode"
+msgstr ""
+
+#: src/Admin/utils/data.js:129
+msgid "Create a FAQ CPT"
+msgstr ""
+
+#: src/Admin/utils/data.js:130
+msgid ""
+"Go to <strong>Awesome FAQ -> Add New</strong> to create and save a new FAQ "
+"post."
+msgstr ""
+
+#: src/Admin/utils/data.js:131
+msgid "Add FAQ CPT"
+msgstr ""
+
+#: src/Admin/utils/data.js:136
+msgid ""
+"Go to the <strong>Awesome FAQ</strong> list page and copy the generated "
+"shortcode e.g., <code>[faq id=\"123\"]</code>."
+msgstr ""
+
+#: src/Admin/utils/data.js:137
+msgid "View Shortcodes"
+msgstr ""
+
+#: src/Admin/utils/data.js:141
+msgid "Paste Shortcode"
+msgstr ""
+
+#: src/Admin/utils/data.js:142
+msgid "Paste your copied shortcode into any page, post, or widget text area."
+msgstr ""
+
+#: src/Admin/utils/data.js:146
+msgid "Save Page"
+msgstr ""
+
+#: src/Admin/utils/data.js:147
+msgid ""
+"Save or update the page to see the interactive accordion FAQ load on the "
+"frontend."
+msgstr ""
+
+#: src/Admin/utils/data.js:158
+msgid "Copy Shortcode"
+msgstr ""
+
+#: src/Admin/utils/data.js:159
+msgid ""
+"Create and configure your FAQ, then copy the shortcode <code>[faq "
+"id=\"123\"]</code> from the list."
+msgstr ""
+
+#: src/Admin/utils/data.js:163
+msgid "Open Elementor"
+msgstr ""
+
+#: src/Admin/utils/data.js:164
+msgid "Open any page or post with the Elementor Editor."
+msgstr ""
+
+#: src/Admin/utils/data.js:168
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: src/Admin/utils/data.js:169
+msgid ""
+"Search for the <strong>Shortcode</strong> widget in the Elementor panel and "
+"drag it to your section."
+msgstr ""
+
+#: src/Admin/utils/data.js:173
+msgid "Paste and Save"
+msgstr ""
+
+#: src/Admin/utils/data.js:174
+msgid "Paste your FAQ shortcode into the widget settings and save the page."
+msgstr ""
+
+#: src/Admin/utils/data.js:420
+msgid "Advanced FAQ Categories, Search & Filtering."
+msgstr ""
+
+#: src/Admin/utils/data.js:421
+msgid ""
+"70+ More Templates - added to the Template Library, in addition to the 30 "
+"templates included in this plugin."
+msgstr ""
+
+#: src/Admin/utils/data.js:422
+msgid "Analytics dashboard to track user interactions and popular questions."
+msgstr ""
+
+#: src/Admin/utils/data.js:423
+msgid "Advanced Classic Editor Support for Answers."
+msgstr ""
+
+#: src/Admin/utils/data.js:424
+msgid "WooCommerce Product FAQ Integration."
+msgstr ""
+
+#: src/Admin/utils/data.js:425
+msgid "Ask AI Block & Ask AI Dashboard."
+msgstr ""
+
+#: src/Admin/utils/data.js:426
+msgid "AI-Powered WooCommerce Product FAQ Builder."
+msgstr ""
+
+#: src/Admin/utils/data.js:426
+msgid ""
+"FAQ Form Block - Allow visitors to submit questions directly from the front "
+"end with custom form fields and submission management."
+msgstr ""
+
+#: src/Admin/utils/data.js:427
+msgid "FAQ Image Block - Display FAQs with images and media."
+msgstr ""
+
+#: src/Admin/utils/data.js:428
+msgid ""
+"FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ "
+"categories and smooth seamless switching."
+msgstr ""
+
+#: src/Admin/utils/data.js:429
+msgid "FAQ Post - Display FAQs from WordPress posts or custom post types."
+msgstr ""
+
+#: src/Admin/utils/data.js:430
+msgid ""
+"AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically "
+"customize layout designs, colors, and backgrounds using custom prompts)."
+msgstr ""
+
+#: src/Admin/utils/data.js:431
+msgid ""
+"Global Product FAQs - Write a product FAQ once and show it on all "
+"WooCommerce products, a category, a tag or selected products."
+msgstr ""
+
+#: src/Admin/utils/data.js:432
+msgid ""
+"Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and "
+"three designs."
+msgstr ""
+
+#: src/Admin/utils/data.js:433
+msgid "Interactive FAQ Block - Fourteen interactive FAQ section patterns."
+msgstr ""
+
+#: src/Admin/utils/data.js:434
+msgid "Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block."
+msgstr ""
+
+#: src/Admin/utils/data.js:543
+msgid "Default"
+msgstr ""
+
+#: src/Admin/utils/data.js:548
+msgid "Theme One"
+msgstr ""
+
+#: src/Admin/utils/data.js:553
+msgid "Theme Two"
+msgstr ""
+
+#: src/Admin/utils/data.js:558
+msgid "Theme Three"
+msgstr ""
+
+#: src/Admin/utils/data.js:563
+msgid "Theme Four"
+msgstr ""
+
+#: src/Admin/utils/data.js:568
+msgid "Multi-Column Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:573
+msgid "Vertical Tabs Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:578
+msgid "Category wise Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:584
+msgid "Minimalist Search Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:590
+msgid "Hero Category & Search Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:596
+msgid "Side-by-Side Preview Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:602
+msgid "Badge List Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:608
+msgid "WooCommerce FAQ Tabs Theme"
+msgstr ""
+
+#: src/Admin/utils/data.js:614
+msgid "WooCommerce FAQ Tabs Open Style"
+msgstr ""
+
+#: src/Admin/utils/data.js:620
+msgid "Nested FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:626
+msgid "Bento FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:632
+msgid "Ask AI FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:638
+msgid "Sidebar FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:644
+msgid "Post FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:650
+msgid "FAQ Form"
+msgstr ""
+
+#: src/Admin/utils/data.js:656
+msgid "Sidebar Post Tab- Two"
+msgstr ""
+
+#: src/Admin/utils/data.js:662
+msgid "Image FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:668
+msgid "Image FAQ - Two"
+msgstr ""
+
+#: src/Admin/utils/data.js:674
+msgid "Interactive FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:680
+msgid "Tabbed FAQ"
+msgstr ""
+
+#: src/Admin/utils/data.js:686
+msgid "Tabbed FAQ One"
+msgstr ""
+
+#: src/Admin/utils/data.js:702
+msgid "Buy Now ➜"
+msgstr ""
+
+#: src/Admin/utils/data.js:714
+msgid "7 FAQ Themes"
+msgstr ""
+
+#: src/Admin/utils/data.js:715
+msgid "Fully Responsive FAQ Layouts"
+msgstr ""
+
+#: src/Admin/utils/data.js:716
+msgid "Two-Column & Horizontal FAQs"
+msgstr ""
+
+#: src/Admin/utils/data.js:717
+msgid "Multi-Column FAQ Layouts"
+msgstr ""
+
+#: src/Admin/utils/data.js:718
+msgid "Color, Icon & Typography Controls"
+msgstr ""
+
+#: src/Admin/utils/data.js:719
+msgid "FAQ Schema for Search Engines"
+msgstr ""
+
+#: src/Admin/utils/data.js:720
+msgid "FAQ Template Library with 30 Templates"
+msgstr ""
+
+#: src/Admin/utils/data.js:721
+msgid "Gutenberg Block Support"
+msgstr ""
+
+#: src/Admin/utils/data.js:722
+msgid "ShortCode to use FAQ Anywhere"
+msgstr ""
+
+#: src/Admin/utils/data.js:723
+msgid "Smooth FAQ Animations"
+msgstr ""
+
+#: src/Admin/utils/data.js:724
+msgid "Fast & Lightweight Performance"
+msgstr ""
+
+#: src/Admin/utils/data.js:756
+msgid "70+ More Premium FAQ Templates"
+msgstr ""
+
+#: src/Admin/utils/data.js:757
+msgid "FAQ Categories & Filters"
+msgstr ""
+
+#: src/Admin/utils/data.js:758
+msgid "Built-In FAQ Search"
+msgstr ""
+
+#: src/Admin/utils/data.js:759
+msgid "Extra Layouts & Animations"
+msgstr ""
+
+#: src/Admin/utils/data.js:760
+msgid "FAQ Analytics & User Interaction Tracking Dashboard"
+msgstr ""
+
+#: src/Admin/utils/data.js:761
+msgid "WooCommerce Product FAQ Integration"
+msgstr ""
+
+#: src/Admin/utils/data.js:762
+msgid "AI-Powered WooCommerce FAQ Generator"
+msgstr ""
+
+#: src/Admin/utils/data.js:763
+msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
+msgstr ""
+
+#: src/Admin/utils/data.js:764
+msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
+msgstr ""
+
+#: src/Admin/utils/data.js:765
+msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
+msgstr ""
+
+#: src/Admin/utils/data.js:766
+msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
+msgstr ""
+
+#: src/Admin/utils/data.js:767
+msgid ""
+"Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor "
+"feedback"
+msgstr ""
+
+#: src/Admin/utils/data.js:78
+msgid "Start Now"
+msgstr ""
+
+#: src/Admin/utils/data.js:794
+msgid "All FAQs (the Awesome FAQ post type) and their revisions"
+msgstr ""
+
+#: src/Admin/utils/data.js:795
+msgid ""
+"Plugin settings: Google Fonts, Template Library connection and disabled "
+"blocks"
+msgstr ""
+
+#: src/Admin/utils/data.js:796
+msgid "Favorite templates and cached template lists"
+msgstr ""

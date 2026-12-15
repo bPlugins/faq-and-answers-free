@@ -86,7 +86,7 @@ export const welcomeInfo = (adminUrl) => {
 	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '';
 	return {
 		// Only features of this free plugin: the chips sit next to the "Free Plan" badge.
-		keywords: ['Accordion', 'Tabs', 'Multi-Column', 'Gutenberg Block', 'Shortcode', 'FAQ Schema'],
+		keywords: ['Accordion', 'Tabs', 'Multi-Column', 'Gutenberg Block', 'Shortcode', 'FAQ Schema', 'Template Library'],
 		keywordsLabel: 'Features',
 
 		gettingStarted: {
@@ -180,6 +180,27 @@ export const welcomeInfo = (adminUrl) => {
 
 		changelogs: [
 			{
+				version: "2.5.9 – 2026-12-15",
+				type: 'fix',
+				list: [
+					"<strong>Fix:</strong> A template imported from the Template Library is sanitized on the server before it is inserted: its HTML and block settings are filtered, while its text, layout and SVG icons stay the same.",
+					"<strong>Fix:</strong> Template Library favorites and the Blocks page settings are sanitized before they are read.",
+					"<strong>Fix:</strong> Importing template images no longer loads a WordPress admin file itself.",
+					"<strong>Fix:</strong> The \"Get more with Awesome FAQ Pro\" card lists only what Awesome FAQ Pro adds; FAQ Schema is part of this free plugin.",
+					"<strong>Fix:</strong> The Template Library and its 30 templates are listed as part of this free plugin; the Welcome, Pricing and Feature Comparison pages show the 70+ templates of Awesome FAQ Pro as more templates, not as the library itself.",
+					"<strong>Fix:</strong> The plugin's CSS animations have their own names (afaq…), so they can no longer clash with a theme's or another plugin's animation of the same name. An unused \"slideIn\" animation was removed.",
+					"<strong>Fix:</strong> No PHP notice is logged when build/block.json is missing (an incomplete upload); the block is simply not registered until the file is back.",
+					"<strong>Fix:</strong> An online template without a thumbnail on the bPlugins template hosts shows a placeholder in the Template Library instead of a live preview, so browsing the library never loads images from any other host.",
+					"<strong>Fix:</strong> The Awesome FAQ block is always available. A site where an older version had saved it as switched off showed it as On on the Blocks page while every FAQ block was unsupported.",
+					"<strong>Fix:</strong> FAQ posts no longer appear in the site's search results, where their links led to a \"not found\" page. FAQs shown with the block or the shortcode are not affected.",
+					"<strong>Fix:</strong> The Feature Comparison and Pricing pages show the full feature names, and the names can be translated.",
+					"<strong>Fix:</strong> The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).",
+					"<strong>Fix:</strong> The picture on the Welcome page shows only features of this free plugin (themes, templates, FAQ Schema, block and shortcode); it no longer shows AI, WooCommerce, Analytics or Classic Editor, which are part of Awesome FAQ Pro.",
+					"<strong>Fix:</strong> The FAQ list says \"No FAQs found.\" when it is empty, instead of a message about a shortcode, and the \"Add New\" label no longer ends with a space.",
+					"<strong>Fix:</strong> The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.",
+				]
+			},
+			{
 				version: "2.5.8 – 2026-12-13",
 				type: 'fix',
 				list: [
@@ -230,7 +251,7 @@ export const welcomeInfo = (adminUrl) => {
 				list: [
 					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
 					"<strong>New:</strong> Global Product FAQs (Pro) - write a product FAQ once under Awesome FAQ › All Product FAQs and show it on all WooCommerce products, a category, a tag or selected products.",
-					"<strong>New:</strong> Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns, three designs and FAQPage schema.",
+					"<strong>New:</strong> Tabbed FAQ block (Pro) - FAQs grouped under tabs, one panel per topic, with one to five columns and three designs.",
 					"<strong>New:</strong> Interactive FAQ block (Pro) - fourteen interactive FAQ section patterns, available from the block toolbar, the Pattern switch and the Template Library.",
 					"<strong>New:</strong> Ask AI block themes (Pro) - Classic, Spotlight and Nebula designs, plus new Ask AI templates in the Template Library.",
 					"<strong>New:</strong> Video Tutorial link in the Ask AI dashboard sidebar (Pro).",
@@ -247,7 +268,7 @@ export const welcomeInfo = (adminUrl) => {
 				]
 			},
 			{
-				version: "2.5.3 – 2026-10-11",
+				version: "2.5.3 – 2026-10-12",
 				type: 'New',
 				list: [
 					"<strong>New:</strong> Duplicate action on the Awesome FAQ list - copy any FAQ, with its design, settings and terms, into a new draft in one click.",
@@ -289,12 +310,11 @@ export const welcomeInfo = (adminUrl) => {
 				type: 'new',
 				list: [
 					"<strong>Note:</strong> Items marked (Pro) are part of Awesome FAQ Pro, a separate plugin; they are not included in this plugin.",
-					"<strong>New:</strong> Bento Grid Style (Pro) - A modern, unique layout for displaying FAQs.",
-					"<strong>New:</strong> Multi-Column Grid Layout - Display multiple FAQs side-by-side.",
-					"<strong>New:</strong> Two Column Layout - Arrange FAQs in two columns for better readability.",
-					"<strong>New:</strong> AI Block Builder (Pro) - AI-powered FAQ generation directly within Gutenberg with instant layout previews.",
-					"<strong>Fix:</strong> Resolved the issue where blocks were not appearing in the Block Editor.",
-					"<strong>Improve:</strong> Optimized block rendering for faster load times."
+					"<strong>New:</strong> Ask AI Block (Pro) - Interactive AI answer assistant that answers visitor questions instantly using your FAQ content, complete with source citations and user feedback.",
+					"<strong>New:</strong> Bento FAQ Block (Pro) - Modern asymmetric bento grid layout for FAQ cards with interactive focused modal previews, custom card sizing, and scroll animations.",
+					"<strong>New:</strong> Nested FAQ Block (Pro) - Multi-level accordion structure allowing sub-questions and multi-tier Q&A hierarchy with separate parent/child design controls.",
+					"<strong>New:</strong> Ask AI Dashboard (Pro) - Centralized admin dashboard for managing AI provider settings, custom system prompts, real-time query logs, token usage, and visitor feedback analytics.",
+					"<strong>Improve:</strong> Advanced IP rate limiting, abuse protection, and custom fallback support link options for Ask AI interactions (Pro)."
 				]
 			},
 			{
@@ -398,20 +418,18 @@ export const welcomeInfo = (adminUrl) => {
 
 		proFeatures: [
 			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
-			__('100+ Ready Pages Template library', 'faq-and-answers'),
+			__('70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin.', 'faq-and-answers'),
 			__('Analytics dashboard to track user interactions and popular questions.', 'faq-and-answers'),
 			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
 			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
-			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),
 			__('Ask AI Block & Ask AI Dashboard.', 'faq-and-answers'),
-			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
+			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
 			__('FAQ Image Block - Display FAQs with images and media.', 'faq-and-answers'),
 			__('FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.', 'faq-and-answers'),
 			__('FAQ Post - Display FAQs from WordPress posts or custom post types.', 'faq-and-answers'),
-			__('Nested FAQ Block & Advanced Settings Panel.', 'faq-and-answers'),
 			__('AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts).', 'faq-and-answers'),
 			__('Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products.', 'faq-and-answers'),
-			__('Tabbed FAQ Block - FAQs grouped under tabs with one to five columns, three designs and FAQPage schema.', 'faq-and-answers'),
+			__('Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs.', 'faq-and-answers'),
 			__('Interactive FAQ Block - Fourteen interactive FAQ section patterns.', 'faq-and-answers'),
 			__('Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block.', 'faq-and-answers'),
 
@@ -693,16 +711,17 @@ export const pricingInfo = {
  * colour/icon/typography panels and FAQ Schema are free, so they belong here.
  */
 const freeFeatures = [
-	{ title: '7 FAQ Themes' },
-	{ title: 'Fully Responsive FAQ Layouts' },
-	{ title: 'Two-Column &amp; Horizontal FAQs' },
-	{ title: 'Multi-Column FAQ Layouts' },
-	{ title: 'Color, Icon &amp; Typography Controls' },
-	{ title: 'FAQ Schema for Search Engines' },
-	{ title: 'Gutenberg Block Support' },
-	{ title: 'ShortCode to use FAQ Anywhere' },
-	{ title: 'Smooth FAQ Animations' },
-	{ title: 'Fast &amp; Lightweight Performance' },
+	{ title: __('7 FAQ Themes', 'faq-and-answers') },
+	{ title: __('Fully Responsive FAQ Layouts', 'faq-and-answers') },
+	{ title: __('Two-Column & Horizontal FAQs', 'faq-and-answers') },
+	{ title: __('Multi-Column FAQ Layouts', 'faq-and-answers') },
+	{ title: __('Color, Icon & Typography Controls', 'faq-and-answers') },
+	{ title: __('FAQ Schema for Search Engines', 'faq-and-answers') },
+	{ title: __('FAQ Template Library with 30 Templates', 'faq-and-answers') },
+	{ title: __('Gutenberg Block Support', 'faq-and-answers') },
+	{ title: __('ShortCode to use FAQ Anywhere', 'faq-and-answers') },
+	{ title: __('Smooth FAQ Animations', 'faq-and-answers') },
+	{ title: __('Fast & Lightweight Performance', 'faq-and-answers') },
 ];
 
 /**
@@ -734,18 +753,18 @@ export const productInfo = {
 			],
 			features: [
 				...freeFeatures,
-				{ title: 'More Premium FAQ Templates' },
-				{ title: 'FAQ Categories &amp; Filters' },
-				{ title: 'Built-In FAQ Search' },
-				{ title: 'Extra Layouts &amp; Animations' },
-				{ title: 'FAQ Analytics &amp; User Interaction Tracking Dashboard' },
-				{ title: 'WooCommerce Product FAQ Integration' },
-				{ title: 'AI-Powered WooCommerce FAQ Generator' },
-				{ title: 'AI Generate FAQ Builder - Generate Q&amp;A and Designs for Suppo' },
-				{ title: 'Bento FAQ – Modern bento layouts with interactive FAQ.' },
-				{ title: 'Nested FAQ – Multi-level FAQ structure with parent-child questio' },
-				{ title: 'Ask AI – AI answers from FAQ content with citations and visitor ' },
-				{ title: 'Ask AI Dashboard – Manage AI settings, prompts, token usage, and' },
+				{ title: __('70+ More Premium FAQ Templates', 'faq-and-answers') },
+				{ title: __('FAQ Categories & Filters', 'faq-and-answers') },
+				{ title: __('Built-In FAQ Search', 'faq-and-answers') },
+				{ title: __('Extra Layouts & Animations', 'faq-and-answers') },
+				{ title: __('FAQ Analytics & User Interaction Tracking Dashboard', 'faq-and-answers') },
+				{ title: __('WooCommerce Product FAQ Integration', 'faq-and-answers') },
+				{ title: __('AI-Powered WooCommerce FAQ Generator', 'faq-and-answers') },
+				{ title: __('AI Generate FAQ Builder – Generate Q&A and Designs for Support', 'faq-and-answers') },
+				{ title: __('Bento FAQ – Modern bento layouts with interactive FAQ.', 'faq-and-answers') },
+				{ title: __('Nested FAQ – Multi-level FAQ structure with parent-child questions', 'faq-and-answers') },
+				{ title: __('Ask AI – AI answers from FAQ content with citations and visitor feedback', 'faq-and-answers') },
+				{ title: __('Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback', 'faq-and-answers') },
 			],
 		},
 	],

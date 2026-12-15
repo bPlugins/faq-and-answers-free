@@ -184,6 +184,9 @@ class AFAQ_Plugin
             }
 
             if ($post) {
+                // The ba_* meta keys predate the plugin's afaq_ prefix. FAQs
+                // made with the old FAQ editor store their questions and
+                // design under these keys, so they are read as they are.
                 $post_meta = get_post_meta($faq_id, "ba_re_", true);
                 $font_color = get_post_meta($faq_id, 'ba_quest_font_color', true);
                 $font_size = get_post_meta($faq_id, 'ba_quest_font_size', true);

@@ -215,8 +215,14 @@ class Image
 			'post_mime_type' => $info['type'],
 		);
 
+		// Images are only imported through the wp_ajax_afaq_template_import
+		// request, and admin-ajax.php already loads the admin image functions.
+		// Should they ever be missing, the image is not imported and the
+		// template keeps its original image URL, as for a failed download.
 		if (!function_exists('wp_generate_attachment_metadata')) {
-			require_once ABSPATH . 'wp-admin/includes/image.php';
+			wp_delete_file($upload['file']);
+
+			return $attachment;
 		}
 
 		$post_id = wp_insert_attachment($post, $upload['file']);
