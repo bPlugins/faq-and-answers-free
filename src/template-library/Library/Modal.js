@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Spinner, TabPanel } from '@wordpress/components';
 
-import Consent from '../../../../bpl-tools/TemplateLibrary/Components/Consent';
 import { closeIcon, filterIcon } from '../../../../bpl-tools/utils/icons';
 
+import Consent from './Consent';
 import Sidebar from './Sidebar';
 import Templates from './Templates';
 

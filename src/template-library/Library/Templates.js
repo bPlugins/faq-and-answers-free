@@ -32,7 +32,7 @@ const Templates = ({
 		setIsLoading(ID);
 
 		wp.ajax
-			// id and type let the plugin report the import to the pattern library.
+			// Answered by this site's own PHP; the import is not reported to any server.
 			.post(ajaxActionImport, { _wpnonce: nonce, original_content, id: ID, type: itemType })
 			.done((res) => {
 				setIsLoading(false);

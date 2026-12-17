@@ -112,6 +112,51 @@ class AFAQ_Block
         }
     }
 
+    /**
+     * The block's attributes as JSON, ready for the data-attributes value.
+     *
+     * esc_attr() leaves an entity that is already in the text as it is, so
+     * the browser turned a saved "&lt;img onerror=…&gt;" back into a real tag
+     * when it read the attribute, and view.js prints the answer as HTML. The
+     * JSON_HEX_* flags write &, <, >, ' and " as \uXXXX, so the browser has
+     * nothing left to decode and the answer arrives exactly as it was saved.
+     *
+     * @param array $attributes Block attributes.
+     * @return string JSON; still to be passed through esc_attr().
+     */
+    public static function attributesJson($attributes)
+    {
+        $attributes = self::resolveSampleImages($attributes);
+
+        // Everything but the answer is plain text, a design value or an SVG
+        // icon that safeSVG() cleans. Until now the browser decoded their
+        // entities, so it is done here: "Terms &amp; Conditions" keeps
+        // showing as "Terms & Conditions".
+        if (is_array($attributes)) {
+            array_walk_recursive($attributes, [self::class, 'decodeText']);
+        }
+
+        // After decoding, so an encoded character cannot get past it.
+        $attributes = self::sanitizeDesignValues($attributes);
+
+        return (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    }
+
+    /**
+     * Decode the HTML entities of a text value once. Answers are HTML and
+     * must never be decoded.
+     *
+     * @param mixed      $value Passed by reference from array_walk_recursive().
+     * @param string|int $key   Attribute name.
+     * @return void
+     */
+    public static function decodeText(&$value, $key)
+    {
+        if (is_string($value) && 'answer' !== $key) {
+            $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+    }
+
     public function __construct()
     {
         add_action('init', [$this, 'onInit']);

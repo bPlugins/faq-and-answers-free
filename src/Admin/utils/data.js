@@ -180,9 +180,10 @@ export const welcomeInfo = (adminUrl) => {
 
 		changelogs: [
 			{
-				version: "2.5.9 – 2026-12-15",
+				version: "2.5.9 – 2026-12-17",
 				type: 'fix',
 				list: [
+					"<strong>Security:</strong> An answer or an old FAQ's custom field that contained HTML written as entities could run a script on the page (stored XSS, Author role and above). Answers now reach the page exactly as they were saved.",
 					"<strong>Fix:</strong> A template imported from the Template Library is sanitized on the server before it is inserted: its HTML and block settings are filtered, while its text, layout and SVG icons stay the same.",
 					"<strong>Fix:</strong> Template Library favorites and the Blocks page settings are sanitized before they are read.",
 					"<strong>Fix:</strong> Importing template images no longer loads a WordPress admin file itself.",
@@ -195,9 +196,13 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> FAQ posts no longer appear in the site's search results, where their links led to a \"not found\" page. FAQs shown with the block or the shortcode are not affected.",
 					"<strong>Fix:</strong> The Feature Comparison and Pricing pages show the full feature names, and the names can be translated.",
 					"<strong>Fix:</strong> The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).",
-					"<strong>Fix:</strong> The picture on the Welcome page shows only features of this free plugin (themes, templates, FAQ Schema, block and shortcode); it no longer shows AI, WooCommerce, Analytics or Classic Editor, which are part of Awesome FAQ Pro.",
 					"<strong>Fix:</strong> The FAQ list says \"No FAQs found.\" when it is empty, instead of a message about a shortcode, and the \"Add New\" label no longer ends with a space.",
 					"<strong>Fix:</strong> The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.",
+					"<strong>Fix:</strong> The readme no longer says FAQs can be given categories; categories are part of Awesome FAQ Pro.",
+					"<strong>Fix:</strong> When the images of an online template are imported, the request names only the plugin and its version, no longer the site address.",
+					"<strong>Fix:</strong> The Connect screen of the Template Library lists exactly what is sent. It no longer mentions usage tracking, which this plugin does not have.",
+					"<strong>Improve:</strong> Removed category settings that none of the seven themes of this plugin used or showed. Saved FAQs are not changed.",
+					"<strong>Update:</strong> React Router 7.18.8 and Immer 11.2.15.",
 				]
 			},
 			{

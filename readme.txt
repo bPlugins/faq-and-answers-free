@@ -32,7 +32,6 @@ Get started with the essential tools for creating WordPress FAQ sections.
 - **Shortcode Support:** Place FAQ sections in any page, post, or widget.
 - **FAQ Schema:** Adds schema.org FAQPage markup (JSON-LD) for your questions and answers. It can be turned off in each block.
 - **FAQ Template Library:** 30 ready-made FAQ sections included. More online templates load after an administrator connects the library.
-- **Animations:** Open/close transitions.
 - **No Coding Needed:** Everything is set up visually, and the plugin shows no ads on your site.
 
 ### Awesome FAQ Pro – Advanced FAQ Builder
@@ -65,7 +64,7 @@ Get started with the essential tools for creating WordPress FAQ sections.
 **Using a Shortcode:**
 
 1. Go to **Awesome FAQ → Add New FAQ** in the dashboard.
-2. Enter your questions and answers, assign categories if needed, and click **Publish**.
+2. Enter your questions and answers, and click **Publish**.
 3. Copy the generated shortcode and paste it into any post, page, or widget.
 
 
@@ -119,7 +118,7 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
 * **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.9`
-* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0` (commit ea94a1f)
+* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0`
 
 To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
 `wp-content/plugins/bpl-tools`), check out the tags above, then run `npm ci` and
@@ -173,9 +172,9 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 The compiled JavaScript in /build also includes these libraries:
 
-* **React Router** 7.18.7 © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md). It brings two small libraries of its own: **cookie** 1.1.1 © Roman Shtylman and Douglas Christopher Wilson – https://github.com/jshttp/cookie – MIT License, and **set-cookie-parser** 2.7.3 © Nathan Friedly – https://github.com/nfriedly/set-cookie-parser – MIT License.
+* **React Router** 7.18.8 © React Training LLC, Remix Software Inc. and Shopify Inc. – https://reactrouter.com – [MIT License](https://github.com/remix-run/react-router/blob/main/LICENSE.md). It brings two small libraries of its own: **cookie** 1.1.1 © Roman Shtylman and Douglas Christopher Wilson – https://github.com/jshttp/cookie – MIT License, and **set-cookie-parser** 2.7.3 © Nathan Friedly – https://github.com/nfriedly/set-cookie-parser – MIT License.
 * **React DOM** 18.3.1, only its few-line `react-dom/client` entry, which calls the React DOM that WordPress itself loads – https://react.dev – © Facebook, Inc. and its affiliates – [MIT License](https://github.com/facebook/react/blob/main/LICENSE).
-* **Immer** 10.2.0 © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
+* **Immer** 11.2.15 © Michel Weststrate – https://immerjs.github.io/immer/ – [MIT License](https://github.com/immerjs/immer/blob/main/LICENSE).
 * **dnd kit** (@dnd-kit/core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0, accessibility 3.1.1) © Claudéric Demers – https://dndkit.com – [MIT License](https://github.com/clauderic/dnd-kit/blob/master/LICENSE).
 
 == Screenshots ==
@@ -192,22 +191,24 @@ The compiled JavaScript in /build also includes these libraries:
 
 == Changelog == 
 
-= 2.5.9 - 2026-12-15 =
+= 2.5.9 - 2026-12-17 =
+* Security: An answer or an old FAQ's custom field that contained HTML written as entities could run a script on the page (stored XSS, Author role and above). Answers now reach the page exactly as they were saved.
 * Fix: A template imported from the Template Library is sanitized on the server before it is inserted: its HTML and block settings are filtered, while its text, layout and SVG icons stay the same.
 * Fix: Template Library favorites and the Blocks page settings are sanitized before they are read.
 * Fix: Importing template images no longer loads a WordPress admin file itself.
 * Fix: The "Get more with Awesome FAQ Pro" card lists only what Awesome FAQ Pro adds; FAQ Schema is part of this free plugin.
 * Fix: The Template Library and its 30 templates are listed as part of this free plugin; the Welcome, Pricing and Feature Comparison pages show the 70+ templates of Awesome FAQ Pro as more templates, not as the library itself.
 * Fix: The plugin's CSS animations have their own names (afaq…), so they can no longer clash with a theme's or another plugin's animation of the same name. An unused "slideIn" animation was removed.
-* Fix: No PHP notice is logged when build/block.json is missing (an incomplete upload); the block is simply not registered until the file is back.
 * Fix: An online template without a thumbnail on the bPlugins template hosts shows a placeholder in the Template Library instead of a live preview, so browsing the library never loads images from any other host.
 * Fix: The Awesome FAQ block is always available. A site where an older version had saved it as switched off showed it as On on the Blocks page while every FAQ block was unsupported.
 * Fix: FAQ posts no longer appear in the site's search results, where their links led to a "not found" page. FAQs shown with the block or the shortcode are not affected.
 * Fix: The Feature Comparison and Pricing pages show the full feature names, and the names can be translated.
-* Fix: The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).
-* Fix: The picture on the Welcome page shows only features of this free plugin (themes, templates, FAQ Schema, block and shortcode); it no longer shows AI, WooCommerce, Analytics or Classic Editor, which are part of Awesome FAQ Pro.
 * Fix: The FAQ list says "No FAQs found." when it is empty, instead of a message about a shortcode, and the "Add New" label no longer ends with a space.
 * Fix: The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.
+* Fix: When the images of an online template are imported, the request names only the plugin and its version, no longer the site address.
+* Fix: The Connect screen of the Template Library lists exactly what is sent. It no longer mentions usage tracking, which this plugin does not have.
+* Improve: Removed category settings that none of the seven themes of this plugin used or showed. Saved FAQs are not changed.
+* Update: React Router 7.18.8 and Immer 11.2.15.
 
 = 2.5.8 - 2026-12-13 =
 * Fix: The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.
@@ -350,7 +351,7 @@ The compiled JavaScript in /build also includes these libraries:
 == Upgrade Notice ==
 
 = 2.5.9 =
-Templates from the Template Library are sanitized before they are inserted, and saved settings are sanitized before they are read.
+Security release: fixes a stored XSS issue (Author role and above). Please update. Templates from the Template Library are sanitized before they are inserted, and saved settings are sanitized before they are read.
 
 = 2.5.8 =
 The plugin dashboard no longer contacts api.bplugins.com or WordPress.org, and no longer installs or activates plugins. Template image imports are checked more strictly.

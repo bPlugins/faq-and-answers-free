@@ -30,8 +30,8 @@
 		"@dnd-kit/modifiers": "9.0.0",
 		"@dnd-kit/sortable": "10.0.0",
 		"@dnd-kit/utilities": "3.2.2",
-		"immer": "10.2.0",
-		"react-router-dom": "7.18.7"
+		"immer": "11.2.15",
+		"react-router-dom": "7.18.8"
 	},
 	"devDependencies": {
 		"@wordpress/babel-plugin-makepot": "^7.3.0",

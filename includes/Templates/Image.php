@@ -152,6 +152,9 @@ class Image
 				// No redirects: a redirect could lead off the allowed hosts.
 				'redirection' => 0,
 				'limit_response_size' => self::MAX_BYTES,
+				// WordPress puts the site URL in its default User-Agent; this one
+				// names only the plugin and its version, as in Templates::remote().
+				'user-agent' => 'AwesomeFAQ/' . AFAQ_VERSION,
 			)
 		);
 

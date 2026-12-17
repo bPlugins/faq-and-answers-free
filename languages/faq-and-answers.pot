@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Awesome FAQ – answer questions before customers ask 2.5.8\n"
+"Project-Id-Version: Awesome FAQ – answer questions before customers ask 2.5.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/faq-and-answers\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T11:11:02+00:00\n"
+"POT-Creation-Date: 2026-12-17T10:08:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: faq-and-answers\n"
@@ -476,8 +476,8 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:327
-#: build/index.js:246
-#: build/template-library.js:93
+#: build/index.js:256
+#: build/template-library.js:94
 msgid "Close"
 msgstr ""
 
@@ -642,229 +642,229 @@ msgstr ""
 
 #. translators: %d: Button number.
 #: build/index.js:1
-#: build/index.js:278
+#: build/index.js:288
 #, js-format
 msgid "Button %d"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:274
+#: build/index.js:284
 msgid "Button Group"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:272
+#: build/index.js:282
 msgid "Repeat:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:272
+#: build/index.js:282
 msgid "Size:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:273
+#: build/index.js:283
 msgid "Overlay Color:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:270
-#: build/index.js:273
+#: build/index.js:280
+#: build/index.js:283
 msgid "Clear"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:267
-#: build/index.js:467
-#: build/index.js:468
+#: build/index.js:277
 #: build/index.js:477
-#: build/index.js:479
-#: build/index.js:481
+#: build/index.js:478
+#: build/index.js:484
+#: build/index.js:486
+#: build/index.js:488
 msgid "Background"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:269
+#: build/index.js:279
 msgid "Type:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:263
-#: build/index.js:270
-#: build/index.js:461
+#: build/index.js:273
+#: build/index.js:280
+#: build/index.js:471
 msgid "Color:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:238
-#: build/index.js:264
-#: build/index.js:271
+#: build/index.js:248
+#: build/index.js:274
+#: build/index.js:281
 msgid "Image"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:271
+#: build/index.js:281
 msgid "Position"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:271
+#: build/index.js:281
 msgid "Attachment:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Initial"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
-#: build/index.js:292
+#: build/index.js:275
+#: build/index.js:302
 msgid "Scroll"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Fixed"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Local"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "No Repeat"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Repeat"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Repeat X"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:265
+#: build/index.js:275
 msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:381
-#: build/index.js:41
-#: build/index.js:264
-#: build/index.js:265
-#: build/index.js:266
-#: build/index.js:292
-#: build/index.js:445
+#: build/admin-dashboard.js:383
+#: build/index.js:52
+#: build/index.js:274
+#: build/index.js:275
+#: build/index.js:276
+#: build/index.js:302
+#: build/index.js:455
 msgid "Default"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:266
+#: build/index.js:276
 msgid "Cover"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:266
-#: build/index.js:292
+#: build/index.js:276
+#: build/index.js:302
 msgid "Auto"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:266
+#: build/index.js:276
 msgid "Contain"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:264
-#: build/index.js:288
-#: build/index.js:292
+#: build/index.js:274
+#: build/index.js:298
+#: build/index.js:302
 msgid "Solid"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:264
-#: build/index.js:292
+#: build/index.js:274
+#: build/index.js:302
 msgid "Gradient"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:261
+#: build/index.js:271
 msgid "Reset"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:257
+#: build/index.js:267
 msgid "Palette"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:258
+#: build/index.js:268
 msgid "Custom"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:258
+#: build/index.js:268
 msgid "Global Colors"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:259
+#: build/index.js:269
 msgid "Customize"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:259
+#: build/index.js:269
 msgid "Theme Colors"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:457
+#: build/index.js:467
 msgid "Border:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:458
+#: build/index.js:468
 msgid "Top-left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:459
+#: build/index.js:469
 msgid "Top-right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:459
+#: build/index.js:469
 msgid "Bottom-right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:459
+#: build/index.js:469
 msgid "Bottom-left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:460
+#: build/index.js:470
 msgid "Width:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:460
+#: build/index.js:470
 msgid "Style:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:461
+#: build/index.js:471
 msgid "Sides:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:462
+#: build/index.js:472
 msgid "Radius:"
 msgstr ""
 
@@ -881,8 +881,8 @@ msgid "Replace"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:220
-#: build/index.js:228
+#: build/index.js:231
+#: build/index.js:239
 msgid "Remove"
 msgstr ""
 
@@ -1005,8 +1005,8 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/class-afaq-duplicate.php:40
-#: build/index.js:220
-#: build/index.js:228
+#: build/index.js:231
+#: build/index.js:239
 msgid "Duplicate"
 msgstr ""
 
@@ -1047,493 +1047,406 @@ msgid "Apply"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:229
-#: build/index.js:231
+#: build/index.js:240
+#: build/index.js:242
 msgid "Enter URL"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:446
+#: build/index.js:456
 msgid "Google Fonts are off."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:446
+#: build/index.js:456
 msgid "This font shows only if your theme or the visitor's device has it."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:447
+#: build/index.js:457
 msgid "Turn on Google Fonts"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:447
+#: build/index.js:457
 msgid "Ask an administrator to turn on Google Fonts."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:453
+#: build/index.js:463
 msgid "Load Google Font"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:451
-#: build/index.js:453
+#: build/index.js:461
+#: build/index.js:463
 msgid "Weight:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:454
+#: build/index.js:464
 msgid "Font Size:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:454
+#: build/index.js:464
 msgid "Font Style:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:455
+#: build/index.js:465
 msgid "Text Transform:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:455
+#: build/index.js:465
 msgid "Text Decoration:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:456
+#: build/index.js:466
 msgid "Line Height:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:457
+#: build/index.js:467
 msgid "Letter Spacing:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:447
+#: build/index.js:457
 msgid "Typography:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:450
+#: build/index.js:460
 msgid "Font Family:"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:451
+#: build/index.js:461
 msgid "Search Font"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:445
+#: build/index.js:455
 msgid "Capitalize"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:445
+#: build/index.js:455
 msgid "Uppercase"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:445
+#: build/index.js:455
 msgid "Lowercase"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:445
+#: build/index.js:455
 msgid "Underline"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:446
+#: build/index.js:456
 msgid "Overline"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:446
+#: build/index.js:456
 msgid "Line Through"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
-#: build/index.js:445
-#: build/index.js:446
+#: build/index.js:303
+#: build/index.js:455
+#: build/index.js:456
 msgid "None"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:288
-#: build/index.js:444
+#: build/index.js:298
+#: build/index.js:454
 msgid "Normal"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:444
+#: build/index.js:454
 msgid "Italic"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:445
+#: build/index.js:455
 msgid "Oblique"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:8
-msgid "Plugin name and version"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:8
-msgid "Template type, category and results page"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:8
-msgid "Your search keywords"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:8
-msgid "Templates you import or favorite"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:8
-msgid "Only with usage tracking"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:9
-msgid "Thumbnails, loaded in your browser"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:9
-msgid "The server sees your IP address, as any website does."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:10
-msgid "Connect to the Template Library"
-msgstr ""
-
-#. translators: %s: The template server's host name.
-#: build/index.js:1
-#: build/template-library.js:11
-#, js-format
-msgid "Ready-made templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:11
-msgid "Shared while you browse"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:12
-msgid "Never shared:"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:13
-msgid "your site address or any of your content."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:13
-msgid "Connect"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:14
-msgid "You can disconnect at any time from the bottom of the library's sidebar."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:14
-msgid "Only an administrator can connect the Template Library."
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:15
-msgid "Terms of service"
-msgstr ""
-
-#: build/index.js:1
-#: build/template-library.js:15
-msgid "Privacy policy"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:288
+#: build/index.js:298
 msgid "Dashed"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Flip Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Flip Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Flip Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom In"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom In Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom In Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom In Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom In Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom Out"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom Out Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:288
+#: build/index.js:298
 msgid "Dotted"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom Out Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom Out Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:294
+#: build/index.js:304
 msgid "Zoom Out Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:288
+#: build/index.js:298
 msgid "Double"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:288
+#: build/index.js:298
 msgid "Groove"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:289
+#: build/index.js:299
 msgid "Inset"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:289
+#: build/index.js:299
 msgid "Outset"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:289
+#: build/index.js:299
 msgid "Ridge"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:289
+#: build/index.js:299
 msgid "All Sides"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Top"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
-#: build/index.js:470
-#: build/index.js:472
+#: build/index.js:300
+#: build/index.js:480
+#: build/index.js:482
 msgid "Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Bottom"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
-#: build/index.js:470
-#: build/index.js:472
+#: build/index.js:300
+#: build/index.js:480
+#: build/index.js:482
 msgid "Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Top Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Top Bottom"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Top Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:290
+#: build/index.js:300
 msgid "Top Right Bottom"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Top Right Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Top Bottom Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Right Bottom"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Right Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Right Bottom Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Bottom Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:291
+#: build/index.js:301
 msgid "Rose Pink"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:288
+#: build/index.js:298
 msgid "Hover"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Sky Blue"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Sunset Orange"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Emerald Green"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Lavender Red"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Violet Purple"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Hidden"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:292
+#: build/index.js:302
 msgid "Visible"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Up"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Down"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Up Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Up Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Down Left"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Fade Down Right"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:293
+#: build/index.js:303
 msgid "Flip Left"
 msgstr ""
 
@@ -1654,7 +1567,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:235
-#: build/template-library.js:77
+#: build/template-library.js:78
 msgid "All"
 msgstr ""
 
@@ -1699,7 +1612,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:266
-#: build/index.js:240
+#: build/index.js:251
 msgid "Get more with Awesome FAQ Pro"
 msgstr ""
 
@@ -1920,7 +1833,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:215
-#: build/index.js:241
+#: build/index.js:252
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -1972,7 +1885,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:160
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "Post FAQ"
 msgstr ""
 
@@ -1983,37 +1896,37 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:160
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "FAQ Form"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "Nested FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "Bento FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "Image FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:162
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Interactive FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:162
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Tabbed FAQ"
 msgstr ""
 
@@ -2159,204 +2072,299 @@ msgid "Paste your FAQ shortcode into the widget settings and save the page."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:368
+#: build/admin-dashboard.js:370
 msgid "Advanced FAQ Categories, Search & Filtering."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:368
+#: build/admin-dashboard.js:370
 msgid "70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:368
+#: build/admin-dashboard.js:371
 msgid "Analytics dashboard to track user interactions and popular questions."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:369
+#: build/admin-dashboard.js:371
 msgid "Advanced Classic Editor Support for Answers."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:369
+#: build/admin-dashboard.js:371
 msgid "WooCommerce Product FAQ Integration."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:369
-msgid "AI-Powered WooCommerce Product FAQ Builder."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:369
+#: build/admin-dashboard.js:371
 msgid "Ask AI Block & Ask AI Dashboard."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:369
+#: build/admin-dashboard.js:371
+msgid "AI-Powered WooCommerce Product FAQ Builder."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:372
 msgid "FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
+#: build/admin-dashboard.js:372
 msgid "FAQ Image Block - Display FAQs with images and media."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
+#: build/admin-dashboard.js:372
 msgid "FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
+#: build/admin-dashboard.js:372
 msgid "FAQ Post - Display FAQs from WordPress posts or custom post types."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
-msgid "Nested FAQ Block & Advanced Settings Panel."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
+#: build/admin-dashboard.js:374
 msgid "Interactive FAQ Block - Fourteen interactive FAQ section patterns."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
+#: build/admin-dashboard.js:374
 msgid "Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:381
-#: build/index.js:41
+#: build/admin-dashboard.js:383
+#: build/index.js:52
 msgid "Theme One"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:381
-#: build/index.js:41
+#: build/admin-dashboard.js:383
+#: build/index.js:52
 msgid "Theme Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:382
-#: build/index.js:41
+#: build/admin-dashboard.js:384
+#: build/index.js:52
 msgid "Theme Three"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:382
-#: build/index.js:41
+#: build/admin-dashboard.js:384
+#: build/index.js:52
 msgid "Theme Four"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:382
-#: build/index.js:42
+#: build/admin-dashboard.js:384
+#: build/index.js:53
 msgid "Multi-Column Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:382
-#: build/index.js:42
+#: build/admin-dashboard.js:384
+#: build/index.js:53
 msgid "Vertical Tabs Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
 msgid "Category wise Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
 msgid "Minimalist Search Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
 msgid "Hero Category & Search Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 msgid "Side-by-Side Preview Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 msgid "Badge List Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 msgid "WooCommerce FAQ Tabs Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "WooCommerce FAQ Tabs Open Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "Ask AI FAQ"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "Sidebar FAQ"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "Sidebar Post Tab- Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "Image FAQ - Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Tabbed FAQ One"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:389
+#: build/admin-dashboard.js:391
 msgid "Buy Now ➜"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
-msgid "All FAQs (the Awesome FAQ post type) and their revisions"
+#: build/admin-dashboard.js:391
+msgid "7 FAQ Themes"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:391
+msgid "Fully Responsive FAQ Layouts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:391
+msgid "Two-Column & Horizontal FAQs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:391
+msgid "Multi-Column FAQ Layouts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:391
+msgid "Color, Icon & Typography Controls"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:391
+msgid "FAQ Schema for Search Engines"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:392
-msgid "Plugin settings: Google Fonts, Template Library connection and disabled blocks"
+msgid "FAQ Template Library with 30 Templates"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:392
-msgid "Favorite templates and cached template lists"
+msgid "Gutenberg Block Support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:392
+msgid "ShortCode to use FAQ Anywhere"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:392
+msgid "Smooth FAQ Animations"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:392
+msgid "Fast & Lightweight Performance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:393
+msgid "70+ More Premium FAQ Templates"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:393
+msgid "FAQ Categories & Filters"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:393
+msgid "Built-In FAQ Search"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:393
+msgid "Extra Layouts & Animations"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:393
+msgid "FAQ Analytics & User Interaction Tracking Dashboard"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:394
+msgid "WooCommerce Product FAQ Integration"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:394
+msgid "AI-Powered WooCommerce FAQ Generator"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:394
+msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:394
+msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:394
+msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:395
+msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:395
+msgid "Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback"
 msgstr ""
 
 #: build/index.js:1
@@ -2365,439 +2373,496 @@ msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:521
+#: build/admin-dashboard.js:396
+msgid "All FAQs (the Awesome FAQ post type) and their revisions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "Plugin settings: Google Fonts, Template Library connection and disabled blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "Favorite templates and cached template lists"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:528
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:518
+#: build/index.js:525
 #: build/shortcode.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
 #: build/index.js:1
-#: includes/class_faaAdmin.php:169
-#: build/index.js:518
-#: build/index.js:519
+#: includes/class_faaAdmin.php:175
+#: build/index.js:525
+#: build/index.js:526
 #: build/shortcode.js:2
 msgid "Copy To Clipboard"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:223
+#: build/index.js:234
 msgid "Item"
 msgstr ""
 
 #. translators: 1: Item label, e.g. Card. 2: Item number.
 #: build/index.js:1
-#: build/index.js:225
-#: build/index.js:226
+#: build/index.js:236
+#: build/index.js:237
 #, js-format
 msgid "%1$s %2$d:"
 msgstr ""
 
 #. translators: %s: Item label, e.g. Slide.
 #: build/index.js:1
-#: build/index.js:227
+#: build/index.js:238
 #, js-format
 msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:237
-msgid "Category"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:238
+#: build/index.js:249
 msgid "Question"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:239
+#: build/index.js:249
 msgid "A Classic Editor for answers is available in Awesome FAQ Pro, a separate plugin."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:239
+#: build/index.js:249
 msgid "Answer"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:242
+#: build/index.js:253
 msgid "Theme Switch"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:242
+#: build/index.js:253
 msgid "Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:243
+#: build/index.js:253
 msgid "FAQ Schema Settings"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:243
+#: build/index.js:253
 msgid "Enable FAQ Schema"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:243
+#: build/index.js:254
 msgid "A limit on the FAQ items in the schema is available in Awesome FAQ Pro, a separate plugin."
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:244
+#: build/index.js:254
 msgid "FAQ Item"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:245
+#: build/index.js:255
 msgid "FAQ Icon"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:246
+#: build/index.js:256
 msgid "Loading icons…"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:246
+#: build/index.js:256
 msgid "Open"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:239
+#: build/index.js:250
 msgid "Premium FAQ Themes & Layouts"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:239
+#: build/index.js:250
 msgid "AI-Powered FAQ Builder (Q&A, Layouts & Designs)"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:240
+#: build/index.js:250
 msgid "Analytics Dashboard for Questions & Clicks"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:240
+#: build/index.js:250
 msgid "WooCommerce Product FAQ + AI Generator"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:242
+#: build/index.js:252
 msgid "Hide"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:483
-#: build/index.js:487
+#: build/index.js:490
+#: build/index.js:494
 msgid "More Themes"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:469
+#: build/index.js:479
 msgid "Number Typography"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:469
+#: build/index.js:479
 msgid "Title Typography"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:469
+#: build/index.js:479
 msgid "Number Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:469
+#: build/index.js:479
 msgid "Title Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:470
+#: build/index.js:480
 msgid "Title  Align"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:471
+#: build/index.js:481
 msgid "Subtitle Typography"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:472
+#: build/index.js:482
 msgid "Subtitle Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:472
+#: build/index.js:482
 msgid "subTitle  Align"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:470
-#: build/index.js:472
+#: build/index.js:480
+#: build/index.js:482
 msgid "Center"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:473
-msgid "Category Style"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:474
-msgid "Button Typography"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:474
-msgid "Button Color"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:474
-msgid "button Background"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:475
-msgid "Button Padding"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:475
-msgid "Button Border"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:476
-msgid "Category Title Typography"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:476
-msgid "Category Title Color"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:476
+#: build/index.js:483
 msgid "Question Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:478
+#: build/index.js:485
 msgid "Answer Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:477
-#: build/index.js:478
+#: build/index.js:483
+#: build/index.js:485
 msgid "Typography"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:480
+#: build/index.js:487
 msgid "Icon Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:481
+#: build/index.js:487
 msgid "Size"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:477
-#: build/index.js:479
-#: build/index.js:481
+#: build/index.js:484
+#: build/index.js:486
+#: build/index.js:488
 msgid "Color"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:467
-#: build/index.js:478
-#: build/index.js:480
-#: build/index.js:482
+#: build/index.js:477
+#: build/index.js:485
+#: build/index.js:486
+#: build/index.js:489
 msgid "Padding"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:467
-#: build/index.js:482
+#: build/index.js:477
+#: build/index.js:489
 msgid "Border"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:465
+#: build/index.js:475
 msgid "Layout Design"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:465
+#: build/index.js:475
 msgid "Column"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:466
+#: build/index.js:476
 msgid "Row Gap"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:466
+#: build/index.js:476
 msgid "Column Gap"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:467
+#: build/index.js:477
 msgid "Card Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:467
+#: build/index.js:477
 msgid "Container Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:468
+#: build/index.js:478
 msgid "Number Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:468
+#: build/index.js:478
 msgid "Header Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:94
-msgid "← Back to templates"
+#: build/template-library.js:58
+msgid "Plugin name and version"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:94
-msgid "Filters & Categories"
+#: build/template-library.js:58
+msgid "Template type, category and results page"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:59
+msgid "Your search keywords"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:59
+msgid "Thumbnails, loaded in your browser"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:59
+msgid "The server sees your IP address, as any website does."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:59
+msgid "Images of a template you import, downloaded to your Media Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:59
+msgid "The server sees the IP address of your site's server."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:60
+msgid "Connect to the Template Library"
+msgstr ""
+
+#. translators: %s: The template server's host name.
+#: build/index.js:1
+#: build/template-library.js:62
+#, js-format
+msgid "Ready-made templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:62
+msgid "Shared while you browse"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:63
+msgid "Never shared:"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:63
+msgid "your site address or any of your content."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:64
+msgid "Connect"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:64
+msgid "You can disconnect at any time from the bottom of the library's sidebar."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:65
+msgid "Only an administrator can connect the Template Library."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:65
+msgid "Terms of service"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:66
+msgid "Privacy policy"
 msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:95
+msgid "← Back to templates"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:95
+msgid "Filters & Categories"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:97
 msgid "Load More"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:90
+#: build/template-library.js:91
 msgid "Patterns"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:90
+#: build/template-library.js:91
 msgid "Pages"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:91
+#: build/template-library.js:92
 msgid "Favorites"
 msgstr ""
 
 #. translators: %s: The template server's host name.
 #: build/index.js:1
-#: build/template-library.js:81
+#: build/template-library.js:82
 #, js-format
 msgid "Showing the templates included with the plugin. More are available online from %s."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:81
+#: build/template-library.js:82
 msgid "Connect online templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:81
+#: build/template-library.js:82
 msgid "An administrator can connect them."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:77
+#: build/template-library.js:78
 msgid "Search templates…"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:77
+#: build/template-library.js:78
 msgid "Search templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:78
+#: build/template-library.js:79
 msgid "Categories"
 msgstr ""
 
 #. translators: %s: The template server's host name.
 #: build/index.js:1
-#: build/template-library.js:80
+#: build/template-library.js:81
 #, js-format
 msgid "Online templates load from %s."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:80
+#: build/template-library.js:81
 msgid "Disconnect"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:89
+#: build/template-library.js:90
 msgid "Import"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:89
+#: build/template-library.js:91
 msgid "No Templates Found!!"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:85
+#: build/template-library.js:86
 msgid "Preview (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:87
+#: build/template-library.js:88
 msgid "Remove from favorites"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:87
+#: build/template-library.js:88
 msgid "Add to favorites"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:95
+#: build/template-library.js:97
 msgid "Templates Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:106
+#: build/template-library.js:107
 msgid "Could not save your choice. Please try again."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:110
+#: build/template-library.js:112
 msgid "FAQ Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:110
+#: build/template-library.js:112
 msgid "Awesome FAQ Templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:41
+#: build/index.js:52
 msgid "General"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:41
+#: build/index.js:52
 msgid "Style"
 msgstr ""
 
@@ -2821,7 +2886,7 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: faq-and-answers-block.php:137
+#: faq-and-answers-block.php:182
 #: includes/class_faaAdmin.php:35
 #: includes/class_faaAdmin.php:38
 msgid "Awesome FAQ"
@@ -2912,30 +2977,30 @@ msgstr ""
 msgid "No FAQs found."
 msgstr ""
 
-#: includes/class_faaAdmin.php:67
-#: includes/class_faaAdmin.php:70
+#: includes/class_faaAdmin.php:73
+#: includes/class_faaAdmin.php:76
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/class_faaAdmin.php:98
+#: includes/class_faaAdmin.php:104
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class_faaAdmin.php:157
+#: includes/class_faaAdmin.php:163
 msgid "ShortCode"
 msgstr ""
 
-#: includes/class_faaAdmin.php:158
+#: includes/class_faaAdmin.php:164
 msgid "Date"
 msgstr ""
 
 #: includes/class_faaAjax.php:30
-#: includes/Templates/Templates.php:162
+#: includes/Templates/Templates.php:163
 msgid "Invalid request."
 msgstr ""
 
 #. translators: %s: FAQ post ID used in the shortcode.
-#: includes/class_faaPlugin.php:292
+#: includes/class_faaPlugin.php:295
 #, php-format
 msgid "Error: Awesome FAQ with ID %s not found."
 msgstr ""
@@ -4755,12 +4820,12 @@ msgstr ""
 msgid "What a project looks like from your side of it."
 msgstr ""
 
-#: includes/Templates/Templates.php:166
-#: includes/Templates/Templates.php:304
+#: includes/Templates/Templates.php:167
+#: includes/Templates/Templates.php:305
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: includes/Templates/Templates.php:602
+#: includes/Templates/Templates.php:607
 msgid "The template could not be imported. Please try again."
 msgstr ""
 
@@ -4797,96 +4862,4 @@ msgstr ""
 #: build/block.json
 msgctxt "block keyword"
 msgid "toggle"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "7 FAQ Themes"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fully Responsive FAQ Layouts"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Two-Column & Horizontal FAQs"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Multi-Column FAQ Layouts"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Color, Icon & Typography Controls"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "FAQ Schema for Search Engines"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "FAQ Template Library with 30 Templates"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Gutenberg Block Support"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "ShortCode to use FAQ Anywhere"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Smooth FAQ Animations"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fast & Lightweight Performance"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "70+ More Premium FAQ Templates"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "FAQ Categories & Filters"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Built-In FAQ Search"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Extra Layouts & Animations"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "FAQ Analytics & User Interaction Tracking Dashboard"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "WooCommerce Product FAQ Integration"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "AI-Powered WooCommerce FAQ Generator"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback"
 msgstr ""

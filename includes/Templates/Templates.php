@@ -56,9 +56,10 @@ class Templates {
 	 * Whether an administrator has connected the Template Library.
 	 *
 	 * Stored as `template_consent` in the plugin's options array (see
-	 * AFAQ_Options). Off by default: the library opens on a Connect screen and
-	 * nothing is requested, from the browser or from this server, until an
-	 * administrator clicks Connect.
+	 * AFAQ_Options). Off by default: the library then shows only the templates
+	 * that ship with the plugin, and nothing is requested from the template
+	 * server, by the browser or by this site, until an administrator clicks
+	 * "Connect online templates" and confirms with Connect.
 	 *
 	 * @return bool
 	 */

@@ -11,26 +11,10 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
 
     const { faqData = [], theme = '' } = attributes || {};
 
-    const { categories, question, answer, image } = faqData[index] || {};
+    const { question, answer, image } = faqData[index] || {};
 
     return (
         <div>
-            {
-                ['default', 'themeOne', 'themeThirteen', 'themeNine', 'themeTwo', 'themeThree', 'themeFour'].includes(theme)
-                    ? null
-                    : (
-                        <TextControl
-                            __nextHasNoMarginBottom={true}
-                            label={__('Category', 'faq-and-answers')}
-                            value={categories}
-                            onChange={(v) =>
-                                setAttributes({
-                                    faqData: updateData(faqData, v, index, 'categories'),
-                                })
-                            }
-                        />
-                    )
-            }
             {
                 ['default', 'themeOne','themeThirteen', 'themeNine', 'themeTwo', 'themeThree'].includes(theme)
                     ? null : (<>
