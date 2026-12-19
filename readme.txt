@@ -113,7 +113,7 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
 * **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.10`
-* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0`
+* **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v3.1.1`
 
 To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
 `wp-content/plugins/bpl-tools`), check out the tags above, then run `npm ci` and
@@ -194,6 +194,8 @@ The compiled JavaScript in /build also includes these libraries:
 * Improve: The FAQ Schema setting says that a page gets one FAQ schema: when several FAQ blocks on a page have it on, only the first one is used.
 * Improve: The Awesome FAQ Pro feature list describes the FAQ Image Block as a separate block, since Theme Four of this plugin already shows images next to answers.
 * Improve: The readme names the Lucide version the icon picker uses.
+* Improve: The "Our Plugins" page of the dashboard lists all bPlugins plugins.
+* Improve: Updated the shared bpl-tools components to version 3.1.1.
 
 = 2.5.9 - 2026-12-17 =
 * Security: An answer or an old FAQ's custom field that contained HTML written as entities could run a script on the page (stored XSS, Author role and above). Answers now reach the page exactly as they were saved.

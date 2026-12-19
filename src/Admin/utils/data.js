@@ -189,7 +189,9 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> The shortcode's \"Copy To Clipboard\" tooltip is set as plain text.",
 					"<strong>Improve:</strong> The FAQ Schema setting says that a page gets one FAQ schema: when several FAQ blocks on a page have it on, only the first one is used.",
 					"<strong>Improve:</strong> The Awesome FAQ Pro feature list describes the FAQ Image Block as a separate block, since Theme Four of this plugin already shows images next to answers.",
-					"<strong>Improve:</strong> The readme names the Lucide version the icon picker uses."
+					"<strong>Improve:</strong> The readme names the Lucide version the icon picker uses.",
+					"<strong>Improve:</strong> The \"Our Plugins\" page of the dashboard lists all bPlugins plugins.",
+					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 3.1.1."
 				]
 			},
 			{
