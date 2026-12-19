@@ -7,6 +7,26 @@
 
 
 /*
+ * Card of an online template without an allowed thumbnail: a plain
+ * placeholder, no live preview (see Library/Templates.js).
+ */
+.bPlTemplatesModal .afaqTemplateNoThumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	min-height: 160px;
+	background: #f6f7f9;
+	color: #a0a5ad;
+
+	svg {
+		width: 48px;
+		height: 48px;
+	}
+}
+
+/*
  * The Consent screen, opened from the sidebar's "Connect online templates":
  * it fills the modal body with a Back link above it.
  */

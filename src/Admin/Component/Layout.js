@@ -1,14 +1,15 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
+import { __ } from "@wordpress/i18n";
 
 import Header from "./Dashboard/Header";
 
 const navigation = [
-  { name: "Welcome", href: "/welcome" },
-  { name: "Blocks", href: "/blocks" },
-  { name: "Demos", href: "/demos" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Feature Comparison", href: "/feature-comparison" },
-  { name: "Settings", href: "/settings" },
+  { name: __("Welcome", "faq-and-answers"), href: "/welcome" },
+  { name: __("Blocks", "faq-and-answers"), href: "/blocks" },
+  { name: __("Demos", "faq-and-answers"), href: "/demos" },
+  { name: __("Pricing", "faq-and-answers"), href: "/pricing" },
+  { name: __("Feature Comparison", "faq-and-answers"), href: "/feature-comparison" },
+  { name: __("Settings", "faq-and-answers"), href: "/settings" },
 ];
 
 const Layout = (props) => {

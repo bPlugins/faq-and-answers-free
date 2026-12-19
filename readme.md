@@ -1,45 +1,47 @@
-## Plugin Setup
-1. Find an appropriate [plugin-slug](https://wordpress.org/plugins/) according to the solution of the plugin.
-2. Write the min 4-5 character prefix, plugin name, short description(up to 150 chars), long description (min 3-4 para), keywords(min 4), block name, and block description in a temporary notebook.
-2. If your block is not part of `b-blocks`, then the text domain should be your `plugin-slug`.
-4. Apply 1st and 2nd list data to this template with case sensitivity: uppercase for uppercase, lowercase for lowercase, title case for title case, and camel case for camel case. (for the block name try different way to search (blockname, blockName, BlockName, Block Name, block name))
-5. Complete the `readme.txt` file.
-6. The main element is `.wp-block-b-blocks-{blockname}`, and its immediate child is `.bBlocksBlockName`. Do not apply width or columns for the main element.
-7. Write appropriate class and ID names for the elements.
-8. Add the initial roadmap for the plugin in the `todo.txt`.
-9. If you skip one of these, we will not provide any support for the project.
-10. Enjoy CODING!
+# Awesome FAQ (faq-and-answers)
 
-The folder structure that `plugin-zip` accepts is:
+Source code of the free WordPress plugin **Awesome FAQ**: FAQ sections for the
+block editor and a `[faq id="…"]` shortcode.
+
+- WordPress.org: https://wordpress.org/plugins/faq-and-answers/
+- Support: https://wordpress.org/support/plugin/faq-and-answers/
+
+## Which code is which release
+
+Every release has a git tag with its version number, without a "v": tag
+`2.5.8` is the source of version 2.5.8 on WordPress.org. The default branch
+can be ahead of the latest release; for the code of a released version, check
+out its tag.
+
+## Build
+
+The plugin imports shared components from
+[bpl-tools](https://github.com/bPlugins/bpl-tools), which must sit next to it.
+The tag of bpl-tools that a release was built with is in `.bpl-tools-ref` and
+in the Source Code section of `readme.txt`.
 
 ```
-/plugin-name
-	plugin-name.php
-	uninstall.php
-	/languages
-	/includes
-	/admin
-		/js
-		/css
-		/images
-	/public
-		/js
-		/css
-		/images
+wp-content/plugins/faq-and-answers   <- this repository, at a release tag
+wp-content/plugins/bpl-tools         <- bpl-tools, at the tag in .bpl-tools-ref
 ```
 
-**If you want to add custom folders, you have to add those folder names to the {files} array in the `package.json` file.**
+Then, in this folder:
 
-### Required packages for this project
-```json
-"dependencies": {
-	"immer": "latest"
-},
-"devDependencies": {
-	"@wordpress/scripts": "latest",
-	"eslint-webpack-plugin": "latest"
-}
+```
+npm ci
+npm run build        # compiled files in build/
+npm run i18n         # languages/faq-and-answers.pot (needs WP-CLI)
+npm run plugin-zip   # faq-and-answers.zip, the files that ship (see .distignore)
 ```
 
-## Editor Setup
-#### For this project use this setup in your IDE Editor. Preferred `Cursor`. If you want to set another setup for your personal/portfolio/example/tutorial project, use another IDE Editor. Setup the `Cursor` IDE using the provided `*.code-profile`
+## Folders
+
+- `src/` – block, editor, dashboard and Template Library source (JavaScript, SCSS)
+- `build/` – compiled output that ships with the plugin
+- `includes/` – PHP classes
+- `assets/` – images that ship with the plugin
+- `build-tools/` – build helpers (webpack plugins, release zip)
+
+## License
+
+GPLv3 or later. See `readme.txt` for the credits of bundled libraries and icon sets.

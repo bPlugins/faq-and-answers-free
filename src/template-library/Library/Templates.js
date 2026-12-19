@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { BlockPreview } from '@wordpress/block-editor';
 import { parse } from '@wordpress/blocks';
 import { Spinner } from '@wordpress/components';
 
@@ -33,7 +32,7 @@ const Templates = ({
 		setIsLoading(ID);
 
 		wp.ajax
-			// id and type let the plugin report the import to the pattern library.
+			// Answered by this site's own PHP; the import is not reported to any server.
 			.post(ajaxActionImport, { _wpnonce: nonce, original_content, id: ID, type: itemType })
 			.done((res) => {
 				setIsLoading(false);
@@ -102,10 +101,20 @@ const Templates = ({
 									</button>
 								</div>
 
+								{/*
+								  * Only a thumbnail is shown: a bundled template's comes from
+								  * this site, an online one's only from the bPlugins template
+								  * hosts (the PHP empties any other). There is no live preview
+								  * of the markup as a fallback: rendering it would load every
+								  * image host the template names, which the readme does not
+								  * list. Without a thumbnail the card shows a placeholder.
+								  */}
 								<div className='templateMedia'>
 									{thumbnail ?
 										<img src={thumbnail} alt={title} className='templateThumbnail' referrerPolicy='no-referrer' /> :
-										original_content ? <BlockPreview blocks={parse(original_content)} viewportWidth={1600} /> : null}
+										<div className='afaqTemplateNoThumb' aria-hidden='true'>
+											<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'><rect x='3' y='3' width='18' height='18' rx='2' /><path d='M3 9h18M9 21V9' /></svg>
+										</div>}
 								</div>
 							</div>
 

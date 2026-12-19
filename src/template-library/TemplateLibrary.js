@@ -16,11 +16,13 @@ import { prefix } from '../utils/data';
  * The nonce and the connection state arrive on `window.afaqTemplateLibrary`,
  * printed alongside this script by Templates::enqueue().
  *
- * The library opens on a Connect screen and requests nothing until an
- * administrator clicks Connect (saved by the afaq_template_consent action).
- * Editors are told that only an administrator can connect. The PHP endpoints
- * refuse to list templates until then as well; Disconnect, at the bottom of
- * the library's sidebar, brings the Connect screen back.
+ * The library opens on the templates that ship with the plugin, which this
+ * site answers itself. Nothing is requested from the template server until an
+ * administrator clicks "Connect online templates" in the sidebar and confirms
+ * on the Connect screen (saved by the afaq_template_consent action); the PHP
+ * makes no such request before then either. Other users are told that an
+ * administrator can connect. Disconnect, at the bottom of the sidebar, goes
+ * back to the bundled templates alone.
  *
  * Favourites has no action prop: the library builds that one from
  * `prefix` as `${prefix}_template_favorites`, which is why prefix has to stay

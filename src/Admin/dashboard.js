@@ -30,5 +30,5 @@ const mount = (id, render) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-	mount('vgbDashboard', info => <App {...dashboardInfo(info)} />);
+	mount('afaqDashboard', info => <App {...dashboardInfo(info)} />);
 });

@@ -156,18 +156,6 @@ $transition: all 0.3s ease;
 				text-align: justify;
 			}
 
-			@keyframes slideIn {
-				from {
-					transform: translateX(-20px);
-					opacity: 0;
-				}
-
-				to {
-					transform: translateX(0);
-					opacity: 1;
-				}
-			}
-
 			@media (max-width: 768px) {
 				.faq-content {
 					display: flex;

@@ -1,0 +1,51 @@
+# Checks every push and pull request with the WordPress Coding Standards
+# (.phpcs.xml) and the official Plugin Check tool used by WordPress.org.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    name: PHP_CodeSniffer (WordPress Coding Standards)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+          coverage: none
+
+      - name: Install WordPress Coding Standards
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3.1 phpcompatibility/phpcompatibility-wp:"*"
+
+      - name: Run PHPCS
+        run: ~/.composer/vendor/bin/phpcs
+
+      - name: Lint PHP 7.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+      - run: find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Plugin Check runs on the files that ship: the build setup listed in
+      # .distignore (src, build-tools, …) is left out of the release.
+      - uses: WordPress/plugin-check-action@v1
+        with:
+          exclude-directories: 'src,build-tools,.github'
+          exclude-files: '.phpcs.xml,.eslintrc.js,babel.config.js,webpack.config.js,package.json,package-lock.json,readme.md,todo.txt,.bpl-tools-ref'

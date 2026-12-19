@@ -30,7 +30,7 @@ const Edit = (props) => {
 
         <div className='faq-main-wrapper'>
           {postType == "faq_cpt" && (
-            <FrontShortCode shortCode={`[afaq id=${postId}]`} />
+            <FrontShortCode shortCode={`[faq id=${postId}]`} />
           )} 
           <ThemeSwitch {...{ attributes, setAttributes }} />
 

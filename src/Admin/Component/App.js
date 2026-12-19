@@ -8,7 +8,10 @@ import {
 import BlocksPage from "./BlocksPage";
 import Welcome from "./Welcome";
 import Demos from "./Dashboard/Demos";
-import Pricing from "../../../../bpl-tools/Admin/Pricing";
+// PricingBase and FeatureCompare take the plan data from the plugin (productInfo),
+// so the free plugin makes no request to api.bplugins.com. Our Plugins uses the
+// list bundled in bpl-tools, all of it, so it makes no request to WordPress.org either.
+import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
 import FeatureCompare from "./Dashboard/FeatureCompare";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 import Settings from "../../../../bpl-tools/Admin/Settings";
@@ -17,7 +20,7 @@ import Layout from "./Layout";
 import GoogleFontsSetting from "./GoogleFontsSetting";
 import blocks from "../utils/blocks";
 import useBlocksSettings from "../utils/useBlocksSettings";
-import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from "../utils/data";
+import { demoInfo, pricingInfo, productInfo, settingsInfo, welcomeInfo } from "../utils/data";
 
 const App = (props) => {
   const { adminUrl, action, nonce } = props;
@@ -50,13 +53,13 @@ const App = (props) => {
           <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+              <PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={productInfo} />
             }
           />
 
           <Route
             path="feature-comparison"
-            element={<FeatureCompare plans={["free", "pro"]} {...props} />}
+            element={<FeatureCompare plans={["free", "pro"]} {...props} product={productInfo} />}
           />
 
           <Route path="our-plugins" element={<OurPlugins {...props} />} />

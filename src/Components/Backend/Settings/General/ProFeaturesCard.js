@@ -7,6 +7,10 @@ const preferencesStore = "core/preferences";
  * Upsell card shown to free users in the General tab, under FAQ Icon.
  * Colours follow the dashboard brand tokens (#0B81EE / #8C74FD).
  *
+ * It names the separate Awesome FAQ Pro plugin in plain words and has no
+ * "PRO" badge: a badge in the block settings reads as a locked setting of
+ * this plugin (WordPress.org guideline 5), and nothing here is locked.
+ *
  * "Hide" removes it for good for that user: the choice is kept in the block
  * editor's own user preferences (saved by WordPress with the user, so it
  * holds on every device), and the card is not shown again.
@@ -31,7 +35,6 @@ const ProFeaturesCard = ({ pricingUrl }) => {
 
   return (
   <div className="faa-pro-features-card">
-    <span className="faa-pro-features-card__badge">{__("PRO", "faq-and-answers")}</span>
     <h4 className="faa-pro-features-card__title">
       {__("Get more with Awesome FAQ Pro", "faq-and-answers")}
     </h4>

@@ -43,6 +43,10 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           checked={enableFaqSchema}
           onChange={(value) => setAttributes({ enableFaqSchema: value })}
         />
+        {/* Schema.js adds one FAQ schema per page: the first FAQ block with it on. */}
+        {enableFaqSchema && <Notice status='warning' isIcon={true} className='mt10'>
+          {__('A page gets one FAQ schema: if several FAQ blocks on the same page have it on, only the first one is used. Keep it on in one block per page.', 'faq-and-answers')}
+        </Notice>}
         <Notice status='info' isIcon={true} className='mt10'>
           {__('A limit on the FAQ items in the schema is available in Awesome FAQ Pro, a separate plugin.', 'faq-and-answers')}
         </Notice>
@@ -64,7 +68,9 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           }}
           ItemSettings={FaqItemPanel}
           design="sortable"
-          title={['default', 'themeOne', 'themeNine', 'themeTwo', 'themeThree', 'themeFour'].includes(theme) ? 'question' : 'categories'}
+          // Every theme of this plugin titles its items by question. ("Theme One" is
+          // stored as themeThirteen, so a theme list here left it titled "General".)
+          title="question"
         />
 
       </PanelBody>

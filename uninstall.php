@@ -37,6 +37,21 @@ function afaq_uninstall_pro_is_active() {
 }
 
 /**
+ * Whether Awesome FAQ Pro is installed, active or not.
+ *
+ * Pro works on the same FAQs (the faq_cpt posts). Someone who removes the free
+ * plugin while Pro is installed but switched off still has Pro's copy of the
+ * FAQs to come back to, so the FAQs and settings are kept in that case too.
+ * Looked for in the plugins folder WordPress itself reports (WP_PLUGIN_DIR),
+ * so a moved wp-content folder is followed.
+ *
+ * @return bool
+ */
+function afaq_uninstall_pro_is_installed() {
+    return is_dir(WP_PLUGIN_DIR . '/faq-and-answers-pro');
+}
+
+/**
  * Clean up the current site.
  *
  * @return void
@@ -50,10 +65,10 @@ function afaq_uninstall_site() {
      * shared fs_lite_accounts and fs_lite_unique_id options belong to every
      * plugin that uses the SDK and are never touched.
      *
-     * Pro is looked for next to this plugin's own folder: dirname(__DIR__) is
-     * the plugins folder this plugin is installed in, with no hardcoded path.
+     * Pro is looked for in the plugins folder WordPress itself reports
+     * (WP_PLUGIN_DIR), so a moved wp-content folder is followed too.
      */
-    if (!is_dir(dirname(__DIR__) . '/faq-and-answers-pro')) {
+    if (!afaq_uninstall_pro_is_installed()) {
         foreach (['faq-and-answers-redirect', 'faq-and-answers-opt_in', 'faq-and-answers-info-check', 'faq-and-answers-marketing-allowed'] as $afaq_option) {
             delete_option($afaq_option);
         }
@@ -75,9 +90,9 @@ function afaq_uninstall_site() {
     /*
      * The pre-2.5.7 online-templates switch. It is moved into afaq_options on
      * the first page load after updating, so it is normally gone already.
-     * Kept while Awesome FAQ Pro is active, which may still carry it over.
+     * Kept while Awesome FAQ Pro is installed, which may still carry it over.
      */
-    if (!afaq_uninstall_pro_is_active()) {
+    if (!afaq_uninstall_pro_is_active() && !afaq_uninstall_pro_is_installed()) {
         delete_option('afaq_remote_templates');
     }
 
@@ -85,12 +100,12 @@ function afaq_uninstall_site() {
      * The FAQs and the plugin's settings, only when an administrator turned
      * on "Delete plugin data on uninstall" (Awesome FAQ > Demo & Help >
      * Settings). Without it everything is kept, so reinstalling the plugin
-     * brings the FAQs back. Skipped while Awesome FAQ Pro is active, which
-     * still uses them.
+     * brings the FAQs back. Skipped while Awesome FAQ Pro is installed
+     * (active or not), which uses the same FAQs.
      */
     $afaq_options = (array) get_option('afaq_options', []);
 
-    if (empty($afaq_options['delete_data']) || afaq_uninstall_pro_is_active()) {
+    if (empty($afaq_options['delete_data']) || afaq_uninstall_pro_is_active() || afaq_uninstall_pro_is_installed()) {
         return;
     }
 

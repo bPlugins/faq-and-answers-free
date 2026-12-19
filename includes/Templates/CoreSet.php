@@ -121,8 +121,8 @@ class CoreSet
 			),
 			Parts::faq(
 				__('Search engines', 'faq-and-answers'),
-				__('Google is not showing my FAQ rich result', 'faq-and-answers'),
-				__('The markup is only half of it. Keep FAQ schema on one block per page, make sure the questions are visible without clicking, and give Search Console a few weeks — rich results are never guaranteed.', 'faq-and-answers')
+				__('Why does Google not show FAQ rich results?', 'faq-and-answers'),
+				__('Google stopped showing FAQ rich results in May 2026. The FAQ schema still describes your questions to search engines and other tools; keep it on one block per page.', 'faq-and-answers')
 			),
 			Parts::faq(
 				__('Search engines', 'faq-and-answers'),

@@ -152,6 +152,9 @@ class Image
 				// No redirects: a redirect could lead off the allowed hosts.
 				'redirection' => 0,
 				'limit_response_size' => self::MAX_BYTES,
+				// WordPress puts the site URL in its default User-Agent; this one
+				// names only the plugin and its version, as in Templates::remote().
+				'user-agent' => 'AwesomeFAQ/' . AFAQ_VERSION,
 			)
 		);
 
@@ -197,9 +200,13 @@ class Image
 			return $attachment;
 		}
 
-		$info = wp_check_filetype($upload['file']);
+		// wp_check_filetype_and_ext() reads the file's real type and checks
+		// that its extension matches it and is allowed on this site. A file
+		// whose name WordPress would have to correct (proper_filename) is
+		// refused rather than saved under the wrong extension.
+		$info = wp_check_filetype_and_ext($upload['file'], wp_basename($upload['file']));
 
-		if (empty($info['type']) || 0 !== strpos($info['type'], 'image/')) {
+		if (empty($info['type']) || empty($info['ext']) || !empty($info['proper_filename']) || 0 !== strpos($info['type'], 'image/')) {
 			wp_delete_file($upload['file']);
 
 			return $attachment;
@@ -211,8 +218,14 @@ class Image
 			'post_mime_type' => $info['type'],
 		);
 
+		// Images are only imported through the wp_ajax_afaq_template_import
+		// request, and admin-ajax.php already loads the admin image functions.
+		// Should they ever be missing, the image is not imported and the
+		// template keeps its original image URL, as for a failed download.
 		if (!function_exists('wp_generate_attachment_metadata')) {
-			require_once ABSPATH . 'wp-admin/includes/image.php';
+			wp_delete_file($upload['file']);
+
+			return $attachment;
 		}
 
 		$post_id = wp_insert_attachment($post, $upload['file']);

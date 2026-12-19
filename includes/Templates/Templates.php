@@ -41,14 +41,13 @@ class Templates {
 	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
 	/**
-	 * How long a search result from the template server is kept. Shorter than
-	 * CACHE_TTL: every different search is its own cache entry, so these go
-	 * away quickly instead of piling up.
+	 * Page sizes the Template Library asks for: 9 cards a page, and 100 when
+	 * the Favorites tab loads. Any other size is answered with the first.
 	 */
-	const SEARCH_CACHE_TTL = 10 * MINUTE_IN_SECONDS;
+	const PER_PAGE_SIZES = [9, 100];
 
-	/** Most templates one request can ask for. */
-	const MAX_PER_PAGE = 100;
+	/** Most favourites kept per template type (patterns, pages). */
+	const MAX_FAVORITES = 500;
 
 	/** Longest search term passed on to the template server. */
 	const MAX_SEARCH_LENGTH = 100;
@@ -57,9 +56,10 @@ class Templates {
 	 * Whether an administrator has connected the Template Library.
 	 *
 	 * Stored as `template_consent` in the plugin's options array (see
-	 * AFAQ_Options). Off by default: the library opens on a Connect screen and
-	 * nothing is requested, from the browser or from this server, until an
-	 * administrator clicks Connect.
+	 * AFAQ_Options). Off by default: the library then shows only the templates
+	 * that ship with the plugin, and nothing is requested from the template
+	 * server, by the browser or by this site, until an administrator clicks
+	 * "Connect online templates" and confirms with Connect.
 	 *
 	 * @return bool
 	 */
@@ -98,7 +98,9 @@ class Templates {
 			return;
 		}
 
-		$asset = include $asset_path;
+		// Always an array with dependencies and version, also while a build is
+		// rewriting the file (see AFAQ_Plugin::asset()).
+		$asset = \AFAQ_Plugin::asset('template-library');
 
 		wp_enqueue_script(
 			'afaq-template-library',
@@ -196,7 +198,13 @@ class Templates {
 		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
 		$key = 'afaq_tpl_' . md5($url);
 
-		$cached = get_transient($key);
+		// A keyword search is never cached: every different word would leave
+		// one more transient behind. Everything else that reaches here has
+		// fixed or allow-listed arguments (see templates()), so the number of
+		// afaq_tpl_ keys stays small.
+		$cache = empty($query['keywords']);
+
+		$cached = $cache ? get_transient($key) : false;
 
 		if (false !== $cached) {
 			return $this->without_pro($cached);
@@ -217,14 +225,18 @@ class Templates {
 		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
 			// Remembered briefly so a server that is down is not asked again on
 			// every keystroke, but not so long that a fix goes unnoticed.
-			set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			if ($cache) {
+				set_transient($key, null, MINUTE_IN_SECONDS * 5);
+			}
 
 			return null;
 		}
 
 		$body = json_decode(wp_remote_retrieve_body($response));
 
-		set_transient($key, $body, empty($query['keywords']) ? self::CACHE_TTL : self::SEARCH_CACHE_TTL);
+		if ($cache) {
+			set_transient($key, $body, self::CACHE_TTL);
+		}
 
 		return $this->without_pro($body);
 	}
@@ -388,11 +400,42 @@ class Templates {
 		$type     = $this->requested_type();
 		$category = sanitize_text_field(wp_unslash($_POST['category'] ?? 'all')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 		$page     = max(1, absint(wp_unslash($_POST['pageNumber'] ?? 1))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		// The library asks for 9 at a time; 100 is the most any request gets.
-		$per_page = min(self::MAX_PER_PAGE, max(1, absint(wp_unslash($_POST['perPage'] ?? 12)))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-		// A search longer than any template title is cut, so it cannot make an
-		// endless number of different cache keys.
+		$per_page = absint(wp_unslash($_POST['perPage'] ?? self::PER_PAGE_SIZES[0])); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+		// A search longer than any template title is cut.
 		$search   = mb_substr(sanitize_text_field(wp_unslash($_POST['search'] ?? '')), 0, self::MAX_SEARCH_LENGTH); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+
+		/*
+		 * The page size, category and page number end up in the cache key of
+		 * the remote request, so each is held to what the library really
+		 * sends. Without this, anyone who may edit posts could leave behind any
+		 * number of afaq_tpl_ transients, each after a request to the template
+		 * server, just by changing these values.
+		 */
+
+		// Only the sizes the library asks for: 9 per page, 100 for Favorites.
+		if (!in_array($per_page, self::PER_PAGE_SIZES, true)) {
+			$per_page = self::PER_PAGE_SIZES[0];
+		}
+
+		// "all", a built-in category, or a category the template server lists
+		// for this plugin (that list is fetched under one fixed cache key).
+		$known_categories = array_merge(
+			['', 'all'],
+			'patterns' === $type ? wp_list_pluck(BuiltIn::categories(), 'name') : [],
+			$this->remote_category_slugs($type)
+		);
+
+		if (!in_array($category, $known_categories, true)) {
+			wp_send_json_success((object) ['patterns' => [], 'count' => 0]);
+		}
+
+		// Nothing past the last page: answered without asking the server.
+		$total     = $this->total_for($type, $category);
+		$last_page = max(1, (int) ceil($total / $per_page));
+
+		if ($page > $last_page) {
+			wp_send_json_success((object) ['patterns' => [], 'count' => $total]);
+		}
 
 		$all_builtin = BuiltIn::query($type, $category, $search);
 		$offset      = ($page - 1) * $per_page;
@@ -413,10 +456,18 @@ class Templates {
 		);
 
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
+			foreach ($body->patterns as $remote_pattern) {
+				if (is_object($remote_pattern) && isset($remote_pattern->thumbnail)) {
+					$remote_pattern->thumbnail = self::allowed_thumbnail($remote_pattern->thumbnail);
+				}
+			}
+
 			$patterns = array_merge($patterns, $body->patterns);
 		}
 
-		$total = '' !== $search ? count($all_builtin) : $this->total_for($type, $category);
+		if ('' !== $search) {
+			$total = count($all_builtin);
+		}
 
 		// `count` is how many there are altogether, not how many are in this
 		// page — the library divides it by the page size to decide whether to
@@ -427,6 +478,30 @@ class Templates {
 				'count'    => $total,
 			]
 		);
+	}
+
+	/**
+	 * An online template's thumbnail address, kept only when it is on one of
+	 * the bPlugins hosts the template images are published on
+	 * (Image::ALLOWED_HOSTS). Any other address becomes '', and the library
+	 * shows its placeholder instead, so the browser never loads a thumbnail
+	 * from a server the readme does not name.
+	 *
+	 * @param mixed $url Thumbnail address from the template server.
+	 * @return string
+	 */
+	private static function allowed_thumbnail($url) {
+		if (!is_string($url) || '' === $url) {
+			return '';
+		}
+
+		$parts = wp_parse_url($url);
+
+		if (empty($parts['host']) || empty($parts['scheme']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+			return '';
+		}
+
+		return in_array(strtolower($parts['host']), Image::ALLOWED_HOSTS, true) ? $url : '';
 	}
 
 	/**
@@ -510,8 +585,12 @@ class Templates {
 		$this->guard();
 
 		try {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks in guard().
-			$content = wp_unslash($_POST['original_content'] ?? '');
+			// Block markup: sanitize_template_content() runs every block's HTML and
+			// every markup attribute through wp_kses() (post tags + SVG icons).
+			// Plain wp_kses_post() on the whole string would strip the icons
+			// stored in block attributes and re-encode their text.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce first; sanitized by sanitize_template_content().
+			$content = self::sanitize_template_content(wp_unslash($_POST['original_content'] ?? ''));
 
 			/*
 			 * Sideloading downloads the template's images from the template
@@ -550,8 +629,10 @@ class Templates {
 		$empty   = ['patterns' => [], 'pages' => []];
 
 		if (isset($_POST['favorites'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- a JSON string, and every decoded value is hard-cast through absint() below.
-			$raw = json_decode(wp_unslash($_POST['favorites']), true);
+			// The JSON string is sanitized before it is decoded (it holds only
+			// template ids), and every decoded value is cast through absint() below.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+			$raw = json_decode(sanitize_text_field(wp_unslash($_POST['favorites'])), true);
 			$raw = is_array($raw) ? $raw : [];
 
 			update_user_option(
@@ -580,12 +661,147 @@ class Templates {
 	}
 
 	/**
+	 * Sanitize template block markup sent back by the template library.
+	 *
+	 * Each block is sanitized on its own: its HTML through wp_kses() with the
+	 * post tags plus SVG icons, and every attribute string that holds markup
+	 * (an icon, an answer with <strong> or <br>) the same way. Plain-text
+	 * attributes have no tags to strip and are kept as they are, so a heading
+	 * like "Care & Hanging" is not turned into "Care &amp; Hanging".
+	 * serialize_blocks() then writes the block comments again, encoding the
+	 * attributes the way core does.
+	 *
+	 * @param string $content Serialized block markup.
+	 * @return string
+	 */
+	private static function sanitize_template_content($content) {
+		if (!is_string($content) || '' === $content) {
+			return '';
+		}
+
+		return serialize_blocks(self::sanitize_blocks(parse_blocks($content)));
+	}
+
+	/**
+	 * @param array[] $blocks Parsed blocks.
+	 * @return array[]
+	 */
+	private static function sanitize_blocks($blocks) {
+		$allowed = self::allowed_template_html();
+
+		foreach ($blocks as $i => $block) {
+			$blocks[$i]['blockName']    = is_string($block['blockName']) && preg_match('#^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$#', $block['blockName']) ? $block['blockName'] : null;
+			$blocks[$i]['attrs']        = self::sanitize_attribute(is_array($block['attrs']) ? $block['attrs'] : [], $allowed);
+			$blocks[$i]['innerHTML']    = self::kses_template_html((string) $block['innerHTML'], $allowed);
+			$blocks[$i]['innerBlocks']  = self::sanitize_blocks(is_array($block['innerBlocks']) ? $block['innerBlocks'] : []);
+			$blocks[$i]['innerContent'] = array_map(
+				function ($chunk) use ($allowed) {
+					return is_string($chunk) ? self::kses_template_html($chunk, $allowed) : null;
+				},
+				is_array($block['innerContent']) ? $block['innerContent'] : []
+			);
+		}
+
+		return $blocks;
+	}
+
+	/**
+	 * @param mixed $value      A block attribute value.
+	 * @param array $allowed    Allowed HTML.
+	 * @return mixed
+	 */
+	private static function sanitize_attribute($value, $allowed) {
+		if (is_array($value)) {
+			$clean = [];
+
+			foreach ($value as $key => $item) {
+				$clean[is_int($key) ? $key : sanitize_text_field($key)] = self::sanitize_attribute($item, $allowed);
+			}
+
+			return $clean;
+		}
+
+		if (is_string($value)) {
+			return false === strpos($value, '<') ? $value : self::kses_template_html($value, $allowed);
+		}
+
+		return is_bool($value) || is_int($value) || is_float($value) || null === $value ? $value : '';
+	}
+
+	/**
+	 * wp_kses(), then the SVG attribute names it lower-cases put back.
+	 *
+	 * The block reads its icons as XML (safeSVG()), where attribute names
+	 * are case-sensitive: "viewbox" is not "viewBox", and an icon without its
+	 * viewBox is drawn at the wrong size.
+	 *
+	 * @param string $html    Markup.
+	 * @param array  $allowed Allowed HTML.
+	 * @return string
+	 */
+	private static function kses_template_html($html, $allowed) {
+		$clean = wp_kses($html, $allowed);
+
+		if (false === stripos($clean, '<svg')) {
+			return $clean;
+		}
+
+		return preg_replace_callback(
+			'#<svg\b[^>]*>#i',
+			function ($tag) {
+				return str_replace([' viewbox=', ' preserveaspectratio='], [' viewBox=', ' preserveAspectRatio='], $tag[0]);
+			},
+			$clean
+		);
+	}
+
+	/**
+	 * Post HTML plus the SVG tags the FAQ icons use.
+	 *
+	 * @return array
+	 */
+	private static function allowed_template_html() {
+		static $allowed = null;
+
+		if (null !== $allowed) {
+			return $allowed;
+		}
+
+		$svg_attrs = array_fill_keys(
+			['class', 'aria-hidden', 'role', 'focusable', 'fill', 'fill-rule', 'clip-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-opacity', 'opacity', 'transform', 'style'],
+			true
+		);
+
+		$allowed = array_merge(
+			wp_kses_allowed_html('post'),
+			[
+				'svg'      => $svg_attrs + array_fill_keys(['xmlns', 'viewbox', 'width', 'height', 'preserveaspectratio'], true),
+				'g'        => $svg_attrs,
+				'title'    => [],
+				'path'     => $svg_attrs + ['d' => true],
+				'circle'   => $svg_attrs + array_fill_keys(['cx', 'cy', 'r'], true),
+				'ellipse'  => $svg_attrs + array_fill_keys(['cx', 'cy', 'rx', 'ry'], true),
+				'line'     => $svg_attrs + array_fill_keys(['x1', 'y1', 'x2', 'y2'], true),
+				'polyline' => $svg_attrs + ['points' => true],
+				'polygon'  => $svg_attrs + ['points' => true],
+				'rect'     => $svg_attrs + array_fill_keys(['x', 'y', 'width', 'height', 'rx', 'ry'], true),
+			]
+		);
+
+		return $allowed;
+	}
+
+	/**
 	 * A clean list of template ids.
 	 *
 	 * @param mixed $ids
 	 * @return int[]
 	 */
 	private static function ids($ids) {
-		return array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
+		$ids = array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
+
+		// The list is saved from the request, so its size has a limit:
+		// far more favourites than the library holds templates.
+		return array_slice($ids, 0, self::MAX_FAVORITES);
 	}
 }

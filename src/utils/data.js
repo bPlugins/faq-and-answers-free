@@ -6,11 +6,3 @@
  * "FavoritesTemplates" to it, so changing this orphans anyone's saved list).
  */
 export const prefix = 'afaq';
-
-/**
- * Where "Get Pro" goes from inside the editor.
- *
- * Built from the site's own admin URL rather than hard-coded, so it still
- * works on a subdirectory install.
- */
-export const pricingUrl = `${window.location.origin}/wp-admin/edit.php?post_type=faq_cpt&page=afaq_dashboard#/pricing`;

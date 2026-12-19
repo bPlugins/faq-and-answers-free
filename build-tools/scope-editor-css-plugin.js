@@ -21,7 +21,14 @@
  *   itself, and this block does not depend on it);
  * - the full-width rule is kept for the FAQ block only;
  * - the icon-button rule is kept inside the bpl-tools panels, popovers and
- *   toolbars this block uses. :where() keeps its specificity what it was.
+ *   toolbars this block uses. :where() keeps its specificity what it was;
+ * - the spacing utility classes (.mt10, .mb5, .gap0 … — margin/gap with
+ *   !important) are kept inside those same panels and popovers too. As
+ *   global classes they would also restyle any other plugin's element that
+ *   happens to use a class named .mt10 anywhere in the editor. Every element
+ *   of this block that uses them is in a bpl-tools panel or popover (the
+ *   block settings sit in .bPlTabPanel, every dropdown in
+ *   .bPlDropdownPopover), so the block's settings look exactly as before.
  *
  * The FAQ block itself looks and behaves exactly as before.
  *
@@ -45,8 +52,22 @@ const REWRITE = {
 	'.components-button.has-icon .dashicon': `${PANELS} .components-button.has-icon .dashicon`,
 };
 
+// The generated spacing utilities: .gap0, .mt10, .mb5, .ml-10 …
+const UTILITY = /^\.(gap|mt|mb|ml|mr)-?\d+$/;
+
+// What a selector becomes: undefined = unchanged, null = removed.
+const rewrite = (selector) => {
+	const key = norm(selector);
+
+	if (key in REWRITE) {
+		return REWRITE[key];
+	}
+
+	return UTILITY.test(key) ? `${PANELS} ${key}` : undefined;
+};
+
 const scopeEditorCss = (css) => {
-	if (!Object.keys(REWRITE).some((s) => css.includes(s.split('[')[0]))) {
+	if (!Object.keys(REWRITE).some((s) => css.includes(s.split('[')[0])) && !/\.(gap|mt|mb|ml|mr)-?\d+[{,]/.test(css.replace(/\s+/g, ''))) {
 		return { css, changed: 0 };
 	}
 
@@ -54,24 +75,24 @@ const scopeEditorCss = (css) => {
 	let changed = 0;
 
 	root.walkRules((rule) => {
-		if (!rule.selectors.some((s) => norm(s) in REWRITE)) {
+		if (!rule.selectors.some((s) => undefined !== rewrite(s))) {
 			return;
 		}
 
 		const next = [];
 
 		for (const selector of rule.selectors) {
-			const key = norm(selector);
+			const target = rewrite(selector);
 
-			if (!(key in REWRITE)) {
+			if (undefined === target) {
 				next.push(selector);
 				continue;
 			}
 
 			changed++;
 
-			if (null !== REWRITE[key] && !next.includes(REWRITE[key])) {
-				next.push(REWRITE[key]);
+			if (null !== target && !next.includes(target)) {
+				next.push(target);
 			}
 		}
 

@@ -14,9 +14,9 @@ import Modal from './Modal';
 /**
  * Awesome FAQ's Template Library: the toolbar button and its modal.
  *
- * Built on the shared bpl-tools Template Library: its styles, its Consent
- * screen, its Portal and its data hooks are used as they are. The parts that
- * decide what is shown (this file, Modal, Sidebar, Templates) are the plugin's
+ * Built on the shared bpl-tools Template Library: its styles, its Portal and
+ * its data hooks are used as they are. The parts that decide what is shown
+ * (this file, Modal, Sidebar, Templates, Consent) are the plugin's
  * own, because the shared ones also serve the premium plugin and carry a
  * Free/Pro filter and a "Get Pro" button. Here every template can be imported
  * (the PHP drops the server's premium templates before answering), so there is
@@ -27,7 +27,7 @@ import Modal from './Modal';
  * by this site's own PHP and need no connection. Online templates from the
  * template server are added only after an administrator connects; until then
  * the PHP asks the server nothing (see remote() in Templates.php). Connecting
- * shows the shared Consent screen first, with what is sent and where.
+ * shows the Consent screen first, with what is sent and where.
  *
  * Same AJAX actions, same favorites option and same consent flow as before,
  * so nothing a site has saved changes.

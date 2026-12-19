@@ -30,9 +30,9 @@ const Style = ({ attributes, setAttributes, device }) => {
 
   const { column = {}, Styles = {}, theme = '', faqOptions = {} } = attributes || {};
   const { heading = {}, content = {}, container = {} } = Styles || {};
-  const { title = {}, subTitle = {}, button = {} } = heading || {};
-  const { question = {}, answer = {}, icon = {}, categoryTitle = {} } = content || {};
-  const { displayHeader, displayHeadingTitle, displayHeadingDescription, displayFaqTitle } = faqOptions || {};
+  const { title = {}, subTitle = {} } = heading || {};
+  const { question = {}, answer = {}, icon = {} } = content || {};
+  const { displayHeader, displayHeadingTitle, displayHeadingDescription } = faqOptions || {};
 
 
 
@@ -205,73 +205,6 @@ const Style = ({ attributes, setAttributes, device }) => {
 
 
         </PanelBody>) : null
-      }
-
-      {
-        ['default','themeThirteen','themeOne', 'themeNine', 'themeThree', 'themeFour', 'themeTwo'].includes(theme) ? null : <PanelBody className='bPlPanelBody' title={__('Category Style', 'faq-and-answers')} initialOpen={false}>
-          <>
-            {
-              (<>
-                <Typography
-                  label={__('Button Typography', 'faq-and-answers')}
-                  value={button?.typo || {}}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'heading', 'button', 'typo')
-                  })}
-                />
-                <ColorControl
-                  label={__('Button Color', 'faq-and-answers')}
-                  value={button?.colors?.color}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'heading', 'button', 'colors', 'color')
-                  })}
-                />
-                <Background
-                  label={__('button Background', 'faq-and-answers')}
-                  value={button?.background}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'heading', 'button', 'background')
-                  })}
-                />
-                <BoxControl
-                  label={__('Button Padding', 'faq-and-answers')}
-                  values={button?.padding?.[device]}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'heading', 'button', 'padding', device)
-                  })}
-                />
-                <BorderControl
-                  label={__('Button Border', 'faq-and-answers')}
-                  value={button?.border}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'heading', 'button', 'border')
-                  })}
-                />
-                <hr />
-              </>)
-            }
-            {
-
-              displayFaqTitle === true && (<>
-                <Typography
-                  label={__('Category Title Typography', 'faq-and-answers')}
-                  value={categoryTitle?.typo || {}}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'content', 'categoryTitle', 'typo')
-                  })}
-                />
-                <ColorControl
-                  label={__('Category Title Color', 'faq-and-answers')}
-                  value={categoryTitle?.colors?.color}
-                  onChange={(v) => setAttributes({
-                    Styles: updateData(Styles, v, 'content', 'categoryTitle', 'colors', 'color')
-                  })}
-                />
-              </>)
-            }
-
-          </>
-        </PanelBody>
       }
 
       <PanelBody className='bPlPanelBody' title={__('Question Style', 'faq-and-answers')} initialOpen={false}>

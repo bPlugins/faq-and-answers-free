@@ -5,23 +5,29 @@ import { tabController } from '../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs, toolTipPresets } from '../../../utils/options';
 import General from './General/General';
 import Style from './Style/Style';
-import { compose } from '@wordpress/compose';
-import { withSelect } from '@wordpress/data';
 import { themeSwitch } from '../../../utils/functions';
 import ThemeSwitcher from '../../../utils/panel/ThemeSwitcher';
 
-const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
+/**
+ * "Upgrade to Pro" link of the settings card.
+ *
+ * Printed by PHP (faq-and-answers-block.php) into window.afaqBlock: the
+ * dashboard's Pricing page from admin_url() for administrators, so it is
+ * right on a subdirectory install, and the public pricing page for anyone
+ * else, who cannot open the dashboard.
+ */
+const pricingUrl = window.afaqBlock?.pricingUrl || 'https://bplugins.com/products/faq-and-answers/pricing/';
+
+const Settings = ({ attributes, setAttributes, device }) => {
 
 	const { theme } = attributes || {};
 
-	const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=faq_cpt&page=afaq_dashboard#/pricing`;
-
 	return <>
 		<InspectorControls>
-			<TabPanel className='bPlTabPanel wp-block-b-blocks-test-purpose' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>
+			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>
 				{
 					tab => <>
-						{'general' === tab.name && <General  {...{ attributes, setAttributes, device }}pricingUrl={siteLocation} />}
+						{'general' === tab.name && <General  {...{ attributes, setAttributes, device }} pricingUrl={pricingUrl} />}
 
 						{'style' === tab.name && <Style  {...{ attributes, setAttributes, device }} />}
 					</>
@@ -44,10 +50,4 @@ const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
 	</>;
 };
 
-export default compose(
-	withSelect((select) => {
-		return {
-			siteUrl: select('core').getSite()?.url,
-		};
-	})
-)(Settings);
+export default Settings;
