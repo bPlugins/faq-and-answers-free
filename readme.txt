@@ -211,9 +211,6 @@ The compiled JavaScript in /build also includes these libraries:
 * Fix: The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).
 * Fix: The FAQ list says "No FAQs found." when it is empty, instead of a message about a shortcode, and the "Add New" label no longer ends with a space.
 * Fix: The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.
-* Fix: The readme no longer says FAQs can be given categories; categories are part of Awesome FAQ Pro.
-* Fix: When the images of an online template are imported, the request names only the plugin and its version, no longer the site address.
-* Fix: The Connect screen of the Template Library lists exactly what is sent. It no longer mentions usage tracking, which this plugin does not have.
 
 
 = 2.5.8 - 2026-12-13 =
@@ -232,12 +229,6 @@ The compiled JavaScript in /build also includes these libraries:
 * Improve: The plugin's own functions and classes are declared directly instead of being wrapped in function_exists()/class_exists() checks.
 * Improve: The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a "PRO" or "Pro only" label.
 * Improve: The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.
-* Improve: Updated the shared bpl-tools components to version 2.3.0.
-* Improve: The readme names the exact version of every library bundled in /build, and the build uses those versions from the plugin's own package-lock.json.
-* Update: React Router 7.18.7 and Immer 10.2.0, the newest releases of the versions the plugin uses. React Router again uses its own cookie 1.x library in the build.
-* Improve: In the block editor, the shared spacing classes (.mt10, .gap0 …) apply only inside this plugin's own settings panels, and the shortcode box uses afaq-prefixed classes, so they cannot restyle other plugins' elements.
-* Improve: Removed leftover names and a dependency the plugin did not use; the release scripts also run on Windows.
-* Improve: The readme names the release tag this version is built from (see Source Code).
 
 = 2.5.7 - 2026-12-09 =
 * Fix: Every feature included in this plugin now works without a license.

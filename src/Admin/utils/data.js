@@ -790,20 +790,6 @@ export const productInfo = {
 };
 
 /**
- * Our Plugins shows only the bPlugins plugins that are open on WordPress.org,
- * so every "View & Install" link leads to a plugin WordPress can install.
- */
-export const ourPluginSlugs = [
-	'3d-viewer',
-	'html5-video-player',
-	'pdf-poster',
-	'document-emberdder',
-	'advance-custom-html',
-	'b-carousel-block',
-	'embed-lottie-player',
-];
-
-/**
  * The Settings page (bpl-tools Admin/Settings). Its Danger Zone toggle saves
  * through this action; see AFAQ_Options::saveUninstallOption().
  */
