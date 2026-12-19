@@ -2,12 +2,12 @@
 Contributors: bplugins, abuhayat, prosanta10
 Tags: faq block, accordion, faq schema, responsive faq, block
 Tested up to: 7.2
-Stable tag: 2.5.9
+Stable tag: 2.5.10
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Build responsive FAQ sections with accordion themes, FAQ Patterns, Gutenberg block and shortcode support – no coding needed.
  
@@ -46,11 +46,6 @@ Get started with the essential tools for creating WordPress FAQ sections.
 - **Analytics and Ask AI dashboard:** views, clicks, questions asked and visitor feedback.
 
 
-## Happy User of Awesome FAQ? ##
-
-- Join our [Facebook Community Group](https://www.facebook.com/share/g/18kgVFabg )
-- Or rate [Awesome FAQ](https://wordpress.org/support/plugin/faq-and-answers/reviews/#new-post) on WordPress
-- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@bplugins)
 ### How to Use Awesome FAQ – Quick Start
 
 **Using the Gutenberg Block:**
@@ -117,7 +112,7 @@ Please report security bugs found in the source code of the Awesome FAQ plugin t
 
 The JavaScript and CSS in the `build/` folder are compiled. The non-minified source code is public on GitHub, where you can report bugs and contribute:
 
-* **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.9`
+* **Plugin source:** https://github.com/bPlugins/faq-and-answers-free – tag `2.5.10`
 * **Shared components that `src` imports:** https://github.com/bPlugins/bpl-tools – tag `v2.3.0`
 
 To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
@@ -168,7 +163,7 @@ The block editor's icon picker includes three icon sets, bundled in build/bpl-ic
 
 * **Font Awesome Free 6.5.2** (solid, regular and brand icons) by Fonticons, Inc. – https://fontawesome.com – icons licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The icons are used as SVG, unchanged. No Font Awesome Pro icons are included.
 * **Bootstrap Icons 1.11.x** by The Bootstrap Authors – https://icons.getbootstrap.com – licensed under the [MIT License](https://github.com/twbs/icons/blob/main/LICENSE).
-* **Lucide** (a selection of 260 icons) by Lucide Contributors – https://lucide.dev – licensed under the [ISC License](https://github.com/lucide-icons/lucide/blob/main/LICENSE); icons derived from Feather are © Cole Bemis under the MIT License.
+* **Lucide icons (lucide-static 1.88.0)**, a selection of 260 icons, by Lucide Contributors – https://github.com/lucide-icons/lucide – icon paths in build/bpl-icons-lucid.js – licensed under the [ISC License](https://github.com/lucide-icons/lucide/blob/main/LICENSE); icons derived from Feather are © Cole Bemis under the MIT License.
 
 The compiled JavaScript in /build also includes these libraries:
 
@@ -189,7 +184,16 @@ The compiled JavaScript in /build also includes these libraries:
 8. Style Every Part: Set typography, colors, background and padding for questions, answers and icons from the block sidebar, with a live preview.
 9. FAQ Posts and Shortcodes: Build an FAQ under Awesome FAQ and paste its [faq id] shortcode into any page, widget or page builder.
 
-== Changelog == 
+== Changelog ==
+
+= 2.5.10 - 2026-12-19 =
+* Fix: In the block settings, the FAQ items of Theme One are named by their question instead of all showing "General".
+* Fix: The Blocks page no longer shows "Activate All" and "Deactivate All" while there is no block to switch; the buttons changed nothing.
+* Fix: The dashboard menu, the Welcome page labels and the Getting Started tabs can be translated.
+* Fix: The shortcode's "Copy To Clipboard" tooltip is set as plain text.
+* Improve: The FAQ Schema setting says that a page gets one FAQ schema: when several FAQ blocks on a page have it on, only the first one is used.
+* Improve: The Awesome FAQ Pro feature list describes the FAQ Image Block as a separate block, since Theme Four of this plugin already shows images next to answers.
+* Improve: The readme names the Lucide version the icon picker uses.
 
 = 2.5.9 - 2026-12-17 =
 * Security: An answer or an old FAQ's custom field that contained HTML written as entities could run a script on the page (stored XSS, Author role and above). Answers now reach the page exactly as they were saved.
@@ -199,16 +203,18 @@ The compiled JavaScript in /build also includes these libraries:
 * Fix: The "Get more with Awesome FAQ Pro" card lists only what Awesome FAQ Pro adds; FAQ Schema is part of this free plugin.
 * Fix: The Template Library and its 30 templates are listed as part of this free plugin; the Welcome, Pricing and Feature Comparison pages show the 70+ templates of Awesome FAQ Pro as more templates, not as the library itself.
 * Fix: The plugin's CSS animations have their own names (afaq…), so they can no longer clash with a theme's or another plugin's animation of the same name. An unused "slideIn" animation was removed.
+* Fix: No PHP notice is logged when build/block.json is missing (an incomplete upload); the block is simply not registered until the file is back.
 * Fix: An online template without a thumbnail on the bPlugins template hosts shows a placeholder in the Template Library instead of a live preview, so browsing the library never loads images from any other host.
 * Fix: The Awesome FAQ block is always available. A site where an older version had saved it as switched off showed it as On on the Blocks page while every FAQ block was unsupported.
 * Fix: FAQ posts no longer appear in the site's search results, where their links led to a "not found" page. FAQs shown with the block or the shortcode are not affected.
 * Fix: The Feature Comparison and Pricing pages show the full feature names, and the names can be translated.
+* Fix: The dashboard changelog matches this readme (2.5.3 date and 2.4.0 entries).
 * Fix: The FAQ list says "No FAQs found." when it is empty, instead of a message about a shortcode, and the "Add New" label no longer ends with a space.
 * Fix: The Troubleshooting template no longer says Google FAQ rich results can appear after a few weeks; it says Google stopped showing them in May 2026, as this readme does. FAQs already inserted from the template are not changed.
+* Fix: The readme no longer says FAQs can be given categories; categories are part of Awesome FAQ Pro.
 * Fix: When the images of an online template are imported, the request names only the plugin and its version, no longer the site address.
 * Fix: The Connect screen of the Template Library lists exactly what is sent. It no longer mentions usage tracking, which this plugin does not have.
-* Improve: Removed category settings that none of the seven themes of this plugin used or showed. Saved FAQs are not changed.
-* Update: React Router 7.18.8 and Immer 11.2.15.
+
 
 = 2.5.8 - 2026-12-13 =
 * Fix: The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.
@@ -349,6 +355,9 @@ The compiled JavaScript in /build also includes these libraries:
 
 
 == Upgrade Notice ==
+
+= 2.5.10 =
+Fixes the FAQ item names of Theme One in the block settings and makes more of the dashboard translatable. Includes the 2.5.9 security fix (stored XSS, Author role and above); please update.
 
 = 2.5.9 =
 Security release: fixes a stored XSS issue (Author role and above). Please update. Templates from the Template Library are sanitized before they are inserted, and saved settings are sanitized before they are read.

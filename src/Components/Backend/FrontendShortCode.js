@@ -23,7 +23,7 @@ const FrontShortCode = ({ shortCode }) => {
       setCopied(true);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = __("Copied Successfully!", "faq-and-answers");
+        tooltip.current.textContent = __("Copied Successfully!", "faq-and-answers");
         tooltip.current.classList.add("copied");
       }
 
@@ -31,7 +31,7 @@ const FrontShortCode = ({ shortCode }) => {
         setCopied(false);
 
         if (tooltip.current) {
-          tooltip.current.innerHTML = __("Copy To Clipboard", "faq-and-answers");
+          tooltip.current.textContent = __("Copy To Clipboard", "faq-and-answers");
           tooltip.current.classList.remove("copied");
         }
       }, 1500);

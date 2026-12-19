@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Awesome FAQ – answer questions before customers ask 2.5.9\n"
+"Project-Id-Version: Awesome FAQ – answer questions before customers ask 2.5.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/faq-and-answers\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T10:08:24+00:00\n"
+"POT-Creation-Date: 2026-12-19T05:43:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: faq-and-answers\n"
@@ -184,6 +184,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:246
+#: build/admin-dashboard.js:334
 msgid "Pricing"
 msgstr ""
 
@@ -540,6 +541,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:319
+#: build/admin-dashboard.js:334
 msgid "Settings"
 msgstr ""
 
@@ -754,7 +756,7 @@ msgid "Repeat Y"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
 #: build/index.js:52
 #: build/index.js:274
 #: build/index.js:275
@@ -1472,7 +1474,7 @@ msgid "All Blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:145
+#: build/admin-dashboard.js:146
 msgid "Search..."
 msgstr ""
 
@@ -1482,7 +1484,7 @@ msgid "Search blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:146
+#: build/admin-dashboard.js:147
 msgid "Activate All"
 msgstr ""
 
@@ -1869,6 +1871,26 @@ msgid "Nothing is loaded from Google."
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:334
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:333
+msgid "Welcome"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:333
+msgid "Blocks"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:333
+msgid "Demos"
+msgstr ""
+
+#: build/index.js:1
 #: build/admin-dashboard.js:163
 msgid "Blocks in Awesome FAQ Pro"
 msgstr ""
@@ -1885,7 +1907,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:160
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Post FAQ"
 msgstr ""
 
@@ -1896,37 +1918,37 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:160
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "FAQ Form"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "Nested FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "Bento FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:161
-#: build/admin-dashboard.js:389
+#: build/admin-dashboard.js:391
 msgid "Image FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:162
-#: build/admin-dashboard.js:390
+#: build/admin-dashboard.js:392
 msgid "Interactive FAQ"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:162
-#: build/admin-dashboard.js:390
+#: build/admin-dashboard.js:392
 msgid "Tabbed FAQ"
 msgstr ""
 
@@ -1941,17 +1963,17 @@ msgid "Add the FAQ Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:346
 msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Awesome FAQ</strong>."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:346
 msgid "Open Editor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:345
+#: build/admin-dashboard.js:346
 msgid "Add FAQs"
 msgstr ""
 
@@ -1971,16 +1993,17 @@ msgid "Adjust layouts, colors, custom icons, and typography under block settings
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:346
+#: build/admin-dashboard.js:347
 msgid "Publish"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:346
+#: build/admin-dashboard.js:347
 msgid "Hit the <strong>Publish</strong> button when your FAQ section is ready."
 msgstr ""
 
 #: build/index.js:1
+#: build/admin-dashboard.js:345
 #: build/admin-dashboard.js:347
 msgid "Shortcode"
 msgstr ""
@@ -1996,7 +2019,7 @@ msgid "Go to <strong>Awesome FAQ -> Add New</strong> to create and save a new FA
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:347
+#: build/admin-dashboard.js:348
 msgid "Add FAQ CPT"
 msgstr ""
 
@@ -2011,17 +2034,17 @@ msgid "View Shortcodes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:348
+#: build/admin-dashboard.js:349
 msgid "Paste Shortcode"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:348
+#: build/admin-dashboard.js:349
 msgid "Paste your copied shortcode into any page, post, or widget text area."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:348
+#: build/admin-dashboard.js:349
 msgid "Save Page"
 msgstr ""
 
@@ -2031,23 +2054,28 @@ msgid "Save or update the page to see the interactive accordion FAQ load on the 
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:347
+#: build/admin-dashboard.js:349
+msgid "Elementor"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:348
 #: build/admin-dashboard.js:349
 msgid "Copy Shortcode"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:349
+#: build/admin-dashboard.js:350
 msgid "Create and configure your FAQ, then copy the shortcode <code>[faq id=\"123\"]</code> from the list."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:349
+#: build/admin-dashboard.js:350
 msgid "Open Elementor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:349
+#: build/admin-dashboard.js:350
 msgid "Open any page or post with the Elementor Editor."
 msgstr ""
 
@@ -2062,309 +2090,284 @@ msgid "Search for the <strong>Shortcode</strong> widget in the Elementor panel a
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:350
+#: build/admin-dashboard.js:351
 msgid "Paste and Save"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:350
+#: build/admin-dashboard.js:351
 msgid "Paste your FAQ shortcode into the widget settings and save the page."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
+#: build/admin-dashboard.js:372
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:372
 msgid "Advanced FAQ Categories, Search & Filtering."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:370
+#: build/admin-dashboard.js:372
 msgid "70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "Analytics dashboard to track user interactions and popular questions."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "Advanced Classic Editor Support for Answers."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "WooCommerce Product FAQ Integration."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "Ask AI Block & Ask AI Dashboard."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:371
+#: build/admin-dashboard.js:373
 msgid "AI-Powered WooCommerce Product FAQ Builder."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
+#: build/admin-dashboard.js:374
 msgid "FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
-msgid "FAQ Image Block - Display FAQs with images and media."
+#: build/admin-dashboard.js:374
+msgid "FAQ Image Block - A separate block with image-led FAQ layouts in two designs."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
+#: build/admin-dashboard.js:374
 msgid "FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:372
+#: build/admin-dashboard.js:374
 msgid "FAQ Post - Display FAQs from WordPress posts or custom post types."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:373
+#: build/admin-dashboard.js:375
 msgid "AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts)."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:373
+#: build/admin-dashboard.js:375
 msgid "Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:373
+#: build/admin-dashboard.js:375
 msgid "Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:374
+#: build/admin-dashboard.js:376
 msgid "Interactive FAQ Block - Fourteen interactive FAQ section patterns."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:374
+#: build/admin-dashboard.js:376
 msgid "Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
+msgid "See All Demos"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:385
 #: build/index.js:52
 msgid "Theme One"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:383
+#: build/admin-dashboard.js:385
 #: build/index.js:52
 msgid "Theme Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 #: build/index.js:52
 msgid "Theme Three"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 #: build/index.js:52
 msgid "Theme Four"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 #: build/index.js:53
 msgid "Multi-Column Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:384
+#: build/admin-dashboard.js:386
 #: build/index.js:53
 msgid "Vertical Tabs Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "Category wise Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "Minimalist Search Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:385
+#: build/admin-dashboard.js:387
 msgid "Hero Category & Search Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "Side-by-Side Preview Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "Badge List Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:386
+#: build/admin-dashboard.js:388
 msgid "WooCommerce FAQ Tabs Theme"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:387
+#: build/admin-dashboard.js:389
 msgid "WooCommerce FAQ Tabs Open Style"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Ask AI FAQ"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:388
+#: build/admin-dashboard.js:390
 msgid "Sidebar FAQ"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:389
+#: build/admin-dashboard.js:391
 msgid "Sidebar Post Tab- Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:389
+#: build/admin-dashboard.js:391
 msgid "Image FAQ - Two"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:390
+#: build/admin-dashboard.js:392
 msgid "Tabbed FAQ One"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "Buy Now ➜"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "7 FAQ Themes"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "Fully Responsive FAQ Layouts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "Two-Column & Horizontal FAQs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "Multi-Column FAQ Layouts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "Color, Icon & Typography Controls"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:391
+#: build/admin-dashboard.js:393
 msgid "FAQ Schema for Search Engines"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
+#: build/admin-dashboard.js:394
 msgid "FAQ Template Library with 30 Templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
+#: build/admin-dashboard.js:394
 msgid "Gutenberg Block Support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
+#: build/admin-dashboard.js:394
 msgid "ShortCode to use FAQ Anywhere"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
+#: build/admin-dashboard.js:394
 msgid "Smooth FAQ Animations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:392
+#: build/admin-dashboard.js:394
 msgid "Fast & Lightweight Performance"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:393
+#: build/admin-dashboard.js:395
 msgid "70+ More Premium FAQ Templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:393
+#: build/admin-dashboard.js:395
 msgid "FAQ Categories & Filters"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:393
+#: build/admin-dashboard.js:395
 msgid "Built-In FAQ Search"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:393
+#: build/admin-dashboard.js:395
 msgid "Extra Layouts & Animations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:393
+#: build/admin-dashboard.js:395
 msgid "FAQ Analytics & User Interaction Tracking Dashboard"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:394
-msgid "WooCommerce Product FAQ Integration"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:394
-msgid "AI-Powered WooCommerce FAQ Generator"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:394
-msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:394
-msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:394
-msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:395
-msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:395
-msgid "Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback"
 msgstr ""
 
 #: build/index.js:1
@@ -2374,17 +2377,92 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:396
+msgid "WooCommerce Product FAQ Integration"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "AI-Powered WooCommerce FAQ Generator"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "AI Generate FAQ Builder – Generate Q&A and Designs for Support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "Bento FAQ – Modern bento layouts with interactive FAQ."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:396
+msgid "Nested FAQ – Multi-level FAQ structure with parent-child questions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:397
+msgid "Ask AI – AI answers from FAQ content with citations and visitor feedback"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:397
+msgid "Ask AI Dashboard – Manage AI settings, prompts, token usage and visitor feedback"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:398
 msgid "All FAQs (the Awesome FAQ post type) and their revisions"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:396
+#: build/admin-dashboard.js:398
 msgid "Plugin settings: Google Fonts, Template Library connection and disabled blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:396
+#: build/admin-dashboard.js:398
 msgid "Favorite templates and cached template lists"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:344
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Tabs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Multi-Column"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Gutenberg Block"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "FAQ Schema"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Template Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Features"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:345
+msgid "Gutenberg"
 msgstr ""
 
 #: build/index.js:1
@@ -2463,6 +2541,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/index.js:254
+msgid "A page gets one FAQ schema: if several FAQ blocks on the same page have it on, only the first one is used. Keep it on in one block per page."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:254
 msgid "A limit on the FAQ items in the schema is available in Awesome FAQ Pro, a separate plugin."
 msgstr ""
 
@@ -2472,7 +2555,7 @@ msgid "FAQ Item"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:255
+#: build/index.js:256
 msgid "FAQ Icon"
 msgstr ""
 

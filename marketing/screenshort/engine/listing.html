@@ -130,6 +130,11 @@ if (cfg.tiles) {
   grid.style.top = frameTop + "px";
   grid.style.gridTemplateColumns = `repeat(${cols}, ${tw + 18}px)`;
   grid.style.rowGap = (cfg.rowGap || 44) + 'px';
+  // centerLast: a short last row sits in the middle instead of on the left.
+  if (cfg.centerLast) {
+    Object.assign(grid.style, { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start', columnGap: '26px',
+      width: cols * (tw + 20) + (cols - 1) * 26 + 'px' }); // tile = 9px padding + 1px border a side
+  }
   cfg.tiles.forEach((t) => {
     const c = card(t, tw, t.maxH || cfg.tileH);
     const el = document.createElement('div');

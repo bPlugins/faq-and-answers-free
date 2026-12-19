@@ -37,10 +37,10 @@ add('FAQ Block for the Block Editor', 'Add the Awesome FAQ block to any post or 
   shot: shot('ed-toolbar', [0, 40, 1160, 820]),
 });
 add('Seven Free FAQ Themes', 'Default, Theme One, Theme Two, Theme Three, Theme Four, Multi-Column and Vertical Tabs are all included in the free plugin.', {
-  title: 'Seven Free FAQ Themes', bg: PAL.teal, cols: 3, tileH: 330,
+  title: 'Seven Free FAQ Themes', bg: PAL.teal, cols: 4, tileH: 360, centerLast: true,
   chips: ['Accordion', 'Numbered', 'Image &amp; text', 'Multi-column', 'Vertical tabs'],
   tiles: [
-    shot('fe-default', [380, 30, 680, 560], { label: 'Default' }), shot('fe-theme-two', [200, 50, 1040, 600], { label: 'Theme Two' }), shot('fe-theme-three', [80, 20, 1280, 600], { label: 'Theme Three' }),
+    shot('fe-default', [380, 30, 680, 560], { label: 'Default' }), shot('fe-theme-one', [380, 25, 680, 520], { label: 'Theme One' }), shot('fe-theme-two', [200, 50, 1040, 600], { label: 'Theme Two' }), shot('fe-theme-three', [80, 20, 1280, 600], { label: 'Theme Three' }),
     shot('fe-theme-four', [190, 20, 1060, 620], { label: 'Theme Four' }), shot('fe-multi', [80, 40, 1280, 760], { label: 'Multi-Column' }), shot('fe-vertical', [190, 20, 1060, 500], { label: 'Vertical Tabs' }),
   ],
 });

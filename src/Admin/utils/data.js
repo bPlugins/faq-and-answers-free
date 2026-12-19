@@ -86,14 +86,14 @@ export const welcomeInfo = (adminUrl) => {
 	const baseAdminUrl = adminUrl ? (adminUrl.endsWith('/') ? adminUrl : `${adminUrl}/`) : '';
 	return {
 		// Only features of this free plugin: the chips sit next to the "Free Plan" badge.
-		keywords: ['Accordion', 'Tabs', 'Multi-Column', 'Gutenberg Block', 'Shortcode', 'FAQ Schema', 'Template Library'],
-		keywordsLabel: 'Features',
+		keywords: [__('Accordion', 'faq-and-answers'), __('Tabs', 'faq-and-answers'), __('Multi-Column', 'faq-and-answers'), __('Gutenberg Block', 'faq-and-answers'), __('Shortcode', 'faq-and-answers'), __('FAQ Schema', 'faq-and-answers'), __('Template Library', 'faq-and-answers')],
+		keywordsLabel: __('Features', 'faq-and-answers'),
 
 		gettingStarted: {
 			tabs: [
 				{
 					key: 'gutenberg',
-					label: 'Gutenberg',
+					label: __('Gutenberg', 'faq-and-answers'),
 					icon: gutenbergTabIcon,
 					steps: [
 						{
@@ -150,7 +150,7 @@ export const welcomeInfo = (adminUrl) => {
 				},
 				{
 					key: 'elementor',
-					label: 'Elementor',
+					label: __('Elementor', 'faq-and-answers'),
 					icon: elementorTabIcon,
 					steps: [
 						{
@@ -179,6 +179,19 @@ export const welcomeInfo = (adminUrl) => {
 		},
 
 		changelogs: [
+			{
+				version: "2.5.10 – 2026-12-19",
+				type: 'fix',
+				list: [
+					"<strong>Fix:</strong> In the block settings, the FAQ items of Theme One are named by their question instead of all showing \"General\".",
+					"<strong>Fix:</strong> The Blocks page no longer shows \"Activate All\" and \"Deactivate All\" while there is no block to switch; the buttons changed nothing.",
+					"<strong>Fix:</strong> The dashboard menu, the Welcome page labels and the Getting Started tabs can be translated.",
+					"<strong>Fix:</strong> The shortcode's \"Copy To Clipboard\" tooltip is set as plain text.",
+					"<strong>Improve:</strong> The FAQ Schema setting says that a page gets one FAQ schema: when several FAQ blocks on a page have it on, only the first one is used.",
+					"<strong>Improve:</strong> The Awesome FAQ Pro feature list describes the FAQ Image Block as a separate block, since Theme Four of this plugin already shows images next to answers.",
+					"<strong>Improve:</strong> The readme names the Lucide version the icon picker uses."
+				]
+			},
 			{
 				version: "2.5.9 – 2026-12-17",
 				type: 'fix',
@@ -419,7 +432,7 @@ export const welcomeInfo = (adminUrl) => {
 			},
 		],
 		changelogsLimit: 6,
-		changelogsReadMoreLabel: 'View More Changelogs',
+		changelogsReadMoreLabel: __('View More Changelogs', 'faq-and-answers'),
 
 		proFeatures: [
 			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
@@ -428,8 +441,9 @@ export const welcomeInfo = (adminUrl) => {
 			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
 			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
 			__('Ask AI Block & Ask AI Dashboard.', 'faq-and-answers'),
-			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
-			__('FAQ Image Block - Display FAQs with images and media.', 'faq-and-answers'),
+			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),
+			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
+			__('FAQ Image Block - A separate block with image-led FAQ layouts in two designs.', 'faq-and-answers'),
 			__('FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.', 'faq-and-answers'),
 			__('FAQ Post - Display FAQs from WordPress posts or custom post types.', 'faq-and-answers'),
 			__('AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts).', 'faq-and-answers'),
@@ -540,7 +554,7 @@ const checklistIcon = (
  * own heading, so none of them reads as part of this plugin.
  */
 export const demoInfo = {
-	allInOneLabel: 'See All Demos',
+	allInOneLabel: __('See All Demos', 'faq-and-answers'),
 	allInOneLink: 'https://demo.bplugins.com/demo/all-demos-in-one-place/',
 	demos: [
 		{
