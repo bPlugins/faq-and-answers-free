@@ -2,15 +2,11 @@
  * Gives the shared bpl-tools @keyframes this plugin ships their own names.
  *
  * @keyframes names are global: when two stylesheets on a page define the same
- * name, the one that loads last wins for both. Two bpl-tools stylesheets that
- * this plugin loads in every block editor use plain names:
- *
- *   build/icon-library.css      @keyframes open     (icon picker modal)
- *   build/template-library.css  @keyframes slideUp  (Template Library modal)
- *
- * A theme or another plugin with its own "open" or "slideUp" animation could
- * take these over, or be taken over by them. bpl-tools is shared with other
- * plugins and is not edited from here, so this build renames them in the
+ * name, the one that loads last wins for both. The bpl-tools names (bPl…, bpl…)
+ * are the same in every plugin built with bpl-tools, so two of those plugins
+ * with different bpl-tools versions could change each other's animations; older
+ * versions even used plain names (open, slideUp). bpl-tools is shared with
+ * other plugins and is not edited from here, so this build renames them in the
  * emitted CSS instead, the same way scope-editor-css-plugin.js rewrites
  * selectors.
  *
@@ -22,8 +18,26 @@
 const postcss = require('postcss');
 
 const RENAME = {
+	// bpl-tools 2.x
 	open: 'afaqIconLibraryOpen',
 	slideUp: 'afaqTemplatesSlideUp',
+
+	// bpl-tools 3.x: build/icon-library.css, template-library.css, index.css
+	bPlIconLibraryOpen: 'afaqIconLibraryOpen',
+	bPlLoadingSpin: 'afaqLoadingSpin',
+	bPlTemplatesSlideUp: 'afaqTemplatesSlideUp',
+	bPlDeviceControlReveal: 'afaqDeviceControlReveal',
+
+	// bpl-tools 3.x: build/admin-dashboard.css
+	bPlVideoFadeIn: 'afaqVideoFadeIn',
+	bPlVideoPop: 'afaqVideoPop',
+	bPlVideoBtnSlideInRight: 'afaqVideoBtnSlideInRight',
+	bPlVideoBtnSlideInLeft: 'afaqVideoBtnSlideInLeft',
+	bPlOverviewPulse: 'afaqOverviewPulse',
+	bplPricingSpin: 'afaqPricingSpin',
+	bplFeatureCompareSpin: 'afaqFeatureCompareSpin',
+	bplSettingsToastIn: 'afaqSettingsToastIn',
+	bplSettingsPop: 'afaqSettingsPop',
 };
 
 const isKeyframes = (atRule) => /^(-[a-z]+-)?keyframes$/i.test(atRule.name);

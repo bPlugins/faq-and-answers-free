@@ -13,25 +13,25 @@
    ========================================================================== */
 
 .wp-block-faa-faq-and-answers {
-	&[class*="afaq-skin-"] .faq-main-wrapper .faq-item {
+	&[class*="afaq-skin-"] .afaq-main-wrapper .afaq-item {
 		transition: box-shadow 0.25s ease, border-color 0.25s ease;
 	}
 
 	/* Rounded cards: question and answer read as one card. */
-	&.afaq-skin-cards .faq-main-wrapper .faq-item {
+	&.afaq-skin-cards .afaq-main-wrapper .afaq-item {
 		margin-bottom: 12px;
 		border: 1px solid rgba(15, 23, 42, 0.09);
 		border-radius: 14px;
 		overflow: hidden;
 
-		&:has(.faq-question.active),
-		&.active {
+		&:has(.afaq-question.afaq-active),
+		&.afaq-active {
 			box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
 		}
 	}
 
 	/* Ruled lines: transparent rows separated by a hairline. */
-	&.afaq-skin-lines .faq-main-wrapper .faq-item {
+	&.afaq-skin-lines .afaq-main-wrapper .afaq-item {
 		margin-bottom: 0;
 		border-left: 0 !important; // theme media queries box each item on phones
 		border-right: 0 !important;
@@ -45,17 +45,17 @@
 		}
 	}
 
-	&.afaq-skin-cards.afaq-skin-dark .faq-main-wrapper .faq-item,
-	&.afaq-skin-lines.afaq-skin-dark .faq-main-wrapper .faq-item {
+	&.afaq-skin-cards.afaq-skin-dark .afaq-main-wrapper .afaq-item,
+	&.afaq-skin-lines.afaq-skin-dark .afaq-main-wrapper .afaq-item {
 		border-color: rgba(255, 255, 255, 0.16);
 	}
 
-	&.afaq-skin-lines.afaq-skin-no-top .faq-main-wrapper .faq-item:first-child {
+	&.afaq-skin-lines.afaq-skin-no-top .afaq-main-wrapper .afaq-item:first-child {
 		border-top: 0;
 	}
 
 	/* Accent bar on the left of every item. */
-	&.afaq-skin-accent .faq-main-wrapper .faq-item {
+	&.afaq-skin-accent .afaq-main-wrapper .afaq-item {
 		margin-bottom: 12px;
 		border-radius: 12px;
 		overflow: hidden;
@@ -65,15 +65,15 @@
 	/* Numbered rows (01, 02 …) from a CSS counter, so the numbers never end up
 	   in the question text or the FAQ schema. */
 	&.afaq-skin-numbered {
-		.faq-container-style {
+		.afaq-container-style {
 			counter-reset: afaq-item;
 		}
 
-		.faq-item {
+		.afaq-item {
 			counter-increment: afaq-item;
 		}
 
-		.faq-question-title::before {
+		.afaq-question-title::before {
 			content: counter(afaq-item, decimal-leading-zero);
 			display: inline-block;
 			min-width: 2.4em;
@@ -85,14 +85,14 @@
 	}
 
 	/* Pill items for playful, colourful sections. */
-	&.afaq-skin-pill .faq-main-wrapper .faq-item {
+	&.afaq-skin-pill .afaq-main-wrapper .afaq-item {
 		margin-bottom: 12px;
 		border-radius: 22px;
 		overflow: hidden;
 	}
 
 	/* Glass: frosted cards for gradient or photo backgrounds. */
-	&.afaq-skin-glass .faq-main-wrapper .faq-item {
+	&.afaq-skin-glass .afaq-main-wrapper .afaq-item {
 		border-color: rgba(255, 255, 255, 0.28);
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
@@ -100,7 +100,7 @@
 	}
 
 	/* Neo-brutalist: thick outline and a hard offset shadow that lifts on hover. */
-	&.afaq-skin-brutal .faq-main-wrapper .faq-item {
+	&.afaq-skin-brutal .afaq-main-wrapper .afaq-item {
 		margin-bottom: 16px;
 		border: 2px solid #111111;
 		border-radius: 14px;
@@ -114,12 +114,12 @@
 		}
 	}
 
-	&.afaq-skin-brutal .faq-icon svg {
+	&.afaq-skin-brutal .afaq-icon svg {
 		border: 2px solid #111111;
 	}
 
 	/* Glow: a gradient hairline border on dark backgrounds. */
-	&.afaq-skin-glow .faq-main-wrapper .faq-item {
+	&.afaq-skin-glow .afaq-main-wrapper .afaq-item {
 		margin-bottom: 14px;
 		border: 1px solid transparent;
 		border-radius: 16px;
@@ -131,13 +131,13 @@
 		transition: box-shadow 0.3s ease;
 
 		&:hover,
-		&:has(.faq-question.active) {
+		&:has(.afaq-question.afaq-active) {
 			box-shadow: 0 0 28px rgba(124, 58, 237, 0.35);
 		}
 	}
 
 	/* Grid (Multi-Column theme): soft lift on hover. */
-	&.afaq-skin-grid .faq-main-wrapper .faq-card {
+	&.afaq-skin-grid .afaq-main-wrapper .afaq-card {
 		transition: transform 0.25s ease, box-shadow 0.25s ease;
 
 		&:hover {
@@ -147,15 +147,15 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		&[class*="afaq-skin-"] .faq-main-wrapper .faq-item,
-		&[class*="afaq-skin-"] .faq-card {
+		&[class*="afaq-skin-"] .afaq-main-wrapper .afaq-item,
+		&[class*="afaq-skin-"] .afaq-card {
 			transition: none;
 			transform: none !important;
 		}
 	}
 
 	/* Keep the question text and icon apart on narrow screens. */
-	&[class*="afaq-skin-"] .faq-question {
+	&[class*="afaq-skin-"] .afaq-question {
 		gap: 14px;
 	}
 }

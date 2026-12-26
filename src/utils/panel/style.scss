@@ -78,6 +78,11 @@
   align-items: center;
   gap: 0.2rem;
 
+  // The block toolbar makes its buttons 48px high; these stay pills inside it.
+  .components-button.components-button {
+    height: 36px;
+  }
+
   // theme button
   &-btn {
     position: relative;

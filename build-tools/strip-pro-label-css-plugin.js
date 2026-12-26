@@ -18,6 +18,15 @@
  * its Pro badge (.templateProBadge) and its "Get Pro" button (.isPro). The
  * plugin's library renders none of them, so those rules are dropped too.
  *
+ * And for two parts of bpl-tools this plugin has no markup for: the video
+ * popup of the shared dashboard (.bPlVideoModal…) and the "now editing" frame
+ * (.bPlNowEditing).
+ *
+ * And for the upsell looks of shared components this plugin never shows: the
+ * premium notice (.bPlNotice.premium), the sale line of the inspector
+ * (.bPlInspectorInfo .onSale) and the library's pricing button
+ * (.templateImportBtn.toPricing).
+ *
  * The CSS is parsed with postcss, not matched with a regular expression. In a
  * rule with several selectors only the selectors that name one of these
  * classes are removed; the rule itself goes only when none of its selectors is
@@ -26,9 +35,9 @@
  */
 const postcss = require('postcss');
 
-// A class selector naming one of the Pro-only classes, as a whole class name
+// A class selector naming one of the classes above, as a whole class name
 // (.isPro matches, .isProduct does not).
-const PRO_LABEL = /\.(?:[\w-]*labelPro|templateProBadge|isPro|is-pro|sidebarAccess)(?![\w-])/;
+const PRO_LABEL = /\.(?:[\w-]*labelPro|templateProBadge|isPro|is-pro|sidebarAccess|bPlNowEditing|bPlVideoModal[\w-]*|premium|onSale|toPricing)(?![\w-])/;
 
 const stripProLabel = (css) => {
 	const root = postcss.parse(css);

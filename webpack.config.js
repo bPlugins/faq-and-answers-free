@@ -139,7 +139,11 @@ module.exports = {
 			{
 				test: /[\\/]IconLibrary[\\/]icons[\\/][^\\/]+\.json$/,
 				type: 'javascript/auto',
-				use: [path.resolve(__dirname, 'build-tools/json-chunks-loader.js')],
+				use: [
+					path.resolve(__dirname, 'build-tools/json-chunks-loader.js'),
+					// Runs first: today's drawings from the icon packages in package.json.
+					path.resolve(__dirname, 'build-tools/update-icons-loader.js'),
+				],
 			},
       ...defaultConfig.module.rules, // text domain: see babel.config.js
       {

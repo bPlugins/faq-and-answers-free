@@ -94,6 +94,7 @@ class ShowcaseSet {
 
 		return [
 			'title'     => __('Real Estate Zones', 'faq-and-answers'),
+			'slug'      => 'real-estate-zones',
 			'groups'    => ['estate'],
 			'keywords'  => ['real estate', 'property', 'zones', 'wall art', 'decoration', 'interior', 'two column', 'home'],
 			'thumbnail' => 'real-estate-zones.webp',

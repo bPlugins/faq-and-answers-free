@@ -66,7 +66,7 @@ const FrontShortCode = ({ shortCode }) => {
     <div className="afaqFrontShortCode">
       <div className="afaqFrontShortCodeInner">
         <div className="afaqFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
+          <span ref={tooltip} className="afaqTooltip">
             {__("Copy To Clipboard", "faq-and-answers")}
           </span>
 

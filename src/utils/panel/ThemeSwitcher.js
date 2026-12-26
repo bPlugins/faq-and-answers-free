@@ -1,7 +1,26 @@
-import { Button, Dashicon , Popover, Tooltip,  } from "@wordpress/components";
+import { Button, Dashicon, Popover, ToolbarItem, Tooltip } from "@wordpress/components";
 import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import "./style.scss";
+
+// ToolbarItem makes a control part of the block toolbar (arrow keys, focus);
+// it adds no markup, so the button inside looks as it did.
+const ThemeButton = ({ theme, isActive, isTooltip, onSelect }) => (
+  <ToolbarItem>
+    {(toolbarProps) => (
+      <Tooltip text={isTooltip ? theme?.tooltip : null}>
+        <Button
+          {...toolbarProps}
+          className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
+          onClick={() => onSelect(theme?.value)}
+        >
+          <span>{theme?.label}</span>
+        </Button>
+      </Tooltip>
+    )}
+  </ToolbarItem>
+);
+
 const ThemeSwitcher = ({
   themes = [],
   isTooltip = false,
@@ -18,40 +37,37 @@ const ThemeSwitcher = ({
   const handleSelect = (themeValue) => {
     onChange(themeValue);
   };
-  const ThemeButton = ({ theme }) => {
-    const isActive = value === theme?.value;
-
-    return (
-      <Tooltip text={isTooltip ? theme?.tooltip : null}>
-        <Button
-          className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
-          onClick={() => handleSelect(theme?.value)}
-        >
-          <span>{theme?.label}</span>
-        </Button>
-      </Tooltip>
-    );
-  };
 
   return (
     <div className="bpl_theme_picker" style={{ display: "flex" }}>
       {visibleThemes?.length > 0 &&
         visibleThemes?.map((theme) => (
-          <ThemeButton key={theme?.value} theme={theme} />
+          <ThemeButton
+            key={theme?.value}
+            theme={theme}
+            isActive={value === theme?.value}
+            isTooltip={isTooltip}
+            onSelect={handleSelect}
+          />
         ))}
 
       {existingThemes?.length > 0 && (
         <>
-          <Button
-            icon={<Dashicon icon="admin-appearance" />}
-            variant="secondary"
-            className="theme-trigger"
-            aria-expanded={open}
-            onClick={() => setOpen((prev) => !prev)}
-            style={{ marginLeft: "1em" }}
-          >
-            {buttonLabel}
-          </Button>
+          <ToolbarItem>
+            {(toolbarProps) => (
+              <Button
+                {...toolbarProps}
+                icon={<Dashicon icon="admin-appearance" />}
+                variant="secondary"
+                className="theme-trigger"
+                aria-expanded={open}
+                onClick={() => setOpen((prev) => !prev)}
+                style={{ marginLeft: "1em" }}
+              >
+                {buttonLabel}
+              </Button>
+            )}
+          </ToolbarItem>
 
           {open && (
             <Popover

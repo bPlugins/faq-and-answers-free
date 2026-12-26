@@ -34,11 +34,11 @@ const ProFeaturesCard = ({ pricingUrl }) => {
   }
 
   return (
-  <div className="faa-pro-features-card">
-    <h4 className="faa-pro-features-card__title">
+  <div className="afaq-pro-features-card">
+    <h4 className="afaq-pro-features-card__title">
       {__("Get more with Awesome FAQ Pro", "faq-and-answers")}
     </h4>
-    <ul className="faa-pro-features-card__list">
+    <ul className="afaq-pro-features-card__list">
       {proFeatures.map((feature) => (
         <li key={feature}>
           <span className="dashicons dashicons-yes-alt" aria-hidden="true" />
@@ -46,10 +46,10 @@ const ProFeaturesCard = ({ pricingUrl }) => {
         </li>
       ))}
     </ul>
-    <a className="faa-pro-features-card__btn" href={pricingUrl} target="_blank" rel="noopener noreferrer">
+    <a className="afaq-pro-features-card__btn" href={pricingUrl} target="_blank" rel="noopener noreferrer">
       {__("Upgrade to Pro", "faq-and-answers")}
     </a>
-    {set && <button type="button" className="faa-pro-features-card__hide" onClick={() => set(PREF_SCOPE, PREF_HIDDEN, true)}>
+    {set && <button type="button" className="afaq-pro-features-card__hide" onClick={() => set(PREF_SCOPE, PREF_HIDDEN, true)}>
       {__("Hide", "faq-and-answers")}
     </button>}
   </div>

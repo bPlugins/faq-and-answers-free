@@ -29,7 +29,7 @@ document.addEventListener('click', async (event) => {
 		return;
 	}
 
-	const tooltip = input.parentElement.querySelector('.tooltip');
+	const tooltip = input.parentElement.querySelector('.afaqTooltip');
 
 	try {
 		await copyText(input);

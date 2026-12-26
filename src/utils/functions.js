@@ -1,4 +1,5 @@
 import { sanitizeSVG } from "../../../bpl-tools/utils/common";
+import { isolateIcon } from "./safeStyles";
 import { produce } from "immer";
 
 export const updateData = (attr, value, ...props) => {
@@ -1774,8 +1775,12 @@ export const safeSVG = (svg) => {
     // such values are quoted first.
     const xml = svg.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=\{([^{}"'<>]*)\}/g, '$1="$2"');
 
-    safeSVGCache.set(svg, sanitizeSVG(xml));
+    safeSVGCache.set(svg, isolateIcon(sanitizeSVG(xml)));
   }
 
   return safeSVGCache.get(svg);
 };
+
+// The icon for the settings panel, which prints it as it is: unchanged unless
+// it brings CSS of its own.
+export const panelIcon = (svg) => ('string' === typeof svg && /style/i.test(svg) && safeSVG(svg)) || svg;

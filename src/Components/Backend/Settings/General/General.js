@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { PanelBody, SelectControl, ToggleControl } from "@wordpress/components";
 import { themeOptions } from "../../../../utils/options";
-import { themeSwitch, updateData } from "../../../../utils/functions";
+import { panelIcon, themeSwitch, updateData } from "../../../../utils/functions";
 // Direct paths, not the bpl-tools/Components barrel — see the note in Style.js.
 
 import { lazy, Suspense } from "react";
@@ -85,7 +85,7 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
             <IconLibrary
               className='mt20'
               label={__('Open', 'faq-and-answers')}
-              value={faqIcon?.open}
+              value={panelIcon(faqIcon?.open)}
               onChange={(v) => setAttributes({
                 faqIcon: updateData(faqIcon, v, 'open')
               })}
@@ -93,7 +93,7 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
             <IconLibrary
               className='mt20'
               label={__('Close', 'faq-and-answers')}
-              value={faqIcon?.close}
+              value={panelIcon(faqIcon?.close)}
               onChange={(v) => setAttributes({
                 faqIcon: updateData(faqIcon, v, 'close')
               })}

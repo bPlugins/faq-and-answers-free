@@ -1,23 +1,19 @@
+import { __ } from '@wordpress/i18n';
+
 import '../../../../bpl-tools/Admin/Welcome/style.scss';
 
-import GettingStarted from './Dashboard/GettingStarted';
+import Overview from '../../../../bpl-tools/Admin/Welcome/Overview/Base';
+import GettingStarted from '../../../../bpl-tools/Admin/Welcome/GettingStarted';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
-import ProAds from './Dashboard/ProAds';
 import Info from '../../../../bpl-tools/Admin/Welcome/Info';
-
-import Overview from './Dashboard/WelcomeOverview';
+import { arrowRightIcon } from '../../../../bpl-tools/Admin/utils/icons';
 
 /**
- * The dashboard's Welcome page.
+ * The dashboard's Welcome page: the shared bpl-tools parts in the layout of
+ * bpl-tools/Admin/Welcome/Free, which has no Pro feature list.
  *
- * Same layout as bpl-tools/Admin/Welcome, which composes Overview,
- * GettingStarted, Changelog, ProAds and Info. That one switches between a free
- * and a premium layout with a premium-plan prop; this is the free plugin, so the
- * layout is always the free one and there is no premium branch. The parts are
- * the shared ones, except the hero card (./Dashboard/WelcomeOverview.js) and
- * the getting-started guide (./Dashboard/GettingStarted.js), which leave out
- * the unused video player; the hero card also
- * had its own premium branches.
+ * Composed here instead of importing Welcome/Free only for the "Upgrade to Pro"
+ * link: Free puts a crown on it, this plugin uses a plain arrow.
  *
  * Spread both `dashboardInfo` and `welcomeInfo(adminUrl)` as props.
  */
@@ -27,7 +23,14 @@ const Welcome = (props) => {
 
 	return <div className='bPlDashboardWelcome'>
 		<div className={`heroRow ${hasTabs ? '' : 'singleCol'}`}>
-			<Overview {...props} />
+			<Overview
+				{...props}
+				planBadge={<span className='planBadge isFree'>{__('Free Plan', 'faq-and-answers')}</span>}
+				upgradeLink={<a className='ghostBtn' href='#pricing'>
+					{__('Upgrade to Pro', 'faq-and-answers')}
+					{arrowRightIcon}
+				</a>}
+			/>
 
 			{hasTabs && <GettingStarted {...gettingStarted} pages={pages} />}
 		</div>
@@ -35,10 +38,8 @@ const Welcome = (props) => {
 		<div className='contentRow'>
 			<Changelog {...props} limit={changelogsLimit} loadMoreLabel={changelogsReadMoreLabel} />
 
-			<ProAds {...props} />
+			<Info {...props} />
 		</div>
-
-		<Info {...props} />
 	</div>;
 };
 

@@ -8,10 +8,17 @@ block editor and a `[faq id="…"]` shortcode.
 
 ## Which code is which release
 
-Every release has a git tag with its version number, without a "v": tag
-`2.5.8` is the source of version 2.5.8 on WordPress.org. The default branch
-can be ahead of the latest release; for the code of a released version, check
-out its tag.
+Every release from 2.5.10 on has a git tag with its version number, without a
+"v": tag `2.5.10` is the source of version 2.5.10 on WordPress.org. The default
+branch can be ahead of the latest release; for the code of a released version,
+check out its tag.
+
+Older versions:
+
+- up to 2.5.6: released before this repository existed, so they have no tag
+- 2.5.7: built from commit 3febee6, tag `2.5.7-svn` (tag `2.5.7` is a
+  slightly different state)
+- 2.5.8 and 2.5.9: tagged, but not published on WordPress.org
 
 ## Build
 

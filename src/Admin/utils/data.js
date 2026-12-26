@@ -2,6 +2,13 @@ import { __ } from '@wordpress/i18n';
 
 const slug = 'faq-and-answers';
 
+/** This plugin's own wording on the shared Feature Comparison page. */
+export const featureCompareInfo = {
+	ctaBanner: {
+		title: __('Get more with Awesome FAQ Pro', 'faq-and-answers'),
+	},
+};
+
 const gutenbergTabIcon = (
 	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 		<path d="M11.83 3.67a1.67 1.67 0 1 1-3.34 0 1.67 1.67 0 0 1 3.34 0Z" fill="currentColor" />
@@ -105,7 +112,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 2,
 							title: __('Add FAQs', 'faq-and-answers'),
-							body: __('Add questions and answers directly inside the block settings or import existing items.', 'faq-and-answers')
+							body: __('Add questions and answers directly inside the block settings, or start from a template in the Template Library.', 'faq-and-answers')
 						},
 						{
 							num: 3,
@@ -179,6 +186,39 @@ export const welcomeInfo = (adminUrl) => {
 		},
 
 		changelogs: [
+			{
+				version: "2.5.11 – 2026-12-24",
+				type: 'fix',
+				list: [
+					"<strong>Security:</strong> An FAQ answer saved as a list instead of text could run a script on the page (stored XSS, Contributor role and above). Such an answer is now left empty.",
+					"<strong>Security:</strong> FAQ block markup typed into a Custom HTML block could run a script on the page (stored XSS, Contributor role and above). Only FAQs printed by the plugin itself are shown as they are; any other is cleaned first.",
+					"<strong>Security:</strong> Online templates and their categories are sanitized as soon as they arrive from the template server, before they are cached or shown, and their Preview links open only demo.bplugins.com or templates.bplugins.com.",
+					"<strong>Security:</strong> A color, size or icon of a block could change the look of the whole page or load a file from another site, on the page and in the editor (Contributor role and above). Such values are now ignored; colors and icons that are saved normally look the same.",
+					"<strong>Improve:</strong> On the Demos page, the name of every demo of Awesome FAQ Pro ends with \"(Pro)\".",
+					"<strong>Improve:</strong> Removed styles and translation strings the plugin no longer uses.",
+					"<strong>Fix:</strong> The Getting Started steps no longer mention importing existing FAQ items, which this plugin does not offer; they point to the Template Library instead.",
+					"<strong>Improve:</strong> Removed unused Pro styles, and the Upgrade links of the dashboard no longer show a padlock or a crown.",
+					"<strong>Improve:</strong> The shortcode tooltip and the CSS animations of the dashboard and the editor have names of their own (afaq…), so they cannot clash with another plugin or theme.",
+					"<strong>Improve:</strong> Updated the Immer library to version 11.2.26.",
+					"<strong>Improve:</strong> The readme says when images of an online template stay on the bPlugins servers, and which code each older release was built from.",
+					"<strong>Improve:</strong> Updated the icons of the icon picker to Font Awesome Free 7.3.1, Bootstrap Icons 1.13.2 and Lucide 1.96.0, and added 147 new ones. FAQs already saved keep the icons they have.",
+					"<strong>Improve:</strong> The FAQ layouts have CSS classes of their own (afaq-…), so a theme or another plugin cannot restyle them by accident. The old classes (faq-item, faq-question…) are still there, so your own CSS keeps working.",
+					"<strong>Fix:</strong> A Template Library search with &amp; or # in it finds the right templates.",
+					"<strong>Fix:</strong> Two templates without a demo page no longer show a Live Preview link that led to a \"not found\" page.",
+					"<strong>Fix:</strong> FAQ posts are no longer offered in Appearance &gt; Menus, where their links led to a \"not found\" page.",
+					"<strong>Fix:</strong> With Google Fonts on, the default font no longer sends a request that Google rejects.",
+					"<strong>Fix:</strong> The Pricing page no longer mentions prorated billing or downgrading; every plan is a lifetime license.",
+					"<strong>Improve:</strong> Removed code that was never used, an invalid piece of CSS and two editor console warnings.",
+					"<strong>Fix:</strong> An FAQ opened right after the page loads, or closed and quickly opened again, no longer stays empty.",
+					"<strong>Fix:</strong> The block works in Appearance > Widgets, where it showed an error.",
+					"<strong>Fix:</strong> One FAQ block with unreadable data no longer stops the other FAQs on the page.",
+					"<strong>Fix:</strong> The Our Plugins page opens on WordPress 6.5.",
+					"<strong>Fix:</strong> A Template Library search with more than one word finds templates, and a failed import says so.",
+					"<strong>Improve:</strong> Questions can be opened with the keyboard and are read as buttons by screen readers.",
+					"<strong>Improve:</strong> The dashboard uses the shared bpl-tools pages, and the Welcome page no longer lists the features of Awesome FAQ Pro.",
+					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 3.1.2."
+				]
+			},
 			{
 				version: "2.5.10 – 2026-12-19",
 				type: 'fix',
@@ -435,26 +475,6 @@ export const welcomeInfo = (adminUrl) => {
 		],
 		changelogsLimit: 6,
 		changelogsReadMoreLabel: __('View More Changelogs', 'faq-and-answers'),
-
-		proFeatures: [
-			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
-			__('70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin.', 'faq-and-answers'),
-			__('Analytics dashboard to track user interactions and popular questions.', 'faq-and-answers'),
-			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
-			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
-			__('Ask AI Block & Ask AI Dashboard.', 'faq-and-answers'),
-			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),
-			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
-			__('FAQ Image Block - A separate block with image-led FAQ layouts in two designs.', 'faq-and-answers'),
-			__('FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.', 'faq-and-answers'),
-			__('FAQ Post - Display FAQs from WordPress posts or custom post types.', 'faq-and-answers'),
-			__('AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts).', 'faq-and-answers'),
-			__('Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products.', 'faq-and-answers'),
-			__('Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs.', 'faq-and-answers'),
-			__('Interactive FAQ Block - Fourteen interactive FAQ section patterns.', 'faq-and-answers'),
-			__('Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block.', 'faq-and-answers'),
-
-		],
 	};
 };
 
@@ -724,7 +744,26 @@ export const pricingInfo = {
 	},
 	featured: {
 		selected: 3, // choose from licenses item
-	}
+	},
+	// The shared pricing page's own texts speak of downgrading and prorated
+	// billing; every plan here is a lifetime license with one payment.
+	hero: {
+		description: __('Same powerful features on every plan — just choose how many sites you need. One payment, lifetime license.', 'faq-and-answers')
+	},
+	faqs: [
+		{
+			q: __('Can I upgrade my plan later?', 'faq-and-answers'),
+			a: __('Yes. You can move to a license for more sites at any time from your account.', 'faq-and-answers')
+		},
+		{
+			q: __('Will I receive updates if I purchase a lifetime license?', 'faq-and-answers'),
+			a: __('Yes. A lifetime license includes lifetime updates and never expires, so there are no renewal fees.', 'faq-and-answers')
+		},
+		{
+			q: __('Do you offer refunds?', 'faq-and-answers'),
+			a: __('Yes. Every plan has a 14-day money-back guarantee.', 'faq-and-answers')
+		}
+	]
 };
 /**
  * Features of this free plugin. Pro lists them too, so the Feature Comparison

@@ -2,10 +2,10 @@ import { useBlockProps } from "@wordpress/block-editor";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import { withSelect } from "@wordpress/data";
-//import ClipBoard from '../../shortcode/ShortcodeCopier';
 import ThemeSwitch from '../Common/themes/ThemeSwitch/ThemeSwitch';
 import FrontShortCode from "./FrontendShortCode";
 import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
+import { cls } from '../../utils/classNames';
 
 /*
  * Google Fonts load only after an administrator turns them on in Awesome FAQ >
@@ -28,7 +28,7 @@ const Edit = (props) => {
       <div {...useBlockProps()}>
         <Style attributes={attributes} id={`block-${clientId}`} device={device} />
 
-        <div className='faq-main-wrapper'>
+        <div className={cls('faq-main-wrapper')}>
           {postType == "faq_cpt" && (
             <FrontShortCode shortCode={`[faq id=${postId}]`} />
           )} 
@@ -42,12 +42,13 @@ const Edit = (props) => {
 };
 
 export default withSelect((select) => {
+  // Appearance > Widgets has blocks but no post, so no "core/editor" store.
   const { getDeviceType, getCurrentPostId, getCurrentPostType } =
-    select("core/editor");
+    select("core/editor") || {};
 
   return {
     device: getDeviceType ? getDeviceType()?.toLowerCase() : "desktop",
-    postType: getCurrentPostType(),
-    postId: getCurrentPostId(),
+    postType: getCurrentPostType?.(),
+    postId: getCurrentPostId?.(),
   };
 })(Edit);

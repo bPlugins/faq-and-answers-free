@@ -27,9 +27,18 @@ const Templates = ({
 	toggleFavorite
 }) => {
 	const [isLoading, setIsLoading] = useState(false);
+	const [importError, setImportError] = useState('');
+
+	// The PHP answers a failure with a translated sentence; a lost connection has none.
+	const showError = (error) => {
+		// eslint-disable-next-line no-console
+		console.error(error);
+		setImportError('string' === typeof error && error ? error : __('The template could not be imported. Please try again.', 'faq-and-answers'));
+	};
 
 	const importTemplate = (ID, original_content, itemType) => {
 		setIsLoading(ID);
+		setImportError('');
 
 		wp.ajax
 			// Answered by this site's own PHP; the import is not reported to any server.
@@ -37,7 +46,9 @@ const Templates = ({
 			.done((res) => {
 				setIsLoading(false);
 
-				if (res) {
+				if (!res) {
+					showError('');
+				} else {
 					const content = res
 						.replaceAll('\\"', '"')
 						.replaceAll(`\\u003cbr\\u003e`, '<br/>')
@@ -50,14 +61,12 @@ const Templates = ({
 						wp.data.dispatch('core/block-editor').insertBlocks(parse(content));
 						setShow(false);
 					} catch (error) {
-						// eslint-disable-next-line no-console
-						console.error(error);
+						showError(error);
 					}
 				}
 			})
 			.fail((error) => {
-				// eslint-disable-next-line no-console
-				console.error(error);
+				showError(error);
 				setIsLoading(false);
 			});
 	};
@@ -67,6 +76,8 @@ const Templates = ({
 	const isBusy = (templatesLoading || mainLoading) && !templates?.length;
 
 	return <div className='modalBodyCanvas'>
+		{importError && <div className='afaqTemplateError' role='alert'>{importError}</div>}
+
 		{isBusy ?
 			<div className='bPlPlaceCenter'>
 				<Spinner className='bPlSpinner' />

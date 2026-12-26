@@ -1,25 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import '../../../style.scss';
 import { slideDown, slideUp } from '../animation/animation';
+import { cls } from '../../../utils/classNames';
+import { questionProps } from '../../../utils/questionProps';
 
 
-export default function TimelineAccordion01({ attributes, setAttributes }) {
+export default function TimelineAccordion01({ attributes, setAttributes, isFront }) {
 
     const { faqData = [] } = attributes || {};
 
     const [openIndex, setOpenIndex] = useState(null);
-    const [closedIndexes, setClosedIndexes] = useState([]);
 
     const refs = useRef([]);
 
     const toggleFAQ = (index) => {
-        if (attributes?.openByDefault) {
-            setClosedIndexes(prev =>
-                prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
-            );
-        } else {
-            setOpenIndex(openIndex === index ? null : index);
-        }
+        setOpenIndex(openIndex === index ? null : index);
         setAttributes({ activeItem: index });
     };
 
@@ -27,9 +22,7 @@ export default function TimelineAccordion01({ attributes, setAttributes }) {
         refs.current.forEach((el, i) => {
             if (!el) return;
 
-            const isOpen = attributes?.openByDefault
-                ? !closedIndexes.includes(i)
-                : openIndex === i;
+            const isOpen = openIndex === i;
 
             if (isOpen) {
                 slideDown(el, 700);
@@ -37,38 +30,37 @@ export default function TimelineAccordion01({ attributes, setAttributes }) {
                 slideUp(el, 700);
             }
         });
-    }, [openIndex, closedIndexes, attributes?.openByDefault]);
+    }, [openIndex]);
 
     return (
-        <div className='themeTwoWrapper faq-container-style'>
-            <div className="timeline-wrapper">
+        <div className={cls('themeTwoWrapper', 'faq-container-style')}>
+            <div className={cls('timeline-wrapper')}>
 
-                <div className="timeline">
+                <div className={cls('timeline')}>
                     {faqData.map((event, index) => {
-                        const isOpen = attributes?.openByDefault
-                            ? !closedIndexes.includes(index)
-                            : openIndex === index;
+                        const isOpen = openIndex === index;
 
                         return (
-                            <div key={index} className="timeline-item">
-                                <div className="timeline-icon">
+                            <div key={index} className={cls('timeline-item')}>
+                                <div className={cls('timeline-icon')}>
                                     {index + 1}
                                 </div>
 
-                                <div className="timeline-card">
+                                <div className={cls('timeline-card')}>
                                     <div
-                                        className={`timeline-header faq-question ${isOpen ? "active" : ""}`}
+                                        className={cls('timeline-header', 'faq-question', isOpen && 'active')}
                                         onClick={() => toggleFAQ(index)}
+                                        {...questionProps(isFront, isOpen, () => toggleFAQ(index))}
                                     >
-                                        <div className="faq-question-title timeline-heading">{event?.question}</div>
+                                        <div className={cls('faq-question-title', 'timeline-heading')}>{event?.question}</div>
                                     </div>
 
                                     <div
-                                        className={`timeline-content faq-answer ${isOpen ? 'show' : ''}`}
+                                        className={cls('timeline-content', 'faq-answer', isOpen && 'show')}
                                         ref={(el) => (refs.current[index] = el)}
-                                        style={{ overflow: "hidden", height: (attributes?.openByDefault ? 'auto' : 0) }}
+                                        style={{ overflow: "hidden", height: 0 }}
                                     >
-                                        <div className="faq-answer-para" dangerouslySetInnerHTML={{ __html: event?.answer }} />
+                                        <div className={cls('faq-answer-para')} dangerouslySetInnerHTML={{ __html: event?.answer }} />
                                     </div>
                                 </div>
                             </div>

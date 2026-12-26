@@ -14,7 +14,7 @@
         border-radius: 3px;
     }
 
-    .tooltip {
+    .afaqTooltip {
         visibility: hidden;
         width: 140px;
         background-color: #555;
@@ -42,7 +42,7 @@
         }
     }
 
-    &:hover .tooltip {
+    &:hover .afaqTooltip {
         visibility: visible;
         opacity: 1;
     }

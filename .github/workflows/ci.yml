@@ -35,7 +35,7 @@ jobs:
         with:
           php-version: '7.4'
           coverage: none
-      - run: find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -not -path './marketing/*' -print0 | xargs -0 -n1 php -l
 
   plugin-check:
     name: Plugin Check
@@ -43,9 +43,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Plugin Check runs on the files that ship: the build setup listed in
-      # .distignore (src, build-tools, …) is left out of the release.
+      # Plugin Check runs on the release itself: the zip that `npm run plugin-zip`
+      # makes without the files in .distignore. Its folder is named
+      # faq-and-answers, the plugin's slug on WordPress.org; this repository's
+      # own folder name (faq-and-answers-free) would be taken for the slug.
+      - name: Build the release folder
+        run: |
+          node build-tools/make-zip.js
+          unzip -q faq-and-answers.zip -d release
+
       - uses: WordPress/plugin-check-action@v1
         with:
-          exclude-directories: 'src,build-tools,.github'
-          exclude-files: '.phpcs.xml,.eslintrc.js,babel.config.js,webpack.config.js,package.json,package-lock.json,readme.md,todo.txt,.bpl-tools-ref'
+          build-dir: './release/faq-and-answers'

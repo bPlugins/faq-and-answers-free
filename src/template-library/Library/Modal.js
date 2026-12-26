@@ -52,7 +52,8 @@ const Modal = (props) => {
 
 	// How many templates match the active category, to decide on Load More.
 	const filteredTotal = () => {
-		if (!counts) return totalCount;
+		// The counts are for whole categories; a search has its own total.
+		if (props.search || !counts) return totalCount;
 
 		if ('all' !== category) {
 			return counts.categories?.[category]?.total ?? totalCount;

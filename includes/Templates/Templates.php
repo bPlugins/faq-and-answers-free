@@ -28,6 +28,9 @@ class Templates {
 	/** Where the shared template server lives. */
 	const REMOTE_ROOT = 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1';
 
+	/** Hosts the Preview link of an online template may open. */
+	const PREVIEW_HOSTS = ['demo.bplugins.com', 'templates.bplugins.com'];
+
 	/** Nonce action shared by every endpoint here. */
 	const NONCE = 'afaq_template';
 
@@ -195,8 +198,12 @@ class Templates {
 			return null;
 		}
 
-		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
-		$key = 'afaq_tpl_' . md5($url);
+		// add_query_arg() does not encode values: without this a search for
+		// "terms & conditions" ended at the & and "c#" at the #.
+		$url = add_query_arg(array_map('rawurlencode', $query), self::REMOTE_ROOT . '/' . ltrim($path, '/'));
+		// v2: answers cached before 2.5.11 were stored as they came, so they are
+		// not read again. uninstall.php removes every afaq_tpl_ transient.
+		$key = 'afaq_tpl_v2_' . md5($url);
 
 		// A keyword search is never cached: every different word would leave
 		// one more transient behind. Everything else that reaches here has
@@ -232,13 +239,97 @@ class Templates {
 			return null;
 		}
 
-		$body = json_decode(wp_remote_retrieve_body($response));
+		// Cleaned before it is stored or returned.
+		$body = self::sanitize_remote_body(json_decode(wp_remote_retrieve_body($response)));
 
 		if ($cache) {
 			set_transient($key, $body, self::CACHE_TTL);
 		}
 
 		return $this->without_pro($body);
+	}
+
+	/**
+	 * Clean an answer of the template server.
+	 *
+	 * Only what the library uses is kept: the category lists of the sidebar
+	 * and the templates. Anything else in the answer is dropped.
+	 *
+	 * @param mixed $body Decoded response body.
+	 * @return object|null Null when the answer is not a JSON object.
+	 */
+	private static function sanitize_remote_body($body) {
+		if (!is_object($body)) {
+			return null;
+		}
+
+		$clean = new \stdClass();
+
+		foreach (['patterns-category', 'pages-category'] as $taxonomy) {
+			if (!isset($body->{$taxonomy}) || !is_array($body->{$taxonomy})) {
+				continue;
+			}
+
+			$clean->{$taxonomy} = [];
+
+			foreach ($body->{$taxonomy} as $term) {
+				if (!is_object($term) || !isset($term->name) || !is_string($term->name)) {
+					continue;
+				}
+
+				$clean->{$taxonomy}[] = (object) [
+					'name'  => sanitize_text_field($term->name),
+					'label' => sanitize_text_field($term->label ?? $term->name),
+					'count' => absint(is_scalar($term->count ?? 0) ? $term->count ?? 0 : 0),
+				];
+			}
+		}
+
+		if (isset($body->patterns) && is_array($body->patterns)) {
+			$clean->patterns = array_map([self::class, 'sanitize_remote_pattern'], array_values(array_filter($body->patterns, 'is_object')));
+			// How many the server sent, before without_pro(): a full page means
+			// there may be another one (see templates()).
+			$clean->received = count($body->patterns);
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Clean one template of the template server. A request can ask for some
+	 * fields only, so a field that is not there is not added.
+	 *
+	 * @param object $pattern Template as the server sent it.
+	 * @return object
+	 */
+	private static function sanitize_remote_pattern($pattern) {
+		$clean = new \stdClass();
+
+		if (isset($pattern->ID) && is_scalar($pattern->ID)) {
+			$clean->ID = absint($pattern->ID);
+		}
+
+		if (isset($pattern->title)) {
+			$clean->title = sanitize_text_field($pattern->title);
+		}
+
+		foreach (['category', 'keywords'] as $field) {
+			if (isset($pattern->{$field}) && is_array($pattern->{$field})) {
+				$clean->{$field} = array_values(array_filter(array_map('sanitize_text_field', $pattern->{$field}), 'strlen'));
+			}
+		}
+
+		foreach (['thumbnail' => Image::ALLOWED_HOSTS, 'preview_url' => self::PREVIEW_HOSTS] as $field => $hosts) {
+			if (isset($pattern->{$field})) {
+				$clean->{$field} = self::allowed_url($pattern->{$field}, $hosts);
+			}
+		}
+
+		if (isset($pattern->original_content)) {
+			$clean->original_content = self::sanitize_template_content($pattern->original_content);
+		}
+
+		return $clean;
 	}
 
 	/**
@@ -451,22 +542,22 @@ class Templates {
 				'plugin'   => self::REMOTE_PLUGIN,
 				'category' => $category,
 				'keywords' => $search,
-				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
+				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,preview_url',
 			]
 		);
 
 		if ($body && isset($body->patterns) && is_array($body->patterns)) {
-			foreach ($body->patterns as $remote_pattern) {
-				if (is_object($remote_pattern) && isset($remote_pattern->thumbnail)) {
-					$remote_pattern->thumbnail = self::allowed_thumbnail($remote_pattern->thumbnail);
-				}
-			}
-
 			$patterns = array_merge($patterns, $body->patterns);
 		}
 
+		// The server does not say how many templates match a search, so a full
+		// page from it counts as "at least one more".
 		if ('' !== $search) {
 			$total = count($all_builtin);
+
+			if ($body && ($body->received ?? 0) >= $per_page) {
+				$total = max($total, $page * $per_page + 1);
+			}
 		}
 
 		// `count` is how many there are altogether, not how many are in this
@@ -481,27 +572,24 @@ class Templates {
 	}
 
 	/**
-	 * An online template's thumbnail address, kept only when it is on one of
-	 * the bPlugins hosts the template images are published on
-	 * (Image::ALLOWED_HOSTS). Any other address becomes '', and the library
-	 * shows its placeholder instead, so the browser never loads a thumbnail
-	 * from a server the readme does not name.
+	 * An address from the template server, kept only when it is on one of the
+	 * given hosts. Any other address becomes '': the library then shows its
+	 * placeholder instead of the thumbnail, or no Preview link, so it never
+	 * loads or opens a server the readme does not name.
 	 *
-	 * @param mixed $url Thumbnail address from the template server.
+	 * @param mixed    $url   Address from the template server.
+	 * @param string[] $hosts Allowed hosts.
 	 * @return string
 	 */
-	private static function allowed_thumbnail($url) {
-		if (!is_string($url) || '' === $url) {
+	private static function allowed_url($url, array $hosts) {
+		if (!is_string($url)) {
 			return '';
 		}
 
-		$parts = wp_parse_url($url);
+		$url  = esc_url_raw($url, ['http', 'https']);
+		$host = wp_parse_url($url, PHP_URL_HOST);
 
-		if (empty($parts['host']) || empty($parts['scheme']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
-			return '';
-		}
-
-		return in_array(strtolower($parts['host']), Image::ALLOWED_HOSTS, true) ? $url : '';
+		return is_string($host) && in_array(strtolower($host), $hosts, true) ? $url : '';
 	}
 
 	/**

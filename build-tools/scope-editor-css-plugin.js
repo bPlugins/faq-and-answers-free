@@ -11,6 +11,7 @@
  *   .block-editor-block-list__block[data-align=full],
  *   .wp-block[data-align=full] { max-width: 100% !important }
  *   .components-button.has-icon .dashicon { margin: 0 }
+ *   svg.bPlBlockIcon { fill: #146ef5 !important }
  *
  * Loaded from here they would change every post's canvas, every full-width
  * block and every icon button of the editor. bpl-tools is shared with other
@@ -22,6 +23,8 @@
  * - the full-width rule is kept for the FAQ block only;
  * - the icon-button rule is kept inside the bpl-tools panels, popovers and
  *   toolbars this block uses. :where() keeps its specificity what it was;
+ * - the svg.bPlBlockIcon colours are dropped: no icon of this plugin has that
+ *   class, so here they could only recolour another plugin's block icons;
  * - the spacing utility classes (.mt10, .mb5, .gap0 … — margin/gap with
  *   !important) are kept inside those same panels and popovers too. As
  *   global classes they would also restyle any other plugin's element that
@@ -50,6 +53,9 @@ const REWRITE = {
 	'.block-editor-block-list__block[data-align=full]': `${BLOCK}[data-align=full]`,
 	'.wp-block[data-align=full]': `${BLOCK}[data-align=full]`,
 	'.components-button.has-icon .dashicon': `${PANELS} .components-button.has-icon .dashicon`,
+	'svg.bPlBlockIcon': null,
+	'.block-editor-autocompleters__block.is-selected svg.bPlBlockIcon': null,
+	'.block-editor-list-view-leaf.is-selected svg.bPlBlockIcon': null,
 };
 
 // The generated spacing utilities: .gap0, .mt10, .mb5, .ml-10 …

@@ -1,6 +1,6 @@
 {
 	"name": "faq-and-answers",
-	"version": "2.5.10",
+	"version": "2.5.11",
 	"description": "Awesome FAQ: a Gutenberg block for responsive FAQ sections with accordion themes, FAQ schema and shortcode support.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
@@ -19,7 +19,7 @@
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
 		"clean:cache": "node build-tools/remove.js node_modules/.cache/babel-loader languages/faq-and-answers-js.pot",
-		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js faq-and-answers && node build-tools/translator-comments.js faq-and-answers && wp i18n make-pot . languages/faq-and-answers.pot --exclude=\"src\" --merge=languages/faq-and-answers-js.pot && node build-tools/remove.js languages/faq-and-answers-js.pot",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js faq-and-answers && node build-tools/translator-comments.js faq-and-answers && wp i18n make-pot . languages/faq-and-answers.pot --exclude=\"src\" --merge=languages/faq-and-answers-js.pot && node build-tools/prune-pot.js faq-and-answers && node build-tools/remove.js languages/faq-and-answers-js.pot",
 		"i18n": "npm run i18n-pot",
 		"plugin-zip": "node build-tools/make-zip.js",
 		"bundle": "npm run clean:cache && npm run lint && npm run build && npm run i18n && npm run plugin-zip"
@@ -30,12 +30,16 @@
 		"@dnd-kit/modifiers": "9.0.0",
 		"@dnd-kit/sortable": "10.0.0",
 		"@dnd-kit/utilities": "3.2.2",
-		"immer": "11.2.15",
+		"immer": "11.2.26",
 		"react-router-dom": "7.18.8"
 	},
 	"devDependencies": {
+		"@fortawesome/fontawesome-free": "7.3.1",
+		"@lucide/lab": "0.25.0",
 		"@wordpress/babel-plugin-makepot": "^7.3.0",
 		"@wordpress/scripts": "^27.9.0",
-		"eslint-webpack-plugin": "^4.2.0"
+		"bootstrap-icons": "1.13.2",
+		"eslint-webpack-plugin": "^4.2.0",
+		"lucide-static": "1.96.0"
 	}
 }

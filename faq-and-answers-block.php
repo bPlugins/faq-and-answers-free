@@ -100,15 +100,23 @@ class AFAQ_Block
     }
 
     /**
-     * Remove the characters that can end a CSS rule or open a tag.
+     * Remove the characters that can end a CSS rule or open a tag, and drop a
+     * value that would make the browser load a file. Only the address of a
+     * background image may do that. src/utils/safeStyles.js does the same in
+     * the browser, for the editor.
      *
-     * @param mixed $value Passed by reference from array_walk_recursive().
+     * @param mixed      $value Passed by reference from array_walk_recursive().
+     * @param string|int $key   Name of the value.
      * @return void
      */
-    public static function cleanCssValue(&$value)
+    public static function cleanCssValue(&$value, $key = '')
     {
         if (is_string($value)) {
             $value = preg_replace('/[<>{};\\\\]|\/\*|\*\//', '', $value);
+
+            if ('url' !== $key && preg_match('/(?:url|image|image-set|cross-fade|element|expression|paint|src)\s*\(|@import|javascript:/i', $value)) {
+                $value = '';
+            }
         }
     }
 
@@ -127,6 +135,14 @@ class AFAQ_Block
     public static function attributesJson($attributes)
     {
         $attributes = self::resolveSampleImages($attributes);
+        $attributes = self::dropInvalidAnswers($attributes);
+
+        // The heading texts of Awesome FAQ Pro. No theme of this plugin shows
+        // them, so they are not printed. The attribute itself stays in
+        // block.json: without it the editor would drop a heading saved with Pro.
+        if (is_array($attributes)) {
+            unset($attributes['faqHeader']);
+        }
 
         // Everything but the answer is plain text, a design value or an SVG
         // icon that safeSVG() cleans. Until now the browser decoded their
@@ -140,6 +156,31 @@ class AFAQ_Block
         $attributes = self::sanitizeDesignValues($attributes);
 
         return (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    }
+
+    /**
+     * Empty every answer that is not text.
+     *
+     * The editor only saves text. In a hand-written list the text would sit
+     * under the key 0 instead of 'answer', so decodeText() would decode it
+     * and turn "&lt;img onerror=…&gt;" into a real tag.
+     *
+     * @param array $attributes Block attributes.
+     * @return array
+     */
+    public static function dropInvalidAnswers($attributes)
+    {
+        if (empty($attributes['faqData']) || !is_array($attributes['faqData'])) {
+            return $attributes;
+        }
+
+        foreach ($attributes['faqData'] as $i => $item) {
+            if (is_array($item) && isset($item['answer']) && !is_string($item['answer'])) {
+                $attributes['faqData'][$i]['answer'] = '';
+            }
+        }
+
+        return $attributes;
     }
 
     /**
@@ -195,12 +236,6 @@ class AFAQ_Block
         // block and it is always registered: the dashboard lists it as
         // required, always On, with no switch (src/Admin/utils/blocks.js).
         //
-        // Up to 2.5.8 it was skipped when 'faq-and-answers' was in the
-        // afaq_disabled_blocks option, which an older version could have
-        // saved. On such a site the dashboard said On while every FAQ block
-        // showed as unsupported. The option is no longer read here, and it
-        // is left as it is, so Awesome FAQ Pro, which reads the same option,
-        // still finds the value it saved.
         //
         // Its name, faa/faq-and-answers, predates the plugin's afaq_ prefix.
         // The name is written into every post that contains the block, so

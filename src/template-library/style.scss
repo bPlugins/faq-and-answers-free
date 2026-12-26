@@ -59,3 +59,16 @@
 	display: block;
 	margin-top: 4px;
 }
+
+/* Why an import failed, above the gallery and always in view (see Library/Templates.js). */
+.bPlTemplatesModal .afaqTemplateError {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	margin-bottom: 16px;
+	padding: 10px 14px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	color: #1e1e1e;
+	font-size: 13px;
+}

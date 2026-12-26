@@ -53,6 +53,14 @@ class BuiltIn {
 	const DEMO_BASE = 'https://demo.bplugins.com/demo/faq-and-answers-';
 
 	/**
+	 * Templates the demo site has no page for yet, by slug.
+	 *
+	 * Without this their Live Preview link would open a 404. Take a slug out
+	 * once its page is published.
+	 */
+	const WITHOUT_DEMO = ['answer-card-grid', 'real-estate-zones'];
+
+	/**
 	 * Blocks that are not part of this plugin.
 	 *
 	 * A template built on any of these could not be imported here (the block
@@ -260,12 +268,12 @@ class BuiltIn {
 	 * the URL on a localised install.
 	 *
 	 * @param array $template One entry as a set defines it.
-	 * @return string Absolute URL.
+	 * @return string Absolute URL, or '' when there is no page: the library then shows no link.
 	 */
 	private static function preview($template) {
 		$slug = isset($template['slug']) ? $template['slug'] : sanitize_title($template['title']);
 
-		return self::DEMO_BASE . $slug . '/';
+		return in_array($slug, self::WITHOUT_DEMO, true) ? '' : self::DEMO_BASE . $slug . '/';
 	}
 
 	/* ----------------------------------------------------------- queries */
@@ -284,23 +292,27 @@ class BuiltIn {
 		}
 
 		$category = strtolower(trim((string) $category));
-		$search   = strtolower(trim((string) $search));
+		// The search box sends "real estate" as "real,estate": every word has to be found.
+		$words    = preg_split('/[\s,]+/', strtolower((string) $search), -1, PREG_SPLIT_NO_EMPTY);
+		$words    = is_array($words) ? $words : [];
 
 		return array_values(
 			array_filter(
 				self::templates(),
-				static function ($template) use ($category, $search) {
+				static function ($template) use ($category, $words) {
 					if ('' !== $category && 'all' !== $category && !in_array($category, $template['category'], true)) {
 						return false;
 					}
 
-					if ('' === $search) {
-						return true;
-					}
-
 					$haystack = strtolower($template['title'] . ' ' . implode(' ', $template['keywords']));
 
-					return false !== strpos($haystack, $search);
+					foreach ($words as $word) {
+						if (false === strpos($haystack, $word)) {
+							return false;
+						}
+					}
+
+					return true;
 				}
 			)
 		);
