@@ -9,10 +9,1598 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T05:07:47+00:00\n"
+"POT-Creation-Date: 2026-12-26T05:18:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: faq-and-answers\n"
+
+#: build/index.js:1
+#: build/admin-dashboard.js:268
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:269
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/index.js:1
+#: build/admin-dashboard.js:271
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Annual savings percentage.
+#: build/index.js:1
+#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:273
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:273
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:273
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:275
+msgid "forever"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:275
+msgid "You Already Have It"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:275
+msgid "Get Pro →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:275
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:276
+msgid "Filter features…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:276
+msgid "Clear filter"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:277
+msgid "Feature"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:277
+msgid "Free"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:277
+msgid "Pro"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:277
+msgid "No features match your search."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:278
+msgid "Pro only"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:279
+msgid "Included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:279
+msgid "Not included"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:264
+msgid "Monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:264
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:265
+msgid "Yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:265
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:245
+#: build/admin-dashboard.js:265
+msgid "Lifetime"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:265
+msgid "one-time"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:267
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:267
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:268
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:268
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:334
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:334
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:298
+msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:300
+msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:280
+msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:282
+msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:284
+msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:286
+msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:288
+msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:290
+msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:292
+msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:294
+msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:296
+msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:311
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:311
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:311
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:312
+msgid "Search plugins…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:146
+#: build/admin-dashboard.js:237
+#: build/admin-dashboard.js:312
+msgid "Clear search"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:313
+msgid "Sort by"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:313
+msgid "Popular"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:313
+msgid "Top Rated"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:313
+msgid "A–Z"
+msgstr ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+#: build/index.js:1
+#: build/admin-dashboard.js:315
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+#: build/index.js:1
+#: build/admin-dashboard.js:316
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:317
+msgid "No plugins match"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:317
+msgid "Try a different keyword."
+msgstr ""
+
+#. translators: %s: Plugin rating, e.g. 4.5.
+#: build/index.js:1
+#: build/admin-dashboard.js:303
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:304
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:304
+msgid "View & Install"
+msgstr ""
+
+#. translators: %s: Number of active installations, e.g. 20k.
+#: build/index.js:1
+#: build/admin-dashboard.js:307
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:304
+#: build/admin-dashboard.js:308
+msgid "Active"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:336
+msgid "Pricing"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:248
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:248
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Same on every plan"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "14 days money back"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:249
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Plugins updates"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "On every plan"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Priority support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Secure checkout"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:250
+#: build/admin-dashboard.js:394
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:251
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:251
+#: build/admin-dashboard.js:394
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:251
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:251
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:252
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:252
+#: build/admin-dashboard.js:395
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:252
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:254
+msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "For solo creators"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "For freelancers"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:256
+msgid "Most Popular"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/index.js:1
+#: build/admin-dashboard.js:259
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:259
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/index.js:1
+#: build/admin-dashboard.js:260
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:260
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:260
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:261
+msgid "No plans available right now."
+msgstr ""
+
+#: build/index.js:1
+#: includes/Templates/LayoutSet.php:311
+#: includes/Templates/LayoutSet.php:353
+#: includes/Templates/LayoutSet.php:382
+#: build/admin-dashboard.js:263
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:254
+msgid "/mo"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:254
+msgid "/yr"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:323
+msgid "Danger Zone"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:324
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:325
+#, js-format
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:325
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:326
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:327
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:327
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:327
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:327
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:328
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:328
+#: build/admin-dashboard.js:341
+msgid "Saving…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:328
+msgid "Dismiss"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:329
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:329
+#: build/index.js:262
+#: build/template-library.js:94
+msgid "Close"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:330
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:330
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
+#: build/index.js:1
+#: build/admin-dashboard.js:332
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:332
+msgid "Cancel"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:333
+msgid "Enable deletion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:319
+#: build/admin-dashboard.js:338
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:320
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:320
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:320
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:320
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:320
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:321
+#: build/admin-dashboard.js:336
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:321
+msgid "Manage plugin preferences"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:322
+#, js-format
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:322
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:322
+msgid "Your data is protected"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:322
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:323
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:211
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:210
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/index.js:1
+#: includes/Templates/CoreSet.php:270
+#: build/admin-dashboard.js:203
+msgid "Getting Started"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:203
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/index.js:1
+#: build/admin-dashboard.js:207
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:207
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:207
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:207
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:208
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:213
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:213
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:213
+msgid "Contact Support"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Join Our Community"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Join Now →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Request a Feature"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:214
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+msgid "Submit Request →"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:215
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:216
+msgid "Leave a Review"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:202
+msgid "Read Documentation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:202
+msgid "View Demos"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:198
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/index.js:1
+#: build/admin-dashboard.js:199
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/index.js:1
+#: build/admin-dashboard.js:200
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:200
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:201
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#. translators: %d: Button number.
+#: build/index.js:1
+#: build/index.js:294
+#, js-format
+msgid "Button %d"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:290
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:288
+msgid "Repeat:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:288
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:289
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:286
+#: build/index.js:289
+msgid "Clear"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:283
+#: build/index.js:483
+#: build/index.js:484
+#: build/index.js:490
+#: build/index.js:492
+#: build/index.js:494
+msgid "Background"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:285
+msgid "Type:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:279
+#: build/index.js:286
+#: build/index.js:477
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:254
+#: build/index.js:280
+#: build/index.js:287
+msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:287
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:287
+msgid "Attachment:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Initial"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+#: build/index.js:308
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Local"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "No Repeat"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Repeat"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Repeat X"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:281
+msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:386
+#: build/index.js:54
+#: build/index.js:280
+#: build/index.js:281
+#: build/index.js:282
+#: build/index.js:308
+#: build/index.js:461
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:282
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:282
+#: build/index.js:308
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:282
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:280
+#: build/index.js:304
+#: build/index.js:308
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:280
+#: build/index.js:308
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:277
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:273
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:274
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:274
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:275
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:275
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:473
+msgid "Border:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:474
+msgid "Top-left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:475
+msgid "Top-right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:475
+msgid "Bottom-right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:475
+msgid "Bottom-left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:476
+msgid "Width:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:476
+msgid "Style:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:477
+msgid "Sides:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:478
+msgid "Radius:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload"
+msgstr ""
+
+#: build/index.js:1
+msgid "Replace"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:237
+#: build/index.js:245
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space:"
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:7
+#: build/icon-library.js:9
+msgid "All Icons"
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:6
+#: build/icon-library.js:13
+msgid "Icon Library"
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:14
+msgid "Filter by name..."
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:15
+msgid "Could not load the icons. Please close and reopen the library to try again."
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:15
+msgid "Loading icons..."
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:15
+msgid "No icons found matching your search."
+msgstr ""
+
+#: build/index.js:1
+#: build/icon-library.js:17
+msgid "Insert"
+msgstr ""
+
+#: build/index.js:1
+#: includes/class-afaq-duplicate.php:40
+#: build/index.js:237
+#: build/index.js:245
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin-dashboard.js:143
+#: build/icon-library.js:1
+msgid "Loading..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Or"
+msgstr ""
+
+#: build/index.js:1
+msgid "URL"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:246
+#: build/index.js:248
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:462
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:462
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:463
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:463
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:469
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:467
+#: build/index.js:469
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:470
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:470
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:471
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:471
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:472
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:473
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:463
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:466
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:467
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:461
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:461
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:461
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:461
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:462
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:462
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+#: build/index.js:461
+#: build/index.js:462
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+#: build/index.js:460
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:460
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:461
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:310
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:305
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:305
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:305
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:305
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+#: build/index.js:486
+#: build/index.js:488
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+#: build/index.js:486
+#: build/index.js:488
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:306
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:307
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:304
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:308
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:309
+msgid "Flip Left"
+msgstr ""
 
 #: build/index.js:1
 #: build/admin-dashboard.js:140
@@ -46,13 +1634,6 @@ msgid "Search blocks"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:146
-#: build/admin-dashboard.js:237
-#: build/admin-dashboard.js:312
-msgid "Clear search"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:147
 msgid "Activate All"
 msgstr ""
@@ -65,12 +1646,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:148
 msgid "No blocks found matching your search..."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:143
-#: build/icon-library.js:1
-msgid "Loading..."
 msgstr ""
 
 #: build/index.js:1
@@ -195,12 +1770,6 @@ msgid "Upgrade Pro"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:319
-#: build/admin-dashboard.js:338
-msgid "Failed to save setting."
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:338
 msgid "Load the fonts chosen in the FAQ block's Typography settings from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). While this is on, the browser of everyone who views a page with such a block, in the editor and on your site, requests the font from Google, which receives their IP address and browser details. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
@@ -232,26 +1801,8 @@ msgid "Nothing is loaded from Google."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:328
-#: build/admin-dashboard.js:341
-msgid "Saving…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:248
-#: build/admin-dashboard.js:336
-msgid "Pricing"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:336
 msgid "Feature Comparison"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:321
-#: build/admin-dashboard.js:336
-msgid "Settings"
 msgstr ""
 
 #: build/index.js:1
@@ -507,17 +2058,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin-dashboard.js:386
 #: build/index.js:54
-#: build/index.js:280
-#: build/index.js:281
-#: build/index.js:282
-#: build/index.js:308
-#: build/index.js:461
-msgid "Default"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:386
-#: build/index.js:54
 msgid "Theme One"
 msgstr ""
 
@@ -622,31 +2162,13 @@ msgid "Same powerful features on every plan — just choose how many sites you n
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:250
-#: build/admin-dashboard.js:394
-msgid "Can I upgrade my plan later?"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:394
 msgid "Yes. You can move to a license for more sites at any time from your account."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin-dashboard.js:251
-#: build/admin-dashboard.js:394
-msgid "Will I receive updates if I purchase a lifetime license?"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin-dashboard.js:395
 msgid "Yes. A lifetime license includes lifetime updates and never expires, so there are no renewal fees."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:252
-#: build/admin-dashboard.js:395
-msgid "Do you offer refunds?"
 msgstr ""
 
 #: build/index.js:1
@@ -850,12 +2372,6 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:237
-#: build/index.js:245
-msgid "Remove"
-msgstr ""
-
-#: build/index.js:1
 #: build/index.js:240
 msgid "Item"
 msgstr ""
@@ -873,20 +2389,6 @@ msgstr ""
 #: build/index.js:244
 #, js-format
 msgid "Add New %s"
-msgstr ""
-
-#: build/index.js:1
-#: includes/class-afaq-duplicate.php:40
-#: build/index.js:237
-#: build/index.js:245
-msgid "Duplicate"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:254
-#: build/index.js:280
-#: build/index.js:287
-msgid "Image"
 msgstr ""
 
 #: build/index.js:1
@@ -952,13 +2454,6 @@ msgstr ""
 #: build/index.js:1
 #: build/index.js:262
 msgid "Open"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin-dashboard.js:329
-#: build/index.js:262
-#: build/template-library.js:94
-msgid "Close"
 msgstr ""
 
 #: build/index.js:1
@@ -1033,23 +2528,9 @@ msgid "subTitle  Align"
 msgstr ""
 
 #: build/index.js:1
-#: build/index.js:306
-#: build/index.js:486
-#: build/index.js:488
-msgid "Left"
-msgstr ""
-
-#: build/index.js:1
 #: build/index.js:486
 #: build/index.js:488
 msgid "Center"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:306
-#: build/index.js:486
-#: build/index.js:488
-msgid "Right"
 msgstr ""
 
 #: build/index.js:1
@@ -1083,16 +2564,6 @@ msgstr ""
 #: build/index.js:492
 #: build/index.js:494
 msgid "Color"
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:283
-#: build/index.js:483
-#: build/index.js:484
-#: build/index.js:490
-#: build/index.js:492
-#: build/index.js:494
-msgid "Background"
 msgstr ""
 
 #: build/index.js:1
@@ -1790,11 +3261,6 @@ msgstr ""
 
 #: includes/Templates/CoreSet.php:235
 msgid "Let's Work Together"
-msgstr ""
-
-#: includes/Templates/CoreSet.php:270
-#: build/admin-dashboard.js:203
-msgid "Getting Started"
 msgstr ""
 
 #: includes/Templates/CoreSet.php:294
@@ -2560,13 +4026,6 @@ msgstr ""
 
 #: includes/Templates/LayoutSet.php:304
 msgid "We are here to help you."
-msgstr ""
-
-#: includes/Templates/LayoutSet.php:311
-#: includes/Templates/LayoutSet.php:353
-#: includes/Templates/LayoutSet.php:382
-#: build/admin-dashboard.js:263
-msgid "Frequently asked questions"
 msgstr ""
 
 #: includes/Templates/LayoutSet.php:312
@@ -3340,1145 +4799,6 @@ msgstr ""
 #: includes/Templates/Templates.php:170
 #: includes/Templates/Templates.php:396
 msgid "Insufficient Permissions"
-msgstr ""
-
-#: build/admin-dashboard.js:198
-msgid "Plugin active"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin-dashboard.js:199
-#, js-format
-msgid "Welcome to %s"
-msgstr ""
-
-#. translators: %s: Current user's first name.
-#: build/admin-dashboard.js:200
-#, js-format
-msgid "Hi <strong>%s</strong>,"
-msgstr ""
-
-#: build/admin-dashboard.js:200
-msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:201
-msgid "Watch quick start · 2 min"
-msgstr ""
-
-#: build/admin-dashboard.js:202
-msgid "Read Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:202
-msgid "View Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:203
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
-msgstr ""
-
-#. translators: %s: Getting started tab label.
-#: build/admin-dashboard.js:207
-#, js-format
-msgid "Read the %s Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:207
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:207
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/admin-dashboard.js:207
-msgid "Read Documentation →"
-msgstr ""
-
-#: build/admin-dashboard.js:208
-msgid "Watch Tutorial (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:210
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/admin-dashboard.js:211
-msgid "Release Notes(Changelog)..."
-msgstr ""
-
-#: build/admin-dashboard.js:213
-msgid "Need any Assistance?"
-msgstr ""
-
-#: build/admin-dashboard.js:213
-msgid "Our Expert Support Team is always ready to help you out promptly."
-msgstr ""
-
-#: build/admin-dashboard.js:213
-msgid "Contact Support"
-msgstr ""
-
-#: build/admin-dashboard.js:214
-msgid "Join Our Community"
-msgstr ""
-
-#: build/admin-dashboard.js:214
-msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
-msgstr ""
-
-#: build/admin-dashboard.js:214
-msgid "Join Now →"
-msgstr ""
-
-#: build/admin-dashboard.js:214
-msgid "Request a Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:214
-msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
-msgstr ""
-
-#: build/admin-dashboard.js:215
-msgid "Submit Request →"
-msgstr ""
-
-#: build/admin-dashboard.js:215
-msgid "Loving This Plugin? ⭐"
-msgstr ""
-
-#: build/admin-dashboard.js:215
-msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
-msgstr ""
-
-#: build/admin-dashboard.js:216
-msgid "Leave a Review"
-msgstr ""
-
-#: build/admin-dashboard.js:245
-#: build/admin-dashboard.js:264
-msgid "Monthly"
-msgstr ""
-
-#: build/admin-dashboard.js:245
-#: build/admin-dashboard.js:265
-msgid "Yearly"
-msgstr ""
-
-#: build/admin-dashboard.js:245
-#: build/admin-dashboard.js:265
-msgid "Lifetime"
-msgstr ""
-
-#. translators: %d: Annual savings percentage.
-#: build/admin-dashboard.js:248
-#: build/admin-dashboard.js:273
-#, js-format
-msgid "Save %d%%"
-msgstr ""
-
-#: build/admin-dashboard.js:248
-msgid "Pick the plan that fits your project"
-msgstr ""
-
-#: build/admin-dashboard.js:248
-msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
-msgstr ""
-
-#: build/admin-dashboard.js:249
-msgid "Same on every plan"
-msgstr ""
-
-#: build/admin-dashboard.js:249
-msgid "Everything you get, on every license"
-msgstr ""
-
-#: build/admin-dashboard.js:249
-msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
-msgstr ""
-
-#: build/admin-dashboard.js:249
-msgid "14 days money back"
-msgstr ""
-
-#: build/admin-dashboard.js:249
-msgid "Risk-free purchase"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Lifetime updates"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Plugins updates"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "On every plan"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Priority support"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Get help when you need it"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Secure checkout"
-msgstr ""
-
-#: build/admin-dashboard.js:250
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/admin-dashboard.js:251
-msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
-msgstr ""
-
-#: build/admin-dashboard.js:251
-msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
-msgstr ""
-
-#: build/admin-dashboard.js:251
-msgid "What happens after my license expires?"
-msgstr ""
-
-#: build/admin-dashboard.js:252
-msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
-msgstr ""
-
-#: build/admin-dashboard.js:252
-msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
-msgstr ""
-
-#: build/admin-dashboard.js:254
-msgid "/mo"
-msgstr ""
-
-#: build/admin-dashboard.js:254
-msgid "/yr"
-msgstr ""
-
-#: build/admin-dashboard.js:254
-msgid "Single Site"
-msgstr ""
-
-#. translators: %d: Number of sites.
-#: build/admin-dashboard.js:256
-#, js-format
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:256
-msgid "Unlimited Sites"
-msgstr ""
-
-#: build/admin-dashboard.js:256
-msgid "For solo creators"
-msgstr ""
-
-#: build/admin-dashboard.js:256
-msgid "For freelancers"
-msgstr ""
-
-#: build/admin-dashboard.js:256
-msgid "For agencies & enterprise"
-msgstr ""
-
-#: build/admin-dashboard.js:256
-msgid "Most Popular"
-msgstr ""
-
-#. translators: %s: Price per site.
-#: build/admin-dashboard.js:259
-#, js-format
-msgid "≈ $%s per site"
-msgstr ""
-
-#: build/admin-dashboard.js:259
-msgid "Use on every site you build."
-msgstr ""
-
-#. translators: %s: Monthly equivalent price.
-#: build/admin-dashboard.js:260
-#, js-format
-msgid "Billed yearly · $%s/mo"
-msgstr ""
-
-#: build/admin-dashboard.js:260
-msgid "One-time payment, pay once forever."
-msgstr ""
-
-#: build/admin-dashboard.js:260
-msgid "Billed monthly, cancel anytime."
-msgstr ""
-
-#: build/admin-dashboard.js:261
-msgid "No plans available right now."
-msgstr ""
-
-#: build/admin-dashboard.js:264
-msgid "/mo · billed monthly"
-msgstr ""
-
-#: build/admin-dashboard.js:265
-msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/admin-dashboard.js:265
-msgid "one-time"
-msgstr ""
-
-#: build/admin-dashboard.js:267
-msgid "Compare"
-msgstr ""
-
-#: build/admin-dashboard.js:267
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/admin-dashboard.js:268
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/admin-dashboard.js:268
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/admin-dashboard.js:268
-msgid "Get Pro now →"
-msgstr ""
-
-#: build/admin-dashboard.js:269
-msgid "See what Pro adds to the free plugin."
-msgstr ""
-
-#. translators: %d: Number of Pro-only features.
-#: build/admin-dashboard.js:271
-#, js-format
-msgid "<strong>%d</strong> feature is exclusive to Pro."
-msgid_plural "<strong>%d</strong> features are exclusive to Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:273
-msgid "Free forever — all the essentials to get started."
-msgstr ""
-
-#: build/admin-dashboard.js:273
-msgid "Everything in Free, plus advanced features and priority support."
-msgstr ""
-
-#: build/admin-dashboard.js:275
-msgid "forever"
-msgstr ""
-
-#: build/admin-dashboard.js:275
-msgid "You Already Have It"
-msgstr ""
-
-#: build/admin-dashboard.js:275
-msgid "Get Pro →"
-msgstr ""
-
-#: build/admin-dashboard.js:275
-msgid "Feature breakdown"
-msgstr ""
-
-#: build/admin-dashboard.js:276
-msgid "Filter features…"
-msgstr ""
-
-#: build/admin-dashboard.js:276
-msgid "Clear filter"
-msgstr ""
-
-#: build/admin-dashboard.js:277
-msgid "Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:277
-msgid "Free"
-msgstr ""
-
-#: build/admin-dashboard.js:277
-msgid "Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:277
-msgid "No features match your search."
-msgstr ""
-
-#: build/admin-dashboard.js:278
-msgid "Pro only"
-msgstr ""
-
-#: build/admin-dashboard.js:279
-msgid "Included"
-msgstr ""
-
-#: build/admin-dashboard.js:279
-msgid "Not included"
-msgstr ""
-
-#: build/admin-dashboard.js:280
-msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
-msgstr ""
-
-#: build/admin-dashboard.js:282
-msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
-msgstr ""
-
-#: build/admin-dashboard.js:284
-msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
-msgstr ""
-
-#: build/admin-dashboard.js:286
-msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
-msgstr ""
-
-#: build/admin-dashboard.js:288
-msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
-msgstr ""
-
-#: build/admin-dashboard.js:290
-msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
-msgstr ""
-
-#: build/admin-dashboard.js:292
-msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
-msgstr ""
-
-#: build/admin-dashboard.js:294
-msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
-msgstr ""
-
-#: build/admin-dashboard.js:296
-msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
-msgstr ""
-
-#: build/admin-dashboard.js:298
-msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
-msgstr ""
-
-#: build/admin-dashboard.js:300
-msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
-msgstr ""
-
-#. translators: %s: Plugin rating, e.g. 4.5.
-#: build/admin-dashboard.js:303
-#, js-format
-msgid "%s out of 5"
-msgstr ""
-
-#: build/admin-dashboard.js:304
-#: build/admin-dashboard.js:308
-msgid "Active"
-msgstr ""
-
-#: build/admin-dashboard.js:304
-msgid "Activate in Plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:304
-msgid "View & Install"
-msgstr ""
-
-#. translators: %s: Number of active installations, e.g. 20k.
-#: build/admin-dashboard.js:307
-#, js-format
-msgid "%s+ active installs"
-msgstr ""
-
-#: build/admin-dashboard.js:311
-msgid "Made by bPlugins"
-msgstr ""
-
-#: build/admin-dashboard.js:311
-msgid "Discover more plugins from our team"
-msgstr ""
-
-#: build/admin-dashboard.js:311
-msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
-msgstr ""
-
-#: build/admin-dashboard.js:312
-msgid "Search plugins…"
-msgstr ""
-
-#: build/admin-dashboard.js:313
-msgid "Sort by"
-msgstr ""
-
-#: build/admin-dashboard.js:313
-msgid "Popular"
-msgstr ""
-
-#: build/admin-dashboard.js:313
-msgid "Top Rated"
-msgstr ""
-
-#: build/admin-dashboard.js:313
-msgid "A–Z"
-msgstr ""
-
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:315
-#, js-format
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-#: build/admin-dashboard.js:316
-#, js-format
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:317
-msgid "No plugins match"
-msgstr ""
-
-#: build/admin-dashboard.js:317
-msgid "Try a different keyword."
-msgstr ""
-
-#: build/admin-dashboard.js:320
-msgid "All plugin posts and custom post types"
-msgstr ""
-
-#: build/admin-dashboard.js:320
-msgid "Plugin settings and options"
-msgstr ""
-
-#: build/admin-dashboard.js:320
-msgid "Layout configuration and meta data"
-msgstr ""
-
-#: build/admin-dashboard.js:320
-msgid "Taxonomy terms and associations"
-msgstr ""
-
-#: build/admin-dashboard.js:320
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/admin-dashboard.js:321
-msgid "Manage plugin preferences"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin-dashboard.js:322
-#, js-format
-msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
-msgstr ""
-
-#: build/admin-dashboard.js:322
-msgid "Data deletion is enabled"
-msgstr ""
-
-#: build/admin-dashboard.js:322
-msgid "Your data is protected"
-msgstr ""
-
-#: build/admin-dashboard.js:322
-msgid "All plugin data will be permanently removed if the plugin is uninstalled."
-msgstr ""
-
-#: build/admin-dashboard.js:323
-msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
-msgstr ""
-
-#: build/admin-dashboard.js:323
-msgid "Danger Zone"
-msgstr ""
-
-#: build/admin-dashboard.js:324
-msgid "Delete plugin data on uninstall"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin-dashboard.js:325
-#, js-format
-msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
-msgstr ""
-
-#: build/admin-dashboard.js:325
-msgid "What will be permanently deleted:"
-msgstr ""
-
-#: build/admin-dashboard.js:326
-msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
-msgstr ""
-
-#: build/admin-dashboard.js:327
-msgid "Toggle data deletion on uninstall"
-msgstr ""
-
-#: build/admin-dashboard.js:327
-msgid "Deletion is ON"
-msgstr ""
-
-#: build/admin-dashboard.js:327
-msgid "Deletion is OFF"
-msgstr ""
-
-#: build/admin-dashboard.js:327
-msgid "Data will be removed on uninstall"
-msgstr ""
-
-#: build/admin-dashboard.js:328
-msgid "Data will be preserved on uninstall"
-msgstr ""
-
-#: build/admin-dashboard.js:328
-msgid "Dismiss"
-msgstr ""
-
-#: build/admin-dashboard.js:329
-msgid "Enable data deletion on uninstall?"
-msgstr ""
-
-#: build/admin-dashboard.js:330
-msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
-msgstr ""
-
-#: build/admin-dashboard.js:330
-msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
-msgstr ""
-
-#. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
-#: build/admin-dashboard.js:332
-msgid "Type <code>DELETE</code> to confirm"
-msgstr ""
-
-#: build/admin-dashboard.js:332
-msgid "Cancel"
-msgstr ""
-
-#: build/admin-dashboard.js:333
-msgid "Enable deletion"
-msgstr ""
-
-#: build/admin-dashboard.js:334
-msgid "Plugin from bPlugins"
-msgstr ""
-
-#: build/admin-dashboard.js:334
-msgid "Toggle navigation"
-msgstr ""
-
-#: build/icon-library.js:6
-#: build/icon-library.js:13
-msgid "Icon Library"
-msgstr ""
-
-#: build/icon-library.js:7
-#: build/icon-library.js:9
-msgid "All Icons"
-msgstr ""
-
-#: build/icon-library.js:14
-msgid "Filter by name..."
-msgstr ""
-
-#: build/icon-library.js:15
-msgid "Could not load the icons. Please close and reopen the library to try again."
-msgstr ""
-
-#: build/icon-library.js:15
-msgid "Loading icons..."
-msgstr ""
-
-#: build/icon-library.js:15
-msgid "No icons found matching your search."
-msgstr ""
-
-#: build/icon-library.js:17
-msgid "Insert"
-msgstr ""
-
-#: build/index.js:246
-#: build/index.js:248
-msgid "Enter URL"
-msgstr ""
-
-#: build/index.js:273
-msgid "Palette"
-msgstr ""
-
-#: build/index.js:274
-msgid "Custom"
-msgstr ""
-
-#: build/index.js:274
-msgid "Global Colors"
-msgstr ""
-
-#: build/index.js:275
-msgid "Customize"
-msgstr ""
-
-#: build/index.js:275
-msgid "Theme Colors"
-msgstr ""
-
-#: build/index.js:277
-msgid "Reset"
-msgstr ""
-
-#: build/index.js:279
-#: build/index.js:286
-#: build/index.js:477
-msgid "Color:"
-msgstr ""
-
-#: build/index.js:280
-#: build/index.js:304
-#: build/index.js:308
-msgid "Solid"
-msgstr ""
-
-#: build/index.js:280
-#: build/index.js:308
-msgid "Gradient"
-msgstr ""
-
-#: build/index.js:281
-msgid "Initial"
-msgstr ""
-
-#: build/index.js:281
-#: build/index.js:308
-msgid "Scroll"
-msgstr ""
-
-#: build/index.js:281
-msgid "Fixed"
-msgstr ""
-
-#: build/index.js:281
-msgid "Local"
-msgstr ""
-
-#: build/index.js:281
-msgid "No Repeat"
-msgstr ""
-
-#: build/index.js:281
-msgid "Repeat"
-msgstr ""
-
-#: build/index.js:281
-msgid "Repeat X"
-msgstr ""
-
-#: build/index.js:281
-msgid "Repeat Y"
-msgstr ""
-
-#: build/index.js:282
-msgid "Cover"
-msgstr ""
-
-#: build/index.js:282
-#: build/index.js:308
-msgid "Auto"
-msgstr ""
-
-#: build/index.js:282
-msgid "Contain"
-msgstr ""
-
-#: build/index.js:285
-msgid "Type:"
-msgstr ""
-
-#: build/index.js:286
-#: build/index.js:289
-msgid "Clear"
-msgstr ""
-
-#: build/index.js:287
-msgid "Position"
-msgstr ""
-
-#: build/index.js:287
-msgid "Attachment:"
-msgstr ""
-
-#: build/index.js:288
-msgid "Repeat:"
-msgstr ""
-
-#: build/index.js:288
-msgid "Size:"
-msgstr ""
-
-#: build/index.js:289
-msgid "Overlay Color:"
-msgstr ""
-
-#: build/index.js:290
-msgid "Button Group"
-msgstr ""
-
-#. translators: %d: Button number.
-#: build/index.js:294
-#, js-format
-msgid "Button %d"
-msgstr ""
-
-#: build/index.js:304
-#: build/index.js:460
-msgid "Normal"
-msgstr ""
-
-#: build/index.js:304
-msgid "Hover"
-msgstr ""
-
-#: build/index.js:304
-msgid "Dashed"
-msgstr ""
-
-#: build/index.js:304
-msgid "Dotted"
-msgstr ""
-
-#: build/index.js:304
-msgid "Double"
-msgstr ""
-
-#: build/index.js:304
-msgid "Groove"
-msgstr ""
-
-#: build/index.js:305
-msgid "Inset"
-msgstr ""
-
-#: build/index.js:305
-msgid "Outset"
-msgstr ""
-
-#: build/index.js:305
-msgid "Ridge"
-msgstr ""
-
-#: build/index.js:305
-msgid "All Sides"
-msgstr ""
-
-#: build/index.js:306
-msgid "Top"
-msgstr ""
-
-#: build/index.js:306
-msgid "Bottom"
-msgstr ""
-
-#: build/index.js:306
-msgid "Top Right"
-msgstr ""
-
-#: build/index.js:306
-msgid "Top Bottom"
-msgstr ""
-
-#: build/index.js:306
-msgid "Top Left"
-msgstr ""
-
-#: build/index.js:306
-msgid "Top Right Bottom"
-msgstr ""
-
-#: build/index.js:307
-msgid "Top Right Left"
-msgstr ""
-
-#: build/index.js:307
-msgid "Top Bottom Left"
-msgstr ""
-
-#: build/index.js:307
-msgid "Right Bottom"
-msgstr ""
-
-#: build/index.js:307
-msgid "Right Left"
-msgstr ""
-
-#: build/index.js:307
-msgid "Right Bottom Left"
-msgstr ""
-
-#: build/index.js:307
-msgid "Bottom Left"
-msgstr ""
-
-#: build/index.js:307
-msgid "Rose Pink"
-msgstr ""
-
-#: build/index.js:308
-msgid "Sky Blue"
-msgstr ""
-
-#: build/index.js:308
-msgid "Sunset Orange"
-msgstr ""
-
-#: build/index.js:308
-msgid "Emerald Green"
-msgstr ""
-
-#: build/index.js:308
-msgid "Lavender Red"
-msgstr ""
-
-#: build/index.js:308
-msgid "Violet Purple"
-msgstr ""
-
-#: build/index.js:308
-msgid "Hidden"
-msgstr ""
-
-#: build/index.js:308
-msgid "Visible"
-msgstr ""
-
-#: build/index.js:309
-#: build/index.js:461
-#: build/index.js:462
-msgid "None"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Up"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Down"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Left"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Right"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Up Left"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Up Right"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Down Left"
-msgstr ""
-
-#: build/index.js:309
-msgid "Fade Down Right"
-msgstr ""
-
-#: build/index.js:309
-msgid "Flip Left"
-msgstr ""
-
-#: build/index.js:309
-msgid "Flip Right"
-msgstr ""
-
-#: build/index.js:309
-msgid "Flip Up"
-msgstr ""
-
-#: build/index.js:310
-msgid "Flip Down"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom In"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom In Up"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom In Down"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom In Left"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom In Right"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom Out"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom Out Up"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom Out Down"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom Out Right"
-msgstr ""
-
-#: build/index.js:310
-msgid "Zoom Out Left"
-msgstr ""
-
-#: build/index.js:460
-msgid "Italic"
-msgstr ""
-
-#: build/index.js:461
-msgid "Oblique"
-msgstr ""
-
-#: build/index.js:461
-msgid "Capitalize"
-msgstr ""
-
-#: build/index.js:461
-msgid "Uppercase"
-msgstr ""
-
-#: build/index.js:461
-msgid "Lowercase"
-msgstr ""
-
-#: build/index.js:461
-msgid "Underline"
-msgstr ""
-
-#: build/index.js:462
-msgid "Overline"
-msgstr ""
-
-#: build/index.js:462
-msgid "Line Through"
-msgstr ""
-
-#: build/index.js:462
-msgid "Google Fonts are off."
-msgstr ""
-
-#: build/index.js:462
-msgid "This font shows only if your theme or the visitor's device has it."
-msgstr ""
-
-#: build/index.js:463
-msgid "Turn on Google Fonts"
-msgstr ""
-
-#: build/index.js:463
-msgid "Ask an administrator to turn on Google Fonts."
-msgstr ""
-
-#: build/index.js:463
-msgid "Typography:"
-msgstr ""
-
-#: build/index.js:466
-msgid "Font Family:"
-msgstr ""
-
-#: build/index.js:467
-#: build/index.js:469
-msgid "Weight:"
-msgstr ""
-
-#: build/index.js:467
-msgid "Search Font"
-msgstr ""
-
-#: build/index.js:469
-msgid "Load Google Font"
-msgstr ""
-
-#: build/index.js:470
-msgid "Font Size:"
-msgstr ""
-
-#: build/index.js:470
-msgid "Font Style:"
-msgstr ""
-
-#: build/index.js:471
-msgid "Text Transform:"
-msgstr ""
-
-#: build/index.js:471
-msgid "Text Decoration:"
-msgstr ""
-
-#: build/index.js:472
-msgid "Line Height:"
-msgstr ""
-
-#: build/index.js:473
-msgid "Letter Spacing:"
-msgstr ""
-
-#: build/index.js:473
-msgid "Border:"
-msgstr ""
-
-#: build/index.js:474
-msgid "Top-left"
-msgstr ""
-
-#: build/index.js:475
-msgid "Top-right"
-msgstr ""
-
-#: build/index.js:475
-msgid "Bottom-right"
-msgstr ""
-
-#: build/index.js:475
-msgid "Bottom-left"
-msgstr ""
-
-#: build/index.js:476
-msgid "Width:"
-msgstr ""
-
-#: build/index.js:476
-msgid "Style:"
-msgstr ""
-
-#: build/index.js:477
-msgid "Sides:"
-msgstr ""
-
-#: build/index.js:478
-msgid "Radius:"
 msgstr ""
 
 #: build/block.json
