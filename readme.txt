@@ -31,7 +31,7 @@ Get started with the essential tools for creating WordPress FAQ sections.
 - **Gutenberg Block Support:** Add and customize FAQs visually in the block editor.
 - **Shortcode Support:** Place FAQ sections in any page, post, or widget.
 - **FAQ Schema:** Adds schema.org FAQPage markup (JSON-LD) for your questions and answers. It can be turned off in each block.
-- **FAQ Template Library:** 30 ready-made FAQ sections included. More online templates load after an administrator connects the library.
+- **FAQ Template Library:** 30 ready-made FAQ sections included.
 - **No Coding Needed:** Everything is set up visually, and the plugin shows no ads on your site.
 
 ### Awesome FAQ Pro – Advanced FAQ Builder
@@ -119,19 +119,9 @@ To build: clone both into one folder (`wp-content/plugins/faq-and-answers` and
 `wp-content/plugins/bpl-tools`), check out the tags above, then run `npm ci` and
 `npm run build` in the plugin folder.
 
-**Release tags:** Versions up to 2.5.6 were released before this repository existed, so they have no tag. Version 2.5.7 on WordPress.org was built from commit 3febee6 (tag `2.5.7-svn`). Versions 2.5.8 and 2.5.9 were tagged but not published on WordPress.org. Every release from 2.5.10 on has a tag with its version number.
-
 == External services ==
 
 This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
-
-= bPlugins Template Library (templates.bplugins.com, forum.bplugins.com, csb.bplugins.com) =
-Adds online FAQ layouts to the "FAQ Template Library" in the block editor. The templates included with the plugin are always available and load from your own site. The online templates are off by default: nothing is requested from the server until an administrator clicks **Connect online templates** at the bottom of the library's sidebar and confirms with **Connect**. Other users see that an administrator can connect them. An administrator can disconnect again from the same place.
-
-* **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it, or imports a template.
-* **Data sent:** The plugin slug and version, the template type, category, search keywords, and page number. Your site URL is not sent. Thumbnails of the templates that ship with the plugin load from your own site. Thumbnails of online templates load in your browser, without a referrer, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com, which receive the viewer's IP address and browser details; a thumbnail on any other host is not shown. A template without such a thumbnail shows a placeholder: the library never renders a live preview of an online template, so browsing it loads nothing from any other host. When a template is imported, the images it uses are downloaded by your site into your Media Library, only from templates.bplugins.com, forum.bplugins.com or csb.bplugins.com (where the template images are published); image addresses on any other host are left in the inserted content as they are and never downloaded by your site. Some images are not downloaded and keep their address on those bPlugins servers: all images of a template imported by a user who is not allowed to upload files (for example a Contributor); images whose address contains -150x, -300x or -1024x (resized copies); images that are not JPG, PNG, GIF or WebP files; and images that could not be downloaded or saved (for example when the server does not answer, or the file is 10 MB or larger). The browser of everyone who opens a page with such an image, in the editor or on your site, loads it from that server, which receives their IP address and browser details. To avoid this, replace the image with one from your Media Library.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
 
 = Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
 Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Awesome FAQ > Demo & Help > Settings**, and only for an FAQ block that has a font chosen in its Typography settings. While it is off, nothing is requested from Google.
@@ -150,7 +140,7 @@ Processes the purchase when you buy Awesome FAQ Pro. The buy buttons on the **Pr
 * **Privacy policy:** https://freemius.com/privacy/
 
 = bPlugins demo site (demo.bplugins.com) =
-The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes, and the **Live Preview** link of each template in the editor's FAQ Template Library opens that template's demo page (demo.bplugins.com/demo/faq-and-answers-…); for an online template it can also be a page on templates.bplugins.com, and a link to any other site is not shown. Nothing from the demo site is loaded or embedded in your dashboard or editor; it is only linked.
+The plugin dashboard's Blocks and Demos pages link to live demos of the FAQ themes, and the **Live Preview** link of each template in the editor's FAQ Template Library opens that template's demo page (demo.bplugins.com/demo/faq-and-answers-…). Nothing from the demo site is loaded or embedded in your dashboard or editor; it is only linked.
 
 * **When:** Only when a user clicks a demo or a template's Live Preview link, which opens it on the demo site in a new tab.
 * **Data sent:** The page request, so the demo site receives that user's IP address and browser details.
@@ -190,10 +180,10 @@ The compiled JavaScript in /build also includes these libraries:
 
 = 2.5.11 - 2026-12-24 =
 * Security: An FAQ answer saved as a list instead of text could run a script on the page (stored XSS, Contributor role and above).
-* Security: Online templates and their categories are sanitized as soon as they arrive from the template server, before they are cached or shown, and their Preview links open only demo.bplugins.com or templates.bplugins.com.
+* Security: A script hidden in a comment inside an FAQ icon could run on the page and in the editor (stored XSS, Contributor role and above).
+* Improve: The FAQ Template Library shows only the templates included with the plugin. The option to connect online templates is removed; nothing is loaded from another server. FAQs already imported stay as they are.
 * Improve: On the Demos page, the name of every demo of Awesome FAQ Pro ends with "(Pro)".
 * Improve: Removed styles and translation strings the plugin no longer uses.
-* Fix: A Template Library search with & or # in it finds the right templates.
 * Fix: The Pricing page no longer mentions prorated billing or downgrading; every plan is a lifetime license.
 * Improve: Removed code that was never used, an invalid piece of CSS and two editor console warnings.
 * Fix: One FAQ block with unreadable data no longer stops the other FAQs on the page.
@@ -312,7 +302,7 @@ The compiled JavaScript in /build also includes these libraries:
 == Upgrade Notice ==
 
 = 2.5.11 =
-Security release: fixes two stored XSS issues (Contributor role and above). Please update. Existing FAQs need no change; clear your page cache after updating.
+Security release: fixes three stored XSS issues (Contributor role and above). Please update. Existing FAQs need no change; clear your page cache after updating. The Template Library no longer loads online templates.
 
 = 2.5.10 =
 Fixes the FAQ item names of Theme One in the block settings and makes more of the dashboard translatable. Includes the 2.5.9 security fix (stored XSS, Author role and above); please update.

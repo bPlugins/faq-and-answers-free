@@ -9,7 +9,7 @@ import BlocksPage from "./BlocksPage";
 import Welcome from "./Welcome";
 import Demos from "./Dashboard/Demos";
 // PricingBase and FeatureCompareBase take the plan data from the plugin (productInfo),
-// so the free plugin makes no request to api.bplugins.com. Our Plugins uses the
+// so the free plugin requests nothing for them. Our Plugins uses the
 // list bundled in bpl-tools, so it makes no request to WordPress.org either.
 import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
 import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";

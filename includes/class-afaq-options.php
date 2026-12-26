@@ -5,9 +5,6 @@
  * - `google_fonts`     Load fonts chosen in the block's Typography settings from
  *                      Google Fonts. Off by default: until an administrator turns
  *                      it on, no visitor's browser is sent to Google.
- * - `template_consent` The Template Library is connected to templates.bplugins.com.
- *                      Off by default: nothing is requested from that server until
- *                      an administrator clicks Connect in the library.
  * - `delete_data`      Delete the FAQs and these settings when the plugin is
  *                      deleted from the Plugins screen (see uninstall.php).
  *
@@ -26,16 +23,8 @@ class AFAQ_Options
     /** Nonce action for the settings saved from the dashboard. */
     const NONCE = 'afaq_settings';
 
-    /**
-     * Before 2.5.7 the online templates had an option of their own. An
-     * administrator who switched them on had agreed to the connection, so
-     * that answer is carried over once and the old option removed.
-     */
-    const LEGACY_TEMPLATE_OPTION = 'afaq_remote_templates';
-
     public function __construct()
     {
-        add_action('init', [__CLASS__, 'migrate']);
         add_action('wp_ajax_afaq_save_google_fonts', [$this, 'saveGoogleFonts']);
         add_action('wp_ajax_afaq_save_uninstall_option', [$this, 'saveUninstallOption']);
     }
@@ -50,7 +39,6 @@ class AFAQ_Options
         return array_merge(
             [
                 'google_fonts' => false,
-                'template_consent' => false,
                 'delete_data' => false,
             ],
             (array) get_option(self::KEY, [])
@@ -103,26 +91,6 @@ class AFAQ_Options
     public static function settingsUrl()
     {
         return AFAQ_Admin::dashboard_url('settings');
-    }
-
-    /**
-     * Carry the pre-2.5.7 online-templates switch over to template_consent.
-     *
-     * @return void
-     */
-    public static function migrate()
-    {
-        $legacy = get_option(self::LEGACY_TEMPLATE_OPTION, null);
-
-        if (null === $legacy) {
-            return;
-        }
-
-        if (!empty($legacy)) {
-            self::set('template_consent', true);
-        }
-
-        delete_option(self::LEGACY_TEMPLATE_OPTION);
     }
 
     /**

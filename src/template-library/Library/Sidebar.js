@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import { useEffect, useMemo, useRef } from 'react';
+import { __ } from '@wordpress/i18n';
 import { Spinner } from '@wordpress/components';
 
 import SafeHTML from '../../../../bpl-tools/Components/SafeHTML/SafeHTML';
@@ -7,10 +7,7 @@ import { debounce } from '../../../../bpl-tools/utils/functions';
 import { searchIcon } from '../../../../bpl-tools/utils/icons';
 
 /**
- * The library's sidebar: search, the category list with counts, and the
- * template server line: Disconnect while online templates are connected, or
- * the way to connect them (administrators) while only the bundled templates
- * are listed.
+ * The library's sidebar: search and the category list with counts.
  *
  * There is no plan filter: every template listed can be imported.
  */
@@ -23,15 +20,19 @@ const Sidebar = ({
 	setCategory,
 	counts,
 	setPageNumber,
+	search,
 	setSearch,
-	sidebarOpen,
-	consent,
-	granted = true,
-	onConsent,
-	onShowConsent,
-	consentBusy
+	sidebarOpen
 }) => {
+	const inputRef = useRef(null);
+
+	// The search the list shows now, for the debounced function below.
+	const searchRef = useRef(search);
+	useEffect(() => { searchRef.current = search; }, [search]);
+
 	const handleSearch = useMemo(() => debounce((sq) => {
+		if (sq === searchRef.current) return; // Same search: do not clear the list without a refetch.
+
 		setSearch(sq);
 		setPageNumber(1);
 		setTemplates([]);
@@ -60,9 +61,9 @@ const Sidebar = ({
 
 	return <aside className={`modalBodySidebar ${sidebarOpen ? 'isOpen' : ''}`}>
 		<div className='sidebarSearch'>
-			<div onClick={handleInputChange} className='searchIconWrapper'>{searchIcon}</div>
+			<div onClick={() => inputRef.current?.focus()} className='searchIconWrapper'>{searchIcon}</div>
 
-			<input type='text' placeholder={__('Search templates…', 'faq-and-answers')} aria-label={__('Search templates', 'faq-and-answers')} onChange={handleInputChange} />
+			<input ref={inputRef} type='text' placeholder={__('Search templates…', 'faq-and-answers')} aria-label={__('Search templates', 'faq-and-answers')} onChange={handleInputChange} />
 		</div>
 
 		<div className='sidebarHeading'>{__('Categories', 'faq-and-answers')}</div>
@@ -79,34 +80,12 @@ const Sidebar = ({
 						className={name === category ? 'active' : ''}
 						onClick={() => pickCategory(name)}
 					>
-						{/* Labels come from the template server: rendered as React elements, never as raw HTML. */}
+						{/* Rendered as React elements, never as raw HTML. */}
 						<SafeHTML className='catLabel' html={label} />
 						{count}
 					</button>;
 				})}
 		</div>
-
-		{consent && granted && <div className='sidebarService'>
-			{sprintf(
-				/* translators: %s: The template server's host name. */
-				__('Online templates load from %s.', 'faq-and-answers'),
-				consent.host || 'templates.bplugins.com'
-			)}
-
-			{consent.canGrant && <button disabled={consentBusy} onClick={() => onConsent(false)}>{__('Disconnect', 'faq-and-answers')}</button>}
-		</div>}
-
-		{consent && !granted && <div className='sidebarService'>
-			{sprintf(
-				/* translators: %s: The template server's host name. */
-				__('Showing the templates included with the plugin. More are available online from %s.', 'faq-and-answers'),
-				consent.host || 'templates.bplugins.com'
-			)}
-
-			{consent.canGrant ?
-				<button onClick={onShowConsent}>{__('Connect online templates', 'faq-and-answers')}</button> :
-				<span className='afaqConsentNote'>{__('An administrator can connect them.', 'faq-and-answers')}</span>}
-		</div>}
 	</aside>;
 };
 

@@ -30,7 +30,7 @@ class AFAQ_Plugin
 
     public function pluginsDependency()
     {
-        // Settings (Google Fonts, Template Library connection, uninstall).
+        // Settings (Google Fonts, uninstall).
         require_once AFAQ_DIR_PATH . 'includes/class-afaq-options.php';
         new AFAQ_Options();
 
@@ -40,8 +40,7 @@ class AFAQ_Plugin
         new AFAQ_Ajax();
 
         // The editor's Template Library: ready-made sections that ship with
-        // the plugin, plus anything published for it on the template
-        // server. Admin only — every endpoint it registers is wp_ajax_.
+        // the plugin. Admin only — every endpoint it registers is wp_ajax_.
         if (is_admin()) {
             require_once AFAQ_DIR_PATH . 'includes/Templates/Templates.php';
             new \AFAQ\Templates\Templates();

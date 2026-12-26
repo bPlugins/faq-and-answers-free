@@ -201,7 +201,6 @@ class AFAQ_Block
     public function __construct()
     {
         add_action('init', [$this, 'onInit']);
-        add_action('after_setup_theme', [$this, 'setupThemeSupports']);
         add_action('enqueue_block_editor_assets', [$this, 'editorGoogleFonts']);
         add_action('enqueue_block_editor_assets', [$this, 'iconLibraryTranslations']);
         add_filter('block_categories_all', [$this, 'registerBlockCategory'], 10, 1);
@@ -226,10 +225,7 @@ class AFAQ_Block
 
         return $categories;
     }
-    public function setupThemeSupports()
-    {
-        add_theme_support('align-wide');
-    }
+
     public function onInit()
     {
         // The Awesome FAQ block — compiled to /build. It is the plugin's only

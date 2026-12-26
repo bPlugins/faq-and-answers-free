@@ -10,8 +10,8 @@ import { externalIcon, plusIcon, heartIcon, heartFillIcon } from '../../../../bp
  * The template gallery.
  *
  * Every template here can be imported, so each card has one action, Import,
- * which asks the plugin's PHP to prepare the markup (images are copied to the
- * Media Library) and inserts the blocks into the editor. Same markup and
+ * which asks the plugin's PHP for the template by its ID and inserts the
+ * blocks into the editor. Same markup and
  * classes as the shared gallery, so it looks the same.
  */
 const Templates = ({
@@ -36,13 +36,13 @@ const Templates = ({
 		setImportError('string' === typeof error && error ? error : __('The template could not be imported. Please try again.', 'faq-and-answers'));
 	};
 
-	const importTemplate = (ID, original_content, itemType) => {
+	const importTemplate = (ID, itemType) => {
 		setIsLoading(ID);
 		setImportError('');
 
 		wp.ajax
 			// Answered by this site's own PHP; the import is not reported to any server.
-			.post(ajaxActionImport, { _wpnonce: nonce, original_content, id: ID, type: itemType })
+			.post(ajaxActionImport, { _wpnonce: nonce, id: ID, type: itemType })
 			.done((res) => {
 				setIsLoading(false);
 
@@ -87,7 +87,7 @@ const Templates = ({
 					{templates.map((item) => {
 						const { ID, original_content, title } = item;
 
-						// URLs come from the template server: only http(s), never javascript: or data:.
+						// Only http(s), never javascript: or data:.
 						const preview_url = sanitizeURL(item.preview_url, ['http:', 'https:']);
 						const thumbnail = sanitizeURL(item.thumbnail, ['http:', 'https:']);
 
@@ -113,12 +113,8 @@ const Templates = ({
 								</div>
 
 								{/*
-								  * Only a thumbnail is shown: a bundled template's comes from
-								  * this site, an online one's only from the bPlugins template
-								  * hosts (the PHP empties any other). There is no live preview
-								  * of the markup as a fallback: rendering it would load every
-								  * image host the template names, which the readme does not
-								  * list. Without a thumbnail the card shows a placeholder.
+								  * Only a thumbnail is shown, and it comes from this site.
+								  * Without one the card shows a placeholder.
 								  */}
 								<div className='templateMedia'>
 									{thumbnail ?
@@ -145,8 +141,8 @@ const Templates = ({
 									role='button'
 									tabIndex={0}
 									className={`templateImportBtn ${isLoading === ID ? 'disabled' : ''}`}
-									onClick={() => false === isLoading && importTemplate(ID, original_content, itemType)}
-									onKeyDown={(e) => ('Enter' === e.key || ' ' === e.key) && false === isLoading && importTemplate(ID, original_content, itemType)}
+									onClick={() => false === isLoading && importTemplate(ID, itemType)}
+									onKeyDown={(e) => ('Enter' === e.key || ' ' === e.key) && false === isLoading && importTemplate(ID, itemType)}
 								>
 									{isLoading === ID ? <Spinner className='bPlSpinner' /> : <>
 										{plusIcon}

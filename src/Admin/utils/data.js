@@ -192,7 +192,8 @@ export const welcomeInfo = (adminUrl) => {
 				list: [
 					"<strong>Security:</strong> An FAQ answer saved as a list instead of text could run a script on the page (stored XSS, Contributor role and above). Such an answer is now left empty.",
 					"<strong>Security:</strong> FAQ block markup typed into a Custom HTML block could run a script on the page (stored XSS, Contributor role and above). Only FAQs printed by the plugin itself are shown as they are; any other is cleaned first.",
-					"<strong>Security:</strong> Online templates and their categories are sanitized as soon as they arrive from the template server, before they are cached or shown, and their Preview links open only demo.bplugins.com or templates.bplugins.com.",
+					"<strong>Security:</strong> A script hidden in a comment inside an FAQ icon could run on the page and in the editor (stored XSS, Contributor role and above). Icons look the same as before.",
+					"<strong>Improve:</strong> The FAQ Template Library shows only the templates included with the plugin. The option to connect online templates is removed; nothing is loaded from another server. FAQs already imported stay as they are.",
 					"<strong>Security:</strong> A color, size or icon of a block could change the look of the whole page or load a file from another site, on the page and in the editor (Contributor role and above). Such values are now ignored; colors and icons that are saved normally look the same.",
 					"<strong>Improve:</strong> On the Demos page, the name of every demo of Awesome FAQ Pro ends with \"(Pro)\".",
 					"<strong>Improve:</strong> Removed styles and translation strings the plugin no longer uses.",
@@ -200,10 +201,8 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Improve:</strong> Removed unused Pro styles, and the Upgrade links of the dashboard no longer show a padlock or a crown.",
 					"<strong>Improve:</strong> The shortcode tooltip and the CSS animations of the dashboard and the editor have names of their own (afaq…), so they cannot clash with another plugin or theme.",
 					"<strong>Improve:</strong> Updated the Immer library to version 11.2.26.",
-					"<strong>Improve:</strong> The readme says when images of an online template stay on the bPlugins servers, and which code each older release was built from.",
 					"<strong>Improve:</strong> Updated the icons of the icon picker to Font Awesome Free 7.3.1, Bootstrap Icons 1.13.2 and Lucide 1.96.0, and added 147 new ones. FAQs already saved keep the icons they have.",
 					"<strong>Improve:</strong> The FAQ layouts have CSS classes of their own (afaq-…), so a theme or another plugin cannot restyle them by accident. The old classes (faq-item, faq-question…) are still there, so your own CSS keeps working.",
-					"<strong>Fix:</strong> A Template Library search with &amp; or # in it finds the right templates.",
 					"<strong>Fix:</strong> Two templates without a demo page no longer show a Live Preview link that led to a \"not found\" page.",
 					"<strong>Fix:</strong> FAQ posts are no longer offered in Appearance &gt; Menus, where their links led to a \"not found\" page.",
 					"<strong>Fix:</strong> With Google Fonts on, the default font no longer sends a request that Google rejects.",
@@ -264,7 +263,7 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.5.8 – 2026-12-13",
 				type: 'fix',
 				list: [
-					"<strong>Fix:</strong> The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.",
+					"<strong>Fix:</strong> The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from another server.",
 					"<strong>Fix:</strong> The \"Our Plugins\" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself.",
 					"<strong>Fix:</strong> The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.",
 					"<strong>Fix:</strong> The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.",
@@ -292,7 +291,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.",
 					"<strong>Fix:</strong> FAQ schema now includes every question instead of the first four.",
 					"<strong>Fix:</strong> The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.",
-					"<strong>Fix:</strong> The templates included with the plugin are always available in the Template Library. Online templates from templates.bplugins.com load only after an administrator connects them; sites that had switched on online templates stay connected.",
+					"<strong>Fix:</strong> The templates included with the plugin are always available in the Template Library. Online templates load only after an administrator connects them; sites that had switched on online templates stay connected.",
 					"<strong>Fix:</strong> Google Fonts are off by default. Turn them on with the \"Load Google Fonts\" switch in Settings.",
 					"<strong>Fix:</strong> FAQs made with the old FAQ editor are filtered for safe HTML before they are shown.",
 					"<strong>New:</strong> Settings option to delete all FAQs and plugin settings when the plugin is deleted (off by default).",
@@ -786,8 +785,7 @@ const freeFeatures = [
 
 /**
  * Plan data for the Pricing and Feature Comparison pages, bundled so the
- * dashboard requests nothing from api.bplugins.com. A copy of
- * https://api.bplugins.com/wp-json/bpl/v1/products/21319 (12 Dec 2026) with only
+ * dashboard requests nothing from another server. The plans as of 12 Dec 2026, with only
  * what the pages read. Refresh it when the plans or prices change; the checkout
  * always shows the real price.
  */
@@ -838,7 +836,7 @@ export const settingsInfo = {
 	ajaxAction: 'afaq_save_uninstall_option',
 	cleanupItems: [
 		__('All FAQs (the Awesome FAQ post type) and their revisions', 'faq-and-answers'),
-		__('Plugin settings: Google Fonts, Template Library connection and disabled blocks', 'faq-and-answers'),
+		__('Plugin settings: Google Fonts and disabled blocks', 'faq-and-answers'),
 		__('Favorite templates and cached template lists', 'faq-and-answers'),
 	]
 };

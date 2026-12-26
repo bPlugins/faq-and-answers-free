@@ -3,8 +3,7 @@
  * The templates that ship with the plugin.
  *
  * Ready-made sections defined here rather than fetched, so the library has
- * something in it on a fresh install, offline, and on a staging site with no
- * route to the template server.
+ * something in it on a fresh install and offline.
  *
  * Five sets. CoreSet holds the FAQ patterns every site needs — a help centre,
  * troubleshooting, steps, a checklist, a timeline. ShowcaseSet and SectorSet
@@ -15,9 +14,8 @@
  * Every template here is built from the blocks and themes this plugin ships,
  * and every one of them can be imported.
  *
- * Everything returned matches the shape the remote template API uses, because
- * the library UI reads both through the same code path and must not care which
- * one a template came from.
+ * Everything returned has the shape the shared Template Library of bpl-tools
+ * reads.
  *
  * @package Awesome_FAQ
  */
@@ -38,8 +36,8 @@ require_once AFAQ_DIR_PATH . 'includes/Templates/LayoutSet.php';
 class BuiltIn {
 
 	/**
-	 * IDs start high so they cannot collide with a template coming back from
-	 * the remote server, which is what lets favourites store both in one list.
+	 * IDs start high so they cannot collide with an online template of an older
+	 * version that a user still has among their favourites.
 	 */
 	const ID_BASE = 900000;
 
@@ -251,6 +249,22 @@ class BuiltIn {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * One built-in template, by its ID.
+	 *
+	 * @param int $id Template ID.
+	 * @return array|null Null when there is no such template.
+	 */
+	public static function find($id) {
+		foreach (self::templates() as $template) {
+			if ($template['ID'] === $id) {
+				return $template;
+			}
+		}
+
+		return null;
 	}
 
 	/**

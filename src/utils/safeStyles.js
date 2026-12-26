@@ -64,6 +64,46 @@ const cleanDeclarations = (css) => css.split(';').reduce((list, declaration) => 
 
 const toCSS = (declarations) => declarations.map(([name, value]) => `${name}:${value}`).join(';');
 
+// A comment, a processing instruction or a CDATA section.
+const HIDDEN_MARKUP = /<[!?]/;
+
+export const hasHiddenMarkup = (svg) => HIDDEN_MARKUP.test(svg);
+
+/**
+ * Take comments and processing instructions out of an icon.
+ *
+ * sanitizeSVG() reads the icon as XML and checks its elements only. The page
+ * reads the result as HTML, where a comment can end earlier than in XML: a tag
+ * hidden in it would become a real one. CDATA is turned into plain text, so
+ * nothing the icon shows is lost. Any other icon is returned as it is.
+ *
+ * @param {string} svg SVG that went through sanitizeSVG().
+ * @return {string} The same SVG without hidden markup.
+ */
+export const dropHiddenMarkup = (svg) => {
+	if (!hasHiddenMarkup(svg)) {
+		return svg;
+	}
+
+	const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+
+	const clean = (parent) => {
+		[...parent.childNodes].forEach((node) => {
+			if (Node.ELEMENT_NODE === node.nodeType) {
+				clean(node);
+			} else if (Node.CDATA_SECTION_NODE === node.nodeType) {
+				node.replaceWith(doc.createTextNode(node.data));
+			} else if (Node.TEXT_NODE !== node.nodeType) {
+				node.remove();
+			}
+		});
+	};
+
+	clean(doc.documentElement);
+
+	return new XMLSerializer().serializeToString(doc.documentElement);
+};
+
 /**
  * Take the <style> out of an icon but keep the icon's colours.
  *

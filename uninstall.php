@@ -75,9 +75,10 @@ function afaq_uninstall_site() {
     }
 
     /*
-     * Cached Template Library answers (transients named afaq_tpl_<md5>). They
-     * are only a cache of what templates.bplugins.com returned, so they are
-     * always removed, whatever the "Delete plugin data" setting.
+     * Cached Template Library answers (transients named afaq_tpl_<md5>), left
+     * by versions before 2.5.11, which could load online templates. They are
+     * only a cache, so they are always removed, whatever the "Delete plugin
+     * data" setting.
      */
     $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall.
         $wpdb->prepare(
@@ -88,9 +89,8 @@ function afaq_uninstall_site() {
     );
 
     /*
-     * The pre-2.5.7 online-templates switch. It is moved into afaq_options on
-     * the first page load after updating, so it is normally gone already.
-     * Kept while Awesome FAQ Pro is installed, which may still carry it over.
+     * The online-templates switch of versions before 2.5.7. This plugin no
+     * longer reads it. Kept while Awesome FAQ Pro is installed, which may.
      */
     if (!afaq_uninstall_pro_is_active() && !afaq_uninstall_pro_is_installed()) {
         delete_option('afaq_remote_templates');
@@ -128,9 +128,9 @@ function afaq_uninstall_site() {
     delete_metadata('user', 0, $wpdb->get_blog_prefix() . 'afaq_template_favorites', '', true);
 
     /*
-     * The marker the Template Library puts on images it imported, so the same
-     * image isn't downloaded twice (includes/Templates/Image.php). Only the
-     * marker is removed: the images stay in the Media Library.
+     * The marker versions before 2.5.11 put on images imported with an online
+     * template. Only the marker is removed: the images stay in the Media
+     * Library.
      */
     delete_post_meta_by_key('_afaq_templates_image_hash');
 }
