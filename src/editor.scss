@@ -1,3 +1,28 @@
+/*
+ * Spacing helpers of the block settings, under the plugin's own names. They
+ * need !important for the same reason the shared ones have it: the WordPress
+ * controls they sit on set a margin of their own.
+ */
+.afaq-mt10 {
+	margin-top: 10px !important;
+}
+
+.afaq-mt15 {
+	margin-top: 15px !important;
+}
+
+.afaq-mt20 {
+	margin-top: 20px !important;
+}
+
+.afaq-mb15 {
+	margin-bottom: 15px !important;
+}
+
+.afaq-mb20 {
+	margin-bottom: 20px !important;
+}
+
 /* Global Inspector Setting Option Top Title & BtnGroup Layouts */
 .bPlPanelBody {
 	.bPlLabel {

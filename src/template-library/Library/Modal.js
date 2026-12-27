@@ -86,7 +86,7 @@ const Modal = (props) => {
 		};
 	}, [show, setShow]);
 
-	return <div className='bPlTemplatesModal' style={{ visibility: show ? 'visible' : 'hidden' }}>
+	return <div className='bPlTemplatesModal afaq-templates-modal' style={{ visibility: show ? 'visible' : 'hidden' }}>
 		<div ref={contentRef} role='dialog' aria-modal='true' aria-label={modalTitle} style={{ marginTop: show ? '0' : '50px', transition: 'margin 0.5s ease-out' }} className='modalContainer'>
 			<header className='modalHeader'>
 				<div className='modalHeaderBrand'>

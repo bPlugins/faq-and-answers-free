@@ -6,6 +6,7 @@ import { renderFaqSchema } from './Components/Frontend/Schema';
 import { cleanAttributes, isServerRendered } from './utils/trustedAttributes';
 import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 import { cls } from './utils/classNames';
+import { withTextItems } from './utils/faqItems';
 
 // A chosen Google Font loads only while an administrator has turned Google
 // Fonts on; the flag is printed before this script by faq-and-answers-block.php.
@@ -53,6 +54,8 @@ const renderBlock = (blockEl) => {
 
 		attributes = cleanAttributes(attributes);
 	}
+
+	attributes = withTextItems(attributes);
 
 	blockEl.dataset.afaqRendered = '1';
 

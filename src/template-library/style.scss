@@ -1,5 +1,10 @@
-/* Awesome FAQ brand colours for the shared TemplateLibrary component. */
-:root {
+/*
+ * Awesome FAQ brand colours for the shared TemplateLibrary component: on this
+ * plugin's own toolbar button and modal only, so another plugin's library keeps
+ * its own.
+ */
+.afaqTemplateLibrary,
+.afaq-templates-modal {
 	--bpl-template-primary-color: #0b81ee;
 	--bpl-template-primary-color-rgb: 11, 129, 238;
 	--bpl-template-primary-dark-color: #0967be;

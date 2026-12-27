@@ -1,6 +1,8 @@
 /**
- * Builds the release zip (faq-and-answers.zip) from the files .distignore
- * does not exclude.
+ * Builds the release zip (faq-and-answers.zip) from the files and folders in
+ * SHIPPED, leaving out what .distignore excludes inside them. Everything else
+ * in the plugin folder is only in the public GitHub repository, and a new file
+ * or folder stays out of the zip until it is added to SHIPPED.
  *
  * A zip made by hand, and `wp-scripts plugin-zip`, both ignore .distignore,
  * so dev files (build-tools, src, package.json …) ended up in the release even
@@ -22,6 +24,25 @@ const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const slug = 'faq-and-answers';
 const zipPath = path.join(root, `${slug}.zip`);
+
+// The same list is in the Source Code section of readme.txt.
+const SHIPPED = [
+	'assets',
+	'build',
+	'includes',
+	'languages',
+	'faq-and-answers.php',
+	'faq-and-answers-block.php',
+	'readme.txt',
+	'uninstall.php',
+];
+
+// Without any one of them the plugin breaks, so no zip is made.
+const missing = SHIPPED.filter(name => !fs.existsSync(path.join(root, name)));
+
+if (missing.length) {
+	throw new Error(`Missing from the plugin folder: ${missing.join(', ')}`);
+}
 
 const rules = fs.readFileSync(path.join(root, '.distignore'), 'utf8')
 	.split(/\r?\n/)
@@ -46,6 +67,7 @@ const walk = dir => {
 	for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
 		const rel = dir ? `${dir}/${entry.name}` : entry.name;
 
+		if (!dir && !SHIPPED.includes(entry.name)) continue;
 		if (ignored(rel)) continue;
 
 		if (entry.isDirectory()) walk(rel);

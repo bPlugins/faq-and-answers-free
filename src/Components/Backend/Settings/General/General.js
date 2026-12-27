@@ -44,10 +44,10 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
           onChange={(value) => setAttributes({ enableFaqSchema: value })}
         />
         {/* Schema.js adds one FAQ schema per page: the first FAQ block with it on. */}
-        {enableFaqSchema && <Notice status='warning' isIcon={true} className='mt10'>
+        {enableFaqSchema && <Notice status='warning' isIcon={true} className='afaq-mt10'>
           {__('A page gets one FAQ schema: if several FAQ blocks on the same page have it on, only the first one is used. Keep it on in one block per page.', 'faq-and-answers')}
         </Notice>}
-        <Notice status='info' isIcon={true} className='mt10'>
+        <Notice status='info' isIcon={true} className='afaq-mt10'>
           {__('A limit on the FAQ items in the schema is available in Awesome FAQ Pro, a separate plugin.', 'faq-and-answers')}
         </Notice>
       </PanelBody>
@@ -83,7 +83,7 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
 
           <Suspense fallback={<div>{__('Loading icons…', 'faq-and-answers')}</div>}>
             <IconLibrary
-              className='mt20'
+              className='afaq-mt20'
               label={__('Open', 'faq-and-answers')}
               value={panelIcon(faqIcon?.open)}
               onChange={(v) => setAttributes({
@@ -91,7 +91,7 @@ const General = ({ attributes, setAttributes, pricingUrl }) => {
               })}
             />
             <IconLibrary
-              className='mt20'
+              className='afaq-mt20'
               label={__('Close', 'faq-and-answers')}
               value={panelIcon(faqIcon?.close)}
               onChange={(v) => setAttributes({

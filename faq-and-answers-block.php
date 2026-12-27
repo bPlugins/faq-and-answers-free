@@ -112,6 +112,13 @@ class AFAQ_Block
     public static function cleanCssValue(&$value, $key = '')
     {
         if (is_string($value)) {
+            // No design value needs a quote, and one without its pair would
+            // swallow the rules after it. Taken out first, so
+            // a quote cannot hide the name of a function.
+            if ('url' !== $key) {
+                $value = str_replace(["'", '"'], '', $value);
+            }
+
             $value = preg_replace('/[<>{};\\\\]|\/\*|\*\//', '', $value);
 
             if ('url' !== $key && preg_match('/(?:url|image|image-set|cross-fade|element|expression|paint|src)\s*\(|@import|javascript:/i', $value)) {
@@ -129,13 +136,19 @@ class AFAQ_Block
      * JSON_HEX_* flags write &, <, >, ' and " as \uXXXX, so the browser has
      * nothing left to decode and the answer arrives exactly as it was saved.
      *
+     * WordPress runs do_shortcode() over the finished page, attribute values
+     * included. A "[gallery]" in an answer was replaced inside the JSON, which
+     * broke it, and the block did not show. So [ and ] in a text are written
+     * as \uXXXX too; the brackets of the JSON lists stay. JSON_HEX_QUOT leaves
+     * no " inside a text, so everything between two " is one whole text.
+     *
      * @param array $attributes Block attributes.
      * @return string JSON; still to be passed through esc_attr().
      */
     public static function attributesJson($attributes)
     {
         $attributes = self::resolveSampleImages($attributes);
-        $attributes = self::dropInvalidAnswers($attributes);
+        $attributes = self::cleanFaqData($attributes);
 
         // The heading texts of Awesome FAQ Pro. No theme of this plugin shows
         // them, so they are not printed. The attribute itself stays in
@@ -155,30 +168,50 @@ class AFAQ_Block
         // After decoding, so an encoded character cannot get past it.
         $attributes = self::sanitizeDesignValues($attributes);
 
-        return (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $json = (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+        return (string) preg_replace_callback(
+            '/"[^"]*"/',
+            static function ($text) {
+                return strtr($text[0], ['[' => '\u005B', ']' => '\u005D']);
+            },
+            $json
+        );
     }
 
     /**
-     * Empty every answer that is not text.
+     * Keep only the FAQ items the themes can show.
      *
-     * The editor only saves text. In a hand-written list the text would sit
-     * under the key 0 instead of 'answer', so decodeText() would decode it
-     * and turn "&lt;img onerror=…&gt;" into a real tag.
+     * The editor only saves a list of items with texts. A hand-made or
+     * imported block can hold anything, and one wrong value stopped the whole
+     * block in the browser. An item that is not a list of values is left out;
+     * a question, answer or image that is not text is emptied, except a
+     * number, which is shown as it always was. An answer has to be text for
+     * another reason too: in a list the text would sit under the key 0 instead
+     * of 'answer', so decodeText() would decode it and turn
+     * "&lt;img onerror=…&gt;" into a real tag.
      *
      * @param array $attributes Block attributes.
      * @return array
      */
-    public static function dropInvalidAnswers($attributes)
+    public static function cleanFaqData($attributes)
     {
-        if (empty($attributes['faqData']) || !is_array($attributes['faqData'])) {
+        if (!is_array($attributes) || !array_key_exists('faqData', $attributes)) {
             return $attributes;
         }
 
-        foreach ($attributes['faqData'] as $i => $item) {
-            if (is_array($item) && isset($item['answer']) && !is_string($item['answer'])) {
-                $attributes['faqData'][$i]['answer'] = '';
+        $items = is_array($attributes['faqData']) ? array_filter($attributes['faqData'], 'is_array') : [];
+
+        foreach ($items as $i => $item) {
+            foreach (['question', 'answer', 'image'] as $key) {
+                if (isset($item[$key]) && !is_string($item[$key])) {
+                    $items[$i][$key] = is_int($item[$key]) || is_float($item[$key]) ? (string) $item[$key] : '';
+                }
             }
         }
+
+        // Numbered again, so the JSON stays a list when an item was left out.
+        $attributes['faqData'] = array_values($items);
 
         return $attributes;
     }

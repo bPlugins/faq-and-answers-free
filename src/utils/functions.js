@@ -1,5 +1,5 @@
 import { sanitizeSVG } from "../../../bpl-tools/utils/common";
-import { dropHiddenMarkup, hasHiddenMarkup, isolateIcon } from "./safeStyles";
+import { dropHiddenMarkup, dropRemoteAttributes, hasHiddenMarkup, isolateIcon } from "./safeStyles";
 import { produce } from "immer";
 
 export const updateData = (attr, value, ...props) => {
@@ -1775,15 +1775,16 @@ export const safeSVG = (svg) => {
     // such values are quoted first.
     const xml = svg.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=\{([^{}"'<>]*)\}/g, '$1="$2"');
 
-    safeSVGCache.set(svg, isolateIcon(dropHiddenMarkup(sanitizeSVG(xml))));
+    safeSVGCache.set(svg, isolateIcon(dropRemoteAttributes(dropHiddenMarkup(sanitizeSVG(xml)))));
   }
 
   return safeSVGCache.get(svg);
 };
 
 // The icon for the settings panel, which cleans it with sanitizeSVG() only:
-// unchanged unless it brings CSS of its own or hidden markup. An icon with
-// hidden markup never falls back to the saved text.
+// unchanged unless it brings CSS of its own, hidden markup, or a character that
+// a value loading a file needs ("(" or "\", also written as an entity). An icon
+// with hidden markup never falls back to the saved text.
 export const panelIcon = (svg) => {
   if ('string' !== typeof svg) {
     return svg;
@@ -1793,5 +1794,5 @@ export const panelIcon = (svg) => {
     return safeSVG(svg);
   }
 
-  return (/style/i.test(svg) && safeSVG(svg)) || svg;
+  return (/style|[(\\&]/i.test(svg) && safeSVG(svg)) || svg;
 };

@@ -6,6 +6,7 @@ import ThemeSwitch from '../Common/themes/ThemeSwitch/ThemeSwitch';
 import FrontShortCode from "./FrontendShortCode";
 import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
 import { cls } from '../../utils/classNames';
+import { withTextItems } from '../../utils/faqItems';
 
 /*
  * Google Fonts load only after an administrator turns them on in Awesome FAQ >
@@ -19,7 +20,8 @@ setGoogleFonts({
 
 
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, device, postType, postId } = props;
+  const { setAttributes, clientId, device, postType, postId } = props;
+  const attributes = withTextItems(props.attributes);
 
   return (
     <>

@@ -1,4 +1,4 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-return array('dependencies' => array('react', 'react-dom'), 'version' => '3333cd5f12f5ead2936e');
+return array('dependencies' => array('react', 'react-dom'), 'version' => '137ddcf7f688c1678c82');

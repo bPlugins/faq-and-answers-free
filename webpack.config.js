@@ -145,6 +145,24 @@ module.exports = {
 					path.resolve(__dirname, 'build-tools/update-icons-loader.js'),
 				],
 			},
+			// Crown, key and padlock drawings this plugin never shows; see the loader.
+			{
+				test: /[\\/]bpl-tools[\\/](?:Admin[\\/])?utils[\\/]icons\.js$/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'build-tools/drop-unused-icons-loader.js')],
+			},
+			// A file request in the shared SVG sanitizer this plugin never makes; see the loader.
+			{
+				test: /[\\/]bpl-tools[\\/]utils[\\/]common\.js$/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'build-tools/drop-svg-file-fetch-loader.js')],
+			},
+			// Default texts of the shared Pricing page this plugin replaces; see the loader.
+			{
+				test: /[\\/]bpl-tools[\\/]Admin[\\/]Pricing[\\/]Base\.js$/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'build-tools/drop-pricing-defaults-loader.js')],
+			},
       ...defaultConfig.module.rules, // text domain: see babel.config.js
       {
         // bpl-tools doesn't declare "sideEffects" in its package.json, so

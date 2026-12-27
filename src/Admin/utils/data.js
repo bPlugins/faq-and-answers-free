@@ -1,5 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
+import { chatIcon, checkCircleIcon, moneyBackIcon, refreshIcon } from '../../../../bpl-tools/Admin/utils/icons';
+
 const slug = 'faq-and-answers';
 
 /** This plugin's own wording on the shared Feature Comparison page. */
@@ -187,35 +189,19 @@ export const welcomeInfo = (adminUrl) => {
 
 		changelogs: [
 			{
-				version: "2.5.11 – 2026-12-24",
+				version: "2.5.12 – 2026-12-27",
 				type: 'fix',
 				list: [
-					"<strong>Security:</strong> An FAQ answer saved as a list instead of text could run a script on the page (stored XSS, Contributor role and above). Such an answer is now left empty.",
-					"<strong>Security:</strong> FAQ block markup typed into a Custom HTML block could run a script on the page (stored XSS, Contributor role and above). Only FAQs printed by the plugin itself are shown as they are; any other is cleaned first.",
-					"<strong>Security:</strong> A script hidden in a comment inside an FAQ icon could run on the page and in the editor (stored XSS, Contributor role and above). Icons look the same as before.",
-					"<strong>Improve:</strong> The FAQ Template Library shows only the templates included with the plugin. The option to connect online templates is removed; nothing is loaded from another server. FAQs already imported stay as they are.",
-					"<strong>Security:</strong> A color, size or icon of a block could change the look of the whole page or load a file from another site, on the page and in the editor (Contributor role and above). Such values are now ignored; colors and icons that are saved normally look the same.",
-					"<strong>Improve:</strong> On the Demos page, the name of every demo of Awesome FAQ Pro ends with \"(Pro)\".",
-					"<strong>Improve:</strong> Removed styles and translation strings the plugin no longer uses.",
-					"<strong>Fix:</strong> The Getting Started steps no longer mention importing existing FAQ items, which this plugin does not offer; they point to the Template Library instead.",
-					"<strong>Improve:</strong> Removed unused Pro styles, and the Upgrade links of the dashboard no longer show a padlock or a crown.",
-					"<strong>Improve:</strong> The shortcode tooltip and the CSS animations of the dashboard and the editor have names of their own (afaq…), so they cannot clash with another plugin or theme.",
-					"<strong>Improve:</strong> Updated the Immer library to version 11.2.26.",
-					"<strong>Improve:</strong> Updated the icons of the icon picker to Font Awesome Free 7.3.1, Bootstrap Icons 1.13.2 and Lucide 1.96.0, and added 147 new ones. FAQs already saved keep the icons they have.",
-					"<strong>Improve:</strong> The FAQ layouts have CSS classes of their own (afaq-…), so a theme or another plugin cannot restyle them by accident. The old classes (faq-item, faq-question…) are still there, so your own CSS keeps working.",
-					"<strong>Fix:</strong> Two templates without a demo page no longer show a Live Preview link that led to a \"not found\" page.",
-					"<strong>Fix:</strong> FAQ posts are no longer offered in Appearance &gt; Menus, where their links led to a \"not found\" page.",
-					"<strong>Fix:</strong> With Google Fonts on, the default font no longer sends a request that Google rejects.",
-					"<strong>Fix:</strong> The Pricing page no longer mentions prorated billing or downgrading; every plan is a lifetime license.",
-					"<strong>Improve:</strong> Removed code that was never used, an invalid piece of CSS and two editor console warnings.",
-					"<strong>Fix:</strong> An FAQ opened right after the page loads, or closed and quickly opened again, no longer stays empty.",
-					"<strong>Fix:</strong> The block works in Appearance > Widgets, where it showed an error.",
-					"<strong>Fix:</strong> One FAQ block with unreadable data no longer stops the other FAQs on the page.",
-					"<strong>Fix:</strong> The Our Plugins page opens on WordPress 6.5.",
-					"<strong>Fix:</strong> A Template Library search with more than one word finds templates, and a failed import says so.",
-					"<strong>Improve:</strong> Questions can be opened with the keyboard and are read as buttons by screen readers.",
-					"<strong>Improve:</strong> The dashboard uses the shared bpl-tools pages, and the Welcome page no longer lists the features of Awesome FAQ Pro.",
-					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 3.1.2."
+					"<strong>Security:</strong> Fixed stored XSS issues in FAQ answers, icons and Custom HTML markup (Contributor role and above).",
+					"<strong>Security:</strong> Block colors, sizes and icons are cleaned before they are shown.",
+					"<strong>Security:</strong> Getting Started steps in the dashboard accept only bold and code text.",
+					"<strong>Improve:</strong> The Template Library shows only the included templates; online templates are removed.",
+					"<strong>Improve:</strong> Questions work with the keyboard and screen readers.",
+					"<strong>Improve:</strong> Added 147 new icons and updated the bundled libraries.",
+					"<strong>Improve:</strong> Plugin styles no longer clash with other plugins.",
+					"<strong>Improve:</strong> The readme lists all external links and the zip contents.",
+					"<strong>Fix:</strong> The block works in Appearance > Widgets, and an FAQ opened right after page load is no longer empty.",
+					"<strong>Fix:</strong> The Our Plugins page opens on WordPress 6.5, and multi-word template search works."
 				]
 			},
 			{
@@ -275,7 +261,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> Template Library thumbnails of online templates are shown only from bPlugins' own template hosts.",
 					"<strong>Fix:</strong> When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.",
 					"<strong>Fix:</strong> When the plugin is deleted with \"Delete plugin data\" on, the FAQs and settings are kept while Awesome FAQ Pro is installed, also when Pro is switched off, because Pro uses the same FAQs.",
-					"<strong>Improve:</strong> The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a \"PRO\" or \"Pro only\" label.",
+					"<strong>Improve:</strong> The block settings card names Awesome FAQ Pro in plain words, without a \"PRO\" label.",
 					"<strong>Improve:</strong> The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.",
 					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 2.3.0.",
 					"<strong>Update:</strong> React Router 7.18.7 and Immer 10.2.0, the newest releases of the versions the plugin uses. React Router again uses its own cookie 1.x library in the build.",
@@ -762,6 +748,14 @@ export const pricingInfo = {
 			q: __('Do you offer refunds?', 'faq-and-answers'),
 			a: __('Yes. Every plan has a 14-day money-back guarantee.', 'faq-and-answers')
 		}
+	],
+	// The shared page's own four badges, with a check instead of a padlock on
+	// "Secure checkout": nothing in this plugin is locked.
+	trustBadges: [
+		{ title: __('14 days money back', 'faq-and-answers'), body: __('Risk-free purchase', 'faq-and-answers'), icon: moneyBackIcon },
+		{ title: __('Lifetime updates', 'faq-and-answers'), body: __('On every plan', 'faq-and-answers'), icon: refreshIcon },
+		{ title: __('Priority support', 'faq-and-answers'), body: __('Get help when you need it', 'faq-and-answers'), icon: chatIcon },
+		{ title: __('Secure checkout', 'faq-and-answers'), body: __('Powered by Freemius', 'faq-and-answers'), icon: checkCircleIcon }
 	]
 };
 /**

@@ -15,6 +15,11 @@ import { sanitizeCSSValue } from '../../../bpl-tools/utils/common';
  */
 const cleanValue = (value) => /src\s*\(/i.test(value) ? '' : sanitizeCSSValue(value);
 
+// No design value needs a quote, and one without its pair would swallow the
+// rules after it. Taken out before the check above, not after it: a quote must
+// not be able to hide the name of a function.
+const cleanDesignValue = (value) => cleanValue(value.replace(/['"]/g, ''));
+
 /**
  * Clean every text in a group of design values (Styles, column).
  *
@@ -28,7 +33,7 @@ const cleanValue = (value) => /src\s*\(/i.test(value) ? '' : sanitizeCSSValue(va
  */
 export const cleanStyles = (value, key = '') => {
 	if ('string' === typeof value) {
-		return 'url' === key ? value.replace(/[<>{};\\]|\/\*|\*\//g, '') : cleanValue(value);
+		return 'url' === key ? value.replace(/[<>{};\\]|\/\*|\*\//g, '') : cleanDesignValue(value);
 	}
 
 	if (Array.isArray(value)) {
@@ -50,7 +55,9 @@ const cleanDeclarations = (css) => css.split(';').reduce((list, declaration) => 
 	const name = declaration.slice(0, colon).trim().toLowerCase();
 	const raw = declaration.slice(colon + 1).replace(/!\s*important/i, '').trim();
 
-	if (0 < colon && ICON_PROPERTY.test(name)) {
+	// Letters and hyphens only: isolateIcon() also uses the name as an
+	// attribute, and setAttribute() stops with an error on any other.
+	if (0 < colon && ICON_PROPERTY.test(name) && /^[a-z-]+$/.test(name)) {
 		// A gradient or clip path of the icon itself: url(#id).
 		const value = /^url\(\s*['"]?#[\w-]+['"]?\s*\)$/.test(raw) ? raw : cleanValue(raw);
 
@@ -102,6 +109,43 @@ export const dropHiddenMarkup = (svg) => {
 	clean(doc.documentElement);
 
 	return new XMLSerializer().serializeToString(doc.documentElement);
+};
+
+// A CSS function that loads a file, or a backslash: CSS reads "u\72 l(" as "url(".
+const LOADS_FILE = /\\|(?:url|src|image|image-set|cross-fade|element|paint)\(/i;
+
+// A gradient, mask or clip path of the icon itself.
+const OWN_REFERENCE = /url\(\s*(['"]?)#[\w:.-]+\1\s*\)/gi;
+
+/**
+ * Take out the attributes of an icon that would load a file.
+ *
+ * Browsers read fill, stroke, mask, clip-path and the like as CSS.
+ * sanitizeSVG() only looks for a plain "url(" in them, so an escaped one and
+ * image-set() came through. The style attribute is left to isolateIcon(). An
+ * icon without such an attribute is returned exactly as it is.
+ *
+ * @param {string} svg SVG that went through sanitizeSVG().
+ * @return {string} The same SVG, loading nothing from outside.
+ */
+export const dropRemoteAttributes = (svg) => {
+	if (!svg) {
+		return svg;
+	}
+
+	const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+	let changed = false;
+
+	[root, ...root.querySelectorAll('*')].forEach((el) => {
+		[...el.attributes].forEach(({ name, value }) => {
+			if ('style' !== name.toLowerCase() && LOADS_FILE.test(value.replace(OWN_REFERENCE, ''))) {
+				el.removeAttribute(name);
+				changed = true;
+			}
+		});
+	});
+
+	return changed ? new XMLSerializer().serializeToString(root) : svg;
 };
 
 /**

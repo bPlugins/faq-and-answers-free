@@ -126,7 +126,7 @@ const Style = ({ attributes, setAttributes, device }) => {
               {
                 ['themeTwo'].includes(theme) ? null : (<>
                   <BButtonGroup
-                    className="mt10"
+                    className="afaq-mt10"
                     label={__('Title  Align', 'faq-and-answers')}
                     options={[
                       { label: __('Left', 'faq-and-answers'), value: 'left' },
@@ -175,7 +175,7 @@ const Style = ({ attributes, setAttributes, device }) => {
                     })}
                   />
                   <BButtonGroup
-                    className="mt10"
+                    className="afaq-mt10"
                     label={__('subTitle  Align', 'faq-and-answers')}
                     options={[
                       { label: __('Left', 'faq-and-answers'), value: 'left' },

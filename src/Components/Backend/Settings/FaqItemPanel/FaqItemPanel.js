@@ -41,14 +41,14 @@ const FaqItemPanel = ({ attributes, setAttributes, index }) => {
                 })}
 
             />
-            <Notice status='info' isIcon={true} className='mb20 mt10'>
+            <Notice status='info' isIcon={true} className='afaq-mb20 afaq-mt10'>
                 {__('A Classic Editor for answers is available in Awesome FAQ Pro, a separate plugin.', 'faq-and-answers')}
             </Notice>
 
             <TextareaControl
                 __nextHasNoMarginBottom={true}
                 label={__('Answer', 'faq-and-answers')}
-                className='mb20'
+                className='afaq-mb20'
                 value={answer}
                 onChange={(v) => setAttributes({
                     faqData: updateData(faqData, v, index, 'answer')

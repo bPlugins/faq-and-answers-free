@@ -31,7 +31,7 @@ Then, in this folder:
 npm ci
 npm run build        # compiled files in build/
 npm run i18n         # languages/faq-and-answers.pot (needs WP-CLI)
-npm run plugin-zip   # faq-and-answers.zip, the files that ship (see .distignore)
+npm run plugin-zip   # faq-and-answers.zip, only the files that ship (see SHIPPED in build-tools/make-zip.js)
 ```
 
 ## Folders

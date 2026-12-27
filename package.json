@@ -1,6 +1,6 @@
 {
 	"name": "faq-and-answers",
-	"version": "2.5.11",
+	"version": "2.5.12",
 	"description": "Awesome FAQ: a Gutenberg block for responsive FAQ sections with accordion themes, FAQ schema and shortcode support.",
 	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",

@@ -23,7 +23,7 @@ const copyText = async (input) => {
 };
 
 document.addEventListener('click', async (event) => {
-	const input = event.target.closest('.bPlAdminShortcode input');
+	const input = event.target.closest('.afaq-admin-shortcode input');
 
 	if (!input) {
 		return;

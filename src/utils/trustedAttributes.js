@@ -44,7 +44,7 @@ const isSafeAttribute = ({ name, value }) => {
 	}
 
 	if ('style' === name) {
-		return !/url\s*\(|\\|\/\*|expression|position/i.test(value);
+		return !/(?:url|src|image|image-set|cross-fade|element)\s*\(|\\|\/\*|expression|position/i.test(value);
 	}
 
 	return ALLOWED_ATTRIBUTES.has(name) || /^(?:aria|data)-[a-z0-9_-]+$/.test(name);

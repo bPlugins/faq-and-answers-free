@@ -173,7 +173,7 @@ class AFAQ_Admin {
      */
     public function sc_manageCustomColumn($column_name, $post_id) {
         if ('shortcode' === $column_name) {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_id) . '">
+            echo '<div class="afaq-admin-shortcode" id="afaq-admin-shortcode-' . esc_attr($post_id) . '">
 						<input value="[faq id=' . esc_attr($post_id) . ']" readonly>
 						<span class="afaqTooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
 					  </div>';

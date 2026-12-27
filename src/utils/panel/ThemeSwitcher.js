@@ -11,7 +11,7 @@ const ThemeButton = ({ theme, isActive, isTooltip, onSelect }) => (
       <Tooltip text={isTooltip ? theme?.tooltip : null}>
         <Button
           {...toolbarProps}
-          className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
+          className={`afaq-theme-picker-btn ${isActive ? "afaq-is-active" : ""}`}
           onClick={() => onSelect(theme?.value)}
         >
           <span>{theme?.label}</span>
@@ -39,7 +39,7 @@ const ThemeSwitcher = ({
   };
 
   return (
-    <div className="bpl_theme_picker" style={{ display: "flex" }}>
+    <div className="afaq-theme-picker" style={{ display: "flex" }}>
       {visibleThemes?.length > 0 &&
         visibleThemes?.map((theme) => (
           <ThemeButton
@@ -59,7 +59,7 @@ const ThemeSwitcher = ({
                 {...toolbarProps}
                 icon={<Dashicon icon="admin-appearance" />}
                 variant="secondary"
-                className="theme-trigger"
+                className="afaq-theme-trigger"
                 aria-expanded={open}
                 onClick={() => setOpen((prev) => !prev)}
                 style={{ marginLeft: "1em" }}
@@ -72,30 +72,30 @@ const ThemeSwitcher = ({
           {open && (
             <Popover
               position="bottom left"
-              className="bpl_theme_picker_popover"
+              className="afaq-theme-picker-popover"
               onClose={() => setOpen(false)}
               onFocusOutside={() => setOpen(false)}
               focusOnMount={false}
             >
-              <div className="bpl_theme_picker_popover-grid">
+              <div className="afaq-theme-picker-popover-grid">
                 {existingThemes?.map((theme) => {
                   const isActive = value === theme?.value;
 
                   return (
                     <div
                       key={theme?.value}
-                      className={`theme-card ${isActive ? "active" : ""}`}
+                      className={`afaq-theme-card ${isActive ? "afaq-is-active" : ""}`}
                       onClick={() => {
                         handleSelect(theme?.value);
                         setOpen(false);
                       }}
                     >
-                      <div className="theme-preview">
-                        <span className="preview-bar" />
-                        <span className="preview-bar small" />
+                      <div className="afaq-theme-preview">
+                        <span className="afaq-preview-bar" />
+                        <span className="afaq-preview-bar afaq-is-small" />
                       </div>
 
-                      <span className="theme-name">
+                      <span className="afaq-theme-name">
                         {theme?.label}
                       </span>
                     </div>
