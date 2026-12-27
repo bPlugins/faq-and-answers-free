@@ -53,6 +53,9 @@ class AFAQ_Admin {
             // shortcode, which do not use search; the FAQ list in the admin
             // still searches them.
             'exclude_from_search' => true,
+            // No page of its own, so nothing for a menu item to link to:
+            // Appearance > Menus offered FAQs that led to a 404.
+            'show_in_nav_menus' => false,
             'show_ui' => true,
             'show_in_menu' => true,
             'show_in_rest' => true,
@@ -170,9 +173,9 @@ class AFAQ_Admin {
      */
     public function sc_manageCustomColumn($column_name, $post_id) {
         if ('shortcode' === $column_name) {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_id) . '">
+            echo '<div class="afaq-admin-shortcode" id="afaq-admin-shortcode-' . esc_attr($post_id) . '">
 						<input value="[faq id=' . esc_attr($post_id) . ']" readonly>
-						<span class="tooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
+						<span class="afaqTooltip">' . esc_html__('Copy To Clipboard', 'faq-and-answers') . '</span>
 					  </div>';
         }
     }

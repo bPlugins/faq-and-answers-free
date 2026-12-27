@@ -1,5 +1,10 @@
-/* Awesome FAQ brand colours for the shared TemplateLibrary component. */
-:root {
+/*
+ * Awesome FAQ brand colours for the shared TemplateLibrary component: on this
+ * plugin's own toolbar button and modal only, so another plugin's library keeps
+ * its own.
+ */
+.afaqTemplateLibrary,
+.afaq-templates-modal {
 	--bpl-template-primary-color: #0b81ee;
 	--bpl-template-primary-color-rgb: 11, 129, 238;
 	--bpl-template-primary-dark-color: #0967be;
@@ -7,8 +12,8 @@
 
 
 /*
- * Card of an online template without an allowed thumbnail: a plain
- * placeholder, no live preview (see Library/Templates.js).
+ * Card of a template without a thumbnail: a plain placeholder
+ * (see Library/Templates.js).
  */
 .bPlTemplatesModal .afaqTemplateNoThumb {
 	display: flex;
@@ -26,36 +31,15 @@
 	}
 }
 
-/*
- * The Consent screen, opened from the sidebar's "Connect online templates":
- * it fills the modal body with a Back link above it.
- */
-.bPlTemplatesModal .afaqConsentWrap {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-width: 0;
-	min-height: 0;
-	overflow: auto;
-
-	.afaqConsentBack {
-		align-self: flex-start;
-		margin: 16px 0 0 24px;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--bpl-template-primary-color, #0b81ee);
-		font-size: 13px;
-		cursor: pointer;
-
-		&:hover,
-		&:focus-visible {
-			text-decoration: underline;
-		}
-	}
-}
-
-.bPlTemplatesModal .sidebarService .afaqConsentNote {
-	display: block;
-	margin-top: 4px;
+/* Why an import failed, above the gallery and always in view (see Library/Templates.js). */
+.bPlTemplatesModal .afaqTemplateError {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	margin-bottom: 16px;
+	padding: 10px 14px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+	color: #1e1e1e;
+	font-size: 13px;
 }

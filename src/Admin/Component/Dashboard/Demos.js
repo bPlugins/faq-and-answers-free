@@ -7,8 +7,8 @@
  *
  * Demos marked `pro: true` in demoInfo show the separate Awesome FAQ Pro plugin.
  * They are listed after this plugin's own demos, under a heading that says so
- * in plain words (no lock or badge), so no Pro demo reads as part of this
- * plugin (WordPress.org guidelines 5 and 9).
+ * in plain words, and each name ends with "(Pro)" (no lock or badge), so no Pro demo
+ * reads as part of this plugin (WordPress.org guidelines 5 and 9).
  */
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
@@ -141,7 +141,11 @@ const Demos = ({ name, demoInfo }) => {
 				</div>
 			)}
 			<span className='cardCat'>{card.category}</span>
-			<h3 className='cardTitle'>{card.title}</h3>
+			<h3 className='cardTitle'>{card.pro ? sprintf(
+				/* translators: %s: Name of a demo of the separate Awesome FAQ Pro plugin. */
+				__('%s (Pro)', 'faq-and-answers'),
+				card.title
+			) : card.title}</h3>
 			<span className='cardAction'>
 				{__('Open demo', 'faq-and-answers')}
 				{externalIcon}

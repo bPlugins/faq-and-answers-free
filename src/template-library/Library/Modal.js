@@ -4,7 +4,6 @@ import { Spinner, TabPanel } from '@wordpress/components';
 
 import { closeIcon, filterIcon } from '../../../../bpl-tools/utils/icons';
 
-import Consent from './Consent';
 import Sidebar from './Sidebar';
 import Templates from './Templates';
 
@@ -12,15 +11,10 @@ import Templates from './Templates';
  * The library's modal: header with the type tabs, then the sidebar and the
  * template gallery.
  *
- * The gallery is always there: the templates that ship with the plugin need
- * no connection. The Consent screen opens only when someone asks to connect
- * the online templates (from the sidebar), and Back returns to the gallery.
- *
  * Same markup and classes as the shared modal, so it looks the same.
  */
 const Modal = (props) => {
 	const {
-		granted = true,
 		logo,
 		show,
 		setShow,
@@ -42,17 +36,14 @@ const Modal = (props) => {
 	// Mobile: the sidebar collapses into an overlay behind a toggle bar.
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 
-	// The Consent screen, opened from the sidebar's "Connect" button. Once
-	// connected, the library is drawn afresh with this closed again.
-	const [showConsent, setShowConsent] = useState(false);
-	const consentOpen = showConsent && !granted;
 	const closeSidebar = () => setSidebarOpen(false);
 
 	const contentRef = useRef();
 
 	// How many templates match the active category, to decide on Load More.
 	const filteredTotal = () => {
-		if (!counts) return totalCount;
+		// The counts are for whole categories; a search has its own total.
+		if (props.search || !counts) return totalCount;
 
 		if ('all' !== category) {
 			return counts.categories?.[category]?.total ?? totalCount;
@@ -75,7 +66,6 @@ const Modal = (props) => {
 	useEffect(() => {
 		if (!show) {
 			setSidebarOpen(false);
-			setShowConsent(false);
 			return undefined;
 		}
 
@@ -96,16 +86,14 @@ const Modal = (props) => {
 		};
 	}, [show, setShow]);
 
-	return <div className='bPlTemplatesModal' style={{ visibility: show ? 'visible' : 'hidden' }}>
+	return <div className='bPlTemplatesModal afaq-templates-modal' style={{ visibility: show ? 'visible' : 'hidden' }}>
 		<div ref={contentRef} role='dialog' aria-modal='true' aria-label={modalTitle} style={{ marginTop: show ? '0' : '50px', transition: 'margin 0.5s ease-out' }} className='modalContainer'>
 			<header className='modalHeader'>
 				<div className='modalHeaderBrand'>
 					{logo} {modalTitle}
 				</div>
 
-				{/* Hidden, not removed, behind the Consent screen: TabPanel selects its
-				    first tab again when it mounts, which would empty the list. */}
-				{tabs.length > 1 && <div className='modalHeaderTypes' style={consentOpen ? { display: 'none' } : undefined}>
+				{tabs.length > 1 && <div className='modalHeaderTypes'>
 					<TabPanel
 						className='tabPanel autoTab'
 						activeClass='activeTab'
@@ -126,19 +114,7 @@ const Modal = (props) => {
 				</div>
 			</header>
 
-			{show && consentOpen && <div className='modalBody'>
-				<div className='afaqConsentWrap'>
-					<button type='button' className='afaqConsentBack' onClick={() => setShowConsent(false)}>
-						{__('← Back to templates', 'faq-and-answers')}
-					</button>
-
-					<Consent {...props} />
-				</div>
-			</div>}
-
-			{/* Hidden, not removed, while the Consent screen is open, so Back
-			    returns to the same list without loading it again. */}
-			{show && <div className='modalBody' style={consentOpen ? { display: 'none' } : undefined}>
+			{show && <div className='modalBody'>
 				<button
 					className='sidebarToggle'
 					onClick={() => setSidebarOpen((prev) => !prev)}
@@ -148,7 +124,7 @@ const Modal = (props) => {
 					{__('Filters & Categories', 'faq-and-answers')}
 				</button>
 
-				<Sidebar {...props} {...{ sidebarOpen }} onShowConsent={() => setShowConsent(true)} />
+				<Sidebar {...props} {...{ sidebarOpen }} />
 
 				{sidebarOpen && <div className='sidebarBackdrop' onClick={closeSidebar} />}
 

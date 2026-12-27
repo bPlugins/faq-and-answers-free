@@ -5,4 +5,5 @@ closure-issu/
 *.log
 .
 marketing
+.DS_Store
 

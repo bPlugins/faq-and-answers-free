@@ -71,14 +71,6 @@ export const sidebarTabIcon = (
 	</svg>
 );
 
-export const managerIcon = (
-	<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round'>
-		<path d='M4 5.5A1.5 1.5 0 0 1 5.5 4H9l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 19H5.5A1.5 1.5 0 0 1 4 17.5z' />
-		<path d='M9 12.5h6' />
-		<path d='M9 15.5h3.5' />
-	</svg>
-);
-
 export const tabbedFaqIcon = (
 	<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' strokeWidth='1.7' strokeLinejoin='round'>
 		<rect x='2.5' y='3.5' width='6' height='4' rx='1' />

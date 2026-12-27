@@ -8,10 +8,10 @@ block editor and a `[faq id="…"]` shortcode.
 
 ## Which code is which release
 
-Every release has a git tag with its version number, without a "v": tag
-`2.5.8` is the source of version 2.5.8 on WordPress.org. The default branch
-can be ahead of the latest release; for the code of a released version, check
-out its tag.
+Every release from 2.5.10 on has a git tag with its version number, without a
+"v": tag `2.5.10` is the source of version 2.5.10 on WordPress.org. The default
+branch can be ahead of the latest release; for the code of a released version,
+check out its tag.
 
 ## Build
 
@@ -31,7 +31,7 @@ Then, in this folder:
 npm ci
 npm run build        # compiled files in build/
 npm run i18n         # languages/faq-and-answers.pot (needs WP-CLI)
-npm run plugin-zip   # faq-and-answers.zip, the files that ship (see .distignore)
+npm run plugin-zip   # faq-and-answers.zip, only the files that ship (see SHIPPED in build-tools/make-zip.js)
 ```
 
 ## Folders

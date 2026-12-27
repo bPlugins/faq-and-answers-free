@@ -4,33 +4,26 @@ import { __ } from '@wordpress/i18n';
 import '../../../../bpl-tools/TemplateLibrary/style.scss';
 import Portal from '../../../../bpl-tools/TemplateLibrary/Components/Portal';
 import useTemplatesMain from '../../../../bpl-tools/TemplateLibrary/hooks/useTemplatesMain';
-import useTemplates from '../../../../bpl-tools/TemplateLibrary/hooks/useTemplates';
 import useAccessCounts from '../../../../bpl-tools/TemplateLibrary/hooks/useAccessCounts';
 import useFavorites from '../../../../bpl-tools/TemplateLibrary/hooks/useFavorites';
 import useFavoriteTemplates from '../../../../bpl-tools/TemplateLibrary/hooks/useFavoriteTemplates';
 
 import Modal from './Modal';
+import useTemplates from './useTemplates';
 
 /**
  * Awesome FAQ's Template Library: the toolbar button and its modal.
  *
  * Built on the shared bpl-tools Template Library: its styles, its Portal and
- * its data hooks are used as they are. The parts that decide what is shown
- * (this file, Modal, Sidebar, Templates, Consent) are the plugin's
+ * its data hooks are used as they are, except useTemplates. The parts that
+ * decide what is shown (this file, Modal, Sidebar, Templates) are the plugin's
  * own, because the shared ones also serve the premium plugin and carry a
- * Free/Pro filter and a "Get Pro" button. Here every template can be imported
- * (the PHP drops the server's premium templates before answering), so there is
- * no plan filter, no badge and no upgrade link: just categories, search,
+ * Free/Pro filter and a "Get Pro" button. Here every template can be imported,
+ * so there is no plan filter, no badge and no upgrade link: just categories, search,
  * favorites and Import.
  *
- * The templates that ship with the plugin are always listed: they are answered
- * by this site's own PHP and need no connection. Online templates from the
- * template server are added only after an administrator connects; until then
- * the PHP asks the server nothing (see remote() in Templates.php). Connecting
- * shows the Consent screen first, with what is sent and where.
- *
- * Same AJAX actions, same favorites option and same consent flow as before,
- * so nothing a site has saved changes.
+ * Every template ships with the plugin and is answered by this site's own PHP;
+ * nothing is requested from another server.
  *
  * @param {object}    props
  * @param {string}    props.prefix              Drives the favorites action ({prefix}_template_favorites).
@@ -38,7 +31,6 @@ import Modal from './Modal';
  * @param {string}    props.buttonLabel
  * @param {string}    props.modalTitle
  * @param {string}    props.nonce
- * @param {object}    props.consent             { granted, canGrant, ajaxAction, host, termsUrl, privacyUrl }
  * @param {string}    props.ajaxActionMain
  * @param {string}    props.ajaxActionTemplates
  * @param {string}    props.ajaxActionImport
@@ -47,33 +39,9 @@ import Modal from './Modal';
  * @param {number}    props.perPage
  */
 const TemplateLibrary = (props) => {
-	const { logo, buttonLabel, consent = null, nonce } = props;
+	const { logo, buttonLabel } = props;
 
 	const [show, setShow] = useState(false);
-
-	// Whether online templates are connected. The bundled ones show either way.
-	const [granted, setGranted] = useState(!consent || !!consent.granted);
-	const [consentBusy, setConsentBusy] = useState(false);
-	const [consentError, setConsentError] = useState('');
-
-	// Connects or disconnects the online templates. The PHP stores the choice and answers { granted }.
-	const onConsent = (allow) => {
-		if (!consent?.ajaxAction || consentBusy) return;
-
-		setConsentBusy(true);
-		setConsentError('');
-
-		wp.ajax
-			.post(consent.ajaxAction, { _wpnonce: nonce, allow: allow ? '1' : '0' })
-			.done((res) => {
-				setConsentBusy(false);
-				setGranted(!!res?.granted);
-			})
-			.fail((err) => {
-				setConsentBusy(false);
-				setConsentError('string' === typeof err && err ? err : __('Could not save your choice. Please try again.', 'faq-and-answers'));
-			});
-	};
 
 	return <>
 		<button className='bPlTemplatesButton' onClick={() => setShow(true)}>
@@ -82,26 +50,19 @@ const TemplateLibrary = (props) => {
 		</button>
 
 		<Portal show={show}>
-			{/* Keyed by the connection: connecting or disconnecting starts the
-			    list afresh, so online templates appear or go at once. */}
-			<Library
-				key={granted ? 'connected' : 'bundled'}
-				{...props}
-				{...{ show, setShow, granted, onConsent, consentBusy, consentError }}
-			/>
+			<Library {...props} {...{ show, setShow }} />
 		</Portal>
 	</>;
 };
 
 /**
- * The library's data and modal, for one connection state.
+ * The library's data and modal.
  */
 const Library = ({
 	prefix,
 	logo,
 	modalTitle = __('Templates Library', 'faq-and-answers'),
 	nonce,
-	consent = null,
 	ajaxActionMain,
 	ajaxActionTemplates,
 	ajaxActionImport,
@@ -109,11 +70,7 @@ const Library = ({
 	types = ['patterns', 'pages'],
 	perPage = 9,
 	show,
-	setShow,
-	granted,
-	onConsent,
-	consentBusy,
-	consentError
+	setShow
 }) => {
 	const [type, setType] = useState(types[0] || 'patterns');
 	const [category, setCategory] = useState('all');
@@ -121,13 +78,12 @@ const Library = ({
 	const [search, setSearch] = useState('');
 	const [templates, setTemplates] = useState([]);
 
-	// Fetched from this site while the modal is open. The PHP adds the online
-	// templates only when connected.
+	// Fetched from this site while the modal is open.
 	const active = show;
 	const isFavorites = 'favorites' === type;
 
 	const { main, isLoading: mainLoading } = useTemplatesMain(nonce, type, ajaxActionMain, active);
-	const { templates: fTemplates, totalCount, refetchTemplates, isLoading: templatesLoading } = useTemplates(nonce, type, category, pageNumber, search, ajaxActionTemplates, perPage, active && !isFavorites);
+	const { templates: fTemplates, totalCount, isLoading: templatesLoading } = useTemplates(nonce, type, category, pageNumber, search, ajaxActionTemplates, perPage, active && !isFavorites);
 
 	// { all, categories: { <slug>: { total } } }, from the counts endpoint.
 	const counts = useAccessCounts(nonce, type, active && !isFavorites, ajaxActionCounts);
@@ -201,11 +157,6 @@ const Library = ({
 	}, [fTemplates]);
 
 	return <Modal {...{
-		consent,
-		granted,
-		onConsent,
-		consentBusy,
-		consentError,
 		logo,
 		show,
 		setShow,
@@ -217,7 +168,6 @@ const Library = ({
 		templatesLoading: isFavorites ? favLoading : templatesLoading,
 		types,
 		type,
-		refetchTemplates,
 		setType,
 		category,
 		setCategory,

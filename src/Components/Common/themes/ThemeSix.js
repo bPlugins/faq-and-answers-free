@@ -1,8 +1,9 @@
 import ContentSix from '../Section/ContentSix';
+import { cls } from '../../../utils/classNames';
 
 const ThemeSix = ({ attributes, setAttributes }) => {
     return (
-        <div className='ThemeSixWrapper faq-container-style'>
+        <div className={cls('ThemeSixWrapper', 'faq-container-style')}>
             <ContentSix
                 attributes={attributes}
                 setAttributes={setAttributes}

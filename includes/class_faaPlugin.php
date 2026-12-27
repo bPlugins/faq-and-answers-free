@@ -30,7 +30,7 @@ class AFAQ_Plugin
 
     public function pluginsDependency()
     {
-        // Settings (Google Fonts, Template Library connection, uninstall).
+        // Settings (Google Fonts, uninstall).
         require_once AFAQ_DIR_PATH . 'includes/class-afaq-options.php';
         new AFAQ_Options();
 
@@ -40,8 +40,7 @@ class AFAQ_Plugin
         new AFAQ_Ajax();
 
         // The editor's Template Library: ready-made sections that ship with
-        // the plugin, plus anything published for it on the template
-        // server. Admin only — every endpoint it registers is wp_ajax_.
+        // the plugin. Admin only — every endpoint it registers is wp_ajax_.
         if (is_admin()) {
             require_once AFAQ_DIR_PATH . 'includes/Templates/Templates.php';
             new \AFAQ\Templates\Templates();
@@ -56,7 +55,8 @@ class AFAQ_Plugin
     {
         global $typenow;
 
-        if ('faq_cpt' === $typenow) {
+        // The Shortcode column is on the Awesome FAQ list only.
+        if ('edit.php' === $screen && 'faq_cpt' === $typenow) {
             $shortcodeAsset = self::asset('shortcode');
             wp_enqueue_script('afaq-shortcode', AFAQ_DIR_URL . 'build/shortcode.js', $shortcodeAsset['dependencies'], AFAQ_VERSION, true);
             wp_set_script_translations('afaq-shortcode', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
@@ -64,7 +64,9 @@ class AFAQ_Plugin
         }
         if ('faq_cpt_page_' . AFAQ_Admin::DASHBOARD_SLUG === $screen) {
             $asset = self::asset('admin-dashboard');
-            wp_enqueue_script('afaq-admin-dashboard', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util']), AFAQ_VERSION, true);
+            // Added by hand: the dashboard uses wp.ajax, and the Our Plugins page
+            // reads the "core" data store, which WordPress 6.5 loads only when asked.
+            wp_enqueue_script('afaq-admin-dashboard', AFAQ_DIR_URL . 'build/admin-dashboard.js', array_merge($asset['dependencies'], ['wp-util', 'wp-core-data']), AFAQ_VERSION, true);
             wp_enqueue_style('afaq-admin-dashboard-style', AFAQ_DIR_URL . 'build/admin-dashboard.css', false, AFAQ_VERSION);
             wp_set_script_translations('afaq-admin-dashboard', 'faq-and-answers', AFAQ_DIR_PATH . 'languages');
         }
@@ -253,11 +255,11 @@ class AFAQ_Plugin
                     /*
                      * FAQs saved by the old meta-box editor.
                      *
-                     * The front end prints question and answer as HTML
-                     * (dangerouslySetInnerHTML in view.js). Block attributes
-                     * pass core's kses filter when a post is saved, but this
-                     * post meta never did, so it is filtered here, on output,
-                     * with the same rules as post content.
+                     * The front end prints the answer as HTML and the question
+                     * as text. Block attributes pass core's kses filter when a
+                     * post is saved, but this post meta never did, so both are
+                     * filtered here, on output, with the same rules as post
+                     * content.
                      */
                     if (!empty($post_meta) && is_array($post_meta)) {
                         $attrs['faqData'] = [];

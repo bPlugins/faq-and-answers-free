@@ -2,11 +2,8 @@
 /**
  * Template library — the endpoints behind the editor's Template Library button.
  *
- * Two sources, one contract. The templates that ship with the plugin are
- * answered from PHP (see BuiltIn), and anything published for this plugin on
- * the template server is appended after them. The library UI reads both through
- * the same shape and does not need to know which is which — so the built-ins
- * work offline and on day one, and remote templates arrive without a release.
+ * Every template ships with the plugin and is answered from PHP (see BuiltIn).
+ * Nothing here contacts another server.
  *
  * @package Awesome_FAQ
  */
@@ -17,16 +14,9 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-require_once AFAQ_DIR_PATH . 'includes/Templates/Image.php';
 require_once AFAQ_DIR_PATH . 'includes/Templates/BuiltIn.php';
 
 class Templates {
-
-	/** The slug this plugin's templates are published under on the server. */
-	const REMOTE_PLUGIN = 'faq-and-answers';
-
-	/** Where the shared template server lives. */
-	const REMOTE_ROOT = 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1';
 
 	/** Nonce action shared by every endpoint here. */
 	const NONCE = 'afaq_template';
@@ -37,9 +27,6 @@ class Templates {
 	/** The site-wide option favourites were kept in up to 2.5.6; read once per user. */
 	const LEGACY_FAVORITES_OPTION = 'afaqFavoritesTemplates';
 
-	/** How long a remote answer is reused before it is asked for again. */
-	const CACHE_TTL = 6 * HOUR_IN_SECONDS;
-
 	/**
 	 * Page sizes the Template Library asks for: 9 cards a page, and 100 when
 	 * the Favorites tab loads. Any other size is answered with the first.
@@ -49,27 +36,11 @@ class Templates {
 	/** Most favourites kept per template type (patterns, pages). */
 	const MAX_FAVORITES = 500;
 
-	/** Longest search term passed on to the template server. */
+	/** Longest search term; the rest is cut. */
 	const MAX_SEARCH_LENGTH = 100;
-
-	/**
-	 * Whether an administrator has connected the Template Library.
-	 *
-	 * Stored as `template_consent` in the plugin's options array (see
-	 * AFAQ_Options). Off by default: the library then shows only the templates
-	 * that ship with the plugin, and nothing is requested from the template
-	 * server, by the browser or by this site, until an administrator clicks
-	 * "Connect online templates" and confirms with Connect.
-	 *
-	 * @return bool
-	 */
-	public static function has_consent() {
-		return \AFAQ_Options::get('template_consent');
-	}
 
 	public function __construct() {
 		add_action('enqueue_block_editor_assets', [$this, 'enqueue']);
-		add_action('wp_ajax_afaq_template_consent', [$this, 'template_consent']);
 		add_action('wp_ajax_afaq_templates_main', [$this, 'templates_main']);
 		add_action('wp_ajax_afaq_templates', [$this, 'templates']);
 		add_action('wp_ajax_afaq_template_import', [$this, 'template_import']);
@@ -129,11 +100,7 @@ class Templates {
 			'afaq-template-library',
 			'window.afaqTemplateLibrary = ' . wp_json_encode(
 				[
-					'nonce'   => wp_create_nonce(self::NONCE),
-					'consent' => [
-						'granted'  => self::has_consent(),
-						'canGrant' => current_user_can('manage_options'),
-					],
+					'nonce' => wp_create_nonce(self::NONCE),
 				]
 			) . ';',
 			'before'
@@ -148,11 +115,6 @@ class Templates {
 	 *
 	 * Ends the request itself when either fails, so a caller that returns from
 	 * this has already passed both.
-	 *
-	 * The connection (has_consent()) is not checked here: the templates that
-	 * ship with the plugin are local and always available. Only the parts that
-	 * reach another server wait for it: remote() and the image download in
-	 * template_import().
 	 *
 	 * @return void
 	 */
@@ -177,140 +139,7 @@ class Templates {
 		return 'pages' === $type ? 'pages' : 'patterns';
 	}
 
-	/**
-	 * A GET against the template server, cached.
-	 *
-	 * The answer changes rarely and the editor asks for it on every open, so
-	 * without this the library would wait on a round trip each time — and every
-	 * failure would be paid for again immediately.
-	 *
-	 * @param string $path  Path under REMOTE_ROOT.
-	 * @param array  $query Query arguments.
-	 * @return object|array|null Decoded body, or null when the server could not be reached.
-	 */
-	private function remote($path, array $query = []) {
-		// No consent, no request: callers treat null as "server unavailable"
-		// and answer with the bundled templates alone.
-		if (!self::has_consent()) {
-			return null;
-		}
-
-		$url = add_query_arg($query, self::REMOTE_ROOT . '/' . ltrim($path, '/'));
-		$key = 'afaq_tpl_' . md5($url);
-
-		// A keyword search is never cached: every different word would leave
-		// one more transient behind. Everything else that reaches here has
-		// fixed or allow-listed arguments (see templates()), so the number of
-		// afaq_tpl_ keys stays small.
-		$cache = empty($query['keywords']);
-
-		$cached = $cache ? get_transient($key) : false;
-
-		if (false !== $cached) {
-			return $this->without_pro($cached);
-		}
-
-		// WordPress puts the site URL in its default User-Agent; this one
-		// names only the plugin and its version. wp_safe_remote_get() like the
-		// image download: the host is a constant, but this way a filtered or
-		// redirected URL still cannot reach a local or private address.
-		$response = wp_safe_remote_get(
-			$url,
-			[
-				'timeout'    => 12,
-				'user-agent' => 'AwesomeFAQ/' . AFAQ_VERSION,
-			]
-		);
-
-		if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
-			// Remembered briefly so a server that is down is not asked again on
-			// every keystroke, but not so long that a fix goes unnoticed.
-			if ($cache) {
-				set_transient($key, null, MINUTE_IN_SECONDS * 5);
-			}
-
-			return null;
-		}
-
-		$body = json_decode(wp_remote_retrieve_body($response));
-
-		if ($cache) {
-			set_transient($key, $body, self::CACHE_TTL);
-		}
-
-		return $this->without_pro($body);
-	}
-
-	/**
-	 * Drop the server's pro templates from a response.
-	 *
-	 * The template server also lists templates made for the premium version.
-	 * This plugin cannot use them, so it never shows them: every template in
-	 * the library here can be imported.
-	 *
-	 * @param mixed $body Decoded response body.
-	 * @return mixed The same body, without pro templates.
-	 */
-	private function without_pro($body) {
-		if (!is_object($body) || !isset($body->patterns) || !is_array($body->patterns)) {
-			return $body;
-		}
-
-		$body = clone $body;
-
-		$body->patterns = array_values(
-			array_filter(
-				$body->patterns,
-				static function ($pattern) {
-					$categories = isset($pattern->category) && is_array($pattern->category) ? $pattern->category : [];
-
-					return !in_array('pro', $categories, true);
-				}
-			)
-		);
-
-		return $body;
-	}
-
-	/**
-	 * The category slugs of a template, without the server's plan tags.
-	 *
-	 * The template server tags each template "free" or "pro" as well as with
-	 * its real categories. Those tags are not categories a visitor can browse,
-	 * and after without_pro() every template here is usable anyway, so they
-	 * are left out of the sidebar and its counts.
-	 *
-	 * @param array $slugs Category slugs as the server sent them.
-	 * @return array
-	 */
-	private function content_categories(array $slugs) {
-		return array_values(array_diff($slugs, ['free', 'pro']));
-	}
-
 	/* --------------------------------------------------------- endpoints */
-
-	/**
-	 * Connect (allow=1) or disconnect (allow=0) the Template Library.
-	 *
-	 * Sent by the library's Connect screen and its Disconnect link.
-	 * Administrators only: it decides whether this site talks to the template
-	 * server at all.
-	 *
-	 * @return void
-	 */
-	public function template_consent() {
-		check_ajax_referer(self::NONCE, '_wpnonce');
-
-		if (!current_user_can('manage_options')) {
-			wp_send_json_error(__('Insufficient Permissions', 'faq-and-answers'));
-		}
-
-		$allow = '1' === sanitize_text_field(wp_unslash($_POST['allow'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_ajax_referer() above.
-
-		\AFAQ_Options::set('template_consent', $allow);
-
-		wp_send_json_success(['granted' => self::has_consent()]);
-	}
 
 	/**
 	 * The category list for the sidebar.
@@ -320,77 +149,14 @@ class Templates {
 	public function templates_main() {
 		$this->guard();
 
-		$type        = $this->requested_type();
-		$taxonomy    = 'patterns' === $type ? 'patterns-category' : 'pages-category';
-		$categories  = 'patterns' === $type ? BuiltIn::categories() : [];
-		$known_slugs = wp_list_pluck($categories, 'name');
+		$type     = $this->requested_type();
+		$taxonomy = 'patterns' === $type ? 'patterns-category' : 'pages-category';
 
-		$body = $this->remote("taxonomy/taxonomies/plugin,type,{$taxonomy}");
-
-		if ($body && isset($body->{$taxonomy}) && is_array($body->{$taxonomy})) {
-			$remote_slugs = $this->remote_category_slugs($type);
-
-			foreach ($body->{$taxonomy} as $category) {
-				// Only categories that actually hold a template for this plugin,
-				// and never a second copy of one the built-ins already offer.
-				if (!isset($category->name) || !$this->content_categories([$category->name]) || in_array($category->name, $known_slugs, true) || !in_array($category->name, $remote_slugs, true)) {
-					continue;
-				}
-
-				$categories[]  = $category;
-				$known_slugs[] = $category->name;
-			}
-		}
-
-		wp_send_json_success(
-			(object) [
-				$taxonomy => $categories,
-				'source'  => $body ? 'built-in+remote' : 'built-in',
-			]
-		);
-	}
-
-	/**
-	 * Which categories the server actually has templates in, for this plugin.
-	 *
-	 * @param string $type
-	 * @return array
-	 */
-	private function remote_category_slugs($type) {
-		$body = $this->remote(
-			'blocks',
-			[
-				'type'   => $type,
-				'plugin' => self::REMOTE_PLUGIN,
-				'fields' => 'category',
-				'start'  => 0,
-				'end'    => 10000,
-				'limit'  => 1000,
-			]
-		);
-
-		if (!$body || !isset($body->patterns) || !is_array($body->patterns)) {
-			return [];
-		}
-
-		$slugs = [];
-
-		foreach ($body->patterns as $pattern) {
-			if (isset($pattern->category) && is_array($pattern->category)) {
-				$slugs = array_merge($slugs, $pattern->category);
-			}
-		}
-
-		return array_values(array_unique($slugs));
+		wp_send_json_success((object) [$taxonomy => 'patterns' === $type ? BuiltIn::categories() : []]);
 	}
 
 	/**
 	 * One page of templates.
-	 *
-	 * The built-ins are answered on the first page only, and the remote list
-	 * carries on paging beneath them. Interleaving two paginations properly
-	 * would mean holding the whole remote catalogue in memory to sort it, which
-	 * is a lot of work to reorder five cards.
 	 *
 	 * @return void
 	 */
@@ -404,180 +170,41 @@ class Templates {
 		// A search longer than any template title is cut.
 		$search   = mb_substr(sanitize_text_field(wp_unslash($_POST['search'] ?? '')), 0, self::MAX_SEARCH_LENGTH); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
 
-		/*
-		 * The page size, category and page number end up in the cache key of
-		 * the remote request, so each is held to what the library really
-		 * sends. Without this, anyone who may edit posts could leave behind any
-		 * number of afaq_tpl_ transients, each after a request to the template
-		 * server, just by changing these values.
-		 */
-
 		// Only the sizes the library asks for: 9 per page, 100 for Favorites.
 		if (!in_array($per_page, self::PER_PAGE_SIZES, true)) {
 			$per_page = self::PER_PAGE_SIZES[0];
 		}
 
-		// "all", a built-in category, or a category the template server lists
-		// for this plugin (that list is fetched under one fixed cache key).
-		$known_categories = array_merge(
-			['', 'all'],
-			'patterns' === $type ? wp_list_pluck(BuiltIn::categories(), 'name') : [],
-			$this->remote_category_slugs($type)
-		);
-
-		if (!in_array($category, $known_categories, true)) {
-			wp_send_json_success((object) ['patterns' => [], 'count' => 0]);
-		}
-
-		// Nothing past the last page: answered without asking the server.
-		$total     = $this->total_for($type, $category);
-		$last_page = max(1, (int) ceil($total / $per_page));
-
-		if ($page > $last_page) {
-			wp_send_json_success((object) ['patterns' => [], 'count' => $total]);
-		}
-
-		$all_builtin = BuiltIn::query($type, $category, $search);
-		$offset      = ($page - 1) * $per_page;
-		$patterns    = array_slice($all_builtin, $offset, $per_page);
-
-		$body = $this->remote(
-			'blocks',
-			[
-				'type'     => $type,
-				'start'    => $page - 1,
-				'end'      => $page,
-				'limit'    => $per_page,
-				'plugin'   => self::REMOTE_PLUGIN,
-				'category' => $category,
-				'keywords' => $search,
-				'fields'   => 'ID,category,keywords,original_content,thumbnail,title,type,url,preview_url',
-			]
-		);
-
-		if ($body && isset($body->patterns) && is_array($body->patterns)) {
-			foreach ($body->patterns as $remote_pattern) {
-				if (is_object($remote_pattern) && isset($remote_pattern->thumbnail)) {
-					$remote_pattern->thumbnail = self::allowed_thumbnail($remote_pattern->thumbnail);
-				}
-			}
-
-			$patterns = array_merge($patterns, $body->patterns);
-		}
-
-		if ('' !== $search) {
-			$total = count($all_builtin);
-		}
+		$matches = BuiltIn::query($type, $category, $search);
 
 		// `count` is how many there are altogether, not how many are in this
 		// page — the library divides it by the page size to decide whether to
 		// offer Load More.
 		wp_send_json_success(
 			(object) [
-				'patterns' => $patterns,
-				'count'    => $total,
+				'patterns' => array_slice($matches, ($page - 1) * $per_page, $per_page),
+				'count'    => count($matches),
 			]
 		);
 	}
 
 	/**
-	 * An online template's thumbnail address, kept only when it is on one of
-	 * the bPlugins hosts the template images are published on
-	 * (Image::ALLOWED_HOSTS). Any other address becomes '', and the library
-	 * shows its placeholder instead, so the browser never loads a thumbnail
-	 * from a server the readme does not name.
-	 *
-	 * @param mixed $url Thumbnail address from the template server.
-	 * @return string
-	 */
-	private static function allowed_thumbnail($url) {
-		if (!is_string($url) || '' === $url) {
-			return '';
-		}
-
-		$parts = wp_parse_url($url);
-
-		if (empty($parts['host']) || empty($parts['scheme']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
-			return '';
-		}
-
-		return in_array(strtolower($parts['host']), Image::ALLOWED_HOSTS, true) ? $url : '';
-	}
-
-	/**
-	 * How many templates match a category, across both sources.
-	 *
-	 * @param string $type
-	 * @param string $category
-	 * @return int
-	 */
-	private function total_for($type, $category) {
-		$counts = $this->all_counts($type);
-
-		if ('' === $category || 'all' === $category) {
-			return (int) $counts['all'];
-		}
-
-		return (int) ($counts['categories'][$category]['total'] ?? 0);
-	}
-
-	/**
-	 * How many templates there are, free and pro, overall and per category.
+	 * How many templates there are, overall and per category:
+	 * { all, categories: { slug: { total } } }.
 	 *
 	 * @return void
 	 */
 	public function template_counts() {
 		$this->guard();
 
-		wp_send_json_success($this->all_counts($this->requested_type()));
+		wp_send_json_success('patterns' === $this->requested_type() ? BuiltIn::counts() : ['all' => 0, 'categories' => []]);
 	}
 
 	/**
-	 * How many templates there are across both sources, overall and per
-	 * category: { all, categories: { slug: { total } } }.
+	 * One template's blocks, ready to insert.
 	 *
-	 * Shared by the counts endpoint and by the template list, which needs the
-	 * same figure to know whether there is another page to offer.
-	 *
-	 * @param string $type
-	 * @return array
-	 */
-	private function all_counts($type) {
-		$counts = 'patterns' === $type ? BuiltIn::counts() : ['all' => 0, 'categories' => []];
-
-		$body = $this->remote(
-			'blocks',
-			[
-				'type'   => $type,
-				'plugin' => self::REMOTE_PLUGIN,
-				'fields' => 'ID,category',
-				'limit'  => 10000,
-				'start'  => 0,
-				'end'    => 10000,
-			]
-		);
-
-		if ($body && isset($body->patterns) && is_array($body->patterns)) {
-			foreach ($body->patterns as $template) {
-				$categories = isset($template->category) && is_array($template->category) ? $template->category : [];
-
-				$counts['all']++;
-
-				foreach ($this->content_categories($categories) as $slug) {
-					if (!isset($counts['categories'][$slug])) {
-						$counts['categories'][$slug] = ['total' => 0];
-					}
-
-					$counts['categories'][$slug]['total']++;
-				}
-			}
-		}
-
-		return $counts;
-	}
-
-	/**
-	 * Turn a template's markup into something ready to insert.
+	 * The request names the template by its ID and nothing else: the markup is
+	 * read from the plugin's own templates, never from the request.
 	 *
 	 * @return void
 	 */
@@ -585,27 +212,18 @@ class Templates {
 		$this->guard();
 
 		try {
-			// Block markup: sanitize_template_content() runs every block's HTML and
-			// every markup attribute through wp_kses() (post tags + SVG icons).
-			// Plain wp_kses_post() on the whole string would strip the icons
-			// stored in block attributes and re-encode their text.
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce first; sanitized by sanitize_template_content().
-			$content = self::sanitize_template_content(wp_unslash($_POST['original_content'] ?? ''));
-
-			/*
-			 * Sideloading downloads the template's images from the template
-			 * servers into the media library, so it needs the connection and a
-			 * user who may upload. Otherwise the markup is returned with its
-			 * image URLs as they are. The bundled templates use the plugin's own
-			 * images, so they import the same either way.
-			 */
-			$data = self::has_consent() && current_user_can('upload_files') ? Image::instance()->maybe_import_images($content) : $content;
-
-			wp_send_json_success($data);
+			$template = BuiltIn::find(absint(wp_unslash($_POST['id'] ?? 0))); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs first.
+			$content  = $template ? self::sanitize_template_content($template['original_content']) : '';
 		} catch (\Throwable $th) {
 			// The exception text can hold server paths; it stays on the server.
+			$content = '';
+		}
+
+		if ('' === $content) {
 			wp_send_json_error(__('The template could not be imported. Please try again.', 'faq-and-answers'));
 		}
+
+		wp_send_json_success($content);
 	}
 
 	/**
@@ -661,7 +279,7 @@ class Templates {
 	}
 
 	/**
-	 * Sanitize template block markup sent back by the template library.
+	 * Sanitize a template's block markup before it goes to the editor.
 	 *
 	 * Each block is sanitized on its own: its HTML through wp_kses() with the
 	 * post tags plus SVG icons, and every attribute string that holds markup

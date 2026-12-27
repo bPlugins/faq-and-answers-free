@@ -100,15 +100,30 @@ class AFAQ_Block
     }
 
     /**
-     * Remove the characters that can end a CSS rule or open a tag.
+     * Remove the characters that can end a CSS rule or open a tag, and drop a
+     * value that would make the browser load a file. Only the address of a
+     * background image may do that. src/utils/safeStyles.js does the same in
+     * the browser, for the editor.
      *
-     * @param mixed $value Passed by reference from array_walk_recursive().
+     * @param mixed      $value Passed by reference from array_walk_recursive().
+     * @param string|int $key   Name of the value.
      * @return void
      */
-    public static function cleanCssValue(&$value)
+    public static function cleanCssValue(&$value, $key = '')
     {
         if (is_string($value)) {
+            // No design value needs a quote, and one without its pair would
+            // swallow the rules after it. Taken out first, so
+            // a quote cannot hide the name of a function.
+            if ('url' !== $key) {
+                $value = str_replace(["'", '"'], '', $value);
+            }
+
             $value = preg_replace('/[<>{};\\\\]|\/\*|\*\//', '', $value);
+
+            if ('url' !== $key && preg_match('/(?:url|image|image-set|cross-fade|element|expression|paint|src)\s*\(|@import|javascript:/i', $value)) {
+                $value = '';
+            }
         }
     }
 
@@ -121,12 +136,26 @@ class AFAQ_Block
      * JSON_HEX_* flags write &, <, >, ' and " as \uXXXX, so the browser has
      * nothing left to decode and the answer arrives exactly as it was saved.
      *
+     * WordPress runs do_shortcode() over the finished page, attribute values
+     * included. A "[gallery]" in an answer was replaced inside the JSON, which
+     * broke it, and the block did not show. So [ and ] in a text are written
+     * as \uXXXX too; the brackets of the JSON lists stay. JSON_HEX_QUOT leaves
+     * no " inside a text, so everything between two " is one whole text.
+     *
      * @param array $attributes Block attributes.
      * @return string JSON; still to be passed through esc_attr().
      */
     public static function attributesJson($attributes)
     {
         $attributes = self::resolveSampleImages($attributes);
+        $attributes = self::cleanFaqData($attributes);
+
+        // The heading texts of Awesome FAQ Pro. No theme of this plugin shows
+        // them, so they are not printed. The attribute itself stays in
+        // block.json: without it the editor would drop a heading saved with Pro.
+        if (is_array($attributes)) {
+            unset($attributes['faqHeader']);
+        }
 
         // Everything but the answer is plain text, a design value or an SVG
         // icon that safeSVG() cleans. Until now the browser decoded their
@@ -139,7 +168,52 @@ class AFAQ_Block
         // After decoding, so an encoded character cannot get past it.
         $attributes = self::sanitizeDesignValues($attributes);
 
-        return (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $json = (string) wp_json_encode($attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+        return (string) preg_replace_callback(
+            '/"[^"]*"/',
+            static function ($text) {
+                return strtr($text[0], ['[' => '\u005B', ']' => '\u005D']);
+            },
+            $json
+        );
+    }
+
+    /**
+     * Keep only the FAQ items the themes can show.
+     *
+     * The editor only saves a list of items with texts. A hand-made or
+     * imported block can hold anything, and one wrong value stopped the whole
+     * block in the browser. An item that is not a list of values is left out;
+     * a question, answer or image that is not text is emptied, except a
+     * number, which is shown as it always was. An answer has to be text for
+     * another reason too: in a list the text would sit under the key 0 instead
+     * of 'answer', so decodeText() would decode it and turn
+     * "&lt;img onerror=…&gt;" into a real tag.
+     *
+     * @param array $attributes Block attributes.
+     * @return array
+     */
+    public static function cleanFaqData($attributes)
+    {
+        if (!is_array($attributes) || !array_key_exists('faqData', $attributes)) {
+            return $attributes;
+        }
+
+        $items = is_array($attributes['faqData']) ? array_filter($attributes['faqData'], 'is_array') : [];
+
+        foreach ($items as $i => $item) {
+            foreach (['question', 'answer', 'image'] as $key) {
+                if (isset($item[$key]) && !is_string($item[$key])) {
+                    $items[$i][$key] = is_int($item[$key]) || is_float($item[$key]) ? (string) $item[$key] : '';
+                }
+            }
+        }
+
+        // Numbered again, so the JSON stays a list when an item was left out.
+        $attributes['faqData'] = array_values($items);
+
+        return $attributes;
     }
 
     /**
@@ -160,7 +234,6 @@ class AFAQ_Block
     public function __construct()
     {
         add_action('init', [$this, 'onInit']);
-        add_action('after_setup_theme', [$this, 'setupThemeSupports']);
         add_action('enqueue_block_editor_assets', [$this, 'editorGoogleFonts']);
         add_action('enqueue_block_editor_assets', [$this, 'iconLibraryTranslations']);
         add_filter('block_categories_all', [$this, 'registerBlockCategory'], 10, 1);
@@ -185,22 +258,13 @@ class AFAQ_Block
 
         return $categories;
     }
-    public function setupThemeSupports()
-    {
-        add_theme_support('align-wide');
-    }
+
     public function onInit()
     {
         // The Awesome FAQ block — compiled to /build. It is the plugin's only
         // block and it is always registered: the dashboard lists it as
         // required, always On, with no switch (src/Admin/utils/blocks.js).
         //
-        // Up to 2.5.8 it was skipped when 'faq-and-answers' was in the
-        // afaq_disabled_blocks option, which an older version could have
-        // saved. On such a site the dashboard said On while every FAQ block
-        // showed as unsupported. The option is no longer read here, and it
-        // is left as it is, so Awesome FAQ Pro, which reads the same option,
-        // still finds the value it saved.
         //
         // Its name, faa/faq-and-answers, predates the plugin's afaq_ prefix.
         // The name is written into every post that contains the block, so

@@ -491,9 +491,8 @@ class Parts {
 	 *
 	 * The Template Library hands the imported markup through
 	 * `.replaceAll('\"', '"')` before parsing it (bpl-tools, Templates.js). That
-	 * exists to undo the extra layer of escaping the remote template server puts
-	 * on its content, and it is right for remote templates. The built-ins are
-	 * not double encoded, so on them it is pure damage: a double quote inside an
+	 * undoes an extra layer of escaping, which these templates do not have, so on
+	 * them it is pure damage: a double quote inside an
 	 * SVG becomes `\"` when the attributes are JSON encoded, the replace strips
 	 * the backslash, and the attribute payload stops being valid JSON. The
 	 * editor's parser then reports no attributes at all and the block falls back

@@ -1,83 +1,66 @@
 import { deskBreakpoint, mobileBreakpoint, tabBreakpoint } from '../../../../bpl-tools/utils/data';
 import { getBackgroundCSS, getBorderCSS, getBoxCSS, getTypoCSS, isValidCSS, } from "../../../../bpl-tools/utils/getCSS";
+import { cleanStyles } from '../../utils/safeStyles';
+
+/**
+ * The Google Fonts @import of one text style, or an empty string.
+ *
+ * The layout presets save a CSS font list ("Montserrat, sans-serif"), which is
+ * not a font Google has: it answered 400 and the text stayed in the fallback
+ * font. Nothing is requested for such a value, and the text looks as before.
+ * The font picker saves a single name ("Montserrat"), and that one is loaded.
+ *
+ * @param {Object} typo A typography value.
+ * @return {string} CSS.
+ */
+const googleFontLink = (typo) => /,|^\s*(sans-serif|serif|monospace|cursive|fantasy|system-ui)\s*$/i.test(typo?.fontFamily || '')
+	? ''
+	: getTypoCSS('', typo).googleFontLink;
 
 const Style = ({ attributes, id }) => {
 
-	const { column = {}, align, Styles = {}, theme = '' } = attributes || {};
+	const { align, theme = '' } = attributes || {};
+
+	// Cleaned here, so the editor gets the same safe values as the front end.
+	const column = cleanStyles(attributes?.column) || {};
+	const Styles = cleanStyles(attributes?.Styles) || {};
 
 	const { heading = {}, content = {}, container = {} } = Styles || {};
 
-	const { title = {}, subTitle = {}, button = {} } = heading || {};
-	const { question = {}, answer = {}, icon = {}, categoryTitle = {}, sectionTitle = {}, progress = {}, faqQuestionsContainer = {} } = content || {};
+	const { title = {} } = heading || {};
+	const { question = {}, answer = {}, icon = {} } = content || {};
 
 
 	const mainSl = `#${id}`;
-	const blockSl = `${mainSl} .faq-main-wrapper`;
-	const wrapperSl = `${blockSl} .faq-container-style`;
-	const containerSl = `${wrapperSl} .faa-section-main`
+	const blockSl = `${mainSl} .afaq-main-wrapper`;
+	const wrapperSl = `${blockSl} .afaq-container-style`;
 	/*--heading---*/
-	const headingContainerSl = `${wrapperSl} .header-Container`;
-	const headingTitleSl = `${wrapperSl} .faq-header-title`;
-	const headingSubTitleSl = `${wrapperSl} .faq-header-subtitle`;
-	const btnSl = `${wrapperSl} .category-btn`;
-	const cardSl = `${wrapperSl} .faq-card`;
-	const numberSl = `${wrapperSl} .faq-number`;
+	const cardSl = `${wrapperSl} .afaq-card`;
+	const numberSl = `${wrapperSl} .afaq-number`;
 	/*---content---*/
-	const categoryTitleSl = `${wrapperSl} .faq-title`;
-	const contentWrapperSl = ` ${wrapperSl} .content-Container`;
-	const questionDivSl = `${wrapperSl} .faq-question`;
-	const questionSl = `${wrapperSl} .faq-question-title`;
-	const answerDivSl = `${wrapperSl} .faq-answer`;
-	const answerSl = `${wrapperSl} .faq-answer-para`;
-	const iconSl = `${wrapperSl} .faq-icon svg `;
-	const cardThemeFour = `${wrapperSl} .faq-content`;
-	const themeFourSectionSl = `${wrapperSl} .themeFourSection`
+	const contentWrapperSl = ` ${wrapperSl} .afaq-content-container`;
+	const questionDivSl = `${wrapperSl} .afaq-question`;
+	const questionSl = `${wrapperSl} .afaq-question-title`;
+	const answerDivSl = `${wrapperSl} .afaq-answer`;
+	const answerSl = `${wrapperSl} .afaq-answer-para`;
+	const iconSl = `${wrapperSl} .afaq-icon svg `;
+	const cardThemeFour = `${wrapperSl} .afaq-panel-content`;
+	const themeFourSectionSl = `${wrapperSl} .afaq-theme-four-section`
 
 	// ThemeTwo
-	const timelineIconSl = `${mainSl} .timeline-icon`;
-	const sectionTitleSl = `${wrapperSl} .faq-section-title`;
-	const progressSl = `${wrapperSl} .progress-fill`;
-	const faqQuestionsContainerSl = `${wrapperSl} .faq-questions`;
+	const timelineIconSl = `${mainSl} .afaq-timeline-icon`;
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS("", title?.typo).googleFontLink}
-		${getTypoCSS("", subTitle?.typo).googleFontLink} 
-	    ${getTypoCSS("", question?.typo).googleFontLink}  
-        ${getTypoCSS("", answer?.typo).googleFontLink} 
-        ${getTypoCSS("", categoryTitle?.typo).googleFontLink} 
-        ${getTypoCSS("", button?.typo).googleFontLink} 
-		${getTypoCSS("", sectionTitle?.typo).googleFontLink}
+		${googleFontLink(title?.typo)}
+		${googleFontLink(question?.typo)}
+		${googleFontLink(answer?.typo)}
 
-		${getTypoCSS(headingTitleSl, title?.typo).styles}  
-		${getTypoCSS(headingSubTitleSl, subTitle?.typo).styles}  
 	    ${getTypoCSS(questionSl, question?.typo).styles} 
 	    ${getTypoCSS(timelineIconSl, question?.typo).styles} 
         ${getTypoCSS(answerSl, answer?.typo).styles}  
-        ${getTypoCSS(categoryTitleSl, categoryTitle?.typo).styles}  
-		${getTypoCSS(btnSl, button?.typo).styles} 
 		${getTypoCSS(numberSl, title?.typo).styles}   
-		${getTypoCSS(sectionTitleSl, sectionTitle?.typo).styles}
 
-		${containerSl}{
-		   padding: ${getBoxCSS(container?.padding?.desktop)};
-		   ${getBorderCSS(container?.border)};
-		   ${getBackgroundCSS(container?.background)}
-		}
-		${tabBreakpoint}{ 
-		   ${containerSl}{ 
-			   padding: ${getBoxCSS(container?.padding?.tablet)};
-			} 
-		}
-
-		${mobileBreakpoint}{ 
-		   ${containerSl}{ 
-			   padding: ${getBoxCSS(container?.padding?.mobile)};
-			} 
-		}
-		${headingContainerSl}{
-		  ${getBackgroundCSS(heading?.bg)}
-		}
 		${deskBreakpoint}{
 		   ${contentWrapperSl}{
 		      grid-template-columns: repeat(${align ? column?.desktop : 2}, 1fr);
@@ -99,61 +82,6 @@ const Style = ({ attributes, id }) => {
 			   row-gap : ${column?.gapX};
 			} 
 		}	
-		${headingTitleSl}{
-		   color: ${title?.colors?.color};
-		   text-align : ${title?.textAlign};
-		}
-		${headingSubTitleSl}{
-		   color: ${subTitle?.colors?.color};
-		   text-align : ${subTitle?.textAlign};
-		}
-
-		${btnSl}{
-		   color: ${button?.colors?.color};
-		   padding: ${getBoxCSS(button?.padding?.desktop)};
-		   ${getBorderCSS(button?.border)};
-		   ${getBackgroundCSS(button?.background)}
-		}
-		${tabBreakpoint}{ 
-		   ${btnSl}{ 
-			   padding: ${getBoxCSS(button?.padding?.tablet)};
-			} 
-		}
-
-		${mobileBreakpoint}{ 
-		   ${btnSl}{ 
-			   padding: ${getBoxCSS(button?.padding?.mobile)};
-			} 
-		}
-
-		${categoryTitleSl}{
-           color: ${categoryTitle?.colors?.color};
-		}
-
-		${sectionTitleSl}{
-           color: ${sectionTitle?.colors?.color};
-		}
-
-		${progressSl}{
-		   ${getBackgroundCSS(progress?.background)}
-		}
-
-		${faqQuestionsContainerSl}{
-		   ${getBackgroundCSS(faqQuestionsContainer?.background)} 
-		   padding: ${getBoxCSS(faqQuestionsContainer?.padding?.desktop)};
-		}
-		${tabBreakpoint}{ 
-		   ${faqQuestionsContainerSl}{ 
-			   padding: ${getBoxCSS(faqQuestionsContainer?.padding?.tablet)};
-			} 
-		}
-
-		${mobileBreakpoint}{ 
-		   ${faqQuestionsContainerSl}{ 
-			   padding: ${getBoxCSS(faqQuestionsContainer?.padding?.mobile)};
-			} 
-		}
-
 		${questionDivSl}{
 		 ${getBackgroundCSS(question?.background)} 
 		 padding: ${getBoxCSS(question?.padding?.desktop)};
@@ -241,51 +169,45 @@ const Style = ({ attributes, id }) => {
 		    }
 		}
 	
-		${theme === 'themeTwo' && `${cardSl}{
-		   padding: ${getBoxCSS(container?.padding?.desktop)};
-		   ${getBackgroundCSS(container?.background)}
-		   ${getBorderCSS(container?.border)};	
-		
-		}`}
-
-		${theme === 'themeTwo' && `${numberSl}{
-		     color: ${title?.colors?.color};
-		}`}
-		${tabBreakpoint}{ 
-	     	${theme === 'themeTwo' && `${cardSl}{
-		        padding: ${getBoxCSS(container?.padding?.tablet)};
-		    }`}
-		}
-		${mobileBreakpoint}{ 
-		  ${theme === 'themeTwo' && `${cardSl}{
-		   padding: ${getBoxCSS(container?.padding?.mobile)};		  
-		   }`}
-		}	
-		${theme === 'themeFour' && `
-			${cardThemeFour} {
-			     padding: ${getBoxCSS(answer?.padding?.desktop)};
-			 }
-			${themeFourSectionSl}{
-				border: 1px solid ${question?.colors?.color}; 
+		${'themeTwo' === theme ? `
+			${cardSl}{
+				padding: ${getBoxCSS(container?.padding?.desktop)};
+				${getBackgroundCSS(container?.background)}
+				${getBorderCSS(container?.border)};
 			}
-			 
-		   ${tabBreakpoint}{ 
-		      ${cardThemeFour}{ 
-			   padding: ${getBoxCSS(answer?.padding?.tablet)};
-			  } 
-		    }
+			${numberSl}{
+				color: ${title?.colors?.color};
+			}
+			${tabBreakpoint}{
+				${cardSl}{
+					padding: ${getBoxCSS(container?.padding?.tablet)};
+				}
+			}
+			${mobileBreakpoint}{
+				${cardSl}{
+					padding: ${getBoxCSS(container?.padding?.mobile)};
+				}
+			}
+		` : ''}
 
-		   ${mobileBreakpoint}{ 
-		        ${cardThemeFour}{ 
-			      padding: ${getBoxCSS(answer?.padding?.mobile)};
-			    } 
-		    }
-		`
-			};
-
-		
-
-		 
+		${'themeFour' === theme ? `
+			${cardThemeFour}{
+				padding: ${getBoxCSS(answer?.padding?.desktop)};
+			}
+			${themeFourSectionSl}{
+				border: 1px solid ${question?.colors?.color};
+			}
+			${tabBreakpoint}{
+				${cardThemeFour}{
+					padding: ${getBoxCSS(answer?.padding?.tablet)};
+				}
+			}
+			${mobileBreakpoint}{
+				${cardThemeFour}{
+					padding: ${getBoxCSS(answer?.padding?.mobile)};
+				}
+			}
+		` : ''}
 	`}} />;
 }
 export default Style;

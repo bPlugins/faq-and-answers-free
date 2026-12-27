@@ -3,8 +3,7 @@
  * The templates that ship with the plugin.
  *
  * Ready-made sections defined here rather than fetched, so the library has
- * something in it on a fresh install, offline, and on a staging site with no
- * route to the template server.
+ * something in it on a fresh install and offline.
  *
  * Five sets. CoreSet holds the FAQ patterns every site needs — a help centre,
  * troubleshooting, steps, a checklist, a timeline. ShowcaseSet and SectorSet
@@ -15,9 +14,8 @@
  * Every template here is built from the blocks and themes this plugin ships,
  * and every one of them can be imported.
  *
- * Everything returned matches the shape the remote template API uses, because
- * the library UI reads both through the same code path and must not care which
- * one a template came from.
+ * Everything returned has the shape the shared Template Library of bpl-tools
+ * reads.
  *
  * @package Awesome_FAQ
  */
@@ -38,8 +36,8 @@ require_once AFAQ_DIR_PATH . 'includes/Templates/LayoutSet.php';
 class BuiltIn {
 
 	/**
-	 * IDs start high so they cannot collide with a template coming back from
-	 * the remote server, which is what lets favourites store both in one list.
+	 * IDs start high so they cannot collide with an online template of an older
+	 * version that a user still has among their favourites.
 	 */
 	const ID_BASE = 900000;
 
@@ -51,6 +49,14 @@ class BuiltIn {
 	 * hand-typed URLs is fifty-odd chances to point at a 404.
 	 */
 	const DEMO_BASE = 'https://demo.bplugins.com/demo/faq-and-answers-';
+
+	/**
+	 * Templates the demo site has no page for yet, by slug.
+	 *
+	 * Without this their Live Preview link would open a 404. Take a slug out
+	 * once its page is published.
+	 */
+	const WITHOUT_DEMO = ['answer-card-grid', 'real-estate-zones'];
 
 	/**
 	 * Blocks that are not part of this plugin.
@@ -246,6 +252,22 @@ class BuiltIn {
 	}
 
 	/**
+	 * One built-in template, by its ID.
+	 *
+	 * @param int $id Template ID.
+	 * @return array|null Null when there is no such template.
+	 */
+	public static function find($id) {
+		foreach (self::templates() as $template) {
+			if ($template['ID'] === $id) {
+				return $template;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * The demo page for a template.
 	 *
 	 * The slug is the title run through sanitize_title(), so "Pricing &
@@ -260,12 +282,12 @@ class BuiltIn {
 	 * the URL on a localised install.
 	 *
 	 * @param array $template One entry as a set defines it.
-	 * @return string Absolute URL.
+	 * @return string Absolute URL, or '' when there is no page: the library then shows no link.
 	 */
 	private static function preview($template) {
 		$slug = isset($template['slug']) ? $template['slug'] : sanitize_title($template['title']);
 
-		return self::DEMO_BASE . $slug . '/';
+		return in_array($slug, self::WITHOUT_DEMO, true) ? '' : self::DEMO_BASE . $slug . '/';
 	}
 
 	/* ----------------------------------------------------------- queries */
@@ -284,23 +306,27 @@ class BuiltIn {
 		}
 
 		$category = strtolower(trim((string) $category));
-		$search   = strtolower(trim((string) $search));
+		// The search box sends "real estate" as "real,estate": every word has to be found.
+		$words    = preg_split('/[\s,]+/', strtolower((string) $search), -1, PREG_SPLIT_NO_EMPTY);
+		$words    = is_array($words) ? $words : [];
 
 		return array_values(
 			array_filter(
 				self::templates(),
-				static function ($template) use ($category, $search) {
+				static function ($template) use ($category, $words) {
 					if ('' !== $category && 'all' !== $category && !in_array($category, $template['category'], true)) {
 						return false;
 					}
 
-					if ('' === $search) {
-						return true;
-					}
-
 					$haystack = strtolower($template['title'] . ' ' . implode(' ', $template['keywords']));
 
-					return false !== strpos($haystack, $search);
+					foreach ($words as $word) {
+						if (false === strpos($haystack, $word)) {
+							return false;
+						}
+					}
+
+					return true;
 				}
 			)
 		);

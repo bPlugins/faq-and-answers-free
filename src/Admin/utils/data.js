@@ -1,6 +1,15 @@
 import { __ } from '@wordpress/i18n';
 
+import { chatIcon, checkCircleIcon, moneyBackIcon, refreshIcon } from '../../../../bpl-tools/Admin/utils/icons';
+
 const slug = 'faq-and-answers';
+
+/** This plugin's own wording on the shared Feature Comparison page. */
+export const featureCompareInfo = {
+	ctaBanner: {
+		title: __('Get more with Awesome FAQ Pro', 'faq-and-answers'),
+	},
+};
 
 const gutenbergTabIcon = (
 	<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +114,7 @@ export const welcomeInfo = (adminUrl) => {
 						{
 							num: 2,
 							title: __('Add FAQs', 'faq-and-answers'),
-							body: __('Add questions and answers directly inside the block settings or import existing items.', 'faq-and-answers')
+							body: __('Add questions and answers directly inside the block settings, or start from a template in the Template Library.', 'faq-and-answers')
 						},
 						{
 							num: 3,
@@ -180,6 +189,22 @@ export const welcomeInfo = (adminUrl) => {
 
 		changelogs: [
 			{
+				version: "2.5.12 – 2026-12-27",
+				type: 'fix',
+				list: [
+					"<strong>Security:</strong> Fixed stored XSS issues in FAQ answers, icons and Custom HTML markup (Contributor role and above).",
+					"<strong>Security:</strong> Block colors, sizes and icons are cleaned before they are shown.",
+					"<strong>Security:</strong> Getting Started steps in the dashboard accept only bold and code text.",
+					"<strong>Improve:</strong> The Template Library shows only the included templates; online templates are removed.",
+					"<strong>Improve:</strong> Questions work with the keyboard and screen readers.",
+					"<strong>Improve:</strong> Added 147 new icons and updated the bundled libraries.",
+					"<strong>Improve:</strong> Plugin styles no longer clash with other plugins.",
+					"<strong>Improve:</strong> The readme lists all external links and the zip contents.",
+					"<strong>Fix:</strong> The block works in Appearance > Widgets, and an FAQ opened right after page load is no longer empty.",
+					"<strong>Fix:</strong> The Our Plugins page opens on WordPress 6.5, and multi-word template search works."
+				]
+			},
+			{
 				version: "2.5.10 – 2026-12-19",
 				type: 'fix',
 				list: [
@@ -224,7 +249,7 @@ export const welcomeInfo = (adminUrl) => {
 				version: "2.5.8 – 2026-12-13",
 				type: 'fix',
 				list: [
-					"<strong>Fix:</strong> The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from api.bplugins.com.",
+					"<strong>Fix:</strong> The Pricing and Feature Comparison pages show plan data that ships with the plugin; they no longer request anything from another server.",
 					"<strong>Fix:</strong> The \"Our Plugins\" page only links to WordPress's own plugin screens; it no longer installs or activates plugins itself.",
 					"<strong>Fix:</strong> The FAQ list and the FAQ editor show the shortcode as [faq id=…] again, the same as Awesome FAQ Pro and versions before 2.5.7. [afaq id=…], shown by 2.5.7, keeps working.",
 					"<strong>Fix:</strong> The Docs and Demo links of the Awesome FAQ block on the Blocks page open working pages again.",
@@ -236,7 +261,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> Template Library thumbnails of online templates are shown only from bPlugins' own template hosts.",
 					"<strong>Fix:</strong> When the plugin is deleted, Awesome FAQ Pro is looked for in the plugins folder WordPress reports, so a moved wp-content folder is handled.",
 					"<strong>Fix:</strong> When the plugin is deleted with \"Delete plugin data\" on, the FAQs and settings are kept while Awesome FAQ Pro is installed, also when Pro is switched off, because Pro uses the same FAQs.",
-					"<strong>Improve:</strong> The block settings card and the Feature Comparison page name Awesome FAQ Pro in plain words, without a \"PRO\" or \"Pro only\" label.",
+					"<strong>Improve:</strong> The block settings card names Awesome FAQ Pro in plain words, without a \"PRO\" label.",
 					"<strong>Improve:</strong> The Demos page lists the demos of Awesome FAQ Pro under their own heading, after the demos of this plugin.",
 					"<strong>Improve:</strong> Updated the shared bpl-tools components to version 2.3.0.",
 					"<strong>Update:</strong> React Router 7.18.7 and Immer 10.2.0, the newest releases of the versions the plugin uses. React Router again uses its own cookie 1.x library in the build.",
@@ -252,7 +277,7 @@ export const welcomeInfo = (adminUrl) => {
 					"<strong>Fix:</strong> The FAQ post type is no longer locked to a single block - add headings, images, columns and other core blocks around the FAQ.",
 					"<strong>Fix:</strong> FAQ schema now includes every question instead of the first four.",
 					"<strong>Fix:</strong> The Column setting (Layout Design panel) is now available in this plugin; it was shown as a Premium setting.",
-					"<strong>Fix:</strong> The templates included with the plugin are always available in the Template Library. Online templates from templates.bplugins.com load only after an administrator connects them; sites that had switched on online templates stay connected.",
+					"<strong>Fix:</strong> The templates included with the plugin are always available in the Template Library. Online templates load only after an administrator connects them; sites that had switched on online templates stay connected.",
 					"<strong>Fix:</strong> Google Fonts are off by default. Turn them on with the \"Load Google Fonts\" switch in Settings.",
 					"<strong>Fix:</strong> FAQs made with the old FAQ editor are filtered for safe HTML before they are shown.",
 					"<strong>New:</strong> Settings option to delete all FAQs and plugin settings when the plugin is deleted (off by default).",
@@ -435,26 +460,6 @@ export const welcomeInfo = (adminUrl) => {
 		],
 		changelogsLimit: 6,
 		changelogsReadMoreLabel: __('View More Changelogs', 'faq-and-answers'),
-
-		proFeatures: [
-			__('Advanced FAQ Categories, Search & Filtering.', 'faq-and-answers'),
-			__('70+ More Templates - added to the Template Library, in addition to the 30 templates included in this plugin.', 'faq-and-answers'),
-			__('Analytics dashboard to track user interactions and popular questions.', 'faq-and-answers'),
-			__('Advanced Classic Editor Support for Answers.', 'faq-and-answers'),
-			__('WooCommerce Product FAQ Integration.', 'faq-and-answers'),
-			__('Ask AI Block & Ask AI Dashboard.', 'faq-and-answers'),
-			__('AI-Powered WooCommerce Product FAQ Builder.', 'faq-and-answers'),
-			__('FAQ Form Block - Allow visitors to submit questions directly from the front end with custom form fields and submission management.', 'faq-and-answers'),
-			__('FAQ Image Block - A separate block with image-led FAQ layouts in two designs.', 'faq-and-answers'),
-			__('FAQ Sidebar Tab Block - Vertical sidebar navigation with tabbed FAQ categories and smooth seamless switching.', 'faq-and-answers'),
-			__('FAQ Post - Display FAQs from WordPress posts or custom post types.', 'faq-and-answers'),
-			__('AI-Powered Gutenberg FAQ Builder (generate Q&A content and dynamically customize layout designs, colors, and backgrounds using custom prompts).', 'faq-and-answers'),
-			__('Global Product FAQs - Write a product FAQ once and show it on all WooCommerce products, a category, a tag or selected products.', 'faq-and-answers'),
-			__('Tabbed FAQ Block - FAQs grouped under tabs with one to five columns and three designs.', 'faq-and-answers'),
-			__('Interactive FAQ Block - Fourteen interactive FAQ section patterns.', 'faq-and-answers'),
-			__('Ask AI Themes - Classic, Spotlight and Nebula designs for the Ask AI block.', 'faq-and-answers'),
-
-		],
 	};
 };
 
@@ -724,7 +729,34 @@ export const pricingInfo = {
 	},
 	featured: {
 		selected: 3, // choose from licenses item
-	}
+	},
+	// The shared pricing page's own texts speak of downgrading and prorated
+	// billing; every plan here is a lifetime license with one payment.
+	hero: {
+		description: __('Same powerful features on every plan — just choose how many sites you need. One payment, lifetime license.', 'faq-and-answers')
+	},
+	faqs: [
+		{
+			q: __('Can I upgrade my plan later?', 'faq-and-answers'),
+			a: __('Yes. You can move to a license for more sites at any time from your account.', 'faq-and-answers')
+		},
+		{
+			q: __('Will I receive updates if I purchase a lifetime license?', 'faq-and-answers'),
+			a: __('Yes. A lifetime license includes lifetime updates and never expires, so there are no renewal fees.', 'faq-and-answers')
+		},
+		{
+			q: __('Do you offer refunds?', 'faq-and-answers'),
+			a: __('Yes. Every plan has a 14-day money-back guarantee.', 'faq-and-answers')
+		}
+	],
+	// The shared page's own four badges, with a check instead of a padlock on
+	// "Secure checkout": nothing in this plugin is locked.
+	trustBadges: [
+		{ title: __('14 days money back', 'faq-and-answers'), body: __('Risk-free purchase', 'faq-and-answers'), icon: moneyBackIcon },
+		{ title: __('Lifetime updates', 'faq-and-answers'), body: __('On every plan', 'faq-and-answers'), icon: refreshIcon },
+		{ title: __('Priority support', 'faq-and-answers'), body: __('Get help when you need it', 'faq-and-answers'), icon: chatIcon },
+		{ title: __('Secure checkout', 'faq-and-answers'), body: __('Powered by Freemius', 'faq-and-answers'), icon: checkCircleIcon }
+	]
 };
 /**
  * Features of this free plugin. Pro lists them too, so the Feature Comparison
@@ -747,8 +779,7 @@ const freeFeatures = [
 
 /**
  * Plan data for the Pricing and Feature Comparison pages, bundled so the
- * dashboard requests nothing from api.bplugins.com. A copy of
- * https://api.bplugins.com/wp-json/bpl/v1/products/21319 (12 Dec 2026) with only
+ * dashboard requests nothing from another server. The plans as of 12 Dec 2026, with only
  * what the pages read. Refresh it when the plans or prices change; the checkout
  * always shows the real price.
  */
@@ -799,7 +830,7 @@ export const settingsInfo = {
 	ajaxAction: 'afaq_save_uninstall_option',
 	cleanupItems: [
 		__('All FAQs (the Awesome FAQ post type) and their revisions', 'faq-and-answers'),
-		__('Plugin settings: Google Fonts, Template Library connection and disabled blocks', 'faq-and-answers'),
+		__('Plugin settings: Google Fonts and disabled blocks', 'faq-and-answers'),
 		__('Favorite templates and cached template lists', 'faq-and-answers'),
 	]
 };

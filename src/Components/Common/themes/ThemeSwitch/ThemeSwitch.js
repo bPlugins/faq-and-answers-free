@@ -6,11 +6,11 @@ import ThemeSix from '../ThemeSix';
 import ThemeTwo from '../ThemeTwo';
 import ThemeTwelve from '../ThemeTwelve';
 
-export default function ThemeSwitch({ attributes, setAttributes }) {
+export default function ThemeSwitch({ attributes, setAttributes, isFront }) {
 
     const { theme = "default" } = attributes;
 
-    return <ThemeChange theme={theme} {...{ attributes, setAttributes }} />
+    return <ThemeChange theme={theme} {...{ attributes, setAttributes, isFront }} />
 }
 
 /*
@@ -18,23 +18,23 @@ export default function ThemeSwitch({ attributes, setAttributes }) {
  * not know (for example one saved by another version of the plugin) falls
  * back to the default layout instead of breaking the block.
  */
-const ThemeChange = ({ theme, attributes, setAttributes }) => {
+const ThemeChange = ({ theme, attributes, setAttributes, isFront }) => {
     switch (theme) {
         case 'themeNine':
-            return <ThemeTwo {...{ attributes, setAttributes, }} />;
+            return <ThemeTwo {...{ attributes, setAttributes, isFront }} />;
         case 'themeOne':
-            return <ThemeOne {...{ attributes, setAttributes }} />
+            return <ThemeOne {...{ attributes, setAttributes, isFront }} />
         case 'themeTwo':
             return <ThemeSix {...{ attributes, setAttributes }} />
         case 'themeThree':
-            return <ThemeNine {...{ attributes, setAttributes }} />;
+            return <ThemeNine {...{ attributes, setAttributes, isFront }} />;
         case 'themeFour':
-            return <ThemeEight {...{ attributes, setAttributes }}/>
+            return <ThemeEight {...{ attributes, setAttributes, isFront }} />
         case 'themeThirteen':
-            return <ThemeTwelve {...{ attributes, setAttributes, }} />;
+            return <ThemeTwelve {...{ attributes, setAttributes, isFront }} />;
 
         default:
-            return <ThemeSeven {...{ attributes, setAttributes }} />;
+            return <ThemeSeven {...{ attributes, setAttributes, isFront }} />;
 
     }
 }

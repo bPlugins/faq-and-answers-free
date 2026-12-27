@@ -84,7 +84,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       border-color: $primaryColor;
     }
 
-    .tooltip {
+    .afaqTooltip {
       visibility: hidden;
       background-color: #1e293b;
       color: #fff;
@@ -116,14 +116,14 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       }
     }
 
-    &:hover .tooltip,
-    .tooltip.copied {
+    &:hover .afaqTooltip,
+    .afaqTooltip.copied {
       visibility: visible;
       opacity: 1;
       top: calc(100% + 10px);
     }
 
-    .tooltip.copied {
+    .afaqTooltip.copied {
       background-color: #00a32a;
 
       &::after {

@@ -1,38 +1,26 @@
-.wp-block-faa-faq-and-answers {
-
-	.clipBtnWrapper {
-		text-align: center;
-		margin-bottom: 30px;
-		box-shadow: 0px !important;
-
-		p {
-			font-size: 16px;
-			font-weight: 500;
-		}
-
-		button {
-			border: none;
-			background: rgb(69, 39, 164);
-			color: rgb(255, 255, 255);
-			width: 100%;
-			display: flex;
-			justify-content: center;
-			font-size: 15px;
-			padding: 10px;
-			border-radius: 5px;
-			cursor: pointer;
-			transition: 0.3s;
-
-			&:hover {
-				background: rgb(69, 39, 164);
-				color: rgb(255, 255, 255);
-			}
-		}
-	}
+/*
+ * Spacing helpers of the block settings, under the plugin's own names. They
+ * need !important for the same reason the shared ones have it: the WordPress
+ * controls they sit on set a margin of their own.
+ */
+.afaq-mt10 {
+	margin-top: 10px !important;
 }
 
-.mt-20 {
-	margin-top: 20px;
+.afaq-mt15 {
+	margin-top: 15px !important;
+}
+
+.afaq-mt20 {
+	margin-top: 20px !important;
+}
+
+.afaq-mb15 {
+	margin-bottom: 15px !important;
+}
+
+.afaq-mb20 {
+	margin-bottom: 20px !important;
 }
 
 /* Global Inspector Setting Option Top Title & BtnGroup Layouts */
@@ -60,7 +48,7 @@
 	}
 }
 /* Pro features upsell card (General tab, under FAQ Icon) — dashboard brand colours */
-.faa-pro-features-card {
+.afaq-pro-features-card {
 	position: relative;
 	margin: 16px;
 	padding: 18px 16px 16px;
